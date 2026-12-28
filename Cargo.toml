@@ -8,7 +8,7 @@ license = "MIT"
 repository = "https://github.com/EKGF/conformance-profiles"
 homepage = "https://ekgf.org/conformance-profiles/"
 readme = "README.md"
-keywords = ["conformance", "rdf", "owl", "sparql", "shacl"]
+keywords = ["conformance", "rdf", "sparql", "shacl", "gql"]
 categories = ["development-tools::testing"]
 include = ["/src/**", "/profiles.ttl", "/Cargo.toml", "/LICENSE", "/README.md"]
 # The release gate. It is closed: nothing can be released or published.

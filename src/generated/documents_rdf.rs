@@ -18,3 +18,13 @@ pub(super) static CRD_RDF12_CONCEPTS_20261116: Document = Document {
     publisher: Publisher::W3c,
     access:    Access::Free,
 };
+
+#[cfg(feature = "drafts")]
+pub(super) static W3C_CG_GITHUB_IO_RDF_STAR_CG_SPEC_2021_12_17_HTML: Document =
+    Document {
+        title:     "RDF-star and SPARQL-star",
+        version:   None,
+        date:      Some(Date::new(2021, Some(12), Some(17))),
+        publisher: Publisher::RdfDevCommunityGroup,
+        access:    Access::Free,
+    };

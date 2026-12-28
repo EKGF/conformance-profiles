@@ -6,6 +6,12 @@ mod access;
 mod documents_compatibility;
 mod documents_datatypes;
 mod documents_entailment;
+mod documents_lpg_community;
+#[cfg(feature = "drafts")]
+mod documents_lpg_formats;
+#[cfg(feature = "drafts")]
+mod documents_lpg_products;
+mod documents_lpg_standards;
 mod documents_owl_language;
 mod documents_owl_semantics;
 mod documents_owl_syntax;
@@ -26,6 +32,12 @@ mod profiles_compatibility;
 mod profiles_datalog;
 mod profiles_datatypes;
 mod profiles_entailment;
+mod profiles_lpg_community;
+#[cfg(feature = "drafts")]
+mod profiles_lpg_formats;
+#[cfg(feature = "drafts")]
+mod profiles_lpg_products;
+mod profiles_lpg_standards;
 mod profiles_owl_language;
 mod profiles_owl_semantics;
 mod profiles_owl_syntax;

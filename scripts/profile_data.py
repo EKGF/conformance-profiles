@@ -295,6 +295,9 @@ class Data:
             self._member(options.kind, self.publishers, options.iri)
 
     def _check_profiles(self):
+        positions = [self._one(Iri(g), self.conf + 'position').value for g in self.groups]
+        if positions != [str(i) for i in range(1, len(positions) + 1)]:
+            raise DataError(f'the groups have the positions {positions}')
         profiles, tokens = self.by_iri(), set()
         for p in self.profiles:
             if not TOKEN.fullmatch(p.token) or p.token in RESERVED:

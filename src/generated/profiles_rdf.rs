@@ -15,6 +15,8 @@ use {
 
 #[cfg(feature = "drafts")]
 use super::documents_rdf::CRD_RDF12_CONCEPTS_20261116;
+#[cfg(feature = "drafts")]
+use super::documents_rdf::W3C_CG_GITHUB_IO_RDF_STAR_CG_SPEC_2021_12_17_HTML;
 
 impl Profile {
     /// RDF 1.1. Graphs and datasets without triple terms. W3C version label
@@ -23,11 +25,15 @@ impl Profile {
     /// RDF 1.2 Full. Also triple terms and text with a base direction. W3C
     /// version label "1.2".
     #[cfg(feature = "drafts")]
-    pub const RDF12: Self = Self::numbered(52);
+    pub const RDF12: Self = Self::numbered(58);
     /// RDF 1.2 Basic. RDF 1.2 without triple terms. W3C version label
     /// "1.2-basic".
     #[cfg(feature = "drafts")]
-    pub const RDF12_BASIC: Self = Self::numbered(51);
+    pub const RDF12_BASIC: Self = Self::numbered(57);
+    /// RDF-star and SPARQL-star. Quoted triples as subject or object. RDF 1.2
+    /// took another way: triple terms, and only as object.
+    #[cfg(feature = "drafts")]
+    pub const RDF_STAR_2021: Self = Self::numbered(59);
 }
 
 pub(super) static RECORDS: &[Record] = &[Record {
@@ -102,5 +108,33 @@ pub(super) static DRAFTS: &[Record] = &[
         parts:         &[],
         replaces:      &[],
         close_to:      &[],
+    },
+    Record {
+        token:         "rdf-star-2021",
+        iri:           Iri::new(
+            "https://ekgf.org/conformance-profiles/rdf-star-2021",
+        ),
+        label:         "RDF-star and SPARQL-star",
+        description:   "Quoted triples as subject or object. RDF 1.2 took \
+                        another way: triple terms, and only as object.",
+        group:         Group::Rdf,
+        status:        Status::CommunityGroupReport,
+        stability:     Stability::Draft,
+        options:       &[],
+        specification: Some(Specification::new(
+            &W3C_CG_GITHUB_IO_RDF_STAR_CG_SPEC_2021_12_17_HTML,
+            Iri::new(
+                "https://w3c-cg.github.io/rdf-star/cg-spec/2021-12-17.html",
+            ),
+        )),
+        compatibility: None,
+        is_profile_of: &[],
+        requires:      &[],
+        parts:         &[],
+        replaces:      &[],
+        close_to:      &[
+            #[cfg(feature = "drafts")]
+            Profile::RDF12,
+        ],
     },
 ];

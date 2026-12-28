@@ -17,6 +17,8 @@ static LISTS: &[&[Record]] = &[
     super::profiles_rules::RECORDS,
     super::profiles_rdf_syntax::RECORDS,
     super::profiles_owl_syntax::RECORDS,
+    super::profiles_lpg_standards::RECORDS,
+    super::profiles_lpg_community::RECORDS,
     super::profiles_compatibility::RECORDS,
     #[cfg(feature = "drafts")]
     super::profiles_rdf::DRAFTS,
@@ -41,6 +43,12 @@ static LISTS: &[&[Record]] = &[
     #[cfg(feature = "drafts")]
     super::profiles_rdf_syntax::DRAFTS,
     #[cfg(feature = "drafts")]
+    super::profiles_lpg_community::DRAFTS,
+    #[cfg(feature = "drafts")]
+    super::profiles_lpg_formats::DRAFTS,
+    #[cfg(feature = "drafts")]
+    super::profiles_lpg_products::DRAFTS,
+    #[cfg(feature = "drafts")]
     super::profiles_compatibility::DRAFTS,
 ];
 
@@ -51,6 +59,8 @@ static ALL: &[Profile] = &[
     Profile::RDF12_BASIC,
     #[cfg(feature = "drafts")]
     Profile::RDF12,
+    #[cfg(feature = "drafts")]
+    Profile::RDF_STAR_2021,
     Profile::SIMPLE_ENTAILMENT,
     Profile::RDF_ENTAILMENT,
     Profile::RDFS,
@@ -175,6 +185,54 @@ static ALL: &[Profile] = &[
     Profile::OWL2_XML,
     Profile::OWL2_MANCHESTER,
     Profile::OWL2_RDF_MAPPING,
+    Profile::GQL_2024,
+    Profile::GQL_2024_MINIMUM,
+    Profile::SQL_PGQ_2023,
+    Profile::OPENCYPHER_9,
+    Profile::OPENCYPHER_2024_3,
+    #[cfg(feature = "drafts")]
+    Profile::GREMLIN_3_7,
+    Profile::GREMLIN_3_8,
+    #[cfg(feature = "drafts")]
+    Profile::GREMLIN_4_0,
+    #[cfg(feature = "drafts")]
+    Profile::GRAPHML_1_1,
+    #[cfg(feature = "drafts")]
+    Profile::GRAPHSON_1_0,
+    #[cfg(feature = "drafts")]
+    Profile::GRAPHSON_2_0,
+    #[cfg(feature = "drafts")]
+    Profile::GRAPHSON_3_0,
+    #[cfg(feature = "drafts")]
+    Profile::GRAPHSON_4_0,
+    #[cfg(feature = "drafts")]
+    Profile::GRAPHBINARY_1_0,
+    #[cfg(feature = "drafts")]
+    Profile::GRAPHBINARY_4_0,
+    #[cfg(feature = "drafts")]
+    Profile::PG_FORMAT_1_0,
+    #[cfg(feature = "drafts")]
+    Profile::PG_JSON_1_0,
+    #[cfg(feature = "drafts")]
+    Profile::PG_JSONL_1_0,
+    #[cfg(feature = "drafts")]
+    Profile::YARS_PG_5_0,
+    #[cfg(feature = "drafts")]
+    Profile::JGF_2,
+    #[cfg(feature = "drafts")]
+    Profile::NEO4J_CYPHER_5,
+    #[cfg(feature = "drafts")]
+    Profile::NEO4J_CYPHER_25,
+    #[cfg(feature = "drafts")]
+    Profile::PGQL_2_1,
+    #[cfg(feature = "drafts")]
+    Profile::GSQL_4_3,
+    #[cfg(feature = "drafts")]
+    Profile::NEO4J_IMPORT_CSV,
+    #[cfg(feature = "drafts")]
+    Profile::NEPTUNE_OPENCYPHER_CSV,
+    #[cfg(feature = "drafts")]
+    Profile::NEPTUNE_GREMLIN_CSV,
     Profile::COMPAT_OWLRL_7_6_2_RDFS,
     Profile::COMPAT_OWLRL_7_6_2_OWLRL,
     Profile::COMPAT_OWLRL_7_6_2_BOTH,

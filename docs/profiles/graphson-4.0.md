@@ -1,0 +1,27 @@
+---
+title: "GraphSON 4.0 (beta)"
+permalink: /graphson-4.0/
+grapharch:
+  subject: "https://ekgf.org/conformance-profiles/graphson-4.0"
+---
+
+<!-- Made from profiles.ttl by scripts/generate.py. Do not change this file. -->
+
+# GraphSON 4.0 (beta)
+
+The version of TinkerPop 4. It can still change.
+
+## Facts
+
+| Fact | Value |
+| --- | --- |
+| **Token** | `graphson-4.0` |
+| **Address** | `https://ekgf.org/conformance-profiles/graphson-4.0` |
+| **Group** | [Property graphs: formats of a community](../terms.md#group-lpg-formats) |
+| **Status** | [Community specification](../terms.md#community-specification) |
+| **Token is** | [draft](../terms.md#draft) |
+| **Specification** | [TinkerPop IO Reference](https://tinkerpop.apache.org/docs/4.0.0-beta.4/dev/io/#graphson-4) (version 4.0.0-beta.4, 2026-11-23) |
+| **Publisher** | [Apache TinkerPop](../terms.md#publisher-tinkerpop) |
+| **Access** | [free](../terms.md#free) |
+
+The same facts for programs: [profiles.ttl](https://ekgf.org/conformance-profiles/list/profiles.ttl) (Turtle).

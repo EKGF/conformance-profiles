@@ -42,6 +42,9 @@ class Rules(unittest.TestCase):
         self.refuse('hasToken "shacl12-core"^^xsd:token ;',
                     'hasToken "shacl12-core"^^xsd:token ; dct:requires shp:sparql ;', 'circle')
 
+    def test_groups_are_in_order(self):
+        self.refuse('conf:position 2 ;', 'conf:position 3 ;', 'positions')
+
     def test_drafts(self):
         self.refuse('    conf:stability conf:stable ;\n', '', '0 values')
         # rdfs is a profile of simple-entailment through rdf-entailment.
@@ -85,7 +88,7 @@ class Rules(unittest.TestCase):
             <https://example.org/standard/1> dct:title "A language"@en ; dct:issued "2024-04"^^xsd:gYearMonth ;
                 dct:publisher conf:publisher-example-body ; conf:access conf:paid .
             conf:group-graphs a skos:Concept ; skos:prefLabel "Graphs"@en ; skos:definition "Other graphs."@en ;
-                skos:inScheme conf:groups .
+                skos:inScheme conf:groups ; conf:position 19 .
             :language-2024 a prof:Profile ; prof:hasToken "language-2024"^^xsd:token ; rdfs:label "Language"@en ;
                 dct:description "A language."@en ; conf:group conf:group-graphs ;
                 conf:status conf:international-standard ; conf:stability conf:stable ;

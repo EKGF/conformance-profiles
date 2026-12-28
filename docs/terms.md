@@ -194,6 +194,22 @@ These are the words of our own in the data. The other words come from the [Profi
 
 `https://ekgf.org/conformance-profiles/terms#no-standard`
 
+<a id="product-language"></a>
+
+## conf:product-language
+
+**language of a product** (Concept). A company defines the language for its own product and documents it. It is not a standard.
+
+`https://ekgf.org/conformance-profiles/terms#product-language`
+
+<a id="product-format"></a>
+
+## conf:product-format
+
+**file format of a product** (Concept). A company defines the format for its own product and documents it. It is not a standard.
+
+`https://ekgf.org/conformance-profiles/terms#product-format`
+
 <a id="product-behaviour"></a>
 
 ## conf:product-behaviour
@@ -298,6 +314,102 @@ These are the words of our own in the data. The other words come from the [Profi
 
 `https://ekgf.org/conformance-profiles/terms#publisher-w3c`
 
+<a id="publisher-iso-iec"></a>
+
+## conf:publisher-iso-iec
+
+**ISO and IEC** (Agent). The International Organization for Standardization and the International Electrotechnical Commission. A joint committee makes GQL and SQL.
+
+`https://ekgf.org/conformance-profiles/terms#publisher-iso-iec`
+
+<a id="publisher-rdf-dev-community-group"></a>
+
+## conf:publisher-rdf-dev-community-group
+
+**W3C RDF-DEV Community Group** (Agent). A group at the W3C where anyone can take part. Its reports are not standards of the W3C.
+
+`https://ekgf.org/conformance-profiles/terms#publisher-rdf-dev-community-group`
+
+<a id="publisher-opencypher"></a>
+
+## conf:publisher-opencypher
+
+**openCypher project** (Agent). An open project for the Cypher language. Neo4j owns the name Cypher.
+
+`https://ekgf.org/conformance-profiles/terms#publisher-opencypher`
+
+<a id="publisher-tinkerpop"></a>
+
+## conf:publisher-tinkerpop
+
+**Apache TinkerPop** (Agent). The project of the Apache Software Foundation behind Gremlin.
+
+`https://ekgf.org/conformance-profiles/terms#publisher-tinkerpop`
+
+<a id="publisher-graphml"></a>
+
+## conf:publisher-graphml
+
+**GraphML working group** (Agent). A group from the graph drawing community.
+
+`https://ekgf.org/conformance-profiles/terms#publisher-graphml`
+
+<a id="publisher-pg-format"></a>
+
+## conf:publisher-pg-format
+
+**PG Format project** (Agent). The authors of PG Format, PG-JSON and PG-JSONL.
+
+`https://ekgf.org/conformance-profiles/terms#publisher-pg-format`
+
+<a id="publisher-yars-pg"></a>
+
+## conf:publisher-yars-pg
+
+**YARS-PG project** (Agent). The authors of YARS-PG.
+
+`https://ekgf.org/conformance-profiles/terms#publisher-yars-pg`
+
+<a id="publisher-json-graph"></a>
+
+## conf:publisher-json-graph
+
+**JSON Graph Format project** (Agent). The authors of JSON Graph Format.
+
+`https://ekgf.org/conformance-profiles/terms#publisher-json-graph`
+
+<a id="publisher-neo4j"></a>
+
+## conf:publisher-neo4j
+
+**Neo4j** (Agent). The company behind the Neo4j database.
+
+`https://ekgf.org/conformance-profiles/terms#publisher-neo4j`
+
+<a id="publisher-oracle"></a>
+
+## conf:publisher-oracle
+
+**Oracle** (Agent). The company behind PGQL.
+
+`https://ekgf.org/conformance-profiles/terms#publisher-oracle`
+
+<a id="publisher-tigergraph"></a>
+
+## conf:publisher-tigergraph
+
+**TigerGraph** (Agent). The company behind the TigerGraph database.
+
+`https://ekgf.org/conformance-profiles/terms#publisher-tigergraph`
+
+<a id="publisher-amazon"></a>
+
+## conf:publisher-amazon
+
+**Amazon Web Services** (Agent). The company behind Amazon Neptune.
+
+`https://ekgf.org/conformance-profiles/terms#publisher-amazon`
+
 <a id="publisher-n3-community-group"></a>
 
 ## conf:publisher-n3-community-group
@@ -345,6 +457,22 @@ These are the words of our own in the data. The other words come from the [Profi
 **recognized datatypes** (OptionSet). The datatypes that a reasoner recognizes. Each has an IRI as its name.
 
 `https://ekgf.org/conformance-profiles/terms#options-recognized-datatypes`
+
+<a id="options-gql-features"></a>
+
+## conf:options-gql-features
+
+**optional features of GQL** (OptionSet). The optional features of GQL. The standard gives each a code of four characters.
+
+`https://ekgf.org/conformance-profiles/terms#options-gql-features`
+
+<a id="options-gremlin-features"></a>
+
+## conf:options-gremlin-features
+
+**features of a graph in Gremlin** (OptionSet). What a graph can do, such as several values for one property. The test suite marks its scenarios with them.
+
+`https://ekgf.org/conformance-profiles/terms#options-gremlin-features`
 
 <a id="product-owlrl"></a>
 
@@ -489,6 +617,38 @@ These are the words of our own in the data. The other words come from the [Profi
 **OWL syntaxes** (Concept). Text formats for OWL 2 ontologies.
 
 `https://ekgf.org/conformance-profiles/terms#group-owl-syntax`
+
+<a id="group-lpg-standards"></a>
+
+## conf:group-lpg-standards
+
+**Property graphs: standards** (Concept). Query languages for property graphs that ISO and IEC publish.
+
+`https://ekgf.org/conformance-profiles/terms#group-lpg-standards`
+
+<a id="group-lpg-community"></a>
+
+## conf:group-lpg-community
+
+**Property graphs: languages of a community** (Concept). Query languages for property graphs that a community publishes. They are not standards.
+
+`https://ekgf.org/conformance-profiles/terms#group-lpg-community`
+
+<a id="group-lpg-formats"></a>
+
+## conf:group-lpg-formats
+
+**Property graphs: formats of a community** (Concept). Text and binary formats for graphs that a community publishes. They are not standards.
+
+`https://ekgf.org/conformance-profiles/terms#group-lpg-formats`
+
+<a id="group-lpg-products"></a>
+
+## conf:group-lpg-products
+
+**Property graphs: languages and formats of a product** (Concept). What one company defines for its own product, and documents as such. They are not standards.
+
+`https://ekgf.org/conformance-profiles/terms#group-lpg-products`
 
 <a id="group-compatibility"></a>
 

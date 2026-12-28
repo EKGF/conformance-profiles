@@ -26,31 +26,31 @@ impl Profile {
     /// SHACL 1.2 Core. Shapes, constraints, paths, simple node expressions,
     /// report.
     #[cfg(feature = "drafts")]
-    pub const SHACL12_CORE: Self = Self::numbered(75);
+    pub const SHACL12_CORE: Self = Self::numbered(82);
     /// SHACL 1.2 Inference Rules. Triple rules, SPARQL rules, conditions,
     /// layers and order, and rule templates.
     #[cfg(feature = "drafts")]
-    pub const SHACL12_INFERENCE_RULES: Self = Self::numbered(78);
+    pub const SHACL12_INFERENCE_RULES: Self = Self::numbered(85);
     /// SHACL 1.2 Node Expressions. Functions that compute nodes, and
     /// constraints that use them. Dynamic SHACL is optional.
     #[cfg(feature = "drafts")]
-    pub const SHACL12_NODE_EXPR: Self = Self::numbered(77);
+    pub const SHACL12_NODE_EXPR: Self = Self::numbered(84);
     /// SHACL 1.2 Profiling. How to package shapes and how to describe profiles
     /// of SHACL, with the Profiles Vocabulary.
     #[cfg(feature = "drafts")]
-    pub const SHACL12_PROFILING: Self = Self::numbered(79);
+    pub const SHACL12_PROFILING: Self = Self::numbered(86);
     /// SHACL 1.2 SPARQL-Related Features. Three parts that a processor can have
     /// separately. The W3C test suite calls them SPARQLValidation,
     /// SPARQLNodeExpr and SPARQLCustomFunctions.
     #[cfg(feature = "drafts")]
-    pub const SHACL12_SPARQL: Self = Self::numbered(76);
+    pub const SHACL12_SPARQL: Self = Self::numbered(83);
     /// SHACL 1.2 User Interfaces. Forms and views from shapes.
     #[cfg(feature = "drafts")]
-    pub const SHACL12_UI: Self = Self::numbered(80);
+    pub const SHACL12_UI: Self = Self::numbered(87);
     /// SHACL 1.2, all parts. The six parts of SHACL 1.2 together. There is no
     /// single specification document. SPARQL 1.2 RL is not one of the parts.
     #[cfg(feature = "drafts")]
-    pub const SHACL12_UNION: Self = Self::numbered(81);
+    pub const SHACL12_UNION: Self = Self::numbered(88);
 }
 
 #[cfg(feature = "drafts")]

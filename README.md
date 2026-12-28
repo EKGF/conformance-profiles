@@ -1,7 +1,8 @@
 # conformance-profiles
 
-Names for the parts and versions of graph standards that a product can be tested against. They cover RDF,
-RDF Schema, OWL 2, SPARQL, SHACL, N3, RIF and Datalog, and the behaviour of some products.
+Names for the parts and versions of standards and languages for graphs that a product can be tested against. For RDF
+they cover RDF Schema, OWL 2, SPARQL, SHACL, N3, RIF and Datalog. For property graphs they cover GQL, SQL/PGQ, openCypher,
+Gremlin, exchange formats, and languages that a company defines for its product.
 
 "Supports OWL" says little: OWL has five languages and two ways to say what follows. A test, a report and a product
 need the same short name for the same thing. This list has such names, with a description, the specification, its
@@ -36,7 +37,8 @@ Profiles have these relations:
 "Is a profile of" says nothing about what does *not* follow. So a test that something does not follow counts only for
 the profile it was written for.
 
-Some profiles have **options**: names that a claim adds, such as the datatypes that a reasoner recognizes. An option is a
+Some profiles have **options**: names that a claim adds, such as the optional features of GQL or the datatypes that a
+reasoner recognizes. An option is a
 parameter and not a profile of its own. The publisher gives the names, and this list says only where they come from.
 
 ## Compatibility profiles
@@ -85,7 +87,7 @@ If a publisher already has an address for exactly the same thing, we use that on
 - `http://www.w3.org/ns/shacl/profile/`: the parts of SHACL 1.2
 
 Addresses that start with `https://ekgf.org/conformance-profiles/` are ours. What the list says about any profile is
-our reading of the specification, and not a statement of the W3C or another publisher.
+our reading of the specification, and not a statement of the W3C, ISO or another publisher.
 
 ## Licence
 

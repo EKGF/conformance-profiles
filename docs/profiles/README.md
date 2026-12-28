@@ -1,14 +1,14 @@
 ---
 title: "All profiles"
 permalink: /profiles/
-description: "Names for the parts and versions of RDF, OWL, SPARQL, SHACL and rule languages that a product can be tested against."
+description: "Names for the parts and versions of standards and languages for graphs that a product can be tested against: RDF, OWL, SPARQL, SHACL, rules and property graphs."
 ---
 
 <!-- Made from profiles.ttl by scripts/generate.py. Do not change this file. -->
 
 # All profiles
 
-Names for the parts and versions of RDF, OWL, SPARQL, SHACL and rule languages that a product can be tested against.
+Names for the parts and versions of standards and languages for graphs that a product can be tested against: RDF, OWL, SPARQL, SHACL, rules and property graphs.
 
 A program uses the token. The table says whose specification it is, how far that has come, and whether the address of the profile is ours. The token of a draft can still change.
 
@@ -21,6 +21,7 @@ Graphs and datasets: which kinds of statements can be in the data.
 | [RDF 1.1](rdf11.md) | `rdf11` | [stable](../terms.md#stable) | [W3C](../terms.md#publisher-w3c) | [Recommendation](../terms.md#recommendation) | ours |
 | [RDF 1.2 Basic](rdf12-basic.md) | `rdf12-basic` | [draft](../terms.md#draft) | [W3C](../terms.md#publisher-w3c) | [Candidate Recommendation Draft](../terms.md#candidate-recommendation-draft) | ours |
 | [RDF 1.2 Full](rdf12.md) | `rdf12` | [draft](../terms.md#draft) | [W3C](../terms.md#publisher-w3c) | [Candidate Recommendation Draft](../terms.md#candidate-recommendation-draft) | ours |
+| [RDF-star and SPARQL-star](rdf-star-2021.md) | `rdf-star-2021` | [draft](../terms.md#draft) | [W3C RDF-DEV Community Group](../terms.md#publisher-rdf-dev-community-group) | [Community Group report](../terms.md#community-group-report) | ours |
 
 ## RDF and RDFS entailment
 
@@ -188,6 +189,61 @@ Text formats for OWL 2 ontologies.
 | [OWL 2 XML Serialization (OWL/XML)](owl2-xml.md) | `owl2-xml` | [stable](../terms.md#stable) | [W3C](../terms.md#publisher-w3c) | [Recommendation](../terms.md#recommendation) | ours |
 | [OWL 2 Manchester Syntax](owl2-manchester.md) | `owl2-manchester` | [stable](../terms.md#stable) | [W3C](../terms.md#publisher-w3c) | [Note](../terms.md#note) | ours |
 | [OWL 2 Mapping to RDF Graphs](owl2-rdf-mapping.md) | `owl2-rdf-mapping` | [stable](../terms.md#stable) | [W3C](../terms.md#publisher-w3c) | [Recommendation](../terms.md#recommendation) | ours |
+
+## Property graphs: standards
+
+Query languages for property graphs that ISO and IEC publish.
+
+| Profile | Token | Token is | Publisher | Status | Address |
+| --- | --- | --- | --- | --- | --- |
+| [GQL (ISO/IEC 39075:2024)](gql-2024.md) | `gql-2024` | [stable](../terms.md#stable) | [ISO and IEC](../terms.md#publisher-iso-iec) | [International Standard](../terms.md#international-standard) | ours |
+| [GQL 2024, minimum conformance](gql-2024-minimum.md) | `gql-2024-minimum` | [stable](../terms.md#stable) | [ISO and IEC](../terms.md#publisher-iso-iec) | [International Standard](../terms.md#international-standard) | ours |
+| [SQL/PGQ (ISO/IEC 9075-16:2023)](sql-pgq-2023.md) | `sql-pgq-2023` | [stable](../terms.md#stable) | [ISO and IEC](../terms.md#publisher-iso-iec) | [International Standard](../terms.md#international-standard) | ours |
+
+## Property graphs: languages of a community
+
+Query languages for property graphs that a community publishes. They are not standards.
+
+| Profile | Token | Token is | Publisher | Status | Address |
+| --- | --- | --- | --- | --- | --- |
+| [openCypher 9](opencypher-9.md) | `opencypher-9` | [stable](../terms.md#stable) | [openCypher project](../terms.md#publisher-opencypher) | [Community specification](../terms.md#community-specification) | ours |
+| [openCypher 2024.3](opencypher-2024.3.md) | `opencypher-2024.3` | [stable](../terms.md#stable) | [openCypher project](../terms.md#publisher-opencypher) | [Community specification](../terms.md#community-specification) | ours |
+| [Gremlin 3.7](gremlin-3.7.md) | `gremlin-3.7` | [draft](../terms.md#draft) | [Apache TinkerPop](../terms.md#publisher-tinkerpop) | [Community specification](../terms.md#community-specification) | ours |
+| [Gremlin 3.8](gremlin-3.8.md) | `gremlin-3.8` | [stable](../terms.md#stable) | [Apache TinkerPop](../terms.md#publisher-tinkerpop) | [Community specification](../terms.md#community-specification) | ours |
+| [Gremlin 4.0 (beta)](gremlin-4.0.md) | `gremlin-4.0` | [draft](../terms.md#draft) | [Apache TinkerPop](../terms.md#publisher-tinkerpop) | [Community specification](../terms.md#community-specification) | ours |
+
+## Property graphs: formats of a community
+
+Text and binary formats for graphs that a community publishes. They are not standards.
+
+| Profile | Token | Token is | Publisher | Status | Address |
+| --- | --- | --- | --- | --- | --- |
+| [GraphML](graphml-1.1.md) | `graphml-1.1` | [draft](../terms.md#draft) | [GraphML working group](../terms.md#publisher-graphml) | [Community specification](../terms.md#community-specification) | ours |
+| [GraphSON 1.0](graphson-1.0.md) | `graphson-1.0` | [draft](../terms.md#draft) | [Apache TinkerPop](../terms.md#publisher-tinkerpop) | [Community specification](../terms.md#community-specification) | ours |
+| [GraphSON 2.0](graphson-2.0.md) | `graphson-2.0` | [draft](../terms.md#draft) | [Apache TinkerPop](../terms.md#publisher-tinkerpop) | [Community specification](../terms.md#community-specification) | ours |
+| [GraphSON 3.0](graphson-3.0.md) | `graphson-3.0` | [draft](../terms.md#draft) | [Apache TinkerPop](../terms.md#publisher-tinkerpop) | [Community specification](../terms.md#community-specification) | ours |
+| [GraphSON 4.0 (beta)](graphson-4.0.md) | `graphson-4.0` | [draft](../terms.md#draft) | [Apache TinkerPop](../terms.md#publisher-tinkerpop) | [Community specification](../terms.md#community-specification) | ours |
+| [GraphBinary 1.0](graphbinary-1.0.md) | `graphbinary-1.0` | [draft](../terms.md#draft) | [Apache TinkerPop](../terms.md#publisher-tinkerpop) | [Community specification](../terms.md#community-specification) | ours |
+| [GraphBinary 4.0 (beta)](graphbinary-4.0.md) | `graphbinary-4.0` | [draft](../terms.md#draft) | [Apache TinkerPop](../terms.md#publisher-tinkerpop) | [Community specification](../terms.md#community-specification) | ours |
+| [PG Format 1.0](pg-format-1.0.md) | `pg-format-1.0` | [draft](../terms.md#draft) | [PG Format project](../terms.md#publisher-pg-format) | [Community specification](../terms.md#community-specification) | ours |
+| [PG-JSON 1.0](pg-json-1.0.md) | `pg-json-1.0` | [draft](../terms.md#draft) | [PG Format project](../terms.md#publisher-pg-format) | [Community specification](../terms.md#community-specification) | ours |
+| [PG-JSONL 1.0](pg-jsonl-1.0.md) | `pg-jsonl-1.0` | [draft](../terms.md#draft) | [PG Format project](../terms.md#publisher-pg-format) | [Community specification](../terms.md#community-specification) | ours |
+| [YARS-PG 5.0](yars-pg-5.0.md) | `yars-pg-5.0` | [draft](../terms.md#draft) | [YARS-PG project](../terms.md#publisher-yars-pg) | [Community specification](../terms.md#community-specification) | ours |
+| [JSON Graph Format 2](jgf-2.md) | `jgf-2` | [draft](../terms.md#draft) | [JSON Graph Format project](../terms.md#publisher-json-graph) | [Community specification](../terms.md#community-specification) | ours |
+
+## Property graphs: languages and formats of a product
+
+What one company defines for its own product, and documents as such. They are not standards.
+
+| Profile | Token | Token is | Publisher | Status | Address |
+| --- | --- | --- | --- | --- | --- |
+| [Cypher 5 (Neo4j)](neo4j-cypher-5.md) | `neo4j-cypher-5` | [draft](../terms.md#draft) | [Neo4j](../terms.md#publisher-neo4j) | [language of a product](../terms.md#product-language) | ours |
+| [Cypher 25 (Neo4j)](neo4j-cypher-25.md) | `neo4j-cypher-25` | [draft](../terms.md#draft) | [Neo4j](../terms.md#publisher-neo4j) | [language of a product](../terms.md#product-language) | ours |
+| [PGQL 2.1 (Oracle)](pgql-2.1.md) | `pgql-2.1` | [draft](../terms.md#draft) | [Oracle](../terms.md#publisher-oracle) | [language of a product](../terms.md#product-language) | ours |
+| [GSQL 4.3 (TigerGraph)](gsql-4.3.md) | `gsql-4.3` | [draft](../terms.md#draft) | [TigerGraph](../terms.md#publisher-tigergraph) | [language of a product](../terms.md#product-language) | ours |
+| [CSV for neo4j-admin import](neo4j-import-csv.md) | `neo4j-import-csv` | [draft](../terms.md#draft) | [Neo4j](../terms.md#publisher-neo4j) | [file format of a product](../terms.md#product-format) | ours |
+| [openCypher CSV of Amazon Neptune](neptune-opencypher-csv.md) | `neptune-opencypher-csv` | [draft](../terms.md#draft) | [Amazon Web Services](../terms.md#publisher-amazon) | [file format of a product](../terms.md#product-format) | ours |
+| [Gremlin CSV of Amazon Neptune](neptune-gremlin-csv.md) | `neptune-gremlin-csv` | [draft](../terms.md#draft) | [Amazon Web Services](../terms.md#publisher-amazon) | [file format of a product](../terms.md#product-format) | ours |
 
 ## Compatibility profiles
 

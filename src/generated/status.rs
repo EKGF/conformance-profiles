@@ -31,6 +31,12 @@ pub enum Status {
     CommunitySpecification,
     /// no standard: No standards body publishes this profile.
     NoStandard,
+    /// language of a product: a company defines the language for its own
+    /// product and documents it. It is not a standard.
+    ProductLanguage,
+    /// file format of a product: a company defines the format for its own
+    /// product and documents it. It is not a standard.
+    ProductFormat,
     /// behaviour of a product: What one version of a product does.
     ProductBehaviour,
 }
@@ -49,6 +55,8 @@ impl Status {
             Self::CommunityGroupReport,
             Self::CommunitySpecification,
             Self::NoStandard,
+            Self::ProductLanguage,
+            Self::ProductFormat,
             Self::ProductBehaviour,
         ]
     }
@@ -68,6 +76,8 @@ impl Status {
             Self::CommunityGroupReport => "community-group-report",
             Self::CommunitySpecification => "community-specification",
             Self::NoStandard => "no-standard",
+            Self::ProductLanguage => "product-language",
+            Self::ProductFormat => "product-format",
             Self::ProductBehaviour => "product-behaviour",
         }
     }
@@ -87,6 +97,8 @@ impl Status {
             Self::CommunityGroupReport => "Community Group report",
             Self::CommunitySpecification => "Community specification",
             Self::NoStandard => "no standard",
+            Self::ProductLanguage => "language of a product",
+            Self::ProductFormat => "file format of a product",
             Self::ProductBehaviour => "behaviour of a product",
         }
     }
@@ -122,6 +134,14 @@ impl Status {
                  outside a standards organization."
             },
             Self::NoStandard => "No standards body publishes this profile.",
+            Self::ProductLanguage => {
+                "A company defines the language for its own product and \
+                 documents it. It is not a standard."
+            },
+            Self::ProductFormat => {
+                "A company defines the format for its own product and \
+                 documents it. It is not a standard."
+            },
             Self::ProductBehaviour => "What one version of a product does.",
         }
     }
@@ -129,7 +149,7 @@ impl Status {
     /// The address of the term.
     #[must_use]
     pub const fn iri(self) -> Iri {
-        match self { Self::InternationalStandard => Iri::new("https://ekgf.org/conformance-profiles/terms#international-standard"),Self::Recommendation => Iri::new("https://ekgf.org/conformance-profiles/terms#recommendation"),Self::CandidateRecommendation => Iri::new("https://ekgf.org/conformance-profiles/terms#candidate-recommendation"),Self::CandidateRecommendationDraft => Iri::new("https://ekgf.org/conformance-profiles/terms#candidate-recommendation-draft"),Self::WorkingDraft => Iri::new("https://ekgf.org/conformance-profiles/terms#working-draft"),Self::Note => Iri::new("https://ekgf.org/conformance-profiles/terms#note"),Self::CommunityGroupReport => Iri::new("https://ekgf.org/conformance-profiles/terms#community-group-report"),Self::CommunitySpecification => Iri::new("https://ekgf.org/conformance-profiles/terms#community-specification"),Self::NoStandard => Iri::new("https://ekgf.org/conformance-profiles/terms#no-standard"),Self::ProductBehaviour => Iri::new("https://ekgf.org/conformance-profiles/terms#product-behaviour"), }
+        match self { Self::InternationalStandard => Iri::new("https://ekgf.org/conformance-profiles/terms#international-standard"),Self::Recommendation => Iri::new("https://ekgf.org/conformance-profiles/terms#recommendation"),Self::CandidateRecommendation => Iri::new("https://ekgf.org/conformance-profiles/terms#candidate-recommendation"),Self::CandidateRecommendationDraft => Iri::new("https://ekgf.org/conformance-profiles/terms#candidate-recommendation-draft"),Self::WorkingDraft => Iri::new("https://ekgf.org/conformance-profiles/terms#working-draft"),Self::Note => Iri::new("https://ekgf.org/conformance-profiles/terms#note"),Self::CommunityGroupReport => Iri::new("https://ekgf.org/conformance-profiles/terms#community-group-report"),Self::CommunitySpecification => Iri::new("https://ekgf.org/conformance-profiles/terms#community-specification"),Self::NoStandard => Iri::new("https://ekgf.org/conformance-profiles/terms#no-standard"),Self::ProductLanguage => Iri::new("https://ekgf.org/conformance-profiles/terms#product-language"),Self::ProductFormat => Iri::new("https://ekgf.org/conformance-profiles/terms#product-format"),Self::ProductBehaviour => Iri::new("https://ekgf.org/conformance-profiles/terms#product-behaviour"), }
     }
 }
 

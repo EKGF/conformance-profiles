@@ -237,6 +237,20 @@ fn a_compatibility_profile_has_a_product_and_is_no_profile_of_a_standard() {
 }
 
 #[test]
+fn a_specification_outside_the_w3c_has_the_same_facts() {
+    let gql = Profile::GQL_2024;
+    assert_eq!(gql.status(), Status::InternationalStandard);
+    assert!(Profile::GQL_2024_MINIMUM.is_same_or_profile_of(gql));
+    assert!(!Profile::OPENCYPHER_2024_3.is_same_or_profile_of(gql));
+    let text = gql.specification().expect("the standard");
+    assert_eq!(text.publisher(), Publisher::IsoIec);
+    assert_eq!(text.access(), Access::Paid);
+    assert_eq!(Profile::OPENCYPHER_2024_3.replaces(), [
+        Profile::OPENCYPHER_9
+    ]);
+}
+
+#[test]
 fn drafts_are_there_only_with_the_feature() {
     let drafts = all().filter(|p| p.stability() == Stability::Draft).count();
     assert_eq!(drafts > 0, cfg!(feature = "drafts"));
@@ -257,6 +271,9 @@ fn a_profile_can_have_options() {
         Publisher::W3c
     );
     assert_eq!(Profile::RDF11.options(), []);
+    assert_eq!(Profile::GQL_2024_MINIMUM.options(), [
+        OptionSet::GqlFeatures
+    ]);
 }
 
 #[cfg(feature = "drafts")]

@@ -34,17 +34,17 @@ impl Profile {
     /// Semantics. They leave out the axiomatic triples of RDF and RDFS and some
     /// entailment rules of RDFS.
     #[cfg(feature = "drafts")]
-    pub const OWL2_RL_RDF_RULES: Self = Self::numbered(59);
+    pub const OWL2_RL_RDF_RULES: Self = Self::numbered(66);
     /// OWL 2 RL/RDF rules with RDFS. The rules together with all of RDFS. The
     /// specification allows this combination (MAY), but gives it no name.
     #[cfg(feature = "drafts")]
-    pub const OWL2_RL_RDF_RULES_RDFS: Self = Self::numbered(60);
+    pub const OWL2_RL_RDF_RULES_RDFS: Self = Self::numbered(67);
     /// pD\* (ter Horst). The pD\* semantics of H. J. ter Horst: RDF Schema with
     /// a semantic extension that involves the OWL vocabulary of 2004. A journal
     /// article, not a W3C text. The OWL 2 specification names it as an
     /// inspiration for OWL 2 RL.
     #[cfg(feature = "drafts")]
-    pub const PD_STAR: Self = Self::numbered(61);
+    pub const PD_STAR: Self = Self::numbered(68);
 }
 
 pub(super) static RECORDS: &[Record] = &[Record {

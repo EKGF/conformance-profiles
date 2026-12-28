@@ -25,11 +25,11 @@ impl Profile {
     /// Notation3. Language: RDF with formulas, variables and rules. Reasoning
     /// with it is a second type of test.
     #[cfg(feature = "drafts")]
-    pub const N3: Self = Self::numbered(82);
+    pub const N3: Self = Self::numbered(89);
     /// Notation3 built-in functions. The functions of Notation3, a separate
     /// document of the same group.
     #[cfg(feature = "drafts")]
-    pub const N3_BUILTINS: Self = Self::numbered(83);
+    pub const N3_BUILTINS: Self = Self::numbered(90);
     /// RIF Core. Datalog with frames, IRIs, XML Schema datatypes and the
     /// built-in functions of RIF DTB.
     pub const RIF_CORE: Self = Self::numbered(30);

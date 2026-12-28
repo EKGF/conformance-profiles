@@ -38,6 +38,19 @@ pub enum Group {
     RdfSyntax,
     /// OWL syntaxes: Text formats for OWL 2 ontologies.
     OwlSyntax,
+    /// Property graphs: standards: Query languages for property graphs that ISO
+    /// and IEC publish.
+    LpgStandards,
+    /// Property graphs: languages of a community: Query languages for property
+    /// graphs that a community publishes. They are not standards.
+    LpgCommunity,
+    /// Property graphs: formats of a community: Text and binary formats for
+    /// graphs that a community publishes. They are not standards.
+    LpgFormats,
+    /// Property graphs: languages and formats of a product: What one company
+    /// defines for its own product, and documents as such. They are not
+    /// standards.
+    LpgProducts,
     /// Compatibility profiles: What one version of a product does.
     Compatibility,
 }
@@ -60,6 +73,10 @@ impl Group {
             Self::Datalog,
             Self::RdfSyntax,
             Self::OwlSyntax,
+            Self::LpgStandards,
+            Self::LpgCommunity,
+            Self::LpgFormats,
+            Self::LpgProducts,
             Self::Compatibility,
         ]
     }
@@ -81,6 +98,10 @@ impl Group {
             Self::Datalog => "datalog",
             Self::RdfSyntax => "rdf-syntax",
             Self::OwlSyntax => "owl-syntax",
+            Self::LpgStandards => "lpg-standards",
+            Self::LpgCommunity => "lpg-community",
+            Self::LpgFormats => "lpg-formats",
+            Self::LpgProducts => "lpg-products",
             Self::Compatibility => "compatibility",
         }
     }
@@ -102,6 +123,12 @@ impl Group {
             Self::Datalog => "Datalog",
             Self::RdfSyntax => "RDF syntaxes",
             Self::OwlSyntax => "OWL syntaxes",
+            Self::LpgStandards => "Property graphs: standards",
+            Self::LpgCommunity => "Property graphs: languages of a community",
+            Self::LpgFormats => "Property graphs: formats of a community",
+            Self::LpgProducts => {
+                "Property graphs: languages and formats of a product"
+            },
             Self::Compatibility => "Compatibility profiles",
         }
     }
@@ -136,6 +163,21 @@ impl Group {
             Self::Datalog => "Levels of Datalog, by what a rule can contain.",
             Self::RdfSyntax => "Text formats for RDF graphs and datasets.",
             Self::OwlSyntax => "Text formats for OWL 2 ontologies.",
+            Self::LpgStandards => {
+                "Query languages for property graphs that ISO and IEC publish."
+            },
+            Self::LpgCommunity => {
+                "Query languages for property graphs that a community \
+                 publishes. They are not standards."
+            },
+            Self::LpgFormats => {
+                "Text and binary formats for graphs that a community \
+                 publishes. They are not standards."
+            },
+            Self::LpgProducts => {
+                "What one company defines for its own product, and documents \
+                 as such. They are not standards."
+            },
             Self::Compatibility => "What one version of a product does.",
         }
     }
@@ -143,7 +185,7 @@ impl Group {
     /// The address of the term.
     #[must_use]
     pub const fn iri(self) -> Iri {
-        match self { Self::Rdf => Iri::new("https://ekgf.org/conformance-profiles/terms#group-rdf"),Self::Entailment => Iri::new("https://ekgf.org/conformance-profiles/terms#group-entailment"),Self::Datatypes => Iri::new("https://ekgf.org/conformance-profiles/terms#group-datatypes"),Self::OwlLanguage => Iri::new("https://ekgf.org/conformance-profiles/terms#group-owl-language"),Self::OwlSemantics => Iri::new("https://ekgf.org/conformance-profiles/terms#group-owl-semantics"),Self::Sparql11 => Iri::new("https://ekgf.org/conformance-profiles/terms#group-sparql11"),Self::Sparql12 => Iri::new("https://ekgf.org/conformance-profiles/terms#group-sparql12"),Self::Shacl10 => Iri::new("https://ekgf.org/conformance-profiles/terms#group-shacl10"),Self::Shacl12 => Iri::new("https://ekgf.org/conformance-profiles/terms#group-shacl12"),Self::Rules => Iri::new("https://ekgf.org/conformance-profiles/terms#group-rules"),Self::Datalog => Iri::new("https://ekgf.org/conformance-profiles/terms#group-datalog"),Self::RdfSyntax => Iri::new("https://ekgf.org/conformance-profiles/terms#group-rdf-syntax"),Self::OwlSyntax => Iri::new("https://ekgf.org/conformance-profiles/terms#group-owl-syntax"),Self::Compatibility => Iri::new("https://ekgf.org/conformance-profiles/terms#group-compatibility"), }
+        match self { Self::Rdf => Iri::new("https://ekgf.org/conformance-profiles/terms#group-rdf"),Self::Entailment => Iri::new("https://ekgf.org/conformance-profiles/terms#group-entailment"),Self::Datatypes => Iri::new("https://ekgf.org/conformance-profiles/terms#group-datatypes"),Self::OwlLanguage => Iri::new("https://ekgf.org/conformance-profiles/terms#group-owl-language"),Self::OwlSemantics => Iri::new("https://ekgf.org/conformance-profiles/terms#group-owl-semantics"),Self::Sparql11 => Iri::new("https://ekgf.org/conformance-profiles/terms#group-sparql11"),Self::Sparql12 => Iri::new("https://ekgf.org/conformance-profiles/terms#group-sparql12"),Self::Shacl10 => Iri::new("https://ekgf.org/conformance-profiles/terms#group-shacl10"),Self::Shacl12 => Iri::new("https://ekgf.org/conformance-profiles/terms#group-shacl12"),Self::Rules => Iri::new("https://ekgf.org/conformance-profiles/terms#group-rules"),Self::Datalog => Iri::new("https://ekgf.org/conformance-profiles/terms#group-datalog"),Self::RdfSyntax => Iri::new("https://ekgf.org/conformance-profiles/terms#group-rdf-syntax"),Self::OwlSyntax => Iri::new("https://ekgf.org/conformance-profiles/terms#group-owl-syntax"),Self::LpgStandards => Iri::new("https://ekgf.org/conformance-profiles/terms#group-lpg-standards"),Self::LpgCommunity => Iri::new("https://ekgf.org/conformance-profiles/terms#group-lpg-community"),Self::LpgFormats => Iri::new("https://ekgf.org/conformance-profiles/terms#group-lpg-formats"),Self::LpgProducts => Iri::new("https://ekgf.org/conformance-profiles/terms#group-lpg-products"),Self::Compatibility => Iri::new("https://ekgf.org/conformance-profiles/terms#group-compatibility"), }
     }
 }
 

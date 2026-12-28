@@ -36,7 +36,7 @@ impl Profile {
     /// ontologies are allowed, not what follows from them: see
     /// owl2-rl-rdf-rules for that.
     #[cfg(feature = "drafts")]
-    pub const OWL2_RL: Self = Self::numbered(58);
+    pub const OWL2_RL: Self = Self::numbered(65);
 }
 
 pub(super) static RECORDS: &[Record] = &[

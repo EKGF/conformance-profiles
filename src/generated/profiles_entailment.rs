@@ -29,10 +29,10 @@ impl Profile {
     /// RDF 1.2 RDF entailment. Always recognizes xsd:string, rdf:langString and
     /// rdf:dirLangString.
     #[cfg(feature = "drafts")]
-    pub const RDF12_RDF_ENTAILMENT: Self = Self::numbered(54);
+    pub const RDF12_RDF_ENTAILMENT: Self = Self::numbered(61);
     /// RDF 1.2 simple entailment. Simple entailment of RDF 1.2.
     #[cfg(feature = "drafts")]
-    pub const RDF12_SIMPLE_ENTAILMENT: Self = Self::numbered(53);
+    pub const RDF12_SIMPLE_ENTAILMENT: Self = Self::numbered(60);
     /// RDFS entailment (any version). RDF entailment plus classes, properties,
     /// domains and ranges, with the axiomatic triples. The IRI has no version;
     /// the specification named here is the current Recommendation.
@@ -43,12 +43,12 @@ impl Profile {
     /// RDFS 1.2. RDFS entailment of RDF 1.2, with the infinite list of
     /// container properties.
     #[cfg(feature = "drafts")]
-    pub const RDFS12: Self = Self::numbered(55);
+    pub const RDFS12: Self = Self::numbered(62);
     /// RDFS-Plus. The name of an entailment regime in one W3C test for RDF 1.2
     /// (opaque-iri, not yet approved). No W3C text says which rules it has.
     /// This profile exists only to read that test.
     #[cfg(feature = "drafts")]
-    pub const RDFS_PLUS: Self = Self::numbered(56);
+    pub const RDFS_PLUS: Self = Self::numbered(63);
     /// RDF entailment (any version). Simple entailment plus the RDF vocabulary
     /// and the datatypes that RDF requires. The IRI has no version; the
     /// specification named here is the current Recommendation.

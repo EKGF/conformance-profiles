@@ -24,12 +24,13 @@
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-# Every title, date and status of a specification was read from its own page on 28 December 2026.
+# Every title, date and status of a specification was read from its own page on 28 December 2026. For ISO and IEC see the
+# property graphs below.
 
 <> a owl:Ontology ;
     dct:title "Conformance profiles"@en ;
     rdfs:label "Conformance profiles"@en ;
-    dct:description "Names for the parts and versions of RDF, OWL, SPARQL, SHACL and rule languages that a product can be tested against."@en ;
+    dct:description "Names for the parts and versions of standards and languages for graphs that a product can be tested against: RDF, OWL, SPARQL, SHACL, rules and property graphs."@en ;
     dct:created "2026-12-28"^^xsd:date ;
     dct:license <https://opensource.org/license/mit> .
 
@@ -175,6 +176,18 @@ conf:no-standard a skos:Concept ;
     skos:inScheme conf:statuses ;
     rdfs:isDefinedBy <> .
 
+conf:product-language a skos:Concept ;
+    skos:prefLabel "language of a product"@en ;
+    skos:definition "A company defines the language for its own product and documents it. It is not a standard."@en ;
+    skos:inScheme conf:statuses ;
+    rdfs:isDefinedBy <> .
+
+conf:product-format a skos:Concept ;
+    skos:prefLabel "file format of a product"@en ;
+    skos:definition "A company defines the format for its own product and documents it. It is not a standard."@en ;
+    skos:inScheme conf:statuses ;
+    rdfs:isDefinedBy <> .
+
 conf:product-behaviour a skos:Concept ;
     skos:prefLabel "behaviour of a product"@en ;
     skos:definition "What one version of a product does."@en ;
@@ -253,6 +266,90 @@ conf:publisher-w3c a foaf:Agent ;
     conf:publisherKind conf:standards-organization ;
     rdfs:isDefinedBy <> .
 
+conf:publisher-iso-iec a foaf:Agent ;
+    rdfs:label "ISO and IEC"@en ;
+    skos:definition "The International Organization for Standardization and the International Electrotechnical Commission. A joint committee makes GQL and SQL."@en ;
+    foaf:homepage <https://www.iso.org/> ;
+    conf:publisherKind conf:standards-organization ;
+    rdfs:isDefinedBy <> .
+
+conf:publisher-rdf-dev-community-group a foaf:Agent ;
+    rdfs:label "W3C RDF-DEV Community Group"@en ;
+    skos:definition "A group at the W3C where anyone can take part. Its reports are not standards of the W3C."@en ;
+    foaf:homepage <https://www.w3.org/community/rdf-dev/> ;
+    conf:publisherKind conf:community ;
+    rdfs:isDefinedBy <> .
+
+conf:publisher-opencypher a foaf:Agent ;
+    rdfs:label "openCypher project"@en ;
+    skos:definition "An open project for the Cypher language. Neo4j owns the name Cypher."@en ;
+    foaf:homepage <https://opencypher.org/> ;
+    conf:publisherKind conf:community ;
+    rdfs:isDefinedBy <> .
+
+conf:publisher-tinkerpop a foaf:Agent ;
+    rdfs:label "Apache TinkerPop"@en ;
+    skos:definition "The project of the Apache Software Foundation behind Gremlin."@en ;
+    foaf:homepage <https://tinkerpop.apache.org/> ;
+    conf:publisherKind conf:community ;
+    rdfs:isDefinedBy <> .
+
+conf:publisher-graphml a foaf:Agent ;
+    rdfs:label "GraphML working group"@en ;
+    skos:definition "A group from the graph drawing community."@en ;
+    foaf:homepage <http://graphml.graphdrawing.org/> ;
+    conf:publisherKind conf:community ;
+    rdfs:isDefinedBy <> .
+
+conf:publisher-pg-format a foaf:Agent ;
+    rdfs:label "PG Format project"@en ;
+    skos:definition "The authors of PG Format, PG-JSON and PG-JSONL."@en ;
+    foaf:homepage <https://pg-format.github.io/> ;
+    conf:publisherKind conf:community ;
+    rdfs:isDefinedBy <> .
+
+conf:publisher-yars-pg a foaf:Agent ;
+    rdfs:label "YARS-PG project"@en ;
+    skos:definition "The authors of YARS-PG."@en ;
+    foaf:homepage <https://github.com/lszeremeta/yarspg> ;
+    conf:publisherKind conf:community ;
+    rdfs:isDefinedBy <> .
+
+conf:publisher-json-graph a foaf:Agent ;
+    rdfs:label "JSON Graph Format project"@en ;
+    skos:definition "The authors of JSON Graph Format."@en ;
+    foaf:homepage <https://jsongraphformat.info/> ;
+    conf:publisherKind conf:community ;
+    rdfs:isDefinedBy <> .
+
+conf:publisher-neo4j a foaf:Agent ;
+    rdfs:label "Neo4j"@en ;
+    skos:definition "The company behind the Neo4j database."@en ;
+    foaf:homepage <https://neo4j.com/> ;
+    conf:publisherKind conf:product-maker ;
+    rdfs:isDefinedBy <> .
+
+conf:publisher-oracle a foaf:Agent ;
+    rdfs:label "Oracle"@en ;
+    skos:definition "The company behind PGQL."@en ;
+    foaf:homepage <https://www.oracle.com/> ;
+    conf:publisherKind conf:product-maker ;
+    rdfs:isDefinedBy <> .
+
+conf:publisher-tigergraph a foaf:Agent ;
+    rdfs:label "TigerGraph"@en ;
+    skos:definition "The company behind the TigerGraph database."@en ;
+    foaf:homepage <https://www.tigergraph.com/> ;
+    conf:publisherKind conf:product-maker ;
+    rdfs:isDefinedBy <> .
+
+conf:publisher-amazon a foaf:Agent ;
+    rdfs:label "Amazon Web Services"@en ;
+    skos:definition "The company behind Amazon Neptune."@en ;
+    foaf:homepage <https://aws.amazon.com/> ;
+    conf:publisherKind conf:product-maker ;
+    rdfs:isDefinedBy <> .
+
 conf:publisher-n3-community-group a foaf:Agent ;
     rdfs:label "W3C N3 Community Group"@en ;
     skos:definition "A group at the W3C where anyone can take part. Its reports are not standards of the W3C."@en ;
@@ -294,6 +391,18 @@ conf:options-recognized-datatypes a conf:OptionSet ;
     rdfs:label "recognized datatypes"@en ;
     skos:definition "The datatypes that a reasoner recognizes. Each has an IRI as its name."@en ;
     dct:publisher conf:publisher-w3c ;
+    rdfs:isDefinedBy <> .
+
+conf:options-gql-features a conf:OptionSet ;
+    rdfs:label "optional features of GQL"@en ;
+    skos:definition "The optional features of GQL. The standard gives each a code of four characters."@en ;
+    dct:publisher conf:publisher-iso-iec ;
+    rdfs:isDefinedBy <> .
+
+conf:options-gremlin-features a conf:OptionSet ;
+    rdfs:label "features of a graph in Gremlin"@en ;
+    skos:definition "What a graph can do, such as several values for one property. The test suite marks its scenarios with them."@en ;
+    dct:publisher conf:publisher-tinkerpop ;
     rdfs:isDefinedBy <> .
 
 # Products of compatibility profiles.
@@ -418,11 +527,39 @@ conf:group-owl-syntax a skos:Concept ;
     conf:position 13 ;
     rdfs:isDefinedBy <> .
 
+conf:group-lpg-standards a skos:Concept ;
+    skos:prefLabel "Property graphs: standards"@en ;
+    skos:definition "Query languages for property graphs that ISO and IEC publish."@en ;
+    skos:inScheme conf:groups ;
+    conf:position 14 ;
+    rdfs:isDefinedBy <> .
+
+conf:group-lpg-community a skos:Concept ;
+    skos:prefLabel "Property graphs: languages of a community"@en ;
+    skos:definition "Query languages for property graphs that a community publishes. They are not standards."@en ;
+    skos:inScheme conf:groups ;
+    conf:position 15 ;
+    rdfs:isDefinedBy <> .
+
+conf:group-lpg-formats a skos:Concept ;
+    skos:prefLabel "Property graphs: formats of a community"@en ;
+    skos:definition "Text and binary formats for graphs that a community publishes. They are not standards."@en ;
+    skos:inScheme conf:groups ;
+    conf:position 16 ;
+    rdfs:isDefinedBy <> .
+
+conf:group-lpg-products a skos:Concept ;
+    skos:prefLabel "Property graphs: languages and formats of a product"@en ;
+    skos:definition "What one company defines for its own product, and documents as such. They are not standards."@en ;
+    skos:inScheme conf:groups ;
+    conf:position 17 ;
+    rdfs:isDefinedBy <> .
+
 conf:group-compatibility a skos:Concept ;
     skos:prefLabel "Compatibility profiles"@en ;
     skos:definition "What one version of a product does."@en ;
     skos:inScheme conf:groups ;
-    conf:position 14 ;
+    conf:position 18 ;
     rdfs:isDefinedBy <> .
 
 # ----------------------------------------------------------------------
@@ -476,6 +613,22 @@ conf:group-compatibility a skos:Concept ;
             prof:hasArtifact <https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/> ] ,
         [ a prof:ResourceDescriptor ; prof:hasRole role:validation ;
             prof:hasArtifact <https://github.com/w3c/rdf-tests/tree/main/rdf/rdf12> ] .
+
+:rdf-star-2021
+    a prof:Profile ;
+    prof:hasToken "rdf-star-2021"^^xsd:token ;
+    rdfs:label "RDF-star and SPARQL-star"@en ;
+    dct:description "Quoted triples as subject or object. RDF 1.2 took another way: triple terms, and only as object."@en ;
+    conf:group conf:group-rdf ;
+    conf:status conf:community-group-report ;
+    conf:stability conf:draft ;
+    conf:closeTo :rdf12 ;
+    prof:hasResource
+        [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
+            prof:hasArtifact <https://w3c-cg.github.io/rdf-star/cg-spec/2021-12-17.html> ] ,
+        [ a prof:ResourceDescriptor ; prof:hasRole role:validation ;
+            prof:hasArtifact <https://github.com/w3c-cg/rdf-star/tree/main/tests> ;
+            rdfs:comment "222 cases: N-Triples 17, Turtle 47, TriG 34, SPARQL 97, semantics 27; W3C 3-clause BSD"@en ] .
 
 # ----------------------------------------------------------------------
 # RDF and RDFS entailment
@@ -1743,6 +1896,415 @@ ent:RIF
             rdfs:comment "indirectly"@en ] .
 
 # ----------------------------------------------------------------------
+# Property graphs: standards
+
+# The text of ISO and IEC is not free, and nothing of it is in this file: only names, numbers and dates. The dates come
+# from the catalogue of ISO and from the national standards body of Serbia, a member of ISO.
+# GQL has optional features. A product claims `gql-2024-minimum` and names the features that it also has. They are options and
+# not profiles, and their names are not here: that needs the permission of ISO.
+# GQL and SQL/PGQ share their graph patterns, but neither is a profile of the other.
+
+:gql-2024
+    a prof:Profile ;
+    prof:hasToken "gql-2024"^^xsd:token ;
+    rdfs:label "GQL (ISO/IEC 39075:2024)"@en ;
+    dct:description "The language of the first edition, with all optional features. Technical Corrigendum 1 of 31 July 2026 corrects it, so a test names the text that it was made for."@en ;
+    conf:group conf:group-lpg-standards ;
+    conf:status conf:international-standard ;
+    conf:stability conf:stable ;
+    conf:closeTo :sql-pgq-2023 ;
+    prof:hasResource
+        [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
+            prof:hasArtifact <https://www.iso.org/standard/76120.html> ] ,
+        [ a prof:ResourceDescriptor ; prof:hasRole role:validation ;
+            prof:hasArtifact <https://github.com/opengql/tck> ;
+            rdfs:comment "not official, from a working group of the Graph Data Council, unfinished: 88 scenarios and 4 outlines, Apache-2.0"@en ] .
+
+:gql-2024-minimum
+    a prof:Profile ;
+    prof:hasToken "gql-2024-minimum"^^xsd:token ;
+    rdfs:label "GQL 2024, minimum conformance"@en ;
+    dct:description "Statements that use only what every implementation has to support. A claim also names the choices of the implementation, such as the version of Unicode, and can name optional features."@en ;
+    conf:group conf:group-lpg-standards ;
+    conf:status conf:international-standard ;
+    conf:stability conf:stable ;
+    conf:options conf:options-gql-features ;
+    prof:isProfileOf :gql-2024 ;
+    prof:hasResource
+        [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
+            prof:hasArtifact <https://www.iso.org/standard/76120.html> ] ,
+        [ a prof:ResourceDescriptor ; prof:hasRole role:validation ;
+            prof:hasArtifact <https://github.com/opengql/tck> ;
+            rdfs:comment "not official, no separate list: scenarios without a tag of an optional feature"@en ] .
+
+:sql-pgq-2023
+    a prof:Profile ;
+    prof:hasToken "sql-pgq-2023"^^xsd:token ;
+    rdfs:label "SQL/PGQ (ISO/IEC 9075-16:2023)"@en ;
+    dct:description "Property graphs as views of tables, and graph patterns inside SQL. A part of SQL, not a language of its own. Technical Corrigendum 1 of 3 August 2026 corrects it."@en ;
+    conf:group conf:group-lpg-standards ;
+    conf:status conf:international-standard ;
+    conf:stability conf:stable ;
+    prof:hasResource
+        [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
+            prof:hasArtifact <https://www.iso.org/standard/79473.html> ] .
+
+# ----------------------------------------------------------------------
+# Property graphs: languages of a community
+
+# openCypher 2024.3 is not a profile of openCypher 9 or the other way around: it also removes parts. It is not a profile of
+# GQL either: the project says that its specification should come to conform to GQL over time.
+
+:opencypher-9
+    a prof:Profile ;
+    prof:hasToken "opencypher-9"^^xsd:token ;
+    rdfs:label "openCypher 9"@en ;
+    dct:description "The last version before the project turned towards GQL."@en ;
+    conf:group conf:group-lpg-community ;
+    conf:status conf:community-specification ;
+    conf:stability conf:stable ;
+    prof:hasResource
+        [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
+            prof:hasArtifact <https://s3.amazonaws.com/artifacts.opencypher.org/openCypher9.pdf> ] ,
+        [ a prof:ResourceDescriptor ; prof:hasRole role:validation ;
+            prof:hasArtifact <https://github.com/opencypher/openCypher/tree/1.0.0-M23/tck> ;
+            rdfs:comment "the TCK of the project itself: 1339 scenarios and 276 outlines in 220 files, 3897 cases when written out, Apache-2.0"@en ] .
+
+:opencypher-2024.3
+    a prof:Profile ;
+    prof:hasToken "opencypher-2024.3"^^xsd:token ;
+    rdfs:label "openCypher 2024.3"@en ;
+    dct:description "openCypher 9 with a first part of the grammar of GQL. The number is the year of the GQL edition and a running number."@en ;
+    conf:group conf:group-lpg-community ;
+    conf:status conf:community-specification ;
+    conf:stability conf:stable ;
+    dct:replaces :opencypher-9 ;
+    conf:closeTo :gql-2024 ;
+    prof:hasResource
+        [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
+            prof:hasArtifact <https://github.com/opencypher/openCypher/releases/tag/2024.3> ] ,
+        [ a prof:ResourceDescriptor ; prof:hasRole role:validation ;
+            prof:hasArtifact <https://github.com/opencypher/openCypher/tree/2024.3/tck> ;
+            rdfs:comment "the same cases as for openCypher 9; none for the added grammar"@en ] .
+
+:gremlin-3.7
+    a prof:Profile ;
+    prof:hasToken "gremlin-3.7"^^xsd:token ;
+    rdfs:label "Gremlin 3.7"@en ;
+    dct:description "The traversal language of Apache TinkerPop, maintained line."@en ;
+    conf:group conf:group-lpg-community ;
+    conf:status conf:community-specification ;
+    conf:stability conf:draft ;
+    conf:options conf:options-gremlin-features ;
+    prof:hasResource
+        [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
+            prof:hasArtifact <https://tinkerpop.apache.org/docs/3.7.8/reference/> ] ,
+        [ a prof:ResourceDescriptor ; prof:hasRole role:validation ;
+            prof:hasArtifact <https://github.com/apache/tinkerpop/tree/3.7.8/gremlin-test> ;
+            rdfs:comment "1550 scenarios in 105 files, Apache-2.0"@en ] .
+
+:gremlin-3.8
+    a prof:Profile ;
+    prof:hasToken "gremlin-3.8"^^xsd:token ;
+    rdfs:label "Gremlin 3.8"@en ;
+    dct:description "The traversal language of Apache TinkerPop, current stable line."@en ;
+    conf:group conf:group-lpg-community ;
+    conf:status conf:community-specification ;
+    conf:stability conf:stable ;
+    conf:options conf:options-gremlin-features ;
+    conf:closeTo :gremlin-3.7 ;
+    prof:hasResource
+        [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
+            prof:hasArtifact <https://tinkerpop.apache.org/docs/3.8.3/reference/> ] ,
+        [ a prof:ResourceDescriptor ; prof:hasRole role:validation ;
+            prof:hasArtifact <https://github.com/apache/tinkerpop/tree/3.8.3/gremlin-test> ;
+            rdfs:comment "2095 scenarios in 159 files, Apache-2.0"@en ] .
+
+:gremlin-4.0
+    a prof:Profile ;
+    prof:hasToken "gremlin-4.0"^^xsd:token ;
+    rdfs:label "Gremlin 4.0 (beta)"@en ;
+    dct:description "The next line of Apache TinkerPop. It can still change."@en ;
+    conf:group conf:group-lpg-community ;
+    conf:status conf:community-specification ;
+    conf:stability conf:draft ;
+    conf:options conf:options-gremlin-features ;
+    conf:closeTo :gremlin-3.8 ;
+    prof:hasResource
+        [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
+            prof:hasArtifact <https://tinkerpop.apache.org/docs/4.0.0-beta.4/reference/> ] ,
+        [ a prof:ResourceDescriptor ; prof:hasRole role:validation ;
+            prof:hasArtifact <https://github.com/apache/tinkerpop/tree/4.0.0-beta.4/gremlin-test> ;
+            rdfs:comment "2634 scenarios in 176 files, Apache-2.0"@en ] .
+
+# ----------------------------------------------------------------------
+# Property graphs: formats of a community
+
+# There is no neutral standard for "the" property graph, so there is no profile with that name. Each language and format has
+# its own model.
+
+:graphml-1.1
+    a prof:Profile ;
+    prof:hasToken "graphml-1.1"^^xsd:token ;
+    rdfs:label "GraphML"@en ;
+    dct:description "Graphs in XML. Not only for property graphs: also nested graphs and hyperedges. The schema is normative."@en ;
+    conf:group conf:group-lpg-formats ;
+    conf:status conf:community-specification ;
+    conf:stability conf:draft ;
+    prof:hasResource
+        [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
+            prof:hasArtifact <http://graphml.graphdrawing.org/specification.html> ] .
+
+:graphson-1.0
+    a prof:Profile ;
+    prof:hasToken "graphson-1.0"^^xsd:token ;
+    rdfs:label "GraphSON 1.0"@en ;
+    dct:description "JSON, with or without the Java class of each value. From Apache TinkerPop."@en ;
+    conf:group conf:group-lpg-formats ;
+    conf:status conf:community-specification ;
+    conf:stability conf:draft ;
+    prof:hasResource
+        [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
+            prof:hasArtifact <https://tinkerpop.apache.org/docs/3.8.3/dev/io/#graphson-1d0> ] ,
+        [ a prof:ResourceDescriptor ; prof:hasRole role:validation ;
+            prof:hasArtifact <https://github.com/apache/tinkerpop/tree/3.8.3/gremlin-test/src/main/resources/org/apache/tinkerpop/gremlin/structure/io/graphson> ;
+            rdfs:comment "example files for all versions together, not a suite; Apache-2.0"@en ] .
+
+:graphson-2.0
+    a prof:Profile ;
+    prof:hasToken "graphson-2.0"^^xsd:token ;
+    rdfs:label "GraphSON 2.0"@en ;
+    dct:description "JSON with types for single values. From Apache TinkerPop."@en ;
+    conf:group conf:group-lpg-formats ;
+    conf:status conf:community-specification ;
+    conf:stability conf:draft ;
+    prof:hasResource
+        [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
+            prof:hasArtifact <https://tinkerpop.apache.org/docs/3.8.3/dev/io/#graphson-2d0> ] ,
+        [ a prof:ResourceDescriptor ; prof:hasRole role:validation ;
+            prof:hasArtifact <https://github.com/apache/tinkerpop/tree/3.8.3/gremlin-test/src/main/resources/org/apache/tinkerpop/gremlin/structure/io/graphson> ;
+            rdfs:comment "example files for all versions together, not a suite; Apache-2.0"@en ] .
+
+:graphson-3.0
+    a prof:Profile ;
+    prof:hasToken "graphson-3.0"^^xsd:token ;
+    rdfs:label "GraphSON 3.0"@en ;
+    dct:description "JSON with types, also for lists, sets and maps. From Apache TinkerPop."@en ;
+    conf:group conf:group-lpg-formats ;
+    conf:status conf:community-specification ;
+    conf:stability conf:draft ;
+    prof:hasResource
+        [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
+            prof:hasArtifact <https://tinkerpop.apache.org/docs/3.8.3/dev/io/#graphson-3d0> ] ,
+        [ a prof:ResourceDescriptor ; prof:hasRole role:validation ;
+            prof:hasArtifact <https://github.com/apache/tinkerpop/tree/3.8.3/gremlin-test/src/main/resources/org/apache/tinkerpop/gremlin/structure/io/graphson> ;
+            rdfs:comment "example files for all versions together, not a suite; Apache-2.0"@en ] .
+
+:graphson-4.0
+    a prof:Profile ;
+    prof:hasToken "graphson-4.0"^^xsd:token ;
+    rdfs:label "GraphSON 4.0 (beta)"@en ;
+    dct:description "The version of TinkerPop 4. It can still change."@en ;
+    conf:group conf:group-lpg-formats ;
+    conf:status conf:community-specification ;
+    conf:stability conf:draft ;
+    prof:hasResource
+        [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
+            prof:hasArtifact <https://tinkerpop.apache.org/docs/4.0.0-beta.4/dev/io/#graphson-4> ] .
+
+:graphbinary-1.0
+    a prof:Profile ;
+    prof:hasToken "graphbinary-1.0"^^xsd:token ;
+    rdfs:label "GraphBinary 1.0"@en ;
+    dct:description "Binary form of the values of TinkerPop 3, for messages."@en ;
+    conf:group conf:group-lpg-formats ;
+    conf:status conf:community-specification ;
+    conf:stability conf:draft ;
+    prof:hasResource
+        [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
+            prof:hasArtifact <https://tinkerpop.apache.org/docs/3.8.3/dev/io/#graphbinary> ] .
+
+:graphbinary-4.0
+    a prof:Profile ;
+    prof:hasToken "graphbinary-4.0"^^xsd:token ;
+    rdfs:label "GraphBinary 4.0 (beta)"@en ;
+    dct:description "The version of TinkerPop 4. It can still change."@en ;
+    conf:group conf:group-lpg-formats ;
+    conf:status conf:community-specification ;
+    conf:stability conf:draft ;
+    prof:hasResource
+        [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
+            prof:hasArtifact <https://tinkerpop.apache.org/docs/4.0.0-beta.4/dev/io/#graphbinary> ] ,
+        [ a prof:ResourceDescriptor ; prof:hasRole role:validation ;
+            prof:hasArtifact <https://tinkerpop.apache.org/docs/4.0.0-beta.4/dev/provider/#_io_tests> ;
+            rdfs:comment "files with the expected bytes, Apache-2.0"@en ] .
+
+:pg-format-1.0
+    a prof:Profile ;
+    prof:hasToken "pg-format-1.0"^^xsd:token ;
+    rdfs:label "PG Format 1.0"@en ;
+    dct:description "Property graphs as text. The specification also defines the data model."@en ;
+    conf:group conf:group-lpg-formats ;
+    conf:status conf:community-specification ;
+    conf:stability conf:draft ;
+    prof:hasResource
+        [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
+            prof:hasArtifact <https://pg-format.github.io/specification/#pg-format> ] ,
+        [ a prof:ResourceDescriptor ; prof:hasRole role:validation ;
+            prof:hasArtifact <https://github.com/pg-format/pg-test-suite> ;
+            rdfs:comment "by the authors: 37 valid and 42 invalid documents and 9 examples, CC0-1.0"@en ] .
+
+:pg-json-1.0
+    a prof:Profile ;
+    prof:hasToken "pg-json-1.0"^^xsd:token ;
+    rdfs:label "PG-JSON 1.0"@en ;
+    dct:description "The same data model in one JSON document."@en ;
+    conf:group conf:group-lpg-formats ;
+    conf:status conf:community-specification ;
+    conf:stability conf:draft ;
+    conf:closeTo :pg-format-1.0 ;
+    prof:hasResource
+        [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
+            prof:hasArtifact <https://pg-format.github.io/specification/#pg-json> ] ,
+        [ a prof:ResourceDescriptor ; prof:hasRole role:validation ;
+            prof:hasArtifact <https://github.com/pg-format/pg-test-suite> ;
+            rdfs:comment "only as the expected results for PG Format; no cases of its own"@en ] .
+
+:pg-jsonl-1.0
+    a prof:Profile ;
+    prof:hasToken "pg-jsonl-1.0"^^xsd:token ;
+    rdfs:label "PG-JSONL 1.0"@en ;
+    dct:description "The same data model with one JSON object on each line."@en ;
+    conf:group conf:group-lpg-formats ;
+    conf:status conf:community-specification ;
+    conf:stability conf:draft ;
+    conf:closeTo :pg-json-1.0 ;
+    prof:hasResource
+        [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
+            prof:hasArtifact <https://pg-format.github.io/specification/#pg-jsonl> ] .
+
+:yars-pg-5.0
+    a prof:Profile ;
+    prof:hasToken "yars-pg-5.0"^^xsd:token ;
+    rdfs:label "YARS-PG 5.0"@en ;
+    dct:description "Property graphs as text, defined by a grammar and an article."@en ;
+    conf:group conf:group-lpg-formats ;
+    conf:status conf:community-specification ;
+    conf:stability conf:draft ;
+    prof:hasResource
+        [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
+            prof:hasArtifact <https://github.com/lszeremeta/yarspg/tree/v5.0.0> ] .
+
+:jgf-2
+    a prof:Profile ;
+    prof:hasToken "jgf-2"^^xsd:token ;
+    rdfs:label "JSON Graph Format 2"@en ;
+    dct:description "Any graph in JSON, with free metadata. It has no labels and properties as such. The schema calls itself 2.1."@en ;
+    conf:group conf:group-lpg-formats ;
+    conf:status conf:community-specification ;
+    conf:stability conf:draft ;
+    prof:hasResource
+        [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
+            prof:hasArtifact <https://github.com/jsongraph/json-graph-specification> ] .
+
+# ----------------------------------------------------------------------
+# Property graphs: languages and formats of a product
+
+# These are not compatibility profiles: the company describes a language or format, and not what one version of a program does.
+
+:neo4j-cypher-5
+    a prof:Profile ;
+    prof:hasToken "neo4j-cypher-5"^^xsd:token ;
+    rdfs:label "Cypher 5 (Neo4j)"@en ;
+    dct:description "The Cypher of Neo4j 5. Frozen: no new features since Neo4j 2025.06."@en ;
+    conf:group conf:group-lpg-products ;
+    conf:status conf:product-language ;
+    conf:stability conf:draft ;
+    conf:closeTo :opencypher-9 ;
+    prof:hasResource
+        [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
+            prof:hasArtifact <https://neo4j.com/docs/cypher-manual/5/introduction/> ] .
+
+:neo4j-cypher-25
+    a prof:Profile ;
+    prof:hasToken "neo4j-cypher-25"^^xsd:token ;
+    rdfs:label "Cypher 25 (Neo4j)"@en ;
+    dct:description "Began as a copy of Cypher 5 with Neo4j 2025.06 and still grows, so a test also names the release of Neo4j."@en ;
+    conf:group conf:group-lpg-products ;
+    conf:status conf:product-language ;
+    conf:stability conf:draft ;
+    conf:closeTo :gql-2024 , :neo4j-cypher-5 , :opencypher-2024.3 ;
+    prof:hasResource
+        [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
+            prof:hasArtifact <https://neo4j.com/docs/cypher-manual/25/introduction/> ] .
+
+:pgql-2.1
+    a prof:Profile ;
+    prof:hasToken "pgql-2.1"^^xsd:token ;
+    rdfs:label "PGQL 2.1 (Oracle)"@en ;
+    dct:description "Graph patterns in a language based on SQL."@en ;
+    conf:group conf:group-lpg-products ;
+    conf:status conf:product-language ;
+    conf:stability conf:draft ;
+    conf:closeTo :sql-pgq-2023 ;
+    prof:hasResource
+        [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
+            prof:hasArtifact <https://pgql-lang.org/spec/2.1/> ] ,
+        [ a prof:ResourceDescriptor ; prof:hasRole role:validation ;
+            prof:hasArtifact <https://github.com/oracle/pgql-lang/tree/main/pgql-tests> ;
+            rdfs:comment "tests of the parser only: 523 in 37 files, UPL or Apache-2.0"@en ] .
+
+:gsql-4.3
+    a prof:Profile ;
+    prof:hasToken "gsql-4.3"^^xsd:token ;
+    rdfs:label "GSQL 4.3 (TigerGraph)"@en ;
+    dct:description "Schema, loading and queries. The manual says that it also takes openCypher and the patterns of GQL."@en ;
+    conf:group conf:group-lpg-products ;
+    conf:status conf:product-language ;
+    conf:stability conf:draft ;
+    conf:closeTo :gql-2024 , :opencypher-9 ;
+    prof:hasResource
+        [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
+            prof:hasArtifact <https://www.tigergraph.com/docs/gsql-ref/4.3/intro/> ] .
+
+:neo4j-import-csv
+    a prof:Profile ;
+    prof:hasToken "neo4j-import-csv"^^xsd:token ;
+    rdfs:label "CSV for neo4j-admin import"@en ;
+    dct:description "CSV files with headers such as :ID, :LABEL, :START_ID, :END_ID and :TYPE. The format has no version of its own."@en ;
+    conf:group conf:group-lpg-products ;
+    conf:status conf:product-format ;
+    conf:stability conf:draft ;
+    prof:hasResource
+        [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
+            prof:hasArtifact <https://neo4j.com/docs/operations-manual/current/tutorial/neo4j-admin-import/> ] .
+
+:neptune-opencypher-csv
+    a prof:Profile ;
+    prof:hasToken "neptune-opencypher-csv"^^xsd:token ;
+    rdfs:label "openCypher CSV of Amazon Neptune"@en ;
+    dct:description "CSV files with headers such as :ID and :START_ID. The name is from Amazon; openCypher itself defines no CSV form."@en ;
+    conf:group conf:group-lpg-products ;
+    conf:status conf:product-format ;
+    conf:stability conf:draft ;
+    conf:closeTo :neo4j-import-csv ;
+    prof:hasResource
+        [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
+            prof:hasArtifact <https://docs.aws.amazon.com/neptune/latest/userguide/bulk-load-tutorial-format-opencypher.html> ] .
+
+:neptune-gremlin-csv
+    a prof:Profile ;
+    prof:hasToken "neptune-gremlin-csv"^^xsd:token ;
+    rdfs:label "Gremlin CSV of Amazon Neptune"@en ;
+    dct:description "The other CSV form of the same loader, for data that is used with Gremlin."@en ;
+    conf:group conf:group-lpg-products ;
+    conf:status conf:product-format ;
+    conf:stability conf:draft ;
+    prof:hasResource
+        [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
+            prof:hasArtifact <https://docs.aws.amazon.com/neptune/latest/userguide/bulk-load-tutorial-format-gremlin.html> ] .
+
+# ----------------------------------------------------------------------
 # Compatibility profiles
 
 # What one version of a product does, also where it differs from a standard. So a compatibility profile is never a
@@ -2328,3 +2890,138 @@ ent:RIF
     conf:access conf:free ;
     owl:versionInfo "1.2" ;
     dct:issued "2026-12-22"^^xsd:date .
+
+<https://www.iso.org/standard/76120.html>
+    dct:title "ISO/IEC 39075:2024, GQL"@en ;
+    dct:publisher conf:publisher-iso-iec ;
+    conf:access conf:paid ;
+    owl:versionInfo "first edition" ;
+    dct:issued "2024-04-12"^^xsd:date .
+
+<https://www.iso.org/standard/79473.html>
+    dct:title "ISO/IEC 9075-16:2023, Property Graph Queries (SQL/PGQ)"@en ;
+    dct:publisher conf:publisher-iso-iec ;
+    conf:access conf:paid ;
+    owl:versionInfo "first edition" ;
+    dct:issued "2023-06-01"^^xsd:date .
+
+<https://s3.amazonaws.com/artifacts.opencypher.org/openCypher9.pdf>
+    dct:title "Cypher Query Language Reference, Version 9"@en ;
+    dct:publisher conf:publisher-opencypher ;
+    conf:access conf:free ;
+    owl:versionInfo "9" ;
+    dct:issued "2018-03-15"^^xsd:date .
+
+<https://github.com/opencypher/openCypher/releases/tag/2024.3>
+    dct:title "openCypher 2024.3"@en ;
+    dct:publisher conf:publisher-opencypher ;
+    conf:access conf:free ;
+    owl:versionInfo "2024.3" ;
+    dct:issued "2026-03-20"^^xsd:date .
+
+<https://tinkerpop.apache.org/docs/3.7.8/reference/>
+    dct:title "TinkerPop Documentation"@en ;
+    dct:publisher conf:publisher-tinkerpop ;
+    conf:access conf:free ;
+    owl:versionInfo "3.7.8" ;
+    dct:issued "2026-11-23"^^xsd:date .
+
+<https://tinkerpop.apache.org/docs/3.8.3/reference/>
+    dct:title "TinkerPop Documentation"@en ;
+    dct:publisher conf:publisher-tinkerpop ;
+    conf:access conf:free ;
+    owl:versionInfo "3.8.3" ;
+    dct:issued "2026-11-23"^^xsd:date .
+
+<https://tinkerpop.apache.org/docs/4.0.0-beta.4/reference/>
+    dct:title "TinkerPop Documentation"@en ;
+    dct:publisher conf:publisher-tinkerpop ;
+    conf:access conf:free ;
+    owl:versionInfo "4.0.0-beta.4" ;
+    dct:issued "2026-11-23"^^xsd:date .
+
+<https://tinkerpop.apache.org/docs/3.8.3/dev/io/>
+    dct:title "TinkerPop IO Reference"@en ;
+    dct:publisher conf:publisher-tinkerpop ;
+    conf:access conf:free ;
+    owl:versionInfo "3.8.3" ;
+    dct:issued "2026-11-23"^^xsd:date .
+
+<https://tinkerpop.apache.org/docs/4.0.0-beta.4/dev/io/>
+    dct:title "TinkerPop IO Reference"@en ;
+    dct:publisher conf:publisher-tinkerpop ;
+    conf:access conf:free ;
+    owl:versionInfo "4.0.0-beta.4" ;
+    dct:issued "2026-11-23"^^xsd:date .
+
+<http://graphml.graphdrawing.org/specification.html>
+    dct:title "GraphML Specification"@en ;
+    dct:publisher conf:publisher-graphml ;
+    conf:access conf:free ;
+    owl:versionInfo "1.1" .
+
+<https://pg-format.github.io/specification/>
+    dct:title "Property Graph Exchange Format (PG)"@en ;
+    dct:publisher conf:publisher-pg-format ;
+    conf:access conf:free ;
+    owl:versionInfo "1.0.0" ;
+    dct:issued "2024-09-30"^^xsd:date .
+
+<https://github.com/lszeremeta/yarspg/tree/v5.0.0>
+    dct:title "YARS-PG 5.0.0, grammar"@en ;
+    dct:publisher conf:publisher-yars-pg ;
+    conf:access conf:free ;
+    owl:versionInfo "5.0.0" ;
+    dct:issued "2024-02-18"^^xsd:date .
+
+<https://github.com/jsongraph/json-graph-specification>
+    dct:title "JSON Graph Format Specification"@en ;
+    dct:publisher conf:publisher-json-graph ;
+    conf:access conf:free ;
+    owl:versionInfo "2" .
+
+<https://neo4j.com/docs/cypher-manual/5/introduction/>
+    dct:title "Cypher Manual"@en ;
+    dct:publisher conf:publisher-neo4j ;
+    conf:access conf:free ;
+    owl:versionInfo "5" .
+
+<https://neo4j.com/docs/cypher-manual/25/introduction/>
+    dct:title "Cypher Manual"@en ;
+    dct:publisher conf:publisher-neo4j ;
+    conf:access conf:free ;
+    owl:versionInfo "25" .
+
+<https://pgql-lang.org/spec/2.1/>
+    dct:title "PGQL 2.1 Specification"@en ;
+    dct:publisher conf:publisher-oracle ;
+    conf:access conf:free ;
+    owl:versionInfo "2.1" ;
+    dct:issued "2025-04-11"^^xsd:date .
+
+<https://www.tigergraph.com/docs/gsql-ref/4.3/intro/>
+    dct:title "GSQL Language Reference"@en ;
+    dct:publisher conf:publisher-tigergraph ;
+    conf:access conf:free ;
+    owl:versionInfo "4.3" .
+
+<https://neo4j.com/docs/operations-manual/current/tutorial/neo4j-admin-import/>
+    dct:title "Neo4j Operations Manual: Full data import"@en ;
+    dct:publisher conf:publisher-neo4j ;
+    conf:access conf:free .
+
+<https://docs.aws.amazon.com/neptune/latest/userguide/bulk-load-tutorial-format-opencypher.html>
+    dct:title "Amazon Neptune User Guide: Load format for openCypher data"@en ;
+    dct:publisher conf:publisher-amazon ;
+    conf:access conf:free .
+
+<https://docs.aws.amazon.com/neptune/latest/userguide/bulk-load-tutorial-format-gremlin.html>
+    dct:title "Amazon Neptune User Guide: Gremlin load data format"@en ;
+    dct:publisher conf:publisher-amazon ;
+    conf:access conf:free .
+
+<https://w3c-cg.github.io/rdf-star/cg-spec/2021-12-17.html>
+    dct:title "RDF-star and SPARQL-star"@en ;
+    dct:publisher conf:publisher-rdf-dev-community-group ;
+    conf:access conf:free ;
+    dct:issued "2021-12-17"^^xsd:date .
