@@ -135,6 +135,12 @@ static ALL: &[Profile] = &[
     #[cfg(feature = "drafts")]
     Profile::SHACL12_SPARQL,
     #[cfg(feature = "drafts")]
+    Profile::SHACL12_SPARQL_VALIDATION,
+    #[cfg(feature = "drafts")]
+    Profile::SHACL12_SPARQL_NODE_EXPR,
+    #[cfg(feature = "drafts")]
+    Profile::SHACL12_SPARQL_FUNCTIONS,
+    #[cfg(feature = "drafts")]
     Profile::SHACL12_NODE_EXPR,
     #[cfg(feature = "drafts")]
     Profile::SHACL12_INFERENCE_RULES,
@@ -142,6 +148,8 @@ static ALL: &[Profile] = &[
     Profile::SHACL12_PROFILING,
     #[cfg(feature = "drafts")]
     Profile::SHACL12_UI,
+    #[cfg(feature = "drafts")]
+    Profile::SHACL12_COMPACT_SYNTAX,
     #[cfg(feature = "drafts")]
     Profile::SHACL12_UNION,
     Profile::RIF_CORE,

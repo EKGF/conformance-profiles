@@ -28,31 +28,31 @@ impl Profile {
     /// GSQL 4.3 (TigerGraph). Schema, loading and queries. The manual says that
     /// it also takes openCypher and the patterns of GQL.
     #[cfg(feature = "drafts")]
-    pub const GSQL_4_3: Self = Self::numbered(118);
+    pub const GSQL_4_3: Self = Self::numbered(122);
     /// Cypher 25 (Neo4j). Began as a copy of Cypher 5 with Neo4j 2025.06 and
     /// still grows, so a test also names the release of Neo4j.
     #[cfg(feature = "drafts")]
-    pub const NEO4J_CYPHER_25: Self = Self::numbered(116);
+    pub const NEO4J_CYPHER_25: Self = Self::numbered(120);
     /// Cypher 5 (Neo4j). The Cypher of Neo4j 5. Frozen: no new features since
     /// Neo4j 2025.06.
     #[cfg(feature = "drafts")]
-    pub const NEO4J_CYPHER_5: Self = Self::numbered(115);
+    pub const NEO4J_CYPHER_5: Self = Self::numbered(119);
     /// CSV for neo4j-admin import. CSV files with headers such as :ID, :LABEL,
     /// :START\_ID, :END\_ID and :TYPE. The format has no version of its own.
     #[cfg(feature = "drafts")]
-    pub const NEO4J_IMPORT_CSV: Self = Self::numbered(119);
+    pub const NEO4J_IMPORT_CSV: Self = Self::numbered(123);
     /// Gremlin CSV of Amazon Neptune. The other CSV form of the same loader,
     /// for data that is used with Gremlin.
     #[cfg(feature = "drafts")]
-    pub const NEPTUNE_GREMLIN_CSV: Self = Self::numbered(121);
+    pub const NEPTUNE_GREMLIN_CSV: Self = Self::numbered(125);
     /// openCypher CSV of Amazon Neptune. CSV files with headers such as :ID and
     /// :START\_ID. The name is from Amazon; openCypher itself defines no CSV
     /// form.
     #[cfg(feature = "drafts")]
-    pub const NEPTUNE_OPENCYPHER_CSV: Self = Self::numbered(120);
+    pub const NEPTUNE_OPENCYPHER_CSV: Self = Self::numbered(124);
     /// PGQL 2.1 (Oracle). Graph patterns in a language based on SQL.
     #[cfg(feature = "drafts")]
-    pub const PGQL_2_1: Self = Self::numbered(117);
+    pub const PGQL_2_1: Self = Self::numbered(121);
 }
 
 #[cfg(feature = "drafts")]

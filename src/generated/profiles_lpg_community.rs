@@ -27,14 +27,14 @@ impl Profile {
     /// Gremlin 3.7. The traversal language of Apache TinkerPop, maintained
     /// line.
     #[cfg(feature = "drafts")]
-    pub const GREMLIN_3_7: Self = Self::numbered(101);
+    pub const GREMLIN_3_7: Self = Self::numbered(105);
     /// Gremlin 3.8. The traversal language of Apache TinkerPop, current stable
     /// line.
     pub const GREMLIN_3_8: Self = Self::numbered(50);
     /// Gremlin 4.0 (beta). The next line of Apache TinkerPop. It can still
     /// change.
     #[cfg(feature = "drafts")]
-    pub const GREMLIN_4_0: Self = Self::numbered(102);
+    pub const GREMLIN_4_0: Self = Self::numbered(106);
     /// openCypher 2024.3. openCypher 9 with a first part of the grammar of GQL.
     /// The number is the year of the GQL edition and a running number.
     pub const OPENCYPHER_2024_3: Self = Self::numbered(49);

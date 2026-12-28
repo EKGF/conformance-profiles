@@ -36,6 +36,7 @@ It is a draft of a community, not a standard. A new version for SHACL 1.2 was pl
 | **Specification** | [SHACL Compact Syntax](https://w3c.github.io/shacl/shacl-compact-syntax/) (2018-01-09) |
 | **Publisher** | [W3C SHACL Community Group](../../terms.md#publisher-shacl-community-group) |
 | **Access** | [free](../../terms.md#free) |
+| **Also close to it** | [SHACL 1.2 Compact Syntax](../shacl/shacl12-compact-syntax.md) |
 | **Tests** | <https://github.com/w3c/data-shapes/tree/gh-pages/shacl-compact-syntax/tests> |
 
 The same facts for programs: [profiles.ttl](https://ekgf.org/conformance-profiles/list/profiles.ttl) (Turtle).

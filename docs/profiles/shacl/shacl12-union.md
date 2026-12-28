@@ -1,6 +1,6 @@
 ---
 title: "SHACL 1.2, all parts"
-nav_order: 12
+nav_order: 16
 permalink: /shacl12-union/
 grapharch:
   subject: "http://www.w3.org/ns/shacl/profile/union"
