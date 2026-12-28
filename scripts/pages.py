@@ -2,11 +2,10 @@
 from __future__ import annotations
 
 import re
-from pathlib import Path
 
-from profile_data import ROOT, Data, DataError, Profile
+from links import Links
+from profile_data import Data, DataError, Profile, Term
 
-TEXTS = ROOT / 'docs' / 'texts'
 MADE = '<!-- Made from profiles.ttl by scripts/generate.py. Do not change this file. -->\n'
 
 
@@ -28,6 +27,7 @@ class Pages:
         self.data = data
         self.texts = texts
         self.profiles = data.by_iri()
+        self.links = Links(data)
         tokens = {p.token for p in data.profiles}
         for token, content in texts.items():
             if token not in tokens:
@@ -36,39 +36,41 @@ class Pages:
                 raise DataError(f'docs/texts/{token}.md: a text has no front matter and no '
                                 'heading of the first level, and it is not empty')
 
-    @staticmethod
-    def read_texts(folder: Path = TEXTS) -> dict[str, str]:
-        """The optional texts, by token."""
-        return {path.stem: path.read_text(encoding='utf-8')
-                for path in sorted(folder.glob('*.md')) if path.name != 'README.md'}
-
     def files(self) -> dict[str, str]:
         """The path of each page beneath docs/ and its text."""
-        files = {f'profiles/{p.token}.md': self.profile(p) for p in self.data.profiles}
+        files = {self.links.pages[p.token]: self.profile(p) for p in self.data.profiles}
+        for place, family in enumerate(self.data.families.values(), 1):
+            files[f'profiles/{family.token}/README.md'] = self.family(family, place)
         files['profiles/README.md'] = self.overview()
         files['terms.md'] = self.terms()
         return files
 
     @staticmethod
-    def front(title: str, route: str, description: str, subject: str = '') -> str:
-        lines = ['---', f'title: {quoted(title)}', f'permalink: /{route}/']
+    def front(title: str, route: str, place: int, description: str, subject: str = '') -> str:
+        lines = ['---', f'title: {quoted(title)}', f'nav_order: {place}', f'permalink: /{route}/']
         # A page about a subject takes the description from the data; a second one is a conflict.
         lines += (['grapharch:', f'  subject: {quoted(subject)}'] if subject
                   else [f'description: {quoted(description)}'])
         return '\n'.join(lines + ['---', '', MADE, f'# {plain(title)}', ''])
 
-    def term(self, iri: str, folder: str = '../') -> str:
+    def term(self, iri: str, folder: str = '../../') -> str:
         local = iri.removeprefix(self.data.conf)
         return link(self.data.term_label(local), f'{folder}terms.md#{local}')
 
     def related(self, iris: list[str]) -> str:
-        return ', '.join(link(self.profiles[iri].label, f'{self.profiles[iri].token}.md')
-                         for iri in iris)
+        return ', '.join(self.page(self.profiles[iri], 'profiles/any') for iri in iris)
+
+    def page(self, p: Profile, folder: str) -> str:
+        """The link to the page of a profile from a page in the folder."""
+        return link(p.label, self.links.to(p.token, folder))
 
     def profile(self, p: Profile) -> str:
+        family = self.data.family_of(p)
+        place = self.data.of_family(family).index(p) + 1
         rows = [('Token', f'`{p.token}`'),
                 ('Address', f'`{p.iri}`' + ('' if self.data.is_ours(p.iri) else
                                             ' (of the publisher of the specification)')),
+                ('Family', link(family.label, f'../../families/{family.token}.md')),
                 ('Group', self.term(p.group)), ('Status', self.term(p.status)),
                 ('Token is', self.term(p.stability))]
         if p.product:
@@ -102,9 +104,13 @@ class Pages:
         for test in p.tests:
             note = f': {plain(test.note)}' if test.note else ''
             rows.append(('Tests', f'<{test.address}>{note}'))
-        parts = [self.front(p.label, p.token, p.description, p.iri), plain(p.description), '']
+        parts = [self.front(p.label, p.token, place, p.description, p.iri)]
         if p.token in self.texts:
-            parts += [self.texts[p.token].strip(), '']
+            rows.insert(0, ('In short', plain(p.description)))
+            parts += [Links.moved(self.texts[p.token].strip(), 'texts', f'profiles/{family.token}'),
+                      '']
+        else:
+            parts += [plain(p.description), '']
         parts += ['## Facts', '', '| Fact | Value |', '| --- | --- |',
                   *(f'| **{name}** | {value} |' for name, value in rows), '',
                   self.data_link()]
@@ -114,29 +120,50 @@ class Pages:
         return f'The same facts for programs: [profiles.ttl]({self.data.data_file}) (Turtle).'
 
     def overview(self) -> str:
-        parts = [self.front('All profiles', 'profiles', self.data.description),
+        parts = [self.front('All profiles', 'profiles', 4, self.data.description),
                  plain(self.data.description), '',
-                 'A program uses the token. The table says whose specification it is, how far '
-                 'that has come, and whether the address of the profile is ours. The token of a draft '
-                 'can still change.', '']
+                 'A program uses the token. The tables say whose specification it is, how far that '
+                 'has come, and whether the token can still change (draft) or not (stable). The page '
+                 'of a profile has its address and all other facts.', '']
+        for family in self.data.families.values():
+            parts += [f'## {plain(family.label)}', '',
+                      f'{plain(family.definition)} More on the page '
+                      f'[{plain(family.label)}](../families/{family.token}.md).', '',
+                      *self.tables(family, '###', 'profiles')]
+        return '\n'.join(parts + [self.data_link()]) + '\n'
+
+    def family(self, family: Term, place: int) -> str:
+        """The page that the menu has above the profiles of a family."""
+        title = f'{family.label}: profiles'
+        parts = [self.front(title, f'profiles/{family.token}', place,
+                            f'The profiles of the family "{family.label}".'),
+                 f'{plain(family.definition)} More on the page '
+                 f'[{plain(family.label)}](../../families/{family.token}.md).', '',
+                 *self.tables(family, '##', f'profiles/{family.token}')]
+        return '\n'.join(parts + [self.data_link()]) + '\n'
+
+    def tables(self, family: Term, heading: str, folder: str) -> list[str]:
+        """One table for each group of the family."""
+        parts, up = [], '../' * (folder.count('/') + 1)
         for group in self.data.groups.values():
-            parts += [f'## {plain(group.label)}', '', plain(group.definition), '',
-                      '| Profile | Token | Token is | Publisher | Status | Address |',
-                      '| --- | --- | --- | --- | --- | --- |']
+            if group.kind != family.iri:
+                continue
+            parts += [f'{heading} {plain(group.label)}', ''] if group.label != family.label else []
+            parts += [plain(group.definition), '',
+                      '| Profile and token | Status | Token is | Publisher |',
+                      '| --- | --- | --- | --- |']
             for p in self.data.profiles:
                 if p.group != group.iri:
                     continue
-                publisher = (self.term(self.data.documents[p.document].publisher)
+                publisher = (self.term(self.data.documents[p.document].publisher, up)
                              if p.document else '')
-                owner = 'ours' if self.data.is_ours(p.iri) else f'`{p.iri}`'
-                parts.append(f'| {link(p.label, p.token + ".md")} | `{p.token}` '
-                             f'| {self.term(p.stability)} | {publisher} '
-                             f'| {self.term(p.status)} | {owner} |')
+                parts.append(f'| {self.page(p, folder)} `{p.token}` | {self.term(p.status, up)} '
+                             f'| {self.term(p.stability, up)} | {publisher} |')
             parts.append('')
-        return '\n'.join(parts + [self.data_link()]) + '\n'
+        return parts
 
     def terms(self) -> str:
-        parts = [self.front('Terms', 'terms', 'The words of our own that describe the profiles.'),
+        parts = [self.front('Terms', 'terms', 5, 'The words of our own that describe the profiles.'),
                  'These are the words of our own in the data. The other words come from the '
                  '[Profiles Vocabulary](https://www.w3.org/TR/dx-prof/), Dublin Core, SKOS and '
                  'RDF Schema.', '']

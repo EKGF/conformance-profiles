@@ -25,15 +25,15 @@ impl Profile {
     /// RDF 1.2 Full. Also triple terms and text with a base direction. W3C
     /// version label "1.2".
     #[cfg(feature = "drafts")]
-    pub const RDF12: Self = Self::numbered(58);
+    pub const RDF12: Self = Self::numbered(60);
     /// RDF 1.2 Basic. RDF 1.2 without triple terms. W3C version label
     /// "1.2-basic".
     #[cfg(feature = "drafts")]
-    pub const RDF12_BASIC: Self = Self::numbered(57);
+    pub const RDF12_BASIC: Self = Self::numbered(59);
     /// RDF-star and SPARQL-star. Quoted triples as subject or object. RDF 1.2
     /// took another way: triple terms, and only as object.
     #[cfg(feature = "drafts")]
-    pub const RDF_STAR_2021: Self = Self::numbered(59);
+    pub const RDF_STAR_2021: Self = Self::numbered(61);
 }
 
 pub(super) static RECORDS: &[Record] = &[Record {

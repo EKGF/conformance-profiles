@@ -17,25 +17,19 @@ use {
 };
 
 #[cfg(feature = "drafts")]
-use super::documents_rules::W3C_CG_GITHUB_IO_N3_REPORTS_20230703;
-#[cfg(feature = "drafts")]
-use super::documents_rules::W3C_CG_GITHUB_IO_N3_REPORTS_20230703_BUILTINS_HTML;
+use super::documents_rules::WD_SPARQL12_RL_20261222;
 
 impl Profile {
-    /// Notation3. Language: RDF with formulas, variables and rules. Reasoning
-    /// with it is a second type of test.
-    #[cfg(feature = "drafts")]
-    pub const N3: Self = Self::numbered(89);
-    /// Notation3 built-in functions. The functions of Notation3, a separate
-    /// document of the same group.
-    #[cfg(feature = "drafts")]
-    pub const N3_BUILTINS: Self = Self::numbered(90);
     /// RIF Core. Datalog with frames, IRIs, XML Schema datatypes and the
     /// built-in functions of RIF DTB.
-    pub const RIF_CORE: Self = Self::numbered(30);
+    pub const RIF_CORE: Self = Self::numbered(32);
     /// RIF Core entailment in SPARQL. The regime that a query uses with a RIF
     /// document. Not the language itself.
-    pub const RIF_CORE_ENTAILMENT: Self = Self::numbered(31);
+    pub const RIF_CORE_ENTAILMENT: Self = Self::numbered(33);
+    /// SPARQL 1.2 RL. Rules in a syntax like SPARQL, with recursion, stratified
+    /// negation, assignment, grouping and aggregates. Not related to OWL 2 RL.
+    #[cfg(feature = "drafts")]
+    pub const SPARQL12_RL: Self = Self::numbered(88);
 }
 
 pub(super) static RECORDS: &[Record] = &[
@@ -87,54 +81,27 @@ pub(super) static RECORDS: &[Record] = &[
     },
 ];
 #[cfg(feature = "drafts")]
-pub(super) static DRAFTS: &[Record] = &[
-    Record {
-        token:         "n3",
-        iri:           Iri::new("https://ekgf.org/conformance-profiles/n3"),
-        label:         "Notation3",
-        description:   "Language: RDF with formulas, variables and rules. \
-                        Reasoning with it is a second type of test.",
-        group:         Group::Rules,
-        status:        Status::CommunityGroupReport,
-        stability:     Stability::Draft,
-        options:       &[],
-        specification: Some(Specification::new(
-            &W3C_CG_GITHUB_IO_N3_REPORTS_20230703,
-            Iri::new("https://w3c-cg.github.io/N3/reports/20230703/"),
-        )),
-        compatibility: None,
-        is_profile_of: &[],
-        requires:      &[],
-        parts:         &[],
-        replaces:      &[],
-        close_to:      &[],
-    },
-    Record {
-        token:         "n3-builtins",
-        iri:           Iri::new(
-            "https://ekgf.org/conformance-profiles/n3-builtins",
-        ),
-        label:         "Notation3 built-in functions",
-        description:   "The functions of Notation3, a separate document of \
-                        the same group.",
-        group:         Group::Rules,
-        status:        Status::CommunityGroupReport,
-        stability:     Stability::Draft,
-        options:       &[],
-        specification: Some(Specification::new(
-            &W3C_CG_GITHUB_IO_N3_REPORTS_20230703_BUILTINS_HTML,
-            Iri::new(
-                "https://w3c-cg.github.io/N3/reports/20230703/builtins.html",
-            ),
-        )),
-        compatibility: None,
-        is_profile_of: &[],
-        requires:      &[
-            #[cfg(feature = "drafts")]
-            Profile::N3,
-        ],
-        parts:         &[],
-        replaces:      &[],
-        close_to:      &[],
-    },
-];
+pub(super) static DRAFTS: &[Record] = &[Record {
+    token:         "sparql12-rl",
+    iri:           Iri::new(
+        "https://ekgf.org/conformance-profiles/sparql12-rl",
+    ),
+    label:         "SPARQL 1.2 RL",
+    description:   "Rules in a syntax like SPARQL, with recursion, stratified \
+                    negation, assignment, grouping and aggregates. Not \
+                    related to OWL 2 RL.",
+    group:         Group::Rules,
+    status:        Status::WorkingDraft,
+    stability:     Stability::Draft,
+    options:       &[],
+    specification: Some(Specification::new(
+        &WD_SPARQL12_RL_20261222,
+        Iri::new("https://www.w3.org/TR/2026/WD-sparql12-rl-20261222/"),
+    )),
+    compatibility: None,
+    is_profile_of: &[],
+    requires:      &[],
+    parts:         &[],
+    replaces:      &[],
+    close_to:      &[],
+}];

@@ -25,29 +25,29 @@ use super::documents_compatibility::DOCS_OXFORDSEMANTIC_TECH_7_7_REASONING_HTML;
 impl Profile {
     /// owlrl 7.6.2, RDFS and OWL 2 RL. The closure class
     /// RDFS\_OWLRL\_Semantics.
-    pub const COMPAT_OWLRL_7_6_2_BOTH: Self = Self::numbered(51);
+    pub const COMPAT_OWLRL_7_6_2_BOTH: Self = Self::numbered(53);
     /// owlrl 7.6.2, OWL 2 RL. The closure class OWLRL\_Semantics.
-    pub const COMPAT_OWLRL_7_6_2_OWLRL: Self = Self::numbered(50);
+    pub const COMPAT_OWLRL_7_6_2_OWLRL: Self = Self::numbered(52);
     /// owlrl 7.6.2, RDFS. The closure class RDFS\_Semantics.
-    pub const COMPAT_OWLRL_7_6_2_RDFS: Self = Self::numbered(49);
+    pub const COMPAT_OWLRL_7_6_2_RDFS: Self = Self::numbered(51);
     /// pySHACL 0.40.2. Validation without inference, the default. Advanced
     /// features and JavaScript are off by default; a test that needs them has
     /// to say so.
-    pub const COMPAT_PYSHACL_0_40_2: Self = Self::numbered(52);
+    pub const COMPAT_PYSHACL_0_40_2: Self = Self::numbered(54);
     /// pySHACL 0.40.2, inference both. Inference option "both", also written
     /// "all" and "rdfsowlrl". pySHACL uses its own class
     /// CustomRDFSOWLRLSemantics here.
-    pub const COMPAT_PYSHACL_0_40_2_BOTH: Self = Self::numbered(55);
+    pub const COMPAT_PYSHACL_0_40_2_BOTH: Self = Self::numbered(57);
     /// pySHACL 0.40.2, inference owlrl. Inference option "owlrl". pySHACL uses
     /// the class OWLRL\_Semantics of owlrl, and asks for owlrl 7.6.2 or a later
     /// 7.x.
-    pub const COMPAT_PYSHACL_0_40_2_OWLRL: Self = Self::numbered(54);
+    pub const COMPAT_PYSHACL_0_40_2_OWLRL: Self = Self::numbered(56);
     /// pySHACL 0.40.2, inference rdfs. Inference option "rdfs". pySHACL uses
     /// its own class CustomRDFSSemantics here, not RDFS\_Semantics of owlrl.
-    pub const COMPAT_PYSHACL_0_40_2_RDFS: Self = Self::numbered(53);
+    pub const COMPAT_PYSHACL_0_40_2_RDFS: Self = Self::numbered(55);
     /// rdflib 7.6.0. Terms, graphs, reading, writing and SPARQL as rdflib does
     /// them.
-    pub const COMPAT_RDFLIB_7_6_0: Self = Self::numbered(56);
+    pub const COMPAT_RDFLIB_7_6_0: Self = Self::numbered(58);
     /// RDFox 7.7, Datalog. The rule language as the documentation of RDFox
     /// describes it: triples in the default graph and in named graphs, NOT,
     /// AGGREGATE, BIND, FILTER and SKOLEM, with the stratification of RDFox.
@@ -106,10 +106,7 @@ pub(super) static RECORDS: &[Record] = &[
         requires:      &[],
         parts:         &[],
         replaces:      &[],
-        close_to:      &[
-            #[cfg(feature = "drafts")]
-            Profile::OWL2_RL_RDF_RULES,
-        ],
+        close_to:      &[Profile::OWL2_RL_RDF_RULES],
     },
     Record {
         token:         "compat-owlrl-7.6.2-both",

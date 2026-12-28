@@ -7,6 +7,8 @@
     dct:title "Conformance profiles" ;
     ga:publicationUrl <https://ekgf.org/conformance-profiles/> ;
     # The texts are part of the pages of the profiles.
-    ga:excludeSourcePath "docs/texts" ;
+    ga:excludeSourcePath "docs/texts" ,
+        # docs/index.md is the start page, and not this one. The sources are for who changes a page.
+        "README.md" , "sources.md" ;
     # The page of the data file, with the file itself beside it.
     ga:filePermalink [ ga:sourcePath "profiles.ttl" ; ga:permalink "/list/" ] .

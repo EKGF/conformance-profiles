@@ -23,14 +23,14 @@ use {
 impl Profile {
     /// OWL 2 Functional-Style Syntax. The text form of the structural
     /// specification.
-    pub const OWL2_FUNCTIONAL: Self = Self::numbered(39);
+    pub const OWL2_FUNCTIONAL: Self = Self::numbered(41);
     /// OWL 2 Manchester Syntax. A readable text form.
-    pub const OWL2_MANCHESTER: Self = Self::numbered(41);
+    pub const OWL2_MANCHESTER: Self = Self::numbered(43);
     /// OWL 2 Mapping to RDF Graphs. From an ontology to RDF and back. Needed to
     /// compare the syntaxes.
-    pub const OWL2_RDF_MAPPING: Self = Self::numbered(42);
+    pub const OWL2_RDF_MAPPING: Self = Self::numbered(44);
     /// OWL 2 XML Serialization (OWL/XML). OWL in XML. Not RDF/XML.
-    pub const OWL2_XML: Self = Self::numbered(40);
+    pub const OWL2_XML: Self = Self::numbered(42);
 }
 
 pub(super) static RECORDS: &[Record] = &[Record {

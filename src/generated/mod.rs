@@ -12,6 +12,8 @@ mod documents_lpg_formats;
 #[cfg(feature = "drafts")]
 mod documents_lpg_products;
 mod documents_lpg_standards;
+#[cfg(feature = "drafts")]
+mod documents_n3;
 mod documents_owl_language;
 mod documents_owl_semantics;
 mod documents_owl_syntax;
@@ -38,6 +40,8 @@ mod profiles_lpg_formats;
 #[cfg(feature = "drafts")]
 mod profiles_lpg_products;
 mod profiles_lpg_standards;
+#[cfg(feature = "drafts")]
+mod profiles_n3;
 mod profiles_owl_language;
 mod profiles_owl_semantics;
 mod profiles_owl_syntax;

@@ -1,0 +1,31 @@
+---
+title: "RDFS entailment (any version)"
+nav_order: 3
+permalink: /rdfs/
+grapharch:
+  subject: "http://www.w3.org/ns/entailment/RDFS"
+---
+
+<!-- Made from profiles.ttl by scripts/generate.py. Do not change this file. -->
+
+# RDFS entailment (any version)
+
+RDF entailment plus classes, properties, domains and ranges, with the axiomatic triples. The IRI has no version; the specification named here is the current Recommendation.
+
+## Facts
+
+| Fact | Value |
+| --- | --- |
+| **Token** | `rdfs` |
+| **Address** | `http://www.w3.org/ns/entailment/RDFS` (of the publisher of the specification) |
+| **Family** | [RDFS and what follows](../../families/rdfs.md) |
+| **Group** | [RDF and RDFS entailment](../../terms.md#group-entailment) |
+| **Status** | [Recommendation](../../terms.md#recommendation) |
+| **Token is** | [stable](../../terms.md#stable) |
+| **Specification** | [RDF 1.1 Semantics](https://www.w3.org/TR/2014/REC-rdf11-mt-20140225/) (version 1.1, 2014-02-25) |
+| **Publisher** | [W3C](../../terms.md#publisher-w3c) |
+| **Access** | [free](../../terms.md#free) |
+| **Is a profile of** | [RDF entailment (any version)](../rdfs/rdf-entailment.md) |
+| **Has the profiles** | [RDFS 1.1](../rdfs/rdfs11.md), [RDFS 1.2](../rdfs/rdfs12.md), [OWL 2 RDF-Based Semantics](../owl/owl2-rdf-based-semantics.md), [OWL 2 RL/RDF rules with RDFS](../owl/owl2-rl-rdf-rules-rdfs.md) |
+
+The same facts for programs: [profiles.ttl](https://ekgf.org/conformance-profiles/list/profiles.ttl) (Turtle).

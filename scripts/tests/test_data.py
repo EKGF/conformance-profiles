@@ -45,6 +45,10 @@ class Rules(unittest.TestCase):
     def test_groups_are_in_order(self):
         self.refuse('conf:position 2 ;', 'conf:position 3 ;', 'positions')
 
+    def test_groups_are_in_a_family(self):
+        self.refuse('    skos:broader conf:family-owl ;\n', '', 'not described')
+        self.refuse('skos:broader conf:family-n3 ;', 'skos:broader conf:family-owl ;', 'without a group')
+
     def test_drafts(self):
         self.refuse('    conf:stability conf:stable ;\n', '', '0 values')
         # rdfs is a profile of simple-entailment through rdf-entailment.
@@ -88,7 +92,8 @@ class Rules(unittest.TestCase):
             <https://example.org/standard/1> dct:title "A language"@en ; dct:issued "2024-04"^^xsd:gYearMonth ;
                 dct:publisher conf:publisher-example-body ; conf:access conf:paid .
             conf:group-graphs a skos:Concept ; skos:prefLabel "Graphs"@en ; skos:definition "Other graphs."@en ;
-                skos:inScheme conf:groups ; conf:position 19 .
+                skos:inScheme conf:groups ; conf:position 20 ;
+                skos:broader conf:family-property-graphs .
             :language-2024 a prof:Profile ; prof:hasToken "language-2024"^^xsd:token ; rdfs:label "Language"@en ;
                 dct:description "A language."@en ; conf:group conf:group-graphs ;
                 conf:status conf:international-standard ; conf:stability conf:stable ;
@@ -125,7 +130,7 @@ class Rules(unittest.TestCase):
 
 class Texts(unittest.TestCase):
     def test_a_text_is_in_the_page(self):
-        page = Pages(Data(TEXT), {'rdfs11': '## More\n\nHello.\n'}).files()['profiles/rdfs11.md']
+        page = Pages(Data(TEXT), {'rdfs11': '## More\n\nHello.\n'}).files()['profiles/rdfs/rdfs11.md']
         self.assertLess(page.index('Hello.'), page.index('## Facts'))
 
     def test_a_wrong_text_is_refused(self):
@@ -136,9 +141,11 @@ class Texts(unittest.TestCase):
 
     def test_every_profile_has_a_page(self):
         data = Data(TEXT)
-        files = Pages(data, {}).files()
+        pages = Pages(data, {})
+        files = pages.files()
         for profile in data.profiles:
-            self.assertIn(f'permalink: /{profile.token}/\n', files[f'profiles/{profile.token}.md'])
+            page = files[pages.links.pages[profile.token]]
+            self.assertIn(f'permalink: /{profile.token}/\n', page)
 
 
 class Turtle(unittest.TestCase):

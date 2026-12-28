@@ -1,9 +1,12 @@
 # How to change the list
 
 `profiles.ttl` is the only source. The Rust code in `src/generated` and the pages in `docs/profiles` and
-`docs/terms.md` are made from it. You need Rust and Python 3.11 or later.
+`docs/terms.md` are made from it. All other pages in `docs` are written by hand. You need Rust and Python 3.11 or later.
 
 ## Add a profile
+
+[How to add a profile](https://ekgf.org/conformance-profiles/guide/add-a-profile/) says when something deserves a profile, and
+which facts it needs. These are the technical steps.
 
 1. Look for an address of the publisher that means exactly the same. If there is none, use one of ours: `:<token>`.
 2. Choose the token: small letters and digits, with single `-` or `.` between them. Put the version in it if there can
@@ -14,21 +17,30 @@
 5. Make it `conf:draft`. Make it `conf:stable` when its specification is finished, the token and the address are settled,
    and somebody needs it: that is for ever.
 6. Say `prof:isProfileOf` only if the specification supports it. If it says too much, use `conf:closeTo`.
-7. Run `python3 scripts/generate.py`, and commit what it changes.
+7. Say `prof:hasRole role:validation` for the tests, and in the note how many there are, and on which day you counted.
+8. Write a short text for its page in `docs/texts/<token>.md`, and name it on the page of its family in `docs/families`.
+9. Run `python3 scripts/generate.py`, and commit what it changes.
 
 If a specification has options that a product can choose, do not make a profile for each. Point to an option set with
 `conf:options`, and do not copy the publisher's names.
 
-A new publisher, status, group, option set or product is a new term of ours in the same file. The generator refuses a file with a
+A new family, publisher, status, group, option set or product is a new term of ours in the same file. The generator refuses a file with a
 mistake and says why.
 
 If the publisher's own texts disagree, take no side: leave the relation out and say so in a comment.
 
-## Add text to the page of a profile
+## Change the guide
 
-The page has the facts. You can add text in `docs/texts/<token>.md`: Markdown without front matter and without a heading of
-the first level. It appears between the description and the facts. Write links to other profiles as
-`../profiles/<token>.md`. Then run the generator.
+- `docs/index.md` is the start page. The guide is in `docs/choose.md`, `docs/families` and `docs/guide`.
+- `docs/texts/<token>.md` is the text on the page of a profile, above the facts: Markdown without front matter and without
+  a heading of the first level. Every profile has one.
+- To link to a profile, only write its token between backticks: the generator makes the link. It also corrects the links when
+  a profile goes to another family.
+- `sources.md` says where the statements were checked. It is not on the website. Add your source there.
+- A number or a state that can change needs its date beside it.
+
+Tests compare the pages with `profiles.ttl` and `sources.md`: dates, numbers of tests, drawings, and whether every profile is on
+the page of its family. If you count tests again, change the note in `profiles.ttl` and the test says which pages to change.
 
 ## Change the address
 
@@ -63,4 +75,4 @@ GitHub Pages cannot answer the same address with Turtle for programs. That is wh
 
 A release can only add tokens. Run `python3 scripts/release_tokens.py` before it: it adds the new stable tokens to
 `released-tokens.txt`, and a test fails when a token from that file is gone. Nothing can be released
-while `Cargo.toml` has `publish = false`.
+while `Cargo.toml` has `publish = false`. That is the gate.

@@ -35,20 +35,20 @@ use super::documents_rdf_syntax::WD_RDF12_XML_20261210;
 impl Profile {
     /// JSON-LD 1.1. The syntax. RDF in and out uses toRdf and fromRdf of the
     /// API.
-    pub const JSON_LD11: Self = Self::numbered(37);
+    pub const JSON_LD11: Self = Self::numbered(39);
     /// JSON-LD 1.1 API. Also expand, compact, flatten, remote documents and
     /// HTML.
-    pub const JSON_LD11_API: Self = Self::numbered(38);
+    pub const JSON_LD11_API: Self = Self::numbered(40);
     /// RDF 1.1 N-Quads. N-Quads without triple terms.
-    pub const RDF11_N_QUADS: Self = Self::numbered(35);
+    pub const RDF11_N_QUADS: Self = Self::numbered(37);
     /// RDF 1.1 N-Triples. N-Triples without triple terms.
-    pub const RDF11_N_TRIPLES: Self = Self::numbered(34);
+    pub const RDF11_N_TRIPLES: Self = Self::numbered(36);
     /// RDF 1.1 TriG. TriG without triple terms.
-    pub const RDF11_TRIG: Self = Self::numbered(33);
+    pub const RDF11_TRIG: Self = Self::numbered(35);
     /// RDF 1.1 Turtle. Turtle without triple terms.
-    pub const RDF11_TURTLE: Self = Self::numbered(32);
+    pub const RDF11_TURTLE: Self = Self::numbered(34);
     /// RDF 1.1 RDF/XML. RDF/XML without triple terms.
-    pub const RDF11_XML: Self = Self::numbered(36);
+    pub const RDF11_XML: Self = Self::numbered(38);
     /// RDF 1.2 N-Quads. N-Quads with triple terms and base direction; also the
     /// canonical form.
     #[cfg(feature = "drafts")]

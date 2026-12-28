@@ -8,8 +8,9 @@ Gremlin, exchange formats, and languages that a company defines for its product.
 need the same short name for the same thing. This list has such names, with a description, the specification, its
 status and how the names relate.
 
+- [The guide](https://ekgf.org/conformance-profiles/): what the standards are for, and how to read a claim
 - [All profiles](https://ekgf.org/conformance-profiles/profiles/)
-- [How to add a profile](https://ekgf.org/conformance-profiles/CONTRIBUTING/)
+- [How to add a profile](https://ekgf.org/conformance-profiles/guide/add-a-profile/)
 - The list for programs: <https://ekgf.org/conformance-profiles/list/profiles.ttl> (Turtle)
 
 ## What a profile is

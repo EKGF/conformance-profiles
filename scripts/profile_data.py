@@ -21,8 +21,8 @@ FOAF = 'http://xmlns.com/foaf/0.1/'
 TOKEN = re.compile(r'[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*')
 VERSION = re.compile(r'[0-9]+(?:\.[0-9]+)*')
 # Folders and pages of the website that are not profiles.
-RESERVED = {'code', 'data', 'documentation', 'guide', 'iri', 'list', 'pdf', 'profiles',
-            'repository', 'spec', 'spec-versions', 'terms', 'texts', 'uc'}
+RESERVED = {'choose', 'code', 'data', 'documentation', 'families', 'guide', 'iri', 'list', 'pdf',
+            'profiles', 'repository', 'spec', 'spec-versions', 'terms', 'texts', 'uc'}
 
 
 class DataError(Exception):
@@ -102,6 +102,7 @@ class Data:
             raise DataError('the terms are not under the base')
         self.title = self._text(Iri(self.base), DCT + 'title')
         self.description = self._text(Iri(self.base), DCT + 'description')
+        self.families = self._terms('families', 'family-')
         self.groups = self._terms('groups', 'group-')
         self.statuses = self._terms('statuses')
         self.accesses = self._terms('accesses')
@@ -145,6 +146,16 @@ class Data:
 
     def by_iri(self) -> dict[str, Profile]:
         return {p.iri: p for p in self.profiles}
+
+    def family(self, group: str) -> Term:
+        """The family that a group is in."""
+        return self.families[self.groups[group].kind]
+
+    def family_of(self, profile: Profile) -> Term:
+        return self.family(profile.group)
+
+    def of_family(self, family: Term) -> list[Profile]:
+        return [p for p in self.profiles if self.family_of(p) == family]
 
     # Reading
 
@@ -190,7 +201,8 @@ class Data:
                     self._text(subject, SKOS + 'definition'),
                     self._link(subject, FOAF + 'homepage', True),
                     self._link(subject, self.conf + 'publisherKind', True)
-                    or self._link(subject, DCT + 'publisher', True))
+                    or self._link(subject, DCT + 'publisher', True)
+                    or self._link(subject, SKOS + 'broader', True))
 
     def _terms(self, scheme: str, prefix: str = '') -> dict[str, Term]:
         wanted = Iri(self.conf + scheme)
@@ -298,6 +310,10 @@ class Data:
         positions = [self._one(Iri(g), self.conf + 'position').value for g in self.groups]
         if positions != [str(i) for i in range(1, len(positions) + 1)]:
             raise DataError(f'the groups have the positions {positions}')
+        for group in self.groups.values():
+            self._member(group.kind, self.families, group.iri)
+        for family in self.families:
+            self._member(family, {g.kind for g in self.groups.values()}, 'a family without a group')
         profiles, tokens = self.by_iri(), set()
         for p in self.profiles:
             if not TOKEN.fullmatch(p.token) or p.token in RESERVED:

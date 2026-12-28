@@ -21,16 +21,16 @@ impl Profile {
     /// GQL (ISO/IEC 39075:2024). The language of the first edition, with all
     /// optional features. Technical Corrigendum 1 of 31 July 2026 corrects it,
     /// so a test names the text that it was made for.
-    pub const GQL_2024: Self = Self::numbered(43);
+    pub const GQL_2024: Self = Self::numbered(45);
     /// GQL 2024, minimum conformance. Statements that use only what every
     /// implementation has to support. A claim also names the choices of the
     /// implementation, such as the version of Unicode, and can name optional
     /// features.
-    pub const GQL_2024_MINIMUM: Self = Self::numbered(44);
+    pub const GQL_2024_MINIMUM: Self = Self::numbered(46);
     /// SQL/PGQ (ISO/IEC 9075-16:2023). Property graphs as views of tables, and
     /// graph patterns inside SQL. A part of SQL, not a language of its own.
     /// Technical Corrigendum 1 of 3 August 2026 corrects it.
-    pub const SQL_PGQ_2023: Self = Self::numbered(45);
+    pub const SQL_PGQ_2023: Self = Self::numbered(47);
 }
 
 pub(super) static RECORDS: &[Record] = &[

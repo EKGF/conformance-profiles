@@ -30,10 +30,12 @@ pub enum Group {
     Shacl10,
     /// SHACL 1.2: the parts of SHACL 1.2.
     Shacl12,
-    /// N3 and RIF: Two rule languages for RDF.
+    /// RIF and SPARQL 1.2 RL: Rule languages of the W3C.
     Rules,
     /// Datalog: Levels of Datalog, by what a rule can contain.
     Datalog,
+    /// Notation3: the rule language Notation3 and its built-in functions.
+    N3,
     /// RDF syntaxes: Text formats for RDF graphs and datasets.
     RdfSyntax,
     /// OWL syntaxes: Text formats for OWL 2 ontologies.
@@ -71,6 +73,7 @@ impl Group {
             Self::Shacl12,
             Self::Rules,
             Self::Datalog,
+            Self::N3,
             Self::RdfSyntax,
             Self::OwlSyntax,
             Self::LpgStandards,
@@ -96,6 +99,7 @@ impl Group {
             Self::Shacl12 => "shacl12",
             Self::Rules => "rules",
             Self::Datalog => "datalog",
+            Self::N3 => "n3",
             Self::RdfSyntax => "rdf-syntax",
             Self::OwlSyntax => "owl-syntax",
             Self::LpgStandards => "lpg-standards",
@@ -119,8 +123,9 @@ impl Group {
             Self::Sparql12 => "SPARQL 1.2",
             Self::Shacl10 => "SHACL 1.0",
             Self::Shacl12 => "SHACL 1.2",
-            Self::Rules => "N3 and RIF",
+            Self::Rules => "RIF and SPARQL 1.2 RL",
             Self::Datalog => "Datalog",
+            Self::N3 => "Notation3",
             Self::RdfSyntax => "RDF syntaxes",
             Self::OwlSyntax => "OWL syntaxes",
             Self::LpgStandards => "Property graphs: standards",
@@ -159,8 +164,11 @@ impl Group {
                 "Validation with SHACL of 2017 and its extensions."
             },
             Self::Shacl12 => "The parts of SHACL 1.2.",
-            Self::Rules => "Two rule languages for RDF.",
+            Self::Rules => "Rule languages of the W3C.",
             Self::Datalog => "Levels of Datalog, by what a rule can contain.",
+            Self::N3 => {
+                "The rule language Notation3 and its built-in functions."
+            },
             Self::RdfSyntax => "Text formats for RDF graphs and datasets.",
             Self::OwlSyntax => "Text formats for OWL 2 ontologies.",
             Self::LpgStandards => {
@@ -185,7 +193,7 @@ impl Group {
     /// The address of the term.
     #[must_use]
     pub const fn iri(self) -> Iri {
-        match self { Self::Rdf => Iri::new("https://ekgf.org/conformance-profiles/terms#group-rdf"),Self::Entailment => Iri::new("https://ekgf.org/conformance-profiles/terms#group-entailment"),Self::Datatypes => Iri::new("https://ekgf.org/conformance-profiles/terms#group-datatypes"),Self::OwlLanguage => Iri::new("https://ekgf.org/conformance-profiles/terms#group-owl-language"),Self::OwlSemantics => Iri::new("https://ekgf.org/conformance-profiles/terms#group-owl-semantics"),Self::Sparql11 => Iri::new("https://ekgf.org/conformance-profiles/terms#group-sparql11"),Self::Sparql12 => Iri::new("https://ekgf.org/conformance-profiles/terms#group-sparql12"),Self::Shacl10 => Iri::new("https://ekgf.org/conformance-profiles/terms#group-shacl10"),Self::Shacl12 => Iri::new("https://ekgf.org/conformance-profiles/terms#group-shacl12"),Self::Rules => Iri::new("https://ekgf.org/conformance-profiles/terms#group-rules"),Self::Datalog => Iri::new("https://ekgf.org/conformance-profiles/terms#group-datalog"),Self::RdfSyntax => Iri::new("https://ekgf.org/conformance-profiles/terms#group-rdf-syntax"),Self::OwlSyntax => Iri::new("https://ekgf.org/conformance-profiles/terms#group-owl-syntax"),Self::LpgStandards => Iri::new("https://ekgf.org/conformance-profiles/terms#group-lpg-standards"),Self::LpgCommunity => Iri::new("https://ekgf.org/conformance-profiles/terms#group-lpg-community"),Self::LpgFormats => Iri::new("https://ekgf.org/conformance-profiles/terms#group-lpg-formats"),Self::LpgProducts => Iri::new("https://ekgf.org/conformance-profiles/terms#group-lpg-products"),Self::Compatibility => Iri::new("https://ekgf.org/conformance-profiles/terms#group-compatibility"), }
+        match self { Self::Rdf => Iri::new("https://ekgf.org/conformance-profiles/terms#group-rdf"),Self::Entailment => Iri::new("https://ekgf.org/conformance-profiles/terms#group-entailment"),Self::Datatypes => Iri::new("https://ekgf.org/conformance-profiles/terms#group-datatypes"),Self::OwlLanguage => Iri::new("https://ekgf.org/conformance-profiles/terms#group-owl-language"),Self::OwlSemantics => Iri::new("https://ekgf.org/conformance-profiles/terms#group-owl-semantics"),Self::Sparql11 => Iri::new("https://ekgf.org/conformance-profiles/terms#group-sparql11"),Self::Sparql12 => Iri::new("https://ekgf.org/conformance-profiles/terms#group-sparql12"),Self::Shacl10 => Iri::new("https://ekgf.org/conformance-profiles/terms#group-shacl10"),Self::Shacl12 => Iri::new("https://ekgf.org/conformance-profiles/terms#group-shacl12"),Self::Rules => Iri::new("https://ekgf.org/conformance-profiles/terms#group-rules"),Self::Datalog => Iri::new("https://ekgf.org/conformance-profiles/terms#group-datalog"),Self::N3 => Iri::new("https://ekgf.org/conformance-profiles/terms#group-n3"),Self::RdfSyntax => Iri::new("https://ekgf.org/conformance-profiles/terms#group-rdf-syntax"),Self::OwlSyntax => Iri::new("https://ekgf.org/conformance-profiles/terms#group-owl-syntax"),Self::LpgStandards => Iri::new("https://ekgf.org/conformance-profiles/terms#group-lpg-standards"),Self::LpgCommunity => Iri::new("https://ekgf.org/conformance-profiles/terms#group-lpg-community"),Self::LpgFormats => Iri::new("https://ekgf.org/conformance-profiles/terms#group-lpg-formats"),Self::LpgProducts => Iri::new("https://ekgf.org/conformance-profiles/terms#group-lpg-products"),Self::Compatibility => Iri::new("https://ekgf.org/conformance-profiles/terms#group-compatibility"), }
     }
 }
 

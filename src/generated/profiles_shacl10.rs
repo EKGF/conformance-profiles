@@ -23,21 +23,21 @@ use super::documents_shacl10::W3C_GITHUB_IO_SHACL_SHACL_COMPACT_SYNTAX;
 impl Profile {
     /// SHACL Advanced Features. Custom targets, annotation properties,
     /// functions, node expressions, expression constraints and rules.
-    pub const SHACL10_AF: Self = Self::numbered(28);
+    pub const SHACL10_AF: Self = Self::numbered(30);
     /// SHACL Compact Syntax. A short text form for a part of SHACL Core.
     /// Started by the W3C working group and continued by the SHACL Community
-    /// Group.
+    /// Group. The working group lists a version for SHACL 1.2 as abandoned.
     #[cfg(feature = "drafts")]
-    pub const SHACL10_COMPACT_SYNTAX: Self = Self::numbered(81);
+    pub const SHACL10_COMPACT_SYNTAX: Self = Self::numbered(80);
     /// SHACL 1.0 Core. Part 1 of the specification: targets, shapes,
     /// constraints, paths and the validation report.
-    pub const SHACL10_CORE: Self = Self::numbered(26);
+    pub const SHACL10_CORE: Self = Self::numbered(28);
     /// SHACL JavaScript Extensions. Constraints, functions, rules and targets
     /// in JavaScript.
-    pub const SHACL10_JS: Self = Self::numbered(29);
+    pub const SHACL10_JS: Self = Self::numbered(31);
     /// SHACL 1.0 SPARQL. Part 2 of the specification: all of SHACL Core plus
     /// constraints and constraint components in SPARQL.
-    pub const SHACL10_SPARQL: Self = Self::numbered(27);
+    pub const SHACL10_SPARQL: Self = Self::numbered(29);
 }
 
 pub(super) static RECORDS: &[Record] = &[Record {
@@ -114,7 +114,8 @@ pub(super) static DRAFTS: &[Record] = &[Record {
     label:         "SHACL Compact Syntax",
     description:   "A short text form for a part of SHACL Core. Started by \
                     the W3C working group and continued by the SHACL \
-                    Community Group.",
+                    Community Group. The working group lists a version for \
+                    SHACL 1.2 as abandoned.",
     group:         Group::Shacl10,
     status:        Status::CommunityGroupReport,
     stability:     Stability::Draft,

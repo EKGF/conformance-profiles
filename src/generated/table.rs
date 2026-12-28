@@ -27,8 +27,6 @@ static LISTS: &[&[Record]] = &[
     #[cfg(feature = "drafts")]
     super::profiles_datatypes::DRAFTS,
     #[cfg(feature = "drafts")]
-    super::profiles_owl_language::DRAFTS,
-    #[cfg(feature = "drafts")]
     super::profiles_owl_semantics::DRAFTS,
     #[cfg(feature = "drafts")]
     super::profiles_sparql12::DRAFTS,
@@ -40,6 +38,8 @@ static LISTS: &[&[Record]] = &[
     super::profiles_rules::DRAFTS,
     #[cfg(feature = "drafts")]
     super::profiles_datalog::DRAFTS,
+    #[cfg(feature = "drafts")]
+    super::profiles_n3::DRAFTS,
     #[cfg(feature = "drafts")]
     super::profiles_rdf_syntax::DRAFTS,
     #[cfg(feature = "drafts")]
@@ -84,11 +84,9 @@ static ALL: &[Profile] = &[
     Profile::OWL2_DL,
     Profile::OWL2_EL,
     Profile::OWL2_QL,
-    #[cfg(feature = "drafts")]
     Profile::OWL2_RL,
     Profile::OWL2_DIRECT_SEMANTICS,
     Profile::OWL2_RDF_BASED_SEMANTICS,
-    #[cfg(feature = "drafts")]
     Profile::OWL2_RL_RDF_RULES,
     #[cfg(feature = "drafts")]
     Profile::OWL2_RL_RDF_RULES_RDFS,
@@ -126,8 +124,6 @@ static ALL: &[Profile] = &[
     Profile::SPARQL12_GRAPH_STORE_PROTOCOL,
     #[cfg(feature = "drafts")]
     Profile::SPARQL12_ENTAILMENT,
-    #[cfg(feature = "drafts")]
-    Profile::SPARQL12_RL,
     Profile::SHACL10_CORE,
     Profile::SHACL10_SPARQL,
     Profile::SHACL10_AF,
@@ -148,12 +144,10 @@ static ALL: &[Profile] = &[
     Profile::SHACL12_UI,
     #[cfg(feature = "drafts")]
     Profile::SHACL12_UNION,
-    #[cfg(feature = "drafts")]
-    Profile::N3,
-    #[cfg(feature = "drafts")]
-    Profile::N3_BUILTINS,
     Profile::RIF_CORE,
     Profile::RIF_CORE_ENTAILMENT,
+    #[cfg(feature = "drafts")]
+    Profile::SPARQL12_RL,
     #[cfg(feature = "drafts")]
     Profile::DATALOG_NONRECURSIVE,
     #[cfg(feature = "drafts")]
@@ -164,6 +158,10 @@ static ALL: &[Profile] = &[
     Profile::DATALOG_STRATIFIED_AGGREGATES,
     #[cfg(feature = "drafts")]
     Profile::DATALOG_BUILT_INS,
+    #[cfg(feature = "drafts")]
+    Profile::N3,
+    #[cfg(feature = "drafts")]
+    Profile::N3_BUILTINS,
     Profile::RDF11_TURTLE,
     #[cfg(feature = "drafts")]
     Profile::RDF12_TURTLE,

@@ -431,6 +431,65 @@ conf:product-rdfox a conf:Product ;
     foaf:homepage <https://docs.oxfordsemantic.tech/> ;
     rdfs:isDefinedBy <> .
 
+conf:families a skos:ConceptScheme ;
+    rdfs:label "Families"@en ;
+    skos:definition "The families of standards and languages, in the order of the guide. Each group of profiles is in one of them."@en ;
+    rdfs:isDefinedBy <> .
+
+conf:family-rdf a skos:Concept ;
+    skos:prefLabel "RDF and its formats"@en ;
+    skos:definition "Facts in three parts, and the file formats that carry them."@en ;
+    skos:inScheme conf:families ;
+    rdfs:isDefinedBy <> .
+
+conf:family-rdfs a skos:Concept ;
+    skos:prefLabel "RDFS and what follows"@en ;
+    skos:definition "Simple vocabularies, and new facts that follow from them."@en ;
+    skos:inScheme conf:families ;
+    rdfs:isDefinedBy <> .
+
+conf:family-owl a skos:Concept ;
+    skos:prefLabel "OWL 2"@en ;
+    skos:definition "Precise vocabularies, in several sizes."@en ;
+    skos:inScheme conf:families ;
+    rdfs:isDefinedBy <> .
+
+conf:family-sparql a skos:Concept ;
+    skos:prefLabel "SPARQL"@en ;
+    skos:definition "Questions, changes, and the way to send them over the Web."@en ;
+    skos:inScheme conf:families ;
+    rdfs:isDefinedBy <> .
+
+conf:family-shacl a skos:Concept ;
+    skos:prefLabel "SHACL"@en ;
+    skos:definition "Shapes that data must have."@en ;
+    skos:inScheme conf:families ;
+    rdfs:isDefinedBy <> .
+
+conf:family-rules a skos:Concept ;
+    skos:prefLabel "Rules and Datalog"@en ;
+    skos:definition "\"If this, then that\", from simple rules to calculations."@en ;
+    skos:inScheme conf:families ;
+    rdfs:isDefinedBy <> .
+
+conf:family-n3 a skos:Concept ;
+    skos:prefLabel "Notation3 (N3)"@en ;
+    skos:definition "Data and rules in one text."@en ;
+    skos:inScheme conf:families ;
+    rdfs:isDefinedBy <> .
+
+conf:family-property-graphs a skos:Concept ;
+    skos:prefLabel "Property graphs"@en ;
+    skos:definition "Things and connections, both with details."@en ;
+    skos:inScheme conf:families ;
+    rdfs:isDefinedBy <> .
+
+conf:family-products a skos:Concept ;
+    skos:prefLabel "Copies of products"@en ;
+    skos:definition "The behaviour of one version of one program."@en ;
+    skos:inScheme conf:families ;
+    rdfs:isDefinedBy <> .
+
 conf:groups a skos:ConceptScheme ;
     rdfs:label "Groups"@en ;
     skos:definition "The values of conf:group."@en ;
@@ -440,6 +499,7 @@ conf:group-rdf a skos:Concept ;
     skos:prefLabel "RDF data model"@en ;
     skos:definition "Graphs and datasets: which kinds of statements can be in the data."@en ;
     skos:inScheme conf:groups ;
+    skos:broader conf:family-rdf ;
     conf:position 1 ;
     rdfs:isDefinedBy <> .
 
@@ -447,6 +507,7 @@ conf:group-entailment a skos:Concept ;
     skos:prefLabel "RDF and RDFS entailment"@en ;
     skos:definition "What follows from an RDF graph, with and without the RDF Schema vocabulary."@en ;
     skos:inScheme conf:groups ;
+    skos:broader conf:family-rdfs ;
     conf:position 2 ;
     rdfs:isDefinedBy <> .
 
@@ -454,6 +515,7 @@ conf:group-datatypes a skos:Concept ;
     skos:prefLabel "Sets of recognized datatypes"@en ;
     skos:definition "Which datatypes a reasoner recognizes."@en ;
     skos:inScheme conf:groups ;
+    skos:broader conf:family-rdfs ;
     conf:position 3 ;
     rdfs:isDefinedBy <> .
 
@@ -461,6 +523,7 @@ conf:group-owl-language a skos:Concept ;
     skos:prefLabel "OWL 2 language"@en ;
     skos:definition "Which OWL 2 ontologies are allowed."@en ;
     skos:inScheme conf:groups ;
+    skos:broader conf:family-owl ;
     conf:position 4 ;
     rdfs:isDefinedBy <> .
 
@@ -468,6 +531,7 @@ conf:group-owl-semantics a skos:Concept ;
     skos:prefLabel "OWL semantics and rules"@en ;
     skos:definition "What follows from an OWL ontology."@en ;
     skos:inScheme conf:groups ;
+    skos:broader conf:family-owl ;
     conf:position 5 ;
     rdfs:isDefinedBy <> .
 
@@ -475,6 +539,7 @@ conf:group-sparql11 a skos:Concept ;
     skos:prefLabel "SPARQL 1.1"@en ;
     skos:definition "Queries, updates, protocols and result formats of SPARQL 1.1."@en ;
     skos:inScheme conf:groups ;
+    skos:broader conf:family-sparql ;
     conf:position 6 ;
     rdfs:isDefinedBy <> .
 
@@ -482,6 +547,7 @@ conf:group-sparql12 a skos:Concept ;
     skos:prefLabel "SPARQL 1.2"@en ;
     skos:definition "Queries, updates, rules, protocols and result formats of SPARQL 1.2."@en ;
     skos:inScheme conf:groups ;
+    skos:broader conf:family-sparql ;
     conf:position 7 ;
     rdfs:isDefinedBy <> .
 
@@ -489,6 +555,7 @@ conf:group-shacl10 a skos:Concept ;
     skos:prefLabel "SHACL 1.0"@en ;
     skos:definition "Validation with SHACL of 2017 and its extensions."@en ;
     skos:inScheme conf:groups ;
+    skos:broader conf:family-shacl ;
     conf:position 8 ;
     rdfs:isDefinedBy <> .
 
@@ -496,13 +563,15 @@ conf:group-shacl12 a skos:Concept ;
     skos:prefLabel "SHACL 1.2"@en ;
     skos:definition "The parts of SHACL 1.2."@en ;
     skos:inScheme conf:groups ;
+    skos:broader conf:family-shacl ;
     conf:position 9 ;
     rdfs:isDefinedBy <> .
 
 conf:group-rules a skos:Concept ;
-    skos:prefLabel "N3 and RIF"@en ;
-    skos:definition "Two rule languages for RDF."@en ;
+    skos:prefLabel "RIF and SPARQL 1.2 RL"@en ;
+    skos:definition "Rule languages of the W3C."@en ;
     skos:inScheme conf:groups ;
+    skos:broader conf:family-rules ;
     conf:position 10 ;
     rdfs:isDefinedBy <> .
 
@@ -510,56 +579,72 @@ conf:group-datalog a skos:Concept ;
     skos:prefLabel "Datalog"@en ;
     skos:definition "Levels of Datalog, by what a rule can contain."@en ;
     skos:inScheme conf:groups ;
+    skos:broader conf:family-rules ;
     conf:position 11 ;
+    rdfs:isDefinedBy <> .
+
+conf:group-n3 a skos:Concept ;
+    skos:prefLabel "Notation3"@en ;
+    skos:definition "The rule language Notation3 and its built-in functions."@en ;
+    skos:inScheme conf:groups ;
+    skos:broader conf:family-n3 ;
+    conf:position 12 ;
     rdfs:isDefinedBy <> .
 
 conf:group-rdf-syntax a skos:Concept ;
     skos:prefLabel "RDF syntaxes"@en ;
     skos:definition "Text formats for RDF graphs and datasets."@en ;
     skos:inScheme conf:groups ;
-    conf:position 12 ;
+    skos:broader conf:family-rdf ;
+    conf:position 13 ;
     rdfs:isDefinedBy <> .
 
 conf:group-owl-syntax a skos:Concept ;
     skos:prefLabel "OWL syntaxes"@en ;
     skos:definition "Text formats for OWL 2 ontologies."@en ;
     skos:inScheme conf:groups ;
-    conf:position 13 ;
+    skos:broader conf:family-owl ;
+    conf:position 14 ;
     rdfs:isDefinedBy <> .
 
 conf:group-lpg-standards a skos:Concept ;
     skos:prefLabel "Property graphs: standards"@en ;
     skos:definition "Query languages for property graphs that ISO and IEC publish."@en ;
     skos:inScheme conf:groups ;
-    conf:position 14 ;
+    skos:broader conf:family-property-graphs ;
+    conf:position 15 ;
     rdfs:isDefinedBy <> .
 
 conf:group-lpg-community a skos:Concept ;
     skos:prefLabel "Property graphs: languages of a community"@en ;
     skos:definition "Query languages for property graphs that a community publishes. They are not standards."@en ;
     skos:inScheme conf:groups ;
-    conf:position 15 ;
+    skos:broader conf:family-property-graphs ;
+    conf:position 16 ;
     rdfs:isDefinedBy <> .
 
 conf:group-lpg-formats a skos:Concept ;
     skos:prefLabel "Property graphs: formats of a community"@en ;
     skos:definition "Text and binary formats for graphs that a community publishes. They are not standards."@en ;
     skos:inScheme conf:groups ;
-    conf:position 16 ;
+    skos:broader conf:family-property-graphs ;
+    conf:position 17 ;
     rdfs:isDefinedBy <> .
 
 conf:group-lpg-products a skos:Concept ;
     skos:prefLabel "Property graphs: languages and formats of a product"@en ;
     skos:definition "What one company defines for its own product, and documents as such. They are not standards."@en ;
     skos:inScheme conf:groups ;
-    conf:position 17 ;
+    skos:broader conf:family-property-graphs ;
+    conf:position 18 ;
     rdfs:isDefinedBy <> .
 
 conf:group-compatibility a skos:Concept ;
     skos:prefLabel "Compatibility profiles"@en ;
     skos:definition "What one version of a product does."@en ;
     skos:inScheme conf:groups ;
-    conf:position 18 ;
+    skos:broader conf:family-products ;
+    conf:position 19 ;
     rdfs:isDefinedBy <> .
 
 # ----------------------------------------------------------------------
@@ -703,7 +788,7 @@ ent:D
             prof:hasArtifact <https://www.w3.org/TR/2014/REC-rdf11-mt-20140225/> ] ,
         [ a prof:ResourceDescriptor ; prof:hasRole role:validation ;
             prof:hasArtifact <https://github.com/w3c/rdf-tests/tree/main/rdf/rdf11/rdf-mt> ;
-            rdfs:comment "5 cases with regime \"simple\""@en ] .
+            rdfs:comment "5 cases with regime \"simple\" on 28 December 2026"@en ] .
 
 :rdf11-rdf-entailment
     a prof:Profile ;
@@ -719,7 +804,7 @@ ent:D
             prof:hasArtifact <https://www.w3.org/TR/2014/REC-rdf11-mt-20140225/> ] ,
         [ a prof:ResourceDescriptor ; prof:hasRole role:validation ;
             prof:hasArtifact <https://github.com/w3c/rdf-tests/tree/main/rdf/rdf11/rdf-mt> ;
-            rdfs:comment "19 cases with regime \"RDF\""@en ] .
+            rdfs:comment "19 cases with regime \"RDF\" on 28 December 2026"@en ] .
 
 :rdfs11
     a prof:Profile ;
@@ -735,7 +820,7 @@ ent:D
             prof:hasArtifact <https://www.w3.org/TR/2014/REC-rdf11-mt-20140225/> ] ,
         [ a prof:ResourceDescriptor ; prof:hasRole role:validation ;
             prof:hasArtifact <https://github.com/w3c/rdf-tests/tree/main/rdf/rdf11/rdf-mt> ;
-            rdfs:comment "27 cases with regime \"RDFS\""@en ] .
+            rdfs:comment "24 cases with regime \"RDFS\" on 28 December 2026; 3 more are in the file but not in its list"@en ] .
 
 :rdf12-simple-entailment
     a prof:Profile ;
@@ -751,7 +836,7 @@ ent:D
             prof:hasArtifact <https://www.w3.org/TR/2026/CRD-rdf12-semantics-20261217/> ] ,
         [ a prof:ResourceDescriptor ; prof:hasRole role:validation ;
             prof:hasArtifact <https://github.com/w3c/rdf-tests/tree/main/rdf/rdf12/rdf-semantics> ;
-            rdfs:comment "19 cases with regime \"simple\""@en ] .
+            rdfs:comment "19 cases with regime \"simple\" on 28 December 2026"@en ] .
 
 :rdf12-rdf-entailment
     a prof:Profile ;
@@ -767,7 +852,7 @@ ent:D
             prof:hasArtifact <https://www.w3.org/TR/2026/CRD-rdf12-semantics-20261217/> ] ,
         [ a prof:ResourceDescriptor ; prof:hasRole role:validation ;
             prof:hasArtifact <https://github.com/w3c/rdf-tests/tree/main/rdf/rdf12/rdf-semantics> ;
-            rdfs:comment "8 cases with regime \"RDF\""@en ] .
+            rdfs:comment "8 cases with regime \"RDF\" on 28 December 2026"@en ] .
 
 :rdfs12
     a prof:Profile ;
@@ -783,7 +868,7 @@ ent:D
             prof:hasArtifact <https://www.w3.org/TR/2026/CRD-rdf12-semantics-20261217/> ] ,
         [ a prof:ResourceDescriptor ; prof:hasRole role:validation ;
             prof:hasArtifact <https://github.com/w3c/rdf-tests/tree/main/rdf/rdf12/rdf-semantics> ;
-            rdfs:comment "2 cases with regime \"RDFS\""@en ] .
+            rdfs:comment "2 cases with regime \"RDFS\" on 28 December 2026"@en ] .
 
 :rdfs-plus
     a prof:Profile ;
@@ -796,7 +881,7 @@ ent:D
     prof:hasResource
         [ a prof:ResourceDescriptor ; prof:hasRole role:validation ;
             prof:hasArtifact <https://github.com/w3c/rdf-tests/tree/main/rdf/rdf12/rdf-semantics> ;
-            rdfs:comment "1 case, opaque-iri"@en ] .
+            rdfs:comment "1 case, opaque-iri, which is in the file but not in its list on 28 December 2026"@en ] .
 
 # ----------------------------------------------------------------------
 # Sets of recognized datatypes
@@ -915,7 +1000,7 @@ owlp:RL
     dct:description "A part of OWL 2 DL that rules can process. It says which ontologies are allowed, not what follows from them: see owl2-rl-rdf-rules for that."@en ;
     conf:group conf:group-owl-language ;
     conf:status conf:recommendation ;
-    conf:stability conf:draft ;
+    conf:stability conf:stable ;
     prof:isProfileOf owlp:DL ;
     prof:hasResource
         [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
@@ -969,7 +1054,7 @@ ent:OWL-RDF-Based
     dct:description "The rules of section 4.3 (tables 4 to 9), on any RDF graph. The W3C calls them a partial axiomatization of the RDF-Based Semantics. They leave out the axiomatic triples of RDF and RDFS and some entailment rules of RDFS."@en ;
     conf:group conf:group-owl-semantics ;
     conf:status conf:recommendation ;
-    conf:stability conf:draft ;
+    conf:stability conf:stable ;
     dct:requires :datatypes-owl2-rl ;
     prof:hasResource
         [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
@@ -1178,7 +1263,8 @@ sd:SPARQL11Update
         [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
             prof:hasArtifact <https://www.w3.org/TR/2026/WD-sparql12-query-20261222/> ] ,
         [ a prof:ResourceDescriptor ; prof:hasRole role:validation ;
-            prof:hasArtifact <https://github.com/w3c/rdf-tests/tree/main/sparql/sparql12> ] .
+            prof:hasArtifact <https://github.com/w3c/rdf-tests/tree/main/sparql/sparql12> ;
+            rdfs:comment "248 cases on 28 December 2026, next to those for 1.1"@en ] .
 
 :sparql12-query-basic
     a prof:Profile ;
@@ -1207,7 +1293,10 @@ sd:SPARQL11Update
     dct:requires :sparql12-query ;
     prof:hasResource
         [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
-            prof:hasArtifact <https://www.w3.org/TR/2026/WD-sparql12-update-20261222/> ] .
+            prof:hasArtifact <https://www.w3.org/TR/2026/WD-sparql12-update-20261222/> ] ,
+        [ a prof:ResourceDescriptor ; prof:hasRole role:validation ;
+            prof:hasArtifact <https://github.com/w3c/rdf-tests/tree/main/sparql/sparql12> ;
+            rdfs:comment "23 cases about Update on 28 December 2026, among those of the query language: correct syntax 18, wrong syntax 2, results 3"@en ] .
 
 :sparql12-results-json
     a prof:Profile ;
@@ -1310,21 +1399,6 @@ sd:SPARQL11Update
         [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
             prof:hasArtifact <https://www.w3.org/TR/2026/WD-sparql12-entailment-20261217/> ] .
 
-:sparql12-rl
-    a prof:Profile ;
-    prof:hasToken "sparql12-rl"^^xsd:token ;
-    rdfs:label "SPARQL 1.2 RL"@en ;
-    dct:description "Rules in a syntax like SPARQL, with recursion, stratified negation, assignment, grouping and aggregates. Not related to OWL 2 RL."@en ;
-    conf:group conf:group-sparql12 ;
-    conf:status conf:working-draft ;
-    conf:stability conf:draft ;
-    prof:hasResource
-        [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
-            prof:hasArtifact <https://www.w3.org/TR/2026/WD-sparql12-rl-20261222/> ] ,
-        [ a prof:ResourceDescriptor ; prof:hasRole role:validation ;
-            prof:hasArtifact <https://github.com/w3c/data-shapes/tree/gh-pages/shacl12-test-suite/tests/sparql-rl> ;
-            rdfs:comment "syntax, wellformed, stratification, eval, eval2, examples"@en ] .
-
 # ----------------------------------------------------------------------
 # SHACL 1.0
 
@@ -1340,7 +1414,8 @@ sd:SPARQL11Update
         [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
             prof:hasArtifact <https://www.w3.org/TR/2017/REC-shacl-20170720/#core-components> ] ,
         [ a prof:ResourceDescriptor ; prof:hasRole role:validation ;
-            prof:hasArtifact <https://github.com/w3c/data-shapes/tree/gh-pages/data-shapes-test-suite/tests/core> ] .
+            prof:hasArtifact <https://github.com/w3c/data-shapes/tree/gh-pages/data-shapes-test-suite/tests/core> ;
+            rdfs:comment "98 cases on 28 December 2026"@en ] .
 
 :shacl10-sparql
     a prof:Profile ;
@@ -1355,7 +1430,8 @@ sd:SPARQL11Update
         [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
             prof:hasArtifact <https://www.w3.org/TR/2017/REC-shacl-20170720/#sparql-constraints> ] ,
         [ a prof:ResourceDescriptor ; prof:hasRole role:validation ;
-            prof:hasArtifact <https://github.com/w3c/data-shapes/tree/gh-pages/data-shapes-test-suite/tests/sparql> ] .
+            prof:hasArtifact <https://github.com/w3c/data-shapes/tree/gh-pages/data-shapes-test-suite/tests/sparql> ;
+            rdfs:comment "22 cases on 28 December 2026; 1 more is there but not in its list"@en ] .
 
 :shacl10-af
     a prof:Profile ;
@@ -1387,7 +1463,7 @@ sd:SPARQL11Update
     a prof:Profile ;
     prof:hasToken "shacl10-compact-syntax"^^xsd:token ;
     rdfs:label "SHACL Compact Syntax"@en ;
-    dct:description "A short text form for a part of SHACL Core. Started by the W3C working group and continued by the SHACL Community Group."@en ;
+    dct:description "A short text form for a part of SHACL Core. Started by the W3C working group and continued by the SHACL Community Group. The working group lists a version for SHACL 1.2 as abandoned."@en ;
     conf:group conf:group-shacl10 ;
     conf:status conf:community-group-report ;
     conf:stability conf:draft ;
@@ -1425,7 +1501,8 @@ shp:core
         [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
             prof:hasArtifact <https://www.w3.org/TR/2026/WD-shacl12-core-20261217/> ] ,
         [ a prof:ResourceDescriptor ; prof:hasRole role:validation ;
-            prof:hasArtifact <https://github.com/w3c/data-shapes/tree/gh-pages/shacl12-test-suite/tests/core> ] .
+            prof:hasArtifact <https://github.com/w3c/data-shapes/tree/gh-pages/shacl12-test-suite/tests/core> ;
+            rdfs:comment "173 cases on 28 December 2026"@en ] .
 
 shp:sparql
     a prof:Profile ;
@@ -1440,7 +1517,8 @@ shp:sparql
         [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
             prof:hasArtifact <https://www.w3.org/TR/2026/WD-shacl12-sparql-20261119/> ] ,
         [ a prof:ResourceDescriptor ; prof:hasRole role:validation ;
-            prof:hasArtifact <https://github.com/w3c/data-shapes/tree/gh-pages/shacl12-test-suite/tests/sparql> ] .
+            prof:hasArtifact <https://github.com/w3c/data-shapes/tree/gh-pages/shacl12-test-suite/tests/sparql> ;
+            rdfs:comment "100 cases on 28 December 2026"@en ] .
 
 shp:node-expr
     a prof:Profile ;
@@ -1455,7 +1533,8 @@ shp:node-expr
         [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
             prof:hasArtifact <https://www.w3.org/TR/2026/WD-shacl12-node-expr-20261116/> ] ,
         [ a prof:ResourceDescriptor ; prof:hasRole role:validation ;
-            prof:hasArtifact <https://github.com/w3c/data-shapes/tree/gh-pages/shacl12-test-suite/tests/node-expr> ] .
+            prof:hasArtifact <https://github.com/w3c/data-shapes/tree/gh-pages/shacl12-test-suite/tests/node-expr> ;
+            rdfs:comment "284 cases on 28 December 2026"@en ] .
 
 shp:rules
     a prof:Profile ;
@@ -1470,7 +1549,8 @@ shp:rules
         [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
             prof:hasArtifact <https://www.w3.org/TR/2026/WD-shacl12-inference-rules-20261218/> ] ,
         [ a prof:ResourceDescriptor ; prof:hasRole role:validation ;
-            prof:hasArtifact <https://github.com/w3c/data-shapes/tree/gh-pages/shacl12-test-suite/tests/inference-rules> ] .
+            prof:hasArtifact <https://github.com/w3c/data-shapes/tree/gh-pages/shacl12-test-suite/tests/inference-rules> ;
+            rdfs:comment "48 cases on 28 December 2026"@en ] .
 
 shp:profiling
     a prof:Profile ;
@@ -1497,7 +1577,8 @@ shp:ui
         [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
             prof:hasArtifact <https://www.w3.org/TR/2026/WD-shacl12-ui-20261223/> ] ,
         [ a prof:ResourceDescriptor ; prof:hasRole role:validation ;
-            prof:hasArtifact <https://github.com/w3c/data-shapes/tree/gh-pages/shacl12-test-suite/tests/ui> ] .
+            prof:hasArtifact <https://github.com/w3c/data-shapes/tree/gh-pages/shacl12-test-suite/tests/ui> ;
+            rdfs:comment "4 cases on 28 December 2026"@en ] .
 
 shp:union
     a prof:Profile ;
@@ -1510,36 +1591,7 @@ shp:union
     dct:hasPart shp:core , shp:sparql , shp:node-expr , shp:rules , shp:profiling , shp:ui .
 
 # ----------------------------------------------------------------------
-# N3 and RIF
-
-:n3
-    a prof:Profile ;
-    prof:hasToken "n3"^^xsd:token ;
-    rdfs:label "Notation3"@en ;
-    dct:description "Language: RDF with formulas, variables and rules. Reasoning with it is a second type of test."@en ;
-    conf:group conf:group-rules ;
-    conf:status conf:community-group-report ;
-    conf:stability conf:draft ;
-    dct:format fmt:N3 ;
-    prof:hasResource
-        [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
-            prof:hasArtifact <https://w3c-cg.github.io/N3/reports/20230703/> ] ,
-        [ a prof:ResourceDescriptor ; prof:hasRole role:validation ;
-            prof:hasArtifact <https://github.com/w3c-cg/N3/tree/master/tests> ;
-            rdfs:comment "N3Tests, TurtleTests"@en ] .
-
-:n3-builtins
-    a prof:Profile ;
-    prof:hasToken "n3-builtins"^^xsd:token ;
-    rdfs:label "Notation3 built-in functions"@en ;
-    dct:description "The functions of Notation3, a separate document of the same group."@en ;
-    conf:group conf:group-rules ;
-    conf:status conf:community-group-report ;
-    conf:stability conf:draft ;
-    dct:requires :n3 ;
-    prof:hasResource
-        [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
-            prof:hasArtifact <https://w3c-cg.github.io/N3/reports/20230703/builtins.html> ] .
+# RIF and SPARQL 1.2 RL
 
 :rif-core
     a prof:Profile ;
@@ -1572,6 +1624,21 @@ ent:RIF
         [ a prof:ResourceDescriptor ; prof:hasRole role:validation ;
             prof:hasArtifact <https://github.com/w3c/rdf-tests/tree/main/sparql/sparql11/entailment> ;
             rdfs:comment "4 cases use the regime"@en ] .
+
+:sparql12-rl
+    a prof:Profile ;
+    prof:hasToken "sparql12-rl"^^xsd:token ;
+    rdfs:label "SPARQL 1.2 RL"@en ;
+    dct:description "Rules in a syntax like SPARQL, with recursion, stratified negation, assignment, grouping and aggregates. Not related to OWL 2 RL."@en ;
+    conf:group conf:group-rules ;
+    conf:status conf:working-draft ;
+    conf:stability conf:draft ;
+    prof:hasResource
+        [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
+            prof:hasArtifact <https://www.w3.org/TR/2026/WD-sparql12-rl-20261222/> ] ,
+        [ a prof:ResourceDescriptor ; prof:hasRole role:validation ;
+            prof:hasArtifact <https://github.com/w3c/data-shapes/tree/gh-pages/shacl12-test-suite/tests/sparql-rl> ;
+            rdfs:comment "394 cases on 28 December 2026: syntax 212, well-formed rules 86, layers 21, results 75"@en ] .
 
 # ----------------------------------------------------------------------
 # Datalog
@@ -1628,6 +1695,38 @@ ent:RIF
     conf:stability conf:draft .
 
 # ----------------------------------------------------------------------
+# Notation3
+
+:n3
+    a prof:Profile ;
+    prof:hasToken "n3"^^xsd:token ;
+    rdfs:label "Notation3"@en ;
+    dct:description "Language: RDF with formulas, variables and rules. Reasoning with it is a second type of test."@en ;
+    conf:group conf:group-n3 ;
+    conf:status conf:community-group-report ;
+    conf:stability conf:draft ;
+    dct:format fmt:N3 ;
+    prof:hasResource
+        [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
+            prof:hasArtifact <https://w3c-cg.github.io/N3/reports/20230703/> ] ,
+        [ a prof:ResourceDescriptor ; prof:hasRole role:validation ;
+            prof:hasArtifact <https://github.com/w3c-cg/N3/tree/master/tests> ;
+            rdfs:comment "319 cases in N3Tests on 28 December 2026: reading 230, reasoning 89; also 978 on special subjects, and TurtleTests"@en ] .
+
+:n3-builtins
+    a prof:Profile ;
+    prof:hasToken "n3-builtins"^^xsd:token ;
+    rdfs:label "Notation3 built-in functions"@en ;
+    dct:description "The functions of Notation3, a separate document of the same group."@en ;
+    conf:group conf:group-n3 ;
+    conf:status conf:community-group-report ;
+    conf:stability conf:draft ;
+    dct:requires :n3 ;
+    prof:hasResource
+        [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
+            prof:hasArtifact <https://w3c-cg.github.io/N3/reports/20230703/builtins.html> ] .
+
+# ----------------------------------------------------------------------
 # RDF syntaxes
 
 # N-Triples "is an easy to parse line-based subset of Turtle", in 1.1 and in 1.2.
@@ -1647,7 +1746,8 @@ ent:RIF
         [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
             prof:hasArtifact <https://www.w3.org/TR/2014/REC-turtle-20140225/> ] ,
         [ a prof:ResourceDescriptor ; prof:hasRole role:validation ;
-            prof:hasArtifact <https://github.com/w3c/rdf-tests/tree/main/rdf/rdf11/rdf-turtle> ] .
+            prof:hasArtifact <https://github.com/w3c/rdf-tests/tree/main/rdf/rdf11/rdf-turtle> ;
+            rdfs:comment "313 cases on 28 December 2026"@en ] .
 
 :rdf12-turtle
     a prof:Profile ;
@@ -1664,7 +1764,7 @@ ent:RIF
             prof:hasArtifact <https://www.w3.org/TR/2026/WD-rdf12-turtle-20261218/> ] ,
         [ a prof:ResourceDescriptor ; prof:hasRole role:validation ;
             prof:hasArtifact <https://github.com/w3c/rdf-tests/tree/main/rdf/rdf12/rdf-turtle> ;
-            rdfs:comment "folders syntax and eval"@en ] .
+            rdfs:comment "109 cases on 28 December 2026, next to those for 1.1; folders syntax and eval"@en ] .
 
 :rdf11-trig
     a prof:Profile ;
@@ -1681,7 +1781,8 @@ ent:RIF
         [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
             prof:hasArtifact <https://www.w3.org/TR/2014/REC-trig-20140225/> ] ,
         [ a prof:ResourceDescriptor ; prof:hasRole role:validation ;
-            prof:hasArtifact <https://github.com/w3c/rdf-tests/tree/main/rdf/rdf11/rdf-trig> ] .
+            prof:hasArtifact <https://github.com/w3c/rdf-tests/tree/main/rdf/rdf11/rdf-trig> ;
+            rdfs:comment "357 cases on 28 December 2026"@en ] .
 
 :rdf12-trig
     a prof:Profile ;
@@ -1698,7 +1799,7 @@ ent:RIF
             prof:hasArtifact <https://www.w3.org/TR/2026/WD-rdf12-trig-20261126/> ] ,
         [ a prof:ResourceDescriptor ; prof:hasRole role:validation ;
             prof:hasArtifact <https://github.com/w3c/rdf-tests/tree/main/rdf/rdf12/rdf-trig> ;
-            rdfs:comment "folders syntax and eval"@en ] .
+            rdfs:comment "64 cases on 28 December 2026, next to those for 1.1; folders syntax and eval"@en ] .
 
 :rdf11-n-triples
     a prof:Profile ;
@@ -1715,7 +1816,8 @@ ent:RIF
         [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
             prof:hasArtifact <https://www.w3.org/TR/2014/REC-n-triples-20140225/> ] ,
         [ a prof:ResourceDescriptor ; prof:hasRole role:validation ;
-            prof:hasArtifact <https://github.com/w3c/rdf-tests/tree/main/rdf/rdf11/rdf-n-triples> ] .
+            prof:hasArtifact <https://github.com/w3c/rdf-tests/tree/main/rdf/rdf11/rdf-n-triples> ;
+            rdfs:comment "70 cases on 28 December 2026"@en ] .
 
 :rdf12-n-triples
     a prof:Profile ;
@@ -1733,7 +1835,7 @@ ent:RIF
             prof:hasArtifact <https://www.w3.org/TR/2026/CR-rdf12-n-triples-20261222/> ] ,
         [ a prof:ResourceDescriptor ; prof:hasRole role:validation ;
             prof:hasArtifact <https://github.com/w3c/rdf-tests/tree/main/rdf/rdf12/rdf-n-triples> ;
-            rdfs:comment "folders syntax and c14n"@en ] .
+            rdfs:comment "75 cases on 28 December 2026, next to those for 1.1; folders syntax and c14n"@en ] .
 
 :rdf11-n-quads
     a prof:Profile ;
@@ -1750,7 +1852,8 @@ ent:RIF
         [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
             prof:hasArtifact <https://www.w3.org/TR/2014/REC-n-quads-20140225/> ] ,
         [ a prof:ResourceDescriptor ; prof:hasRole role:validation ;
-            prof:hasArtifact <https://github.com/w3c/rdf-tests/tree/main/rdf/rdf11/rdf-n-quads> ] .
+            prof:hasArtifact <https://github.com/w3c/rdf-tests/tree/main/rdf/rdf11/rdf-n-quads> ;
+            rdfs:comment "87 cases on 28 December 2026"@en ] .
 
 :rdf12-n-quads
     a prof:Profile ;
@@ -1767,7 +1870,7 @@ ent:RIF
             prof:hasArtifact <https://www.w3.org/TR/2026/WD-rdf12-n-quads-20261218/> ] ,
         [ a prof:ResourceDescriptor ; prof:hasRole role:validation ;
             prof:hasArtifact <https://github.com/w3c/rdf-tests/tree/main/rdf/rdf12/rdf-n-quads> ;
-            rdfs:comment "folders syntax and c14n"@en ] .
+            rdfs:comment "72 cases on 28 December 2026, next to those for 1.1; folders syntax and c14n"@en ] .
 
 :rdf11-xml
     a prof:Profile ;
@@ -1784,7 +1887,8 @@ ent:RIF
         [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
             prof:hasArtifact <https://www.w3.org/TR/2014/REC-rdf-syntax-grammar-20140225/> ] ,
         [ a prof:ResourceDescriptor ; prof:hasRole role:validation ;
-            prof:hasArtifact <https://github.com/w3c/rdf-tests/tree/main/rdf/rdf11/rdf-xml> ] .
+            prof:hasArtifact <https://github.com/w3c/rdf-tests/tree/main/rdf/rdf11/rdf-xml> ;
+            rdfs:comment "166 cases on 28 December 2026"@en ] .
 
 :rdf12-xml
     a prof:Profile ;
@@ -1801,7 +1905,7 @@ ent:RIF
             prof:hasArtifact <https://www.w3.org/TR/2026/WD-rdf12-xml-20261210/> ] ,
         [ a prof:ResourceDescriptor ; prof:hasRole role:validation ;
             prof:hasArtifact <https://github.com/w3c/rdf-tests/tree/main/rdf/rdf12/rdf-xml> ;
-            rdfs:comment "folder eval"@en ] .
+            rdfs:comment "31 cases on 28 December 2026, next to those for 1.1; folder eval"@en ] .
 
 :json-ld11
     a prof:Profile ;
@@ -1818,7 +1922,7 @@ ent:RIF
             prof:hasArtifact <https://www.w3.org/TR/2020/REC-json-ld11-20200716/> ] ,
         [ a prof:ResourceDescriptor ; prof:hasRole role:validation ;
             prof:hasArtifact <https://github.com/w3c/json-ld-api/tree/main/tests> ;
-            rdfs:comment "toRdf, fromRdf"@en ] .
+            rdfs:comment "522 cases on 28 December 2026: toRdf 468, fromRdf 54"@en ] .
 
 :json-ld11-api
     a prof:Profile ;
@@ -1833,7 +1937,8 @@ ent:RIF
         [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
             prof:hasArtifact <https://www.w3.org/TR/2020/REC-json-ld11-api-20200716/> ] ,
         [ a prof:ResourceDescriptor ; prof:hasRole role:validation ;
-            prof:hasArtifact <https://github.com/w3c/json-ld-api/tree/main/tests> ] .
+            prof:hasArtifact <https://github.com/w3c/json-ld-api/tree/main/tests> ;
+            rdfs:comment "1284 cases on 28 December 2026, with those about RDF"@en ] .
 
 # ----------------------------------------------------------------------
 # OWL syntaxes
@@ -1918,7 +2023,7 @@ ent:RIF
             prof:hasArtifact <https://www.iso.org/standard/76120.html> ] ,
         [ a prof:ResourceDescriptor ; prof:hasRole role:validation ;
             prof:hasArtifact <https://github.com/opengql/tck> ;
-            rdfs:comment "not official, from a working group of the Graph Data Council, unfinished: 88 scenarios and 4 outlines, Apache-2.0"@en ] .
+            rdfs:comment "not official, from a working group of the Graph Data Council, unfinished: 88 scenarios and 4 outlines, 206 cases when written out, Apache-2.0"@en ] .
 
 :gql-2024-minimum
     a prof:Profile ;

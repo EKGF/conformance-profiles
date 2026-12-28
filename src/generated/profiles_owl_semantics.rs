@@ -25,16 +25,15 @@ use super::documents_owl_semantics::DOI_ORG_10_1016_J_WEBSEM_2005_06_001;
 impl Profile {
     /// OWL 2 Direct Semantics. Meaning of OWL 2 DL ontologies. Combine it with
     /// a language profile.
-    pub const OWL2_DIRECT_SEMANTICS: Self = Self::numbered(14);
+    pub const OWL2_DIRECT_SEMANTICS: Self = Self::numbered(15);
     /// OWL 2 RDF-Based Semantics. Meaning of any RDF graph with OWL terms.
     /// Includes the meaning of RDFS with datatypes.
-    pub const OWL2_RDF_BASED_SEMANTICS: Self = Self::numbered(15);
+    pub const OWL2_RDF_BASED_SEMANTICS: Self = Self::numbered(16);
     /// OWL 2 RL/RDF rules. The rules of section 4.3 (tables 4 to 9), on any RDF
     /// graph. The W3C calls them a partial axiomatization of the RDF-Based
     /// Semantics. They leave out the axiomatic triples of RDF and RDFS and some
     /// entailment rules of RDFS.
-    #[cfg(feature = "drafts")]
-    pub const OWL2_RL_RDF_RULES: Self = Self::numbered(66);
+    pub const OWL2_RL_RDF_RULES: Self = Self::numbered(17);
     /// OWL 2 RL/RDF rules with RDFS. The rules together with all of RDFS. The
     /// specification allows this combination (MAY), but gives it no name.
     #[cfg(feature = "drafts")]
@@ -74,21 +73,19 @@ pub(super) static RECORDS: &[Record] = &[Record {
     options: &[],
     specification: Some(Specification::new(&REC_OWL2_RDF_BASED_SEMANTICS_20121211, Iri::new("https://www.w3.org/TR/2012/REC-owl2-rdf-based-semantics-20121211/"))),
     compatibility: None,
-    is_profile_of: &[#[cfg(feature = "drafts")] Profile::OWL2_RL_RDF_RULES, Profile::RDFS],
+    is_profile_of: &[Profile::OWL2_RL_RDF_RULES, Profile::RDFS],
     requires: &[],
     parts: &[],
     replaces: &[],
     close_to: &[],
-}];
-#[cfg(feature = "drafts")]
-pub(super) static DRAFTS: &[Record] = &[Record {
+},Record {
     token: "owl2-rl-rdf-rules",
     iri: Iri::new("https://ekgf.org/conformance-profiles/owl2-rl-rdf-rules"),
     label: "OWL 2 RL/RDF rules",
     description: "The rules of section 4.3 (tables 4 to 9), on any RDF graph. The W3C calls them a partial axiomatization of the RDF-Based Semantics. They leave out the axiomatic triples of RDF and RDFS and some entailment rules of RDFS.",
     group: Group::OwlSemantics,
     status: Status::Recommendation,
-    stability: Stability::Draft,
+    stability: Stability::Stable,
     options: &[],
     specification: Some(Specification::new(&REC_OWL2_PROFILES_20121211, Iri::new("https://www.w3.org/TR/2012/REC-owl2-profiles-20121211/#Reasoning_in_OWL_2_RL_and_RDF_Graphs_using_Rules"))),
     compatibility: None,
@@ -97,7 +94,9 @@ pub(super) static DRAFTS: &[Record] = &[Record {
     parts: &[],
     replaces: &[],
     close_to: &[],
-},Record {
+}];
+#[cfg(feature = "drafts")]
+pub(super) static DRAFTS: &[Record] = &[Record {
     token: "owl2-rl-rdf-rules-rdfs",
     iri: Iri::new("https://ekgf.org/conformance-profiles/owl2-rl-rdf-rules-rdfs"),
     label: "OWL 2 RL/RDF rules with RDFS",
@@ -108,7 +107,7 @@ pub(super) static DRAFTS: &[Record] = &[Record {
     options: &[],
     specification: Some(Specification::new(&REC_OWL2_PROFILES_20121211, Iri::new("https://www.w3.org/TR/2012/REC-owl2-profiles-20121211/#Reasoning_in_OWL_2_RL_and_RDF_Graphs_using_Rules"))),
     compatibility: None,
-    is_profile_of: &[#[cfg(feature = "drafts")] Profile::OWL2_RL_RDF_RULES, Profile::RDFS],
+    is_profile_of: &[Profile::OWL2_RL_RDF_RULES, Profile::RDFS],
     requires: &[],
     parts: &[],
     replaces: &[],
@@ -128,5 +127,5 @@ pub(super) static DRAFTS: &[Record] = &[Record {
     requires: &[],
     parts: &[],
     replaces: &[],
-    close_to: &[#[cfg(feature = "drafts")] Profile::OWL2_RL_RDF_RULES],
+    close_to: &[Profile::OWL2_RL_RDF_RULES],
 }];

@@ -1,5 +1,6 @@
 ---
 title: "Terms"
+nav_order: 5
 permalink: /terms/
 description: "The words of our own that describe the profiles."
 ---
@@ -506,6 +507,86 @@ These are the words of our own in the data. The other words come from the [Profi
 
 `https://ekgf.org/conformance-profiles/terms#product-rdfox`
 
+<a id="families"></a>
+
+## conf:families
+
+**Families** (ConceptScheme). The families of standards and languages, in the order of the guide. Each group of profiles is in one of them.
+
+`https://ekgf.org/conformance-profiles/terms#families`
+
+<a id="family-rdf"></a>
+
+## conf:family-rdf
+
+**RDF and its formats** (Concept). Facts in three parts, and the file formats that carry them.
+
+`https://ekgf.org/conformance-profiles/terms#family-rdf`
+
+<a id="family-rdfs"></a>
+
+## conf:family-rdfs
+
+**RDFS and what follows** (Concept). Simple vocabularies, and new facts that follow from them.
+
+`https://ekgf.org/conformance-profiles/terms#family-rdfs`
+
+<a id="family-owl"></a>
+
+## conf:family-owl
+
+**OWL 2** (Concept). Precise vocabularies, in several sizes.
+
+`https://ekgf.org/conformance-profiles/terms#family-owl`
+
+<a id="family-sparql"></a>
+
+## conf:family-sparql
+
+**SPARQL** (Concept). Questions, changes, and the way to send them over the Web.
+
+`https://ekgf.org/conformance-profiles/terms#family-sparql`
+
+<a id="family-shacl"></a>
+
+## conf:family-shacl
+
+**SHACL** (Concept). Shapes that data must have.
+
+`https://ekgf.org/conformance-profiles/terms#family-shacl`
+
+<a id="family-rules"></a>
+
+## conf:family-rules
+
+**Rules and Datalog** (Concept). "If this, then that", from simple rules to calculations.
+
+`https://ekgf.org/conformance-profiles/terms#family-rules`
+
+<a id="family-n3"></a>
+
+## conf:family-n3
+
+**Notation3 (N3)** (Concept). Data and rules in one text.
+
+`https://ekgf.org/conformance-profiles/terms#family-n3`
+
+<a id="family-property-graphs"></a>
+
+## conf:family-property-graphs
+
+**Property graphs** (Concept). Things and connections, both with details.
+
+`https://ekgf.org/conformance-profiles/terms#family-property-graphs`
+
+<a id="family-products"></a>
+
+## conf:family-products
+
+**Copies of products** (Concept). The behaviour of one version of one program.
+
+`https://ekgf.org/conformance-profiles/terms#family-products`
+
 <a id="groups"></a>
 
 ## conf:groups
@@ -590,7 +671,7 @@ These are the words of our own in the data. The other words come from the [Profi
 
 ## conf:group-rules
 
-**N3 and RIF** (Concept). Two rule languages for RDF.
+**RIF and SPARQL 1.2 RL** (Concept). Rule languages of the W3C.
 
 `https://ekgf.org/conformance-profiles/terms#group-rules`
 
@@ -601,6 +682,14 @@ These are the words of our own in the data. The other words come from the [Profi
 **Datalog** (Concept). Levels of Datalog, by what a rule can contain.
 
 `https://ekgf.org/conformance-profiles/terms#group-datalog`
+
+<a id="group-n3"></a>
+
+## conf:group-n3
+
+**Notation3** (Concept). The rule language Notation3 and its built-in functions.
+
+`https://ekgf.org/conformance-profiles/terms#group-n3`
 
 <a id="group-rdf-syntax"></a>
 

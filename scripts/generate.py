@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Make the Rust code and the pages from profiles.ttl.
+"""Make the Rust code and the pages from profiles.ttl, and the links to profiles in the guide.
 
 `--check` changes nothing and fails when a file is not up to date.
 """
@@ -10,6 +10,7 @@ import re
 import subprocess
 import sys
 
+from links import Links
 from pages import Pages
 from profile_data import ROOT, Data, DataError
 from rust_source import RustSource
@@ -17,9 +18,11 @@ from turtle_subset import TurtleError
 
 SITE = ROOT / '.grapharch' / 'grapharch.ttl'
 # Folders in which every file with this ending is made by this script.
-OWNED = [('src/generated', '*.rs'), ('docs/profiles', '*.md')]
+OWNED = [('src/generated', '*.rs'), ('docs/profiles', '**/*.md')]
+# Pages and texts by hand in which this script makes each token a link.
+GUIDE = ['docs/*.md', 'docs/families/*.md', 'docs/guide/*.md', 'docs/texts/*.md']
 # Files by hand that can have an address of ours in them.
-BY_HAND = ['README.md', 'CONTRIBUTING.md', 'docs/*.md', 'docs/texts/*.md', 'src/*.rs', 'tests/*.rs']
+BY_HAND = ['*.md', *GUIDE, 'src/*.rs', 'tests/*.rs']
 ADDRESS = re.compile(r'https?://(?!github\.com)[^\s<>"\'`)]*/conformance-profiles/')
 
 
@@ -35,13 +38,25 @@ def wanted(data: Data) -> dict[str, str]:
     """The path of every made file and its text."""
     files = {f'src/generated/{name}': rustfmt(name, text)
              for name, text in RustSource(data).files().items()}
+    links = Links(data)
+    guide = {name: links.filled_in(name, (ROOT / 'docs' / name).read_text(encoding='utf-8'))
+             for name in guide_pages()}
+    texts = {name.removeprefix('texts/').removesuffix('.md'): text for name, text in guide.items()
+             if name.startswith('texts/') and name != 'texts/README.md'}
     files |= {f'docs/{name}': text
-              for name, text in Pages(data, Pages.read_texts()).files().items()}
+              for name, text in (guide | Pages(data, texts).files()).items()}
     site, count = re.subn(r'(ga:publicationUrl )<[^>]*>', rf'\g<1><{data.base}>',
                           SITE.read_text(encoding='utf-8'))
     if count != 1:
         raise DataError(f'{SITE} needs one ga:publicationUrl')
     return files | {'.grapharch/grapharch.ttl': site}
+
+
+def guide_pages() -> list[str]:
+    """The pages and texts by hand, beneath docs/."""
+    docs = ROOT / 'docs'
+    return sorted({path.relative_to(docs).as_posix() for pattern in GUIDE
+                   for path in ROOT.glob(pattern)} - {'terms.md'})
 
 
 def old_addresses(data: Data) -> list[str]:

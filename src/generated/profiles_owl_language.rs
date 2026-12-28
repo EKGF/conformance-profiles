@@ -35,8 +35,7 @@ impl Profile {
     /// OWL 2 RL. A part of OWL 2 DL that rules can process. It says which
     /// ontologies are allowed, not what follows from them: see
     /// owl2-rl-rdf-rules for that.
-    #[cfg(feature = "drafts")]
-    pub const OWL2_RL: Self = Self::numbered(65);
+    pub const OWL2_RL: Self = Self::numbered(14);
 }
 
 pub(super) static RECORDS: &[Record] = &[
@@ -127,27 +126,26 @@ pub(super) static RECORDS: &[Record] = &[
         replaces:      &[],
         close_to:      &[],
     },
+    Record {
+        token:         "owl2-rl",
+        iri:           Iri::new("http://www.w3.org/ns/owl-profile/RL"),
+        label:         "OWL 2 RL",
+        description:   "A part of OWL 2 DL that rules can process. It says \
+                        which ontologies are allowed, not what follows from \
+                        them: see owl2-rl-rdf-rules for that.",
+        group:         Group::OwlLanguage,
+        status:        Status::Recommendation,
+        stability:     Stability::Stable,
+        options:       &[],
+        specification: Some(Specification::new(
+            &REC_OWL2_PROFILES_20121211,
+            Iri::new("https://www.w3.org/TR/2012/REC-owl2-profiles-20121211/"),
+        )),
+        compatibility: None,
+        is_profile_of: &[Profile::OWL2_DL],
+        requires:      &[],
+        parts:         &[],
+        replaces:      &[],
+        close_to:      &[],
+    },
 ];
-#[cfg(feature = "drafts")]
-pub(super) static DRAFTS: &[Record] = &[Record {
-    token:         "owl2-rl",
-    iri:           Iri::new("http://www.w3.org/ns/owl-profile/RL"),
-    label:         "OWL 2 RL",
-    description:   "A part of OWL 2 DL that rules can process. It says which \
-                    ontologies are allowed, not what follows from them: see \
-                    owl2-rl-rdf-rules for that.",
-    group:         Group::OwlLanguage,
-    status:        Status::Recommendation,
-    stability:     Stability::Draft,
-    options:       &[],
-    specification: Some(Specification::new(
-        &REC_OWL2_PROFILES_20121211,
-        Iri::new("https://www.w3.org/TR/2012/REC-owl2-profiles-20121211/"),
-    )),
-    compatibility: None,
-    is_profile_of: &[Profile::OWL2_DL],
-    requires:      &[],
-    parts:         &[],
-    replaces:      &[],
-    close_to:      &[],
-}];

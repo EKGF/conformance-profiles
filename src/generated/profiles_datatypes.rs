@@ -28,7 +28,7 @@ impl Profile {
     /// Datatypes that RDF 1.2 requires. xsd:string, rdf:langString,
     /// rdf:dirLangString.
     #[cfg(feature = "drafts")]
-    pub const DATATYPES_RDF12: Self = Self::numbered(64);
+    pub const DATATYPES_RDF12: Self = Self::numbered(66);
 }
 
 pub(super) static RECORDS: &[Record] = &[

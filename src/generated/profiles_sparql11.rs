@@ -28,27 +28,27 @@ impl Profile {
     /// SPARQL 1.1 Entailment Regimes. Queries whose answers use entailment:
     /// RDF, RDFS, D, OWL Direct, OWL RDF-Based and RIF Core. A test also names
     /// its regime.
-    pub const SPARQL11_ENTAILMENT: Self = Self::numbered(25);
+    pub const SPARQL11_ENTAILMENT: Self = Self::numbered(27);
     /// SPARQL 1.1 Federated Query. SERVICE.
-    pub const SPARQL11_FEDERATED_QUERY: Self = Self::numbered(23);
+    pub const SPARQL11_FEDERATED_QUERY: Self = Self::numbered(25);
     /// SPARQL 1.1 Graph Store HTTP Protocol. Read and change whole graphs over
     /// HTTP. The W3C short name is sparql11-http-rdf-update.
-    pub const SPARQL11_GRAPH_STORE_PROTOCOL: Self = Self::numbered(24);
+    pub const SPARQL11_GRAPH_STORE_PROTOCOL: Self = Self::numbered(26);
     /// SPARQL 1.1 Protocol. Queries and updates over HTTP.
-    pub const SPARQL11_PROTOCOL: Self = Self::numbered(21);
+    pub const SPARQL11_PROTOCOL: Self = Self::numbered(23);
     /// SPARQL 1.1 Query. SELECT, ASK, CONSTRUCT and DESCRIBE.
-    pub const SPARQL11_QUERY: Self = Self::numbered(16);
+    pub const SPARQL11_QUERY: Self = Self::numbered(18);
     /// SPARQL 1.1 results in CSV and TSV. Results of SELECT in CSV and TSV.
-    pub const SPARQL11_RESULTS_CSV_TSV: Self = Self::numbered(19);
+    pub const SPARQL11_RESULTS_CSV_TSV: Self = Self::numbered(21);
     /// SPARQL 1.1 results in JSON. Results of SELECT and ASK in JSON.
-    pub const SPARQL11_RESULTS_JSON: Self = Self::numbered(18);
+    pub const SPARQL11_RESULTS_JSON: Self = Self::numbered(20);
     /// SPARQL 1.1 results in XML. Results of SELECT and ASK in XML.
-    pub const SPARQL11_RESULTS_XML: Self = Self::numbered(20);
+    pub const SPARQL11_RESULTS_XML: Self = Self::numbered(22);
     /// SPARQL 1.1 Service Description. What an endpoint says about itself, in
     /// RDF.
-    pub const SPARQL11_SERVICE_DESCRIPTION: Self = Self::numbered(22);
+    pub const SPARQL11_SERVICE_DESCRIPTION: Self = Self::numbered(24);
     /// SPARQL 1.1 Update. Changes to a graph store.
-    pub const SPARQL11_UPDATE: Self = Self::numbered(17);
+    pub const SPARQL11_UPDATE: Self = Self::numbered(19);
 }
 
 pub(super) static RECORDS: &[Record] = &[Record {
