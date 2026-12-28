@@ -42,6 +42,10 @@ jobs:
       matrix:
         python: ["3.11", "3.x"]
     runs-on: ubuntu-latest
+    env:
+      # An error for each file that is read or written without an encoding: Windows does not take UTF-8.
+      PYTHONWARNDEFAULTENCODING: 1
+      PYTHONWARNINGS: error::EncodingWarning
     steps:
       - uses: actions/checkout@v7
         with:
