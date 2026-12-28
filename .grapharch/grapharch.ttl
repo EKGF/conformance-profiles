@@ -1,0 +1,12 @@
+# How GraphArch builds the website. The address comes from profiles.ttl: scripts/generate.py
+# writes it here. The rest is by hand.
+@prefix ga: <https://ekgf.org/ontology/grapharch#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+
+[] a ga:Project ;
+    dct:title "Conformance profiles" ;
+    ga:publicationUrl <https://ekgf.org/conformance-profiles/> ;
+    # The texts are part of the pages of the profiles.
+    ga:excludeSourcePath "docs/texts" ;
+    # The page of the data file, with the file itself beside it.
+    ga:filePermalink [ ga:sourcePath "profiles.ttl" ; ga:permalink "/list/" ] .

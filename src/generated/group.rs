@@ -1,0 +1,154 @@
+// Made from profiles.ttl by scripts/generate.py. Do not change this file.
+
+use crate::Iri;
+
+/// The part of the list that a profile belongs to.
+///
+/// A later version can have more of them.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+#[non_exhaustive]
+pub enum Group {
+    /// RDF data model: Graphs and datasets: which kinds of statements can be in
+    /// the data.
+    Rdf,
+    /// RDF and RDFS entailment: What follows from an RDF graph, with and
+    /// without the RDF Schema vocabulary.
+    Entailment,
+    /// Sets of recognized datatypes: Which datatypes a reasoner recognizes.
+    Datatypes,
+    /// OWL 2 language: Which OWL 2 ontologies are allowed.
+    OwlLanguage,
+    /// OWL semantics and rules: What follows from an OWL ontology.
+    OwlSemantics,
+    /// SPARQL 1.1: Queries, updates, protocols and result formats of SPARQL
+    /// 1.1.
+    Sparql11,
+    /// SPARQL 1.2: Queries, updates, rules, protocols and result formats of
+    /// SPARQL 1.2.
+    Sparql12,
+    /// SHACL 1.0: Validation with SHACL of 2017 and its extensions.
+    Shacl10,
+    /// SHACL 1.2: the parts of SHACL 1.2.
+    Shacl12,
+    /// N3 and RIF: Two rule languages for RDF.
+    Rules,
+    /// Datalog: Levels of Datalog, by what a rule can contain.
+    Datalog,
+    /// RDF syntaxes: Text formats for RDF graphs and datasets.
+    RdfSyntax,
+    /// OWL syntaxes: Text formats for OWL 2 ontologies.
+    OwlSyntax,
+    /// Compatibility profiles: What one version of a product does.
+    Compatibility,
+}
+
+impl Group {
+    /// All of them, in the order of the list.
+    #[must_use]
+    pub const fn all() -> &'static [Self] {
+        &[
+            Self::Rdf,
+            Self::Entailment,
+            Self::Datatypes,
+            Self::OwlLanguage,
+            Self::OwlSemantics,
+            Self::Sparql11,
+            Self::Sparql12,
+            Self::Shacl10,
+            Self::Shacl12,
+            Self::Rules,
+            Self::Datalog,
+            Self::RdfSyntax,
+            Self::OwlSyntax,
+            Self::Compatibility,
+        ]
+    }
+
+    /// The name for programs, such as in a file.
+    #[must_use]
+    pub const fn token(self) -> &'static str {
+        match self {
+            Self::Rdf => "rdf",
+            Self::Entailment => "entailment",
+            Self::Datatypes => "datatypes",
+            Self::OwlLanguage => "owl-language",
+            Self::OwlSemantics => "owl-semantics",
+            Self::Sparql11 => "sparql11",
+            Self::Sparql12 => "sparql12",
+            Self::Shacl10 => "shacl10",
+            Self::Shacl12 => "shacl12",
+            Self::Rules => "rules",
+            Self::Datalog => "datalog",
+            Self::RdfSyntax => "rdf-syntax",
+            Self::OwlSyntax => "owl-syntax",
+            Self::Compatibility => "compatibility",
+        }
+    }
+
+    /// The name for people, in English.
+    #[must_use]
+    pub const fn label(self) -> &'static str {
+        match self {
+            Self::Rdf => "RDF data model",
+            Self::Entailment => "RDF and RDFS entailment",
+            Self::Datatypes => "Sets of recognized datatypes",
+            Self::OwlLanguage => "OWL 2 language",
+            Self::OwlSemantics => "OWL semantics and rules",
+            Self::Sparql11 => "SPARQL 1.1",
+            Self::Sparql12 => "SPARQL 1.2",
+            Self::Shacl10 => "SHACL 1.0",
+            Self::Shacl12 => "SHACL 1.2",
+            Self::Rules => "N3 and RIF",
+            Self::Datalog => "Datalog",
+            Self::RdfSyntax => "RDF syntaxes",
+            Self::OwlSyntax => "OWL syntaxes",
+            Self::Compatibility => "Compatibility profiles",
+        }
+    }
+
+    /// What it means, in English.
+    #[must_use]
+    pub const fn definition(self) -> &'static str {
+        match self {
+            Self::Rdf => {
+                "Graphs and datasets: which kinds of statements can be in the \
+                 data."
+            },
+            Self::Entailment => {
+                "What follows from an RDF graph, with and without the RDF \
+                 Schema vocabulary."
+            },
+            Self::Datatypes => "Which datatypes a reasoner recognizes.",
+            Self::OwlLanguage => "Which OWL 2 ontologies are allowed.",
+            Self::OwlSemantics => "What follows from an OWL ontology.",
+            Self::Sparql11 => {
+                "Queries, updates, protocols and result formats of SPARQL 1.1."
+            },
+            Self::Sparql12 => {
+                "Queries, updates, rules, protocols and result formats of \
+                 SPARQL 1.2."
+            },
+            Self::Shacl10 => {
+                "Validation with SHACL of 2017 and its extensions."
+            },
+            Self::Shacl12 => "The parts of SHACL 1.2.",
+            Self::Rules => "Two rule languages for RDF.",
+            Self::Datalog => "Levels of Datalog, by what a rule can contain.",
+            Self::RdfSyntax => "Text formats for RDF graphs and datasets.",
+            Self::OwlSyntax => "Text formats for OWL 2 ontologies.",
+            Self::Compatibility => "What one version of a product does.",
+        }
+    }
+
+    /// The address of the term.
+    #[must_use]
+    pub const fn iri(self) -> Iri {
+        match self { Self::Rdf => Iri::new("https://ekgf.org/conformance-profiles/terms#group-rdf"),Self::Entailment => Iri::new("https://ekgf.org/conformance-profiles/terms#group-entailment"),Self::Datatypes => Iri::new("https://ekgf.org/conformance-profiles/terms#group-datatypes"),Self::OwlLanguage => Iri::new("https://ekgf.org/conformance-profiles/terms#group-owl-language"),Self::OwlSemantics => Iri::new("https://ekgf.org/conformance-profiles/terms#group-owl-semantics"),Self::Sparql11 => Iri::new("https://ekgf.org/conformance-profiles/terms#group-sparql11"),Self::Sparql12 => Iri::new("https://ekgf.org/conformance-profiles/terms#group-sparql12"),Self::Shacl10 => Iri::new("https://ekgf.org/conformance-profiles/terms#group-shacl10"),Self::Shacl12 => Iri::new("https://ekgf.org/conformance-profiles/terms#group-shacl12"),Self::Rules => Iri::new("https://ekgf.org/conformance-profiles/terms#group-rules"),Self::Datalog => Iri::new("https://ekgf.org/conformance-profiles/terms#group-datalog"),Self::RdfSyntax => Iri::new("https://ekgf.org/conformance-profiles/terms#group-rdf-syntax"),Self::OwlSyntax => Iri::new("https://ekgf.org/conformance-profiles/terms#group-owl-syntax"),Self::Compatibility => Iri::new("https://ekgf.org/conformance-profiles/terms#group-compatibility"), }
+    }
+}
+
+impl std::fmt::Display for Group {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.pad(self.label())
+    }
+}

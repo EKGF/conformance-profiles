@@ -1,0 +1,140 @@
+// Made from profiles.ttl by scripts/generate.py. Do not change this file.
+
+use crate::Iri;
+
+/// How far the specification of a profile has come.
+///
+/// A later version can have more of them.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+#[non_exhaustive]
+pub enum Status {
+    /// International Standard: a finished standard of an international
+    /// standards organization, such as ISO/IEC.
+    InternationalStandard,
+    /// Recommendation: a W3C Recommendation: a finished standard.
+    Recommendation,
+    /// Candidate Recommendation: a W3C Candidate Recommendation: complete, and
+    /// waiting for implementations.
+    CandidateRecommendation,
+    /// Candidate Recommendation Draft: a W3C draft with changes to a Candidate
+    /// Recommendation.
+    CandidateRecommendationDraft,
+    /// Working Draft: a W3C Working Draft. It can still change in every way.
+    WorkingDraft,
+    /// Note: a W3C Note. It is not a standard.
+    Note,
+    /// Community Group report: a report of a W3C Community Group. It is not a
+    /// standard and not on its way to become one.
+    CommunityGroupReport,
+    /// Community specification: a specification that a community or a company
+    /// publishes outside a standards organization.
+    CommunitySpecification,
+    /// no standard: No standards body publishes this profile.
+    NoStandard,
+    /// behaviour of a product: What one version of a product does.
+    ProductBehaviour,
+}
+
+impl Status {
+    /// All of them, in the order of the list.
+    #[must_use]
+    pub const fn all() -> &'static [Self] {
+        &[
+            Self::InternationalStandard,
+            Self::Recommendation,
+            Self::CandidateRecommendation,
+            Self::CandidateRecommendationDraft,
+            Self::WorkingDraft,
+            Self::Note,
+            Self::CommunityGroupReport,
+            Self::CommunitySpecification,
+            Self::NoStandard,
+            Self::ProductBehaviour,
+        ]
+    }
+
+    /// The name for programs, such as in a file.
+    #[must_use]
+    pub const fn token(self) -> &'static str {
+        match self {
+            Self::InternationalStandard => "international-standard",
+            Self::Recommendation => "recommendation",
+            Self::CandidateRecommendation => "candidate-recommendation",
+            Self::CandidateRecommendationDraft => {
+                "candidate-recommendation-draft"
+            },
+            Self::WorkingDraft => "working-draft",
+            Self::Note => "note",
+            Self::CommunityGroupReport => "community-group-report",
+            Self::CommunitySpecification => "community-specification",
+            Self::NoStandard => "no-standard",
+            Self::ProductBehaviour => "product-behaviour",
+        }
+    }
+
+    /// The name for people, in English.
+    #[must_use]
+    pub const fn label(self) -> &'static str {
+        match self {
+            Self::InternationalStandard => "International Standard",
+            Self::Recommendation => "Recommendation",
+            Self::CandidateRecommendation => "Candidate Recommendation",
+            Self::CandidateRecommendationDraft => {
+                "Candidate Recommendation Draft"
+            },
+            Self::WorkingDraft => "Working Draft",
+            Self::Note => "Note",
+            Self::CommunityGroupReport => "Community Group report",
+            Self::CommunitySpecification => "Community specification",
+            Self::NoStandard => "no standard",
+            Self::ProductBehaviour => "behaviour of a product",
+        }
+    }
+
+    /// What it means, in English.
+    #[must_use]
+    pub const fn definition(self) -> &'static str {
+        match self {
+            Self::InternationalStandard => {
+                "A finished standard of an international standards \
+                 organization, such as ISO/IEC."
+            },
+            Self::Recommendation => {
+                "A W3C Recommendation: a finished standard."
+            },
+            Self::CandidateRecommendation => {
+                "A W3C Candidate Recommendation: complete, and waiting for \
+                 implementations."
+            },
+            Self::CandidateRecommendationDraft => {
+                "A W3C draft with changes to a Candidate Recommendation."
+            },
+            Self::WorkingDraft => {
+                "A W3C Working Draft. It can still change in every way."
+            },
+            Self::Note => "A W3C Note. It is not a standard.",
+            Self::CommunityGroupReport => {
+                "A report of a W3C Community Group. It is not a standard and \
+                 not on its way to become one."
+            },
+            Self::CommunitySpecification => {
+                "A specification that a community or a company publishes \
+                 outside a standards organization."
+            },
+            Self::NoStandard => "No standards body publishes this profile.",
+            Self::ProductBehaviour => "What one version of a product does.",
+        }
+    }
+
+    /// The address of the term.
+    #[must_use]
+    pub const fn iri(self) -> Iri {
+        match self { Self::InternationalStandard => Iri::new("https://ekgf.org/conformance-profiles/terms#international-standard"),Self::Recommendation => Iri::new("https://ekgf.org/conformance-profiles/terms#recommendation"),Self::CandidateRecommendation => Iri::new("https://ekgf.org/conformance-profiles/terms#candidate-recommendation"),Self::CandidateRecommendationDraft => Iri::new("https://ekgf.org/conformance-profiles/terms#candidate-recommendation-draft"),Self::WorkingDraft => Iri::new("https://ekgf.org/conformance-profiles/terms#working-draft"),Self::Note => Iri::new("https://ekgf.org/conformance-profiles/terms#note"),Self::CommunityGroupReport => Iri::new("https://ekgf.org/conformance-profiles/terms#community-group-report"),Self::CommunitySpecification => Iri::new("https://ekgf.org/conformance-profiles/terms#community-specification"),Self::NoStandard => Iri::new("https://ekgf.org/conformance-profiles/terms#no-standard"),Self::ProductBehaviour => Iri::new("https://ekgf.org/conformance-profiles/terms#product-behaviour"), }
+    }
+}
+
+impl std::fmt::Display for Status {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.pad(self.label())
+    }
+}

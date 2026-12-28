@@ -1,0 +1,2191 @@
+# Conformance profiles
+#
+# This file is the only source of the list. The Rust code and the pages in docs/profiles are
+# made from it: run `python3 scripts/generate.py` after every change.
+#
+# The address of our own profiles and terms is on the next line, and nowhere else.
+@base <https://ekgf.org/conformance-profiles/> .
+@prefix : <> .
+@prefix conf: <terms#> .
+#
+# Subjects that start with ent:, owlp:, sd: or shp: are IRIs of the W3C. We use one only if it means exactly
+# what we mean. What this file says about them is ours, and not a statement of the W3C.
+@prefix ent: <http://www.w3.org/ns/entailment/> .
+@prefix owlp: <http://www.w3.org/ns/owl-profile/> .
+@prefix sd: <http://www.w3.org/ns/sparql-service-description#> .
+@prefix shp: <http://www.w3.org/ns/shacl/profile/> .
+@prefix fmt: <http://www.w3.org/ns/formats/> .
+@prefix prof: <http://www.w3.org/ns/dx/prof/> .
+@prefix role: <http://www.w3.org/ns/dx/prof/role/> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Every title, date and status of a specification was read from its own page on 28 December 2026.
+
+<> a owl:Ontology ;
+    dct:title "Conformance profiles"@en ;
+    rdfs:label "Conformance profiles"@en ;
+    dct:description "Names for the parts and versions of RDF, OWL, SPARQL, SHACL and rule languages that a product can be tested against."@en ;
+    dct:created "2026-12-28"^^xsd:date ;
+    dct:license <https://opensource.org/license/mit> .
+
+# ----------------------------------------------------------------------
+# Terms of our own
+# ----------------------------------------------------------------------
+
+conf:Product a owl:Class ;
+    rdfs:label "Product"@en ;
+    skos:definition "A program or library whose behaviour a compatibility profile describes."@en ;
+    rdfs:isDefinedBy <> .
+
+conf:group a owl:ObjectProperty ;
+    rdfs:label "group"@en ;
+    skos:definition "The part of the list that a profile belongs to."@en ;
+    rdfs:range skos:Concept ;
+    rdfs:isDefinedBy <> .
+
+conf:position a owl:DatatypeProperty ;
+    rdfs:label "position"@en ;
+    skos:definition "The place of a group in the list."@en ;
+    rdfs:range xsd:integer ;
+    rdfs:isDefinedBy <> .
+
+conf:status a owl:ObjectProperty ;
+    rdfs:label "status"@en ;
+    skos:definition "How far the specification of a profile has come."@en ;
+    rdfs:range skos:Concept ;
+    rdfs:isDefinedBy <> .
+
+conf:closeTo a owl:ObjectProperty ;
+    rdfs:label "close to"@en ;
+    skos:definition "A profile that has much in common with this one, where neither is a profile of the other. Use it when prof:isProfileOf would say too much."@en ;
+    rdfs:domain prof:Profile ;
+    rdfs:range prof:Profile ;
+    rdfs:isDefinedBy <> .
+
+conf:access a owl:ObjectProperty ;
+    rdfs:label "access"@en ;
+    skos:definition "Whether anyone can read the text of a specification without paying."@en ;
+    rdfs:range skos:Concept ;
+    rdfs:isDefinedBy <> .
+
+conf:publisherKind a owl:ObjectProperty ;
+    rdfs:label "kind of publisher"@en ;
+    skos:definition "What sort of organization or group a publisher is."@en ;
+    rdfs:range skos:Concept ;
+    rdfs:isDefinedBy <> .
+
+conf:product a owl:ObjectProperty ;
+    rdfs:label "product"@en ;
+    skos:definition "The product whose behaviour a compatibility profile describes."@en ;
+    rdfs:range conf:Product ;
+    rdfs:isDefinedBy <> .
+
+conf:productVersion a owl:DatatypeProperty ;
+    rdfs:label "product version"@en ;
+    skos:definition "The version of that product. Another version can give other results, so it gets its own profile."@en ;
+    rdfs:range xsd:string ;
+    rdfs:isDefinedBy <> .
+
+conf:variant a owl:DatatypeProperty ;
+    rdfs:label "variant"@en ;
+    skos:definition "The mode of the product, if it has more than one."@en ;
+    rdfs:range xsd:string ;
+    rdfs:isDefinedBy <> .
+
+conf:statuses a skos:ConceptScheme ;
+    rdfs:label "Statuses"@en ;
+    skos:definition "The values of conf:status."@en ;
+    rdfs:isDefinedBy <> .
+
+conf:international-standard a skos:Concept ;
+    skos:prefLabel "International Standard"@en ;
+    skos:definition "A finished standard of an international standards organization, such as ISO/IEC."@en ;
+    skos:inScheme conf:statuses ;
+    rdfs:isDefinedBy <> .
+
+conf:recommendation a skos:Concept ;
+    skos:prefLabel "Recommendation"@en ;
+    skos:definition "A W3C Recommendation: a finished standard."@en ;
+    skos:inScheme conf:statuses ;
+    rdfs:isDefinedBy <> .
+
+conf:candidate-recommendation a skos:Concept ;
+    skos:prefLabel "Candidate Recommendation"@en ;
+    skos:definition "A W3C Candidate Recommendation: complete, and waiting for implementations."@en ;
+    skos:inScheme conf:statuses ;
+    rdfs:isDefinedBy <> .
+
+conf:candidate-recommendation-draft a skos:Concept ;
+    skos:prefLabel "Candidate Recommendation Draft"@en ;
+    skos:definition "A W3C draft with changes to a Candidate Recommendation."@en ;
+    skos:inScheme conf:statuses ;
+    rdfs:isDefinedBy <> .
+
+conf:working-draft a skos:Concept ;
+    skos:prefLabel "Working Draft"@en ;
+    skos:definition "A W3C Working Draft. It can still change in every way."@en ;
+    skos:inScheme conf:statuses ;
+    rdfs:isDefinedBy <> .
+
+conf:note a skos:Concept ;
+    skos:prefLabel "Note"@en ;
+    skos:definition "A W3C Note. It is not a standard."@en ;
+    skos:inScheme conf:statuses ;
+    rdfs:isDefinedBy <> .
+
+conf:community-group-report a skos:Concept ;
+    skos:prefLabel "Community Group report"@en ;
+    skos:definition "A report of a W3C Community Group. It is not a standard and not on its way to become one."@en ;
+    skos:inScheme conf:statuses ;
+    rdfs:isDefinedBy <> .
+
+conf:community-specification a skos:Concept ;
+    skos:prefLabel "Community specification"@en ;
+    skos:definition "A specification that a community or a company publishes outside a standards organization."@en ;
+    skos:inScheme conf:statuses ;
+    rdfs:isDefinedBy <> .
+
+conf:no-standard a skos:Concept ;
+    skos:prefLabel "no standard"@en ;
+    skos:definition "No standards body publishes this profile."@en ;
+    skos:inScheme conf:statuses ;
+    rdfs:isDefinedBy <> .
+
+conf:product-behaviour a skos:Concept ;
+    skos:prefLabel "behaviour of a product"@en ;
+    skos:definition "What one version of a product does."@en ;
+    skos:inScheme conf:statuses ;
+    rdfs:isDefinedBy <> .
+
+conf:accesses a skos:ConceptScheme ;
+    rdfs:label "Access"@en ;
+    skos:definition "The values of conf:access."@en ;
+    rdfs:isDefinedBy <> .
+
+conf:free a skos:Concept ;
+    skos:prefLabel "free"@en ;
+    skos:definition "Anyone can read the text without paying."@en ;
+    skos:inScheme conf:accesses ;
+    rdfs:isDefinedBy <> .
+
+conf:paid a skos:Concept ;
+    skos:prefLabel "paid"@en ;
+    skos:definition "The official text is for sale."@en ;
+    skos:inScheme conf:accesses ;
+    rdfs:isDefinedBy <> .
+
+conf:publisher-kinds a skos:ConceptScheme ;
+    rdfs:label "Kinds of publishers"@en ;
+    skos:definition "The values of conf:publisherKind."@en ;
+    rdfs:isDefinedBy <> .
+
+conf:standards-organization a skos:Concept ;
+    skos:prefLabel "standards organization"@en ;
+    skos:definition "An organization whose task is to make standards."@en ;
+    skos:inScheme conf:publisher-kinds ;
+    rdfs:isDefinedBy <> .
+
+conf:community a skos:Concept ;
+    skos:prefLabel "community"@en ;
+    skos:definition "A group of people or organizations that works in public, without the task of a standards organization."@en ;
+    skos:inScheme conf:publisher-kinds ;
+    rdfs:isDefinedBy <> .
+
+conf:product-maker a skos:Concept ;
+    skos:prefLabel "product maker"@en ;
+    skos:definition "The people or the company behind a product."@en ;
+    skos:inScheme conf:publisher-kinds ;
+    rdfs:isDefinedBy <> .
+
+conf:scientific-publisher a skos:Concept ;
+    skos:prefLabel "scientific publisher"@en ;
+    skos:definition "A publisher of journals or books."@en ;
+    skos:inScheme conf:publisher-kinds ;
+    rdfs:isDefinedBy <> .
+
+# Publishers of specifications.
+
+conf:publisher-w3c a foaf:Agent ;
+    rdfs:label "W3C"@en ;
+    skos:definition "The World Wide Web Consortium: its working groups publish the standards for RDF, OWL, SPARQL and SHACL."@en ;
+    foaf:homepage <https://www.w3.org/> ;
+    conf:publisherKind conf:standards-organization ;
+    rdfs:isDefinedBy <> .
+
+conf:publisher-n3-community-group a foaf:Agent ;
+    rdfs:label "W3C N3 Community Group"@en ;
+    skos:definition "A group at the W3C where anyone can take part. Its reports are not standards of the W3C."@en ;
+    foaf:homepage <https://www.w3.org/community/n3-dev/> ;
+    conf:publisherKind conf:community ;
+    rdfs:isDefinedBy <> .
+
+conf:publisher-shacl-community-group a foaf:Agent ;
+    rdfs:label "W3C SHACL Community Group"@en ;
+    skos:definition "A group at the W3C where anyone can take part. Its reports are not standards of the W3C."@en ;
+    foaf:homepage <https://www.w3.org/community/shacl/> ;
+    conf:publisherKind conf:community ;
+    rdfs:isDefinedBy <> .
+
+conf:publisher-rdflib a foaf:Agent ;
+    rdfs:label "RDFLib project"@en ;
+    skos:definition "The people behind rdflib, owlrl and pySHACL."@en ;
+    foaf:homepage <https://github.com/RDFLib> ;
+    conf:publisherKind conf:product-maker ;
+    rdfs:isDefinedBy <> .
+
+conf:publisher-oxford-semantic a foaf:Agent ;
+    rdfs:label "Oxford Semantic Technologies"@en ;
+    skos:definition "The company behind RDFox."@en ;
+    foaf:homepage <https://www.oxfordsemantic.tech/> ;
+    conf:publisherKind conf:product-maker ;
+    rdfs:isDefinedBy <> .
+
+conf:publisher-elsevier a foaf:Agent ;
+    rdfs:label "Elsevier"@en ;
+    skos:definition "The publisher of the Journal of Web Semantics."@en ;
+    foaf:homepage <https://www.elsevier.com/> ;
+    conf:publisherKind conf:scientific-publisher ;
+    rdfs:isDefinedBy <> .
+
+# Products of compatibility profiles.
+
+conf:product-owlrl a conf:Product ;
+    rdfs:label "owlrl"@en ;
+    skos:definition "A Python package that adds the results of RDFS and OWL 2 RL rules to an rdflib graph."@en ;
+    foaf:homepage <https://github.com/RDFLib/OWL-RL> ;
+    rdfs:isDefinedBy <> .
+
+conf:product-pyshacl a conf:Product ;
+    rdfs:label "pySHACL"@en ;
+    skos:definition "A SHACL validator in Python."@en ;
+    foaf:homepage <https://github.com/RDFLib/pySHACL> ;
+    rdfs:isDefinedBy <> .
+
+conf:product-rdflib a conf:Product ;
+    rdfs:label "rdflib"@en ;
+    skos:definition "A Python library for RDF, with a SPARQL engine."@en ;
+    foaf:homepage <https://github.com/RDFLib/rdflib> ;
+    rdfs:isDefinedBy <> .
+
+conf:product-rdfox a conf:Product ;
+    rdfs:label "RDFox"@en ;
+    skos:definition "A store for RDF with a Datalog rule engine."@en ;
+    foaf:homepage <https://docs.oxfordsemantic.tech/> ;
+    rdfs:isDefinedBy <> .
+
+conf:groups a skos:ConceptScheme ;
+    rdfs:label "Groups"@en ;
+    skos:definition "The values of conf:group."@en ;
+    rdfs:isDefinedBy <> .
+
+conf:group-rdf a skos:Concept ;
+    skos:prefLabel "RDF data model"@en ;
+    skos:definition "Graphs and datasets: which kinds of statements can be in the data."@en ;
+    skos:inScheme conf:groups ;
+    conf:position 1 ;
+    rdfs:isDefinedBy <> .
+
+conf:group-entailment a skos:Concept ;
+    skos:prefLabel "RDF and RDFS entailment"@en ;
+    skos:definition "What follows from an RDF graph, with and without the RDF Schema vocabulary."@en ;
+    skos:inScheme conf:groups ;
+    conf:position 2 ;
+    rdfs:isDefinedBy <> .
+
+conf:group-datatypes a skos:Concept ;
+    skos:prefLabel "Sets of recognized datatypes"@en ;
+    skos:definition "Which datatypes a reasoner recognizes."@en ;
+    skos:inScheme conf:groups ;
+    conf:position 3 ;
+    rdfs:isDefinedBy <> .
+
+conf:group-owl-language a skos:Concept ;
+    skos:prefLabel "OWL 2 language"@en ;
+    skos:definition "Which OWL 2 ontologies are allowed."@en ;
+    skos:inScheme conf:groups ;
+    conf:position 4 ;
+    rdfs:isDefinedBy <> .
+
+conf:group-owl-semantics a skos:Concept ;
+    skos:prefLabel "OWL semantics and rules"@en ;
+    skos:definition "What follows from an OWL ontology."@en ;
+    skos:inScheme conf:groups ;
+    conf:position 5 ;
+    rdfs:isDefinedBy <> .
+
+conf:group-sparql11 a skos:Concept ;
+    skos:prefLabel "SPARQL 1.1"@en ;
+    skos:definition "Queries, updates, protocols and result formats of SPARQL 1.1."@en ;
+    skos:inScheme conf:groups ;
+    conf:position 6 ;
+    rdfs:isDefinedBy <> .
+
+conf:group-sparql12 a skos:Concept ;
+    skos:prefLabel "SPARQL 1.2"@en ;
+    skos:definition "Queries, updates, rules, protocols and result formats of SPARQL 1.2."@en ;
+    skos:inScheme conf:groups ;
+    conf:position 7 ;
+    rdfs:isDefinedBy <> .
+
+conf:group-shacl10 a skos:Concept ;
+    skos:prefLabel "SHACL 1.0"@en ;
+    skos:definition "Validation with SHACL of 2017 and its extensions."@en ;
+    skos:inScheme conf:groups ;
+    conf:position 8 ;
+    rdfs:isDefinedBy <> .
+
+conf:group-shacl12 a skos:Concept ;
+    skos:prefLabel "SHACL 1.2"@en ;
+    skos:definition "The parts of SHACL 1.2."@en ;
+    skos:inScheme conf:groups ;
+    conf:position 9 ;
+    rdfs:isDefinedBy <> .
+
+conf:group-rules a skos:Concept ;
+    skos:prefLabel "N3 and RIF"@en ;
+    skos:definition "Two rule languages for RDF."@en ;
+    skos:inScheme conf:groups ;
+    conf:position 10 ;
+    rdfs:isDefinedBy <> .
+
+conf:group-datalog a skos:Concept ;
+    skos:prefLabel "Datalog"@en ;
+    skos:definition "Levels of Datalog, by what a rule can contain."@en ;
+    skos:inScheme conf:groups ;
+    conf:position 11 ;
+    rdfs:isDefinedBy <> .
+
+conf:group-rdf-syntax a skos:Concept ;
+    skos:prefLabel "RDF syntaxes"@en ;
+    skos:definition "Text formats for RDF graphs and datasets."@en ;
+    skos:inScheme conf:groups ;
+    conf:position 12 ;
+    rdfs:isDefinedBy <> .
+
+conf:group-owl-syntax a skos:Concept ;
+    skos:prefLabel "OWL syntaxes"@en ;
+    skos:definition "Text formats for OWL 2 ontologies."@en ;
+    skos:inScheme conf:groups ;
+    conf:position 13 ;
+    rdfs:isDefinedBy <> .
+
+conf:group-compatibility a skos:Concept ;
+    skos:prefLabel "Compatibility profiles"@en ;
+    skos:definition "What one version of a product does."@en ;
+    skos:inScheme conf:groups ;
+    conf:position 14 ;
+    rdfs:isDefinedBy <> .
+
+# ----------------------------------------------------------------------
+# RDF data model
+
+# "Data conforming to version 1.1 is valid as data with version 1.2-basic, and data conforming to version
+# 1.2-basic is valid as data with version 1.2" (RDF 1.2 Concepts, section 2.1). The relations follow that.
+
+:rdf11
+    a prof:Profile ;
+    prof:hasToken "rdf11"^^xsd:token ;
+    rdfs:label "RDF 1.1"@en ;
+    dct:description "Graphs and datasets without triple terms. W3C version label \"1.1\"."@en ;
+    conf:group conf:group-rdf ;
+    conf:status conf:recommendation ;
+    prof:isProfileOf :rdf12-basic ;
+    prof:hasResource
+        [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
+            prof:hasArtifact <https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/> ] ,
+        [ a prof:ResourceDescriptor ; prof:hasRole role:validation ;
+            prof:hasArtifact <https://github.com/w3c/rdf-tests/tree/main/rdf/rdf11> ;
+            rdfs:comment "through the syntaxes; the model has no tests of its own"@en ] .
+
+:rdf12-basic
+    a prof:Profile ;
+    prof:hasToken "rdf12-basic"^^xsd:token ;
+    rdfs:label "RDF 1.2 Basic"@en ;
+    dct:description "RDF 1.2 without triple terms. W3C version label \"1.2-basic\"."@en ;
+    conf:group conf:group-rdf ;
+    conf:status conf:candidate-recommendation-draft ;
+    prof:isProfileOf :rdf12 ;
+    prof:hasResource
+        [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
+            prof:hasArtifact <https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/> ] ,
+        [ a prof:ResourceDescriptor ; prof:hasRole role:validation ;
+            prof:hasArtifact <https://github.com/w3c/rdf-tests/tree/main/rdf/rdf12> ;
+            rdfs:comment "no separate list of basic tests"@en ] .
+
+:rdf12
+    a prof:Profile ;
+    prof:hasToken "rdf12"^^xsd:token ;
+    rdfs:label "RDF 1.2 Full"@en ;
+    dct:description "Also triple terms and text with a base direction. W3C version label \"1.2\"."@en ;
+    conf:group conf:group-rdf ;
+    conf:status conf:candidate-recommendation-draft ;
+    prof:hasResource
+        [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
+            prof:hasArtifact <https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/> ] ,
+        [ a prof:ResourceDescriptor ; prof:hasRole role:validation ;
+            prof:hasArtifact <https://github.com/w3c/rdf-tests/tree/main/rdf/rdf12> ] .
+
+# ----------------------------------------------------------------------
+# RDF and RDFS entailment
+
+# Here "profile of" means: everything that follows under the general one also follows under the special one.
+# The four IRIs of the W3C have no version. RDFS of RDF 1.1 and RDFS of RDF 1.2 share one IRI, so each version
+# also has a profile of its own.
+
+ent:Simple
+    a prof:Profile ;
+    prof:hasToken "simple-entailment"^^xsd:token ;
+    rdfs:label "Simple entailment (any version)"@en ;
+    dct:description "Blank nodes mean \"something\", and nothing else follows. The other regimes extend it. The IRI has no version; the specification named here is the current Recommendation."@en ;
+    conf:group conf:group-entailment ;
+    conf:status conf:recommendation ;
+    prof:hasResource
+        [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
+            prof:hasArtifact <https://www.w3.org/TR/2014/REC-rdf11-mt-20140225/> ] .
+
+ent:RDF
+    a prof:Profile ;
+    prof:hasToken "rdf-entailment"^^xsd:token ;
+    rdfs:label "RDF entailment (any version)"@en ;
+    dct:description "Simple entailment plus the RDF vocabulary and the datatypes that RDF requires. The IRI has no version; the specification named here is the current Recommendation."@en ;
+    conf:group conf:group-entailment ;
+    conf:status conf:recommendation ;
+    prof:isProfileOf ent:Simple ;
+    prof:hasResource
+        [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
+            prof:hasArtifact <https://www.w3.org/TR/2014/REC-rdf11-mt-20140225/> ] .
+
+ent:RDFS
+    a prof:Profile ;
+    prof:hasToken "rdfs"^^xsd:token ;
+    rdfs:label "RDFS entailment (any version)"@en ;
+    dct:description "RDF entailment plus classes, properties, domains and ranges, with the axiomatic triples. The IRI has no version; the specification named here is the current Recommendation."@en ;
+    conf:group conf:group-entailment ;
+    conf:status conf:recommendation ;
+    prof:isProfileOf ent:RDF ;
+    prof:hasResource
+        [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
+            prof:hasArtifact <https://www.w3.org/TR/2014/REC-rdf11-mt-20140225/> ] .
+
+ent:D
+    a prof:Profile ;
+    prof:hasToken "d-entailment"^^xsd:token ;
+    rdfs:label "Datatype entailment (any version)"@en ;
+    dct:description "Entailment with a set D of recognized datatypes. D is a parameter, so a test has to name it. The IRI has no version; the specification named here is the current Recommendation."@en ;
+    conf:group conf:group-entailment ;
+    conf:status conf:recommendation ;
+    prof:isProfileOf ent:Simple ;
+    prof:hasResource
+        [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
+            prof:hasArtifact <https://www.w3.org/TR/2014/REC-rdf11-mt-20140225/> ] .
+
+:rdf11-simple-entailment
+    a prof:Profile ;
+    prof:hasToken "rdf11-simple-entailment"^^xsd:token ;
+    rdfs:label "RDF 1.1 simple entailment"@en ;
+    dct:description "Simple entailment of RDF 1.1."@en ;
+    conf:group conf:group-entailment ;
+    conf:status conf:recommendation ;
+    prof:isProfileOf ent:Simple ;
+    prof:hasResource
+        [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
+            prof:hasArtifact <https://www.w3.org/TR/2014/REC-rdf11-mt-20140225/> ] ,
+        [ a prof:ResourceDescriptor ; prof:hasRole role:validation ;
+            prof:hasArtifact <https://github.com/w3c/rdf-tests/tree/main/rdf/rdf11/rdf-mt> ;
+            rdfs:comment "5 cases with regime \"simple\""@en ] .
+
+:rdf11-rdf-entailment
+    a prof:Profile ;
+    prof:hasToken "rdf11-rdf-entailment"^^xsd:token ;
+    rdfs:label "RDF 1.1 RDF entailment"@en ;
+    dct:description "Always recognizes xsd:string and rdf:langString."@en ;
+    conf:group conf:group-entailment ;
+    conf:status conf:recommendation ;
+    prof:isProfileOf :rdf11-simple-entailment , ent:RDF ;
+    prof:hasResource
+        [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
+            prof:hasArtifact <https://www.w3.org/TR/2014/REC-rdf11-mt-20140225/> ] ,
+        [ a prof:ResourceDescriptor ; prof:hasRole role:validation ;
+            prof:hasArtifact <https://github.com/w3c/rdf-tests/tree/main/rdf/rdf11/rdf-mt> ;
+            rdfs:comment "19 cases with regime \"RDF\""@en ] .
+
+:rdfs11
+    a prof:Profile ;
+    prof:hasToken "rdfs11"^^xsd:token ;
+    rdfs:label "RDFS 1.1"@en ;
+    dct:description "RDFS entailment of RDF 1.1, with the infinite list of container properties."@en ;
+    conf:group conf:group-entailment ;
+    conf:status conf:recommendation ;
+    prof:isProfileOf :rdf11-rdf-entailment , ent:RDFS ;
+    prof:hasResource
+        [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
+            prof:hasArtifact <https://www.w3.org/TR/2014/REC-rdf11-mt-20140225/> ] ,
+        [ a prof:ResourceDescriptor ; prof:hasRole role:validation ;
+            prof:hasArtifact <https://github.com/w3c/rdf-tests/tree/main/rdf/rdf11/rdf-mt> ;
+            rdfs:comment "27 cases with regime \"RDFS\""@en ] .
+
+:rdf12-simple-entailment
+    a prof:Profile ;
+    prof:hasToken "rdf12-simple-entailment"^^xsd:token ;
+    rdfs:label "RDF 1.2 simple entailment"@en ;
+    dct:description "Simple entailment of RDF 1.2."@en ;
+    conf:group conf:group-entailment ;
+    conf:status conf:candidate-recommendation-draft ;
+    prof:isProfileOf ent:Simple ;
+    prof:hasResource
+        [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
+            prof:hasArtifact <https://www.w3.org/TR/2026/CRD-rdf12-semantics-20261217/> ] ,
+        [ a prof:ResourceDescriptor ; prof:hasRole role:validation ;
+            prof:hasArtifact <https://github.com/w3c/rdf-tests/tree/main/rdf/rdf12/rdf-semantics> ;
+            rdfs:comment "19 cases with regime \"simple\""@en ] .
+
+:rdf12-rdf-entailment
+    a prof:Profile ;
+    prof:hasToken "rdf12-rdf-entailment"^^xsd:token ;
+    rdfs:label "RDF 1.2 RDF entailment"@en ;
+    dct:description "Always recognizes xsd:string, rdf:langString and rdf:dirLangString."@en ;
+    conf:group conf:group-entailment ;
+    conf:status conf:candidate-recommendation-draft ;
+    prof:isProfileOf :rdf12-simple-entailment , ent:RDF ;
+    prof:hasResource
+        [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
+            prof:hasArtifact <https://www.w3.org/TR/2026/CRD-rdf12-semantics-20261217/> ] ,
+        [ a prof:ResourceDescriptor ; prof:hasRole role:validation ;
+            prof:hasArtifact <https://github.com/w3c/rdf-tests/tree/main/rdf/rdf12/rdf-semantics> ;
+            rdfs:comment "8 cases with regime \"RDF\""@en ] .
+
+:rdfs12
+    a prof:Profile ;
+    prof:hasToken "rdfs12"^^xsd:token ;
+    rdfs:label "RDFS 1.2"@en ;
+    dct:description "RDFS entailment of RDF 1.2, with the infinite list of container properties."@en ;
+    conf:group conf:group-entailment ;
+    conf:status conf:candidate-recommendation-draft ;
+    prof:isProfileOf :rdf12-rdf-entailment , ent:RDFS ;
+    prof:hasResource
+        [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
+            prof:hasArtifact <https://www.w3.org/TR/2026/CRD-rdf12-semantics-20261217/> ] ,
+        [ a prof:ResourceDescriptor ; prof:hasRole role:validation ;
+            prof:hasArtifact <https://github.com/w3c/rdf-tests/tree/main/rdf/rdf12/rdf-semantics> ;
+            rdfs:comment "2 cases with regime \"RDFS\""@en ] .
+
+:rdfs-plus
+    a prof:Profile ;
+    prof:hasToken "rdfs-plus"^^xsd:token ;
+    rdfs:label "RDFS-Plus"@en ;
+    dct:description "The name of an entailment regime in one W3C test for RDF 1.2 (opaque-iri, not yet approved). No W3C text says which rules it has. This profile exists only to read that test."@en ;
+    conf:group conf:group-entailment ;
+    conf:status conf:no-standard ;
+    prof:hasResource
+        [ a prof:ResourceDescriptor ; prof:hasRole role:validation ;
+            prof:hasArtifact <https://github.com/w3c/rdf-tests/tree/main/rdf/rdf12/rdf-semantics> ;
+            rdfs:comment "1 case, opaque-iri"@en ] .
+
+# ----------------------------------------------------------------------
+# Sets of recognized datatypes
+
+# Recognized datatypes are a parameter next to an entailment profile. These are three common sets.
+
+:datatypes-rdf11
+    a prof:Profile ;
+    prof:hasToken "datatypes-rdf11"^^xsd:token ;
+    rdfs:label "Datatypes that RDF 1.1 requires"@en ;
+    dct:description "xsd:string, rdf:langString."@en ;
+    conf:group conf:group-datatypes ;
+    conf:status conf:recommendation ;
+    prof:hasResource
+        [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
+            prof:hasArtifact <https://www.w3.org/TR/2014/REC-rdf11-mt-20140225/> ] .
+
+:datatypes-rdf12
+    a prof:Profile ;
+    prof:hasToken "datatypes-rdf12"^^xsd:token ;
+    rdfs:label "Datatypes that RDF 1.2 requires"@en ;
+    dct:description "xsd:string, rdf:langString, rdf:dirLangString."@en ;
+    conf:group conf:group-datatypes ;
+    conf:status conf:candidate-recommendation-draft ;
+    prof:hasResource
+        [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
+            prof:hasArtifact <https://www.w3.org/TR/2026/CRD-rdf12-semantics-20261217/> ] .
+
+:datatypes-owl2-rl
+    a prof:Profile ;
+    prof:hasToken "datatypes-owl2-rl"^^xsd:token ;
+    rdfs:label "Datatypes of OWL 2 RL"@en ;
+    dct:description "The 32 names in the list of the OWL 2 RL profile. Not owl:real and owl:rational."@en ;
+    conf:group conf:group-datatypes ;
+    conf:status conf:recommendation ;
+    prof:hasResource
+        [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
+            prof:hasArtifact <https://www.w3.org/TR/2012/REC-owl2-profiles-20121211/> ] .
+
+# ----------------------------------------------------------------------
+# OWL 2 language
+
+# The W3C page of these IRIs says that DL and Full are strictly speaking not "profiles".
+# These profiles say which ontologies are allowed. What follows from an ontology is in the next group.
+
+owlp:Full
+    a prof:Profile ;
+    prof:hasToken "owl2-full"^^xsd:token ;
+    rdfs:label "OWL 2 Full"@en ;
+    dct:description "No restrictions. The specification of the OWL 2 profiles does not call this a profile, but the W3C gave it an IRI."@en ;
+    conf:group conf:group-owl-language ;
+    conf:status conf:recommendation ;
+    prof:hasResource
+        [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
+            prof:hasArtifact <https://www.w3.org/TR/2012/REC-owl2-conformance-20121211/> ] ,
+        [ a prof:ResourceDescriptor ; prof:hasRole role:validation ;
+            prof:hasArtifact <https://www.w3.org/2009/11/owl-test/approved/all.rdf> ;
+            rdfs:comment "355 approved cases"@en ] .
+
+owlp:DL
+    a prof:Profile ;
+    prof:hasToken "owl2-dl"^^xsd:token ;
+    rdfs:label "OWL 2 DL"@en ;
+    dct:description "Ontologies that follow the restrictions of section 3 of the structural specification."@en ;
+    conf:group conf:group-owl-language ;
+    conf:status conf:recommendation ;
+    prof:isProfileOf owlp:Full ;
+    prof:hasResource
+        [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
+            prof:hasArtifact <https://www.w3.org/TR/2012/REC-owl2-syntax-20121211/> ] ,
+        [ a prof:ResourceDescriptor ; prof:hasRole role:validation ;
+            prof:hasArtifact <https://www.w3.org/2009/11/owl-test/approved/all.rdf> ;
+            rdfs:comment "266 approved cases with species DL"@en ] .
+
+owlp:EL
+    a prof:Profile ;
+    prof:hasToken "owl2-el"^^xsd:token ;
+    rdfs:label "OWL 2 EL"@en ;
+    dct:description "A part of OWL 2 DL for ontologies with very many classes and properties."@en ;
+    conf:group conf:group-owl-language ;
+    conf:status conf:recommendation ;
+    prof:isProfileOf owlp:DL ;
+    prof:hasResource
+        [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
+            prof:hasArtifact <https://www.w3.org/TR/2012/REC-owl2-profiles-20121211/> ] ,
+        [ a prof:ResourceDescriptor ; prof:hasRole role:validation ;
+            prof:hasArtifact <https://www.w3.org/2009/11/owl-test/approved/profile-EL.rdf> ;
+            rdfs:comment "67 approved cases"@en ] .
+
+owlp:QL
+    a prof:Profile ;
+    prof:hasToken "owl2-ql"^^xsd:token ;
+    rdfs:label "OWL 2 QL"@en ;
+    dct:description "A part of OWL 2 DL for queries over large amounts of data. A query can be rewritten to SQL."@en ;
+    conf:group conf:group-owl-language ;
+    conf:status conf:recommendation ;
+    prof:isProfileOf owlp:DL ;
+    prof:hasResource
+        [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
+            prof:hasArtifact <https://www.w3.org/TR/2012/REC-owl2-profiles-20121211/> ] ,
+        [ a prof:ResourceDescriptor ; prof:hasRole role:validation ;
+            prof:hasArtifact <https://www.w3.org/2009/11/owl-test/approved/profile-QL.rdf> ;
+            rdfs:comment "45 approved cases"@en ] .
+
+owlp:RL
+    a prof:Profile ;
+    prof:hasToken "owl2-rl"^^xsd:token ;
+    rdfs:label "OWL 2 RL"@en ;
+    dct:description "A part of OWL 2 DL that rules can process. It says which ontologies are allowed, not what follows from them: see owl2-rl-rdf-rules for that."@en ;
+    conf:group conf:group-owl-language ;
+    conf:status conf:recommendation ;
+    prof:isProfileOf owlp:DL ;
+    prof:hasResource
+        [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
+            prof:hasArtifact <https://www.w3.org/TR/2012/REC-owl2-profiles-20121211/> ] ,
+        [ a prof:ResourceDescriptor ; prof:hasRole role:validation ;
+            prof:hasArtifact <https://www.w3.org/2009/11/owl-test/approved/profile-RL.rdf> ;
+            rdfs:comment "70 approved cases"@en ] .
+
+# ----------------------------------------------------------------------
+# OWL semantics and rules
+
+# "This section presents a partial axiomatization of the OWL 2 RDF-Based Semantics" (OWL 2 Profiles, section 4.3).
+# So what the rules give also follows under the RDF-Based Semantics, and that one is a profile of the rules, not
+# the other way around. The rules are not a profile of RDFS: they "include most, but not all" of its rules.
+
+ent:OWL-Direct
+    a prof:Profile ;
+    prof:hasToken "owl2-direct-semantics"^^xsd:token ;
+    rdfs:label "OWL 2 Direct Semantics"@en ;
+    dct:description "Meaning of OWL 2 DL ontologies. Combine it with a language profile."@en ;
+    conf:group conf:group-owl-semantics ;
+    conf:status conf:recommendation ;
+    prof:hasResource
+        [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
+            prof:hasArtifact <https://www.w3.org/TR/2012/REC-owl2-direct-semantics-20121211/> ] ,
+        [ a prof:ResourceDescriptor ; prof:hasRole role:validation ;
+            prof:hasArtifact <https://www.w3.org/2009/11/owl-test/approved/semantics-direct.rdf> ;
+            rdfs:comment "all 355 approved cases"@en ] .
+
+ent:OWL-RDF-Based
+    a prof:Profile ;
+    prof:hasToken "owl2-rdf-based-semantics"^^xsd:token ;
+    rdfs:label "OWL 2 RDF-Based Semantics"@en ;
+    dct:description "Meaning of any RDF graph with OWL terms. Includes the meaning of RDFS with datatypes."@en ;
+    conf:group conf:group-owl-semantics ;
+    conf:status conf:recommendation ;
+    prof:isProfileOf :owl2-rl-rdf-rules , ent:RDFS ;
+    prof:hasResource
+        [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
+            prof:hasArtifact <https://www.w3.org/TR/2012/REC-owl2-rdf-based-semantics-20121211/> ] ,
+        [ a prof:ResourceDescriptor ; prof:hasRole role:validation ;
+            prof:hasArtifact <https://www.w3.org/2009/11/owl-test/approved/all.rdf> ;
+            rdfs:comment "351 approved cases"@en ] .
+
+:owl2-rl-rdf-rules
+    a prof:Profile ;
+    prof:hasToken "owl2-rl-rdf-rules"^^xsd:token ;
+    rdfs:label "OWL 2 RL/RDF rules"@en ;
+    dct:description "The rules of section 4.3 (tables 4 to 9), on any RDF graph. The W3C calls them a partial axiomatization of the RDF-Based Semantics. They leave out the axiomatic triples of RDF and RDFS and some entailment rules of RDFS."@en ;
+    conf:group conf:group-owl-semantics ;
+    conf:status conf:recommendation ;
+    dct:requires :datatypes-owl2-rl ;
+    prof:hasResource
+        [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
+            prof:hasArtifact <https://www.w3.org/TR/2012/REC-owl2-profiles-20121211/#Reasoning_in_OWL_2_RL_and_RDF_Graphs_using_Rules> ] ,
+        [ a prof:ResourceDescriptor ; prof:hasRole role:validation ;
+            prof:hasArtifact <https://www.w3.org/2009/11/owl-test/approved/profile-RL.rdf> ;
+            rdfs:comment "the archive also has RL-RDF-rules-tests.rdf"@en ] .
+
+:owl2-rl-rdf-rules-rdfs
+    a prof:Profile ;
+    prof:hasToken "owl2-rl-rdf-rules-rdfs"^^xsd:token ;
+    rdfs:label "OWL 2 RL/RDF rules with RDFS"@en ;
+    dct:description "The rules together with all of RDFS. The specification allows this combination (MAY), but gives it no name."@en ;
+    conf:group conf:group-owl-semantics ;
+    conf:status conf:no-standard ;
+    prof:isProfileOf :owl2-rl-rdf-rules , ent:RDFS ;
+    prof:hasResource
+        [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
+            prof:hasArtifact <https://www.w3.org/TR/2012/REC-owl2-profiles-20121211/#Reasoning_in_OWL_2_RL_and_RDF_Graphs_using_Rules> ] .
+
+:pd-star
+    a prof:Profile ;
+    prof:hasToken "pd-star"^^xsd:token ;
+    rdfs:label "pD* (ter Horst)"@en ;
+    dct:description "The pD* semantics of H. J. ter Horst: RDF Schema with a semantic extension that involves the OWL vocabulary of 2004. A journal article, not a W3C text. The OWL 2 specification names it as an inspiration for OWL 2 RL."@en ;
+    conf:group conf:group-owl-semantics ;
+    conf:status conf:no-standard ;
+    conf:closeTo :owl2-rl-rdf-rules ;
+    prof:hasResource
+        [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
+            prof:hasArtifact <https://doi.org/10.1016/j.websem.2005.06.001> ] .
+
+# ----------------------------------------------------------------------
+# SPARQL 1.1
+
+sd:SPARQL11Query
+    a prof:Profile ;
+    prof:hasToken "sparql11-query"^^xsd:token ;
+    rdfs:label "SPARQL 1.1 Query"@en ;
+    dct:description "SELECT, ASK, CONSTRUCT and DESCRIBE."@en ;
+    conf:group conf:group-sparql11 ;
+    conf:status conf:recommendation ;
+    prof:isProfileOf :sparql12-query-basic ;
+    prof:hasResource
+        [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
+            prof:hasArtifact <https://www.w3.org/TR/2013/REC-sparql11-query-20130321/> ] ,
+        [ a prof:ResourceDescriptor ; prof:hasRole role:validation ;
+            prof:hasArtifact <https://github.com/w3c/rdf-tests/tree/main/sparql/sparql11> ] .
+
+sd:SPARQL11Update
+    a prof:Profile ;
+    prof:hasToken "sparql11-update"^^xsd:token ;
+    rdfs:label "SPARQL 1.1 Update"@en ;
+    dct:description "Changes to a graph store."@en ;
+    conf:group conf:group-sparql11 ;
+    conf:status conf:recommendation ;
+    dct:requires sd:SPARQL11Query ;
+    prof:hasResource
+        [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
+            prof:hasArtifact <https://www.w3.org/TR/2013/REC-sparql11-update-20130321/> ] ,
+        [ a prof:ResourceDescriptor ; prof:hasRole role:validation ;
+            prof:hasArtifact <https://github.com/w3c/rdf-tests/tree/main/sparql/sparql11> ;
+            rdfs:comment "basic-update, delete*, add, move, copy, clear, drop, syntax-update-*"@en ] .
+
+:sparql11-results-json
+    a prof:Profile ;
+    prof:hasToken "sparql11-results-json"^^xsd:token ;
+    rdfs:label "SPARQL 1.1 results in JSON"@en ;
+    dct:description "Results of SELECT and ASK in JSON."@en ;
+    conf:group conf:group-sparql11 ;
+    conf:status conf:recommendation ;
+    dct:format fmt:SPARQL_Results_JSON ;
+    prof:hasResource
+        [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
+            prof:hasArtifact <https://www.w3.org/TR/2013/REC-sparql11-results-json-20130321/> ] ,
+        [ a prof:ResourceDescriptor ; prof:hasRole role:validation ;
+            prof:hasArtifact <https://github.com/w3c/rdf-tests/tree/main/sparql/sparql11> ;
+            rdfs:comment "folder json-res"@en ] .
+
+:sparql11-results-csv-tsv
+    a prof:Profile ;
+    prof:hasToken "sparql11-results-csv-tsv"^^xsd:token ;
+    rdfs:label "SPARQL 1.1 results in CSV and TSV"@en ;
+    dct:description "Results of SELECT in CSV and TSV."@en ;
+    conf:group conf:group-sparql11 ;
+    conf:status conf:recommendation ;
+    dct:format fmt:SPARQL_Results_CSV , fmt:SPARQL_Results_TSV ;
+    prof:hasResource
+        [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
+            prof:hasArtifact <https://www.w3.org/TR/2013/REC-sparql11-results-csv-tsv-20130321/> ] ,
+        [ a prof:ResourceDescriptor ; prof:hasRole role:validation ;
+            prof:hasArtifact <https://github.com/w3c/rdf-tests/tree/main/sparql/sparql11> ;
+            rdfs:comment "folder csv-tsv-res"@en ] .
+
+:sparql11-results-xml
+    a prof:Profile ;
+    prof:hasToken "sparql11-results-xml"^^xsd:token ;
+    rdfs:label "SPARQL 1.1 results in XML"@en ;
+    dct:description "Results of SELECT and ASK in XML."@en ;
+    conf:group conf:group-sparql11 ;
+    conf:status conf:recommendation ;
+    dct:format fmt:SPARQL_Results_XML ;
+    prof:hasResource
+        [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
+            prof:hasArtifact <https://www.w3.org/TR/2013/REC-rdf-sparql-XMLres-20130321/> ] ,
+        [ a prof:ResourceDescriptor ; prof:hasRole role:validation ;
+            prof:hasArtifact <https://github.com/w3c/rdf-tests/tree/main/sparql/sparql11> ;
+            rdfs:comment "no folder of its own; query cases use it for their results"@en ] .
+
+:sparql11-protocol
+    a prof:Profile ;
+    prof:hasToken "sparql11-protocol"^^xsd:token ;
+    rdfs:label "SPARQL 1.1 Protocol"@en ;
+    dct:description "Queries and updates over HTTP."@en ;
+    conf:group conf:group-sparql11 ;
+    conf:status conf:recommendation ;
+    prof:hasResource
+        [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
+            prof:hasArtifact <https://www.w3.org/TR/2013/REC-sparql11-protocol-20130321/> ] ,
+        [ a prof:ResourceDescriptor ; prof:hasRole role:validation ;
+            prof:hasArtifact <https://github.com/w3c/rdf-tests/tree/main/sparql/sparql11/protocol> ] .
+
+:sparql11-service-description
+    a prof:Profile ;
+    prof:hasToken "sparql11-service-description"^^xsd:token ;
+    rdfs:label "SPARQL 1.1 Service Description"@en ;
+    dct:description "What an endpoint says about itself, in RDF."@en ;
+    conf:group conf:group-sparql11 ;
+    conf:status conf:recommendation ;
+    prof:hasResource
+        [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
+            prof:hasArtifact <https://www.w3.org/TR/2013/REC-sparql11-service-description-20130321/> ] ,
+        [ a prof:ResourceDescriptor ; prof:hasRole role:validation ;
+            prof:hasArtifact <https://github.com/w3c/rdf-tests/tree/main/sparql/sparql11/service-description> ] .
+
+:sparql11-federated-query
+    a prof:Profile ;
+    prof:hasToken "sparql11-federated-query"^^xsd:token ;
+    rdfs:label "SPARQL 1.1 Federated Query"@en ;
+    dct:description "SERVICE."@en ;
+    conf:group conf:group-sparql11 ;
+    conf:status conf:recommendation ;
+    dct:requires sd:SPARQL11Query ;
+    prof:hasResource
+        [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
+            prof:hasArtifact <https://www.w3.org/TR/2013/REC-sparql11-federated-query-20130321/> ] ,
+        [ a prof:ResourceDescriptor ; prof:hasRole role:validation ;
+            prof:hasArtifact <https://github.com/w3c/rdf-tests/tree/main/sparql/sparql11> ;
+            rdfs:comment "folders service and syntax-fed"@en ] .
+
+:sparql11-graph-store-protocol
+    a prof:Profile ;
+    prof:hasToken "sparql11-graph-store-protocol"^^xsd:token ;
+    rdfs:label "SPARQL 1.1 Graph Store HTTP Protocol"@en ;
+    dct:description "Read and change whole graphs over HTTP. The W3C short name is sparql11-http-rdf-update."@en ;
+    conf:group conf:group-sparql11 ;
+    conf:status conf:recommendation ;
+    prof:hasResource
+        [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
+            prof:hasArtifact <https://www.w3.org/TR/2013/REC-sparql11-http-rdf-update-20130321/> ] ,
+        [ a prof:ResourceDescriptor ; prof:hasRole role:validation ;
+            prof:hasArtifact <https://github.com/w3c/rdf-tests/tree/main/sparql/sparql11> ;
+            rdfs:comment "folders graph-store-protocol and http-rdf-update"@en ] .
+
+:sparql11-entailment
+    a prof:Profile ;
+    prof:hasToken "sparql11-entailment"^^xsd:token ;
+    rdfs:label "SPARQL 1.1 Entailment Regimes"@en ;
+    dct:description "Queries whose answers use entailment: RDF, RDFS, D, OWL Direct, OWL RDF-Based and RIF Core. A test also names its regime."@en ;
+    conf:group conf:group-sparql11 ;
+    conf:status conf:recommendation ;
+    dct:requires sd:SPARQL11Query ;
+    prof:hasResource
+        [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
+            prof:hasArtifact <https://www.w3.org/TR/2013/REC-sparql11-entailment-20130321/> ] ,
+        [ a prof:ResourceDescriptor ; prof:hasRole role:validation ;
+            prof:hasArtifact <https://github.com/w3c/rdf-tests/tree/main/sparql/sparql11/entailment> ] .
+
+# ----------------------------------------------------------------------
+# SPARQL 1.2
+
+# "If a query conforms to version 1.1, it also conforms to version 1.2-basic, and if a query conforms to version
+# 1.2-basic, it also conforms to version 1.2" (SPARQL 1.2 Query, section 4.4.1). That sentence is about queries, so
+# we state no such relation for updates, protocols and result formats.
+
+:sparql12-query
+    a prof:Profile ;
+    prof:hasToken "sparql12-query"^^xsd:token ;
+    rdfs:label "SPARQL 1.2 Query"@en ;
+    dct:description "SPARQL 1.1 Query plus triple terms, base direction and more. Version label \"1.2\"."@en ;
+    conf:group conf:group-sparql12 ;
+    conf:status conf:working-draft ;
+    prof:hasResource
+        [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
+            prof:hasArtifact <https://www.w3.org/TR/2026/WD-sparql12-query-20261222/> ] ,
+        [ a prof:ResourceDescriptor ; prof:hasRole role:validation ;
+            prof:hasArtifact <https://github.com/w3c/rdf-tests/tree/main/sparql/sparql12> ] .
+
+:sparql12-query-basic
+    a prof:Profile ;
+    prof:hasToken "sparql12-query-basic"^^xsd:token ;
+    rdfs:label "SPARQL 1.2 Query, basic"@en ;
+    dct:description "Without triple terms, and without triple patterns inside a triple pattern. Version label \"1.2-basic\"."@en ;
+    conf:group conf:group-sparql12 ;
+    conf:status conf:working-draft ;
+    prof:isProfileOf :sparql12-query ;
+    prof:hasResource
+        [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
+            prof:hasArtifact <https://www.w3.org/TR/2026/WD-sparql12-query-20261222/> ] ,
+        [ a prof:ResourceDescriptor ; prof:hasRole role:validation ;
+            prof:hasArtifact <https://github.com/w3c/rdf-tests/tree/main/sparql/sparql12> ;
+            rdfs:comment "no separate list"@en ] .
+
+:sparql12-update
+    a prof:Profile ;
+    prof:hasToken "sparql12-update"^^xsd:token ;
+    rdfs:label "SPARQL 1.2 Update"@en ;
+    dct:description "Changes to a graph store."@en ;
+    conf:group conf:group-sparql12 ;
+    conf:status conf:working-draft ;
+    dct:requires :sparql12-query ;
+    prof:hasResource
+        [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
+            prof:hasArtifact <https://www.w3.org/TR/2026/WD-sparql12-update-20261222/> ] .
+
+:sparql12-results-json
+    a prof:Profile ;
+    prof:hasToken "sparql12-results-json"^^xsd:token ;
+    rdfs:label "SPARQL 1.2 results in JSON"@en ;
+    dct:description "Also triple terms and base direction."@en ;
+    conf:group conf:group-sparql12 ;
+    conf:status conf:working-draft ;
+    dct:format fmt:SPARQL_Results_JSON ;
+    prof:hasResource
+        [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
+            prof:hasArtifact <https://www.w3.org/TR/2026/WD-sparql12-results-json-20261217/> ] .
+
+:sparql12-results-csv-tsv
+    a prof:Profile ;
+    prof:hasToken "sparql12-results-csv-tsv"^^xsd:token ;
+    rdfs:label "SPARQL 1.2 results in CSV and TSV"@en ;
+    dct:description "Results of SELECT."@en ;
+    conf:group conf:group-sparql12 ;
+    conf:status conf:working-draft ;
+    dct:format fmt:SPARQL_Results_CSV , fmt:SPARQL_Results_TSV ;
+    prof:hasResource
+        [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
+            prof:hasArtifact <https://www.w3.org/TR/2026/WD-sparql12-results-csv-tsv-20261119/> ] .
+
+:sparql12-results-xml
+    a prof:Profile ;
+    prof:hasToken "sparql12-results-xml"^^xsd:token ;
+    rdfs:label "SPARQL 1.2 results in XML"@en ;
+    dct:description "Also triple terms and base direction."@en ;
+    conf:group conf:group-sparql12 ;
+    conf:status conf:working-draft ;
+    dct:format fmt:SPARQL_Results_XML ;
+    prof:hasResource
+        [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
+            prof:hasArtifact <https://www.w3.org/TR/2026/WD-sparql12-results-xml-20261210/> ] .
+
+:sparql12-protocol
+    a prof:Profile ;
+    prof:hasToken "sparql12-protocol"^^xsd:token ;
+    rdfs:label "SPARQL 1.2 Protocol"@en ;
+    dct:description "Queries and updates over HTTP."@en ;
+    conf:group conf:group-sparql12 ;
+    conf:status conf:working-draft ;
+    prof:hasResource
+        [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
+            prof:hasArtifact <https://www.w3.org/TR/2026/WD-sparql12-protocol-20261225/> ] .
+
+:sparql12-service-description
+    a prof:Profile ;
+    prof:hasToken "sparql12-service-description"^^xsd:token ;
+    rdfs:label "SPARQL 1.2 Service Description"@en ;
+    dct:description "What an endpoint says about itself."@en ;
+    conf:group conf:group-sparql12 ;
+    conf:status conf:working-draft ;
+    prof:hasResource
+        [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
+            prof:hasArtifact <https://www.w3.org/TR/2026/WD-sparql12-service-description-20261202/> ] .
+
+:sparql12-federated-query
+    a prof:Profile ;
+    prof:hasToken "sparql12-federated-query"^^xsd:token ;
+    rdfs:label "SPARQL 1.2 Federated Query"@en ;
+    dct:description "SERVICE."@en ;
+    conf:group conf:group-sparql12 ;
+    conf:status conf:working-draft ;
+    dct:requires :sparql12-query ;
+    prof:hasResource
+        [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
+            prof:hasArtifact <https://www.w3.org/TR/2026/WD-sparql12-federated-query-20260423/> ] .
+
+:sparql12-graph-store-protocol
+    a prof:Profile ;
+    prof:hasToken "sparql12-graph-store-protocol"^^xsd:token ;
+    rdfs:label "SPARQL 1.2 Graph Store Protocol"@en ;
+    dct:description "Whole graphs over HTTP."@en ;
+    conf:group conf:group-sparql12 ;
+    conf:status conf:working-draft ;
+    prof:hasResource
+        [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
+            prof:hasArtifact <https://www.w3.org/TR/2026/WD-sparql12-graph-store-protocol-20261119/> ] .
+
+:sparql12-entailment
+    a prof:Profile ;
+    prof:hasToken "sparql12-entailment"^^xsd:token ;
+    rdfs:label "SPARQL 1.2 Entailment Regimes"@en ;
+    dct:description "The same regimes and IRIs as in 1.1."@en ;
+    conf:group conf:group-sparql12 ;
+    conf:status conf:working-draft ;
+    dct:requires :sparql12-query ;
+    prof:hasResource
+        [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
+            prof:hasArtifact <https://www.w3.org/TR/2026/WD-sparql12-entailment-20261217/> ] .
+
+:sparql12-rl
+    a prof:Profile ;
+    prof:hasToken "sparql12-rl"^^xsd:token ;
+    rdfs:label "SPARQL 1.2 RL"@en ;
+    dct:description "Rules in a syntax like SPARQL, with recursion, stratified negation, assignment, grouping and aggregates. Not related to OWL 2 RL."@en ;
+    conf:group conf:group-sparql12 ;
+    conf:status conf:working-draft ;
+    prof:hasResource
+        [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
+            prof:hasArtifact <https://www.w3.org/TR/2026/WD-sparql12-rl-20261222/> ] ,
+        [ a prof:ResourceDescriptor ; prof:hasRole role:validation ;
+            prof:hasArtifact <https://github.com/w3c/data-shapes/tree/gh-pages/shacl12-test-suite/tests/sparql-rl> ;
+            rdfs:comment "syntax, wellformed, stratification, eval, eval2, examples"@en ] .
+
+# ----------------------------------------------------------------------
+# SHACL 1.0
+
+:shacl10-core
+    a prof:Profile ;
+    prof:hasToken "shacl10-core"^^xsd:token ;
+    rdfs:label "SHACL 1.0 Core"@en ;
+    dct:description "Part 1 of the specification: targets, shapes, constraints, paths and the validation report."@en ;
+    conf:group conf:group-shacl10 ;
+    conf:status conf:recommendation ;
+    prof:hasResource
+        [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
+            prof:hasArtifact <https://www.w3.org/TR/2017/REC-shacl-20170720/#core-components> ] ,
+        [ a prof:ResourceDescriptor ; prof:hasRole role:validation ;
+            prof:hasArtifact <https://github.com/w3c/data-shapes/tree/gh-pages/data-shapes-test-suite/tests/core> ] .
+
+:shacl10-sparql
+    a prof:Profile ;
+    prof:hasToken "shacl10-sparql"^^xsd:token ;
+    rdfs:label "SHACL 1.0 SPARQL"@en ;
+    dct:description "Part 2 of the specification: all of SHACL Core plus constraints and constraint components in SPARQL."@en ;
+    conf:group conf:group-shacl10 ;
+    conf:status conf:recommendation ;
+    dct:requires :shacl10-core ;
+    prof:hasResource
+        [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
+            prof:hasArtifact <https://www.w3.org/TR/2017/REC-shacl-20170720/#sparql-constraints> ] ,
+        [ a prof:ResourceDescriptor ; prof:hasRole role:validation ;
+            prof:hasArtifact <https://github.com/w3c/data-shapes/tree/gh-pages/data-shapes-test-suite/tests/sparql> ] .
+
+:shacl10-af
+    a prof:Profile ;
+    prof:hasToken "shacl10-af"^^xsd:token ;
+    rdfs:label "SHACL Advanced Features"@en ;
+    dct:description "Custom targets, annotation properties, functions, node expressions, expression constraints and rules."@en ;
+    conf:group conf:group-shacl10 ;
+    conf:status conf:note ;
+    dct:requires :shacl10-sparql ;
+    prof:hasResource
+        [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
+            prof:hasArtifact <https://www.w3.org/TR/2017/NOTE-shacl-af-20170608/> ] .
+
+:shacl10-js
+    a prof:Profile ;
+    prof:hasToken "shacl10-js"^^xsd:token ;
+    rdfs:label "SHACL JavaScript Extensions"@en ;
+    dct:description "Constraints, functions, rules and targets in JavaScript."@en ;
+    conf:group conf:group-shacl10 ;
+    conf:status conf:note ;
+    dct:requires :shacl10-core ;
+    prof:hasResource
+        [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
+            prof:hasArtifact <https://www.w3.org/TR/2017/NOTE-shacl-js-20170608/> ] .
+
+:shacl10-compact-syntax
+    a prof:Profile ;
+    prof:hasToken "shacl10-compact-syntax"^^xsd:token ;
+    rdfs:label "SHACL Compact Syntax"@en ;
+    dct:description "A short text form for a part of SHACL Core. Started by the W3C working group and continued by the SHACL Community Group."@en ;
+    conf:group conf:group-shacl10 ;
+    conf:status conf:community-group-report ;
+    prof:hasResource
+        [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
+            prof:hasArtifact <https://w3c.github.io/shacl/shacl-compact-syntax/> ] ,
+        [ a prof:ResourceDescriptor ; prof:hasRole role:validation ;
+            prof:hasArtifact <https://github.com/w3c/data-shapes/tree/gh-pages/shacl-compact-syntax/tests> ] .
+
+# ----------------------------------------------------------------------
+# SHACL 1.2
+
+# The W3C's own files disagree about how these profiles relate (read on 28 December 2026):
+#   - the published file http://www.w3.org/ns/shacl/profile/union says that `union` is a profile of the six parts;
+#   - the published file of `core` states no relation;
+#   - the SHACL 1.2 Profiling draft of 15 December 2026, section 3.1, says that `core` is a profile of `union`.
+# We take no side: there is no prof:isProfileOf in this group. What both agree on is that `union` is made of the six
+# parts, and dct:hasPart says that.
+#
+# The files also disagree about `rules`. The published file names TR/shacl12-rules as its specification. The draft
+# calls the same IRI the "Inference Rules Profile", and the specification with that name is
+# TR/shacl12-inference-rules. We follow the name.
+#
+# The draft links to a profile `orig`, with only what SHACL 1.0 has. That address answered 404, so it is not here.
+
+shp:core
+    a prof:Profile ;
+    prof:hasToken "shacl12-core"^^xsd:token ;
+    rdfs:label "SHACL 1.2 Core"@en ;
+    dct:description "Shapes, constraints, paths, simple node expressions, report."@en ;
+    conf:group conf:group-shacl12 ;
+    conf:status conf:working-draft ;
+    prof:hasResource
+        [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
+            prof:hasArtifact <https://www.w3.org/TR/2026/WD-shacl12-core-20261217/> ] ,
+        [ a prof:ResourceDescriptor ; prof:hasRole role:validation ;
+            prof:hasArtifact <https://github.com/w3c/data-shapes/tree/gh-pages/shacl12-test-suite/tests/core> ] .
+
+shp:sparql
+    a prof:Profile ;
+    prof:hasToken "shacl12-sparql"^^xsd:token ;
+    rdfs:label "SHACL 1.2 SPARQL-Related Features"@en ;
+    dct:description "Three parts that a processor can have separately. The W3C test suite calls them SPARQLValidation, SPARQLNodeExpr and SPARQLCustomFunctions."@en ;
+    conf:group conf:group-shacl12 ;
+    conf:status conf:working-draft ;
+    dct:requires shp:core ;
+    prof:hasResource
+        [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
+            prof:hasArtifact <https://www.w3.org/TR/2026/WD-shacl12-sparql-20261119/> ] ,
+        [ a prof:ResourceDescriptor ; prof:hasRole role:validation ;
+            prof:hasArtifact <https://github.com/w3c/data-shapes/tree/gh-pages/shacl12-test-suite/tests/sparql> ] .
+
+shp:node-expr
+    a prof:Profile ;
+    prof:hasToken "shacl12-node-expr"^^xsd:token ;
+    rdfs:label "SHACL 1.2 Node Expressions"@en ;
+    dct:description "Functions that compute nodes, and constraints that use them. Dynamic SHACL is optional."@en ;
+    conf:group conf:group-shacl12 ;
+    conf:status conf:working-draft ;
+    dct:requires shp:core ;
+    prof:hasResource
+        [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
+            prof:hasArtifact <https://www.w3.org/TR/2026/WD-shacl12-node-expr-20261116/> ] ,
+        [ a prof:ResourceDescriptor ; prof:hasRole role:validation ;
+            prof:hasArtifact <https://github.com/w3c/data-shapes/tree/gh-pages/shacl12-test-suite/tests/node-expr> ] .
+
+shp:rules
+    a prof:Profile ;
+    prof:hasToken "shacl12-inference-rules"^^xsd:token ;
+    rdfs:label "SHACL 1.2 Inference Rules"@en ;
+    dct:description "Triple rules, SPARQL rules, conditions, layers and order, and rule templates."@en ;
+    conf:group conf:group-shacl12 ;
+    conf:status conf:working-draft ;
+    dct:requires shp:core ;
+    prof:hasResource
+        [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
+            prof:hasArtifact <https://www.w3.org/TR/2026/WD-shacl12-inference-rules-20261218/> ] ,
+        [ a prof:ResourceDescriptor ; prof:hasRole role:validation ;
+            prof:hasArtifact <https://github.com/w3c/data-shapes/tree/gh-pages/shacl12-test-suite/tests/inference-rules> ] .
+
+shp:profiling
+    a prof:Profile ;
+    prof:hasToken "shacl12-profiling"^^xsd:token ;
+    rdfs:label "SHACL 1.2 Profiling"@en ;
+    dct:description "How to package shapes and how to describe profiles of SHACL, with the Profiles Vocabulary."@en ;
+    conf:group conf:group-shacl12 ;
+    conf:status conf:working-draft ;
+    dct:requires shp:core ;
+    prof:hasResource
+        [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
+            prof:hasArtifact <https://www.w3.org/TR/2026/WD-shacl12-profiling-20261215/> ] .
+
+shp:ui
+    a prof:Profile ;
+    prof:hasToken "shacl12-ui"^^xsd:token ;
+    rdfs:label "SHACL 1.2 User Interfaces"@en ;
+    dct:description "Forms and views from shapes."@en ;
+    conf:group conf:group-shacl12 ;
+    conf:status conf:working-draft ;
+    prof:hasResource
+        [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
+            prof:hasArtifact <https://www.w3.org/TR/2026/WD-shacl12-ui-20261223/> ] ,
+        [ a prof:ResourceDescriptor ; prof:hasRole role:validation ;
+            prof:hasArtifact <https://github.com/w3c/data-shapes/tree/gh-pages/shacl12-test-suite/tests/ui> ] .
+
+shp:union
+    a prof:Profile ;
+    prof:hasToken "shacl12-union"^^xsd:token ;
+    rdfs:label "SHACL 1.2, all parts"@en ;
+    dct:description "The six parts of SHACL 1.2 together. There is no single specification document. SPARQL 1.2 RL is not one of the parts."@en ;
+    conf:group conf:group-shacl12 ;
+    conf:status conf:working-draft ;
+    dct:hasPart shp:core , shp:sparql , shp:node-expr , shp:rules , shp:profiling , shp:ui .
+
+# ----------------------------------------------------------------------
+# N3 and RIF
+
+:n3
+    a prof:Profile ;
+    prof:hasToken "n3"^^xsd:token ;
+    rdfs:label "Notation3"@en ;
+    dct:description "Language: RDF with formulas, variables and rules. Reasoning with it is a second type of test."@en ;
+    conf:group conf:group-rules ;
+    conf:status conf:community-group-report ;
+    dct:format fmt:N3 ;
+    prof:hasResource
+        [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
+            prof:hasArtifact <https://w3c-cg.github.io/N3/reports/20230703/> ] ,
+        [ a prof:ResourceDescriptor ; prof:hasRole role:validation ;
+            prof:hasArtifact <https://github.com/w3c-cg/N3/tree/master/tests> ;
+            rdfs:comment "N3Tests, TurtleTests"@en ] .
+
+:n3-builtins
+    a prof:Profile ;
+    prof:hasToken "n3-builtins"^^xsd:token ;
+    rdfs:label "Notation3 built-in functions"@en ;
+    dct:description "The functions of Notation3, a separate document of the same group."@en ;
+    conf:group conf:group-rules ;
+    conf:status conf:community-group-report ;
+    dct:requires :n3 ;
+    prof:hasResource
+        [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
+            prof:hasArtifact <https://w3c-cg.github.io/N3/reports/20230703/builtins.html> ] .
+
+:rif-core
+    a prof:Profile ;
+    prof:hasToken "rif-core"^^xsd:token ;
+    rdfs:label "RIF Core"@en ;
+    dct:description "Datalog with frames, IRIs, XML Schema datatypes and the built-in functions of RIF DTB."@en ;
+    conf:group conf:group-rules ;
+    conf:status conf:recommendation ;
+    dct:format fmt:RIF_XML ;
+    prof:hasResource
+        [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
+            prof:hasArtifact <https://www.w3.org/TR/2013/REC-rif-core-20130205/> ] ,
+        [ a prof:ResourceDescriptor ; prof:hasRole role:validation ;
+            prof:hasArtifact <https://www.w3.org/2005/rules/test/repository/CoreTests.xml> ;
+            rdfs:comment "46 approved cases"@en ] .
+
+ent:RIF
+    a prof:Profile ;
+    prof:hasToken "rif-core-entailment"^^xsd:token ;
+    rdfs:label "RIF Core entailment in SPARQL"@en ;
+    dct:description "The regime that a query uses with a RIF document. Not the language itself."@en ;
+    conf:group conf:group-rules ;
+    conf:status conf:recommendation ;
+    dct:requires :rif-core ;
+    prof:hasResource
+        [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
+            prof:hasArtifact <https://www.w3.org/TR/2013/REC-sparql11-entailment-20130321/> ] ,
+        [ a prof:ResourceDescriptor ; prof:hasRole role:validation ;
+            prof:hasArtifact <https://github.com/w3c/rdf-tests/tree/main/sparql/sparql11/entailment> ;
+            rdfs:comment "4 cases use the regime"@en ] .
+
+# ----------------------------------------------------------------------
+# Datalog
+
+# No standards body defines these levels. They are ours, and "profile of" is about the rules: a set of rules without
+# recursion is also a set of positive rules, and so on.
+
+:datalog-nonrecursive
+    a prof:Profile ;
+    prof:hasToken "datalog-nonrecursive"^^xsd:token ;
+    rdfs:label "Datalog without recursion"@en ;
+    dct:description "Positive rules without a cycle."@en ;
+    conf:group conf:group-datalog ;
+    conf:status conf:no-standard ;
+    prof:isProfileOf :datalog-positive .
+
+:datalog-positive
+    a prof:Profile ;
+    prof:hasToken "datalog-positive"^^xsd:token ;
+    rdfs:label "Positive Datalog"@en ;
+    dct:description "Recursion, no negation, no functions."@en ;
+    conf:group conf:group-datalog ;
+    conf:status conf:no-standard ;
+    prof:isProfileOf :datalog-stratified .
+
+:datalog-stratified
+    a prof:Profile ;
+    prof:hasToken "datalog-stratified"^^xsd:token ;
+    rdfs:label "Datalog with stratified negation"@en ;
+    dct:description "Positive Datalog plus \"not\", without a cycle through \"not\"."@en ;
+    conf:group conf:group-datalog ;
+    conf:status conf:no-standard ;
+    prof:isProfileOf :datalog-stratified-aggregates .
+
+:datalog-stratified-aggregates
+    a prof:Profile ;
+    prof:hasToken "datalog-stratified-aggregates"^^xsd:token ;
+    rdfs:label "Datalog with stratified aggregates"@en ;
+    dct:description "Also count, sum, min, max, avg, without a cycle through an aggregate."@en ;
+    conf:group conf:group-datalog ;
+    conf:status conf:no-standard .
+
+:datalog-built-ins
+    a prof:Profile ;
+    prof:hasToken "datalog-built-ins"^^xsd:token ;
+    rdfs:label "Datalog built-ins"@en ;
+    dct:description "Filters and calculated values. An extra that goes with any level above. Each case names its functions."@en ;
+    conf:group conf:group-datalog ;
+    conf:status conf:no-standard .
+
+# ----------------------------------------------------------------------
+# RDF syntaxes
+
+# N-Triples "is an easy to parse line-based subset of Turtle", in 1.1 and in 1.2.
+
+:rdf11-turtle
+    a prof:Profile ;
+    prof:hasToken "rdf11-turtle"^^xsd:token ;
+    rdfs:label "RDF 1.1 Turtle"@en ;
+    dct:description "Turtle without triple terms."@en ;
+    conf:group conf:group-rdf-syntax ;
+    conf:status conf:recommendation ;
+    prof:isProfileOf :rdf12-turtle ;
+    dct:requires :rdf11 ;
+    dct:format fmt:Turtle ;
+    prof:hasResource
+        [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
+            prof:hasArtifact <https://www.w3.org/TR/2014/REC-turtle-20140225/> ] ,
+        [ a prof:ResourceDescriptor ; prof:hasRole role:validation ;
+            prof:hasArtifact <https://github.com/w3c/rdf-tests/tree/main/rdf/rdf11/rdf-turtle> ] .
+
+:rdf12-turtle
+    a prof:Profile ;
+    prof:hasToken "rdf12-turtle"^^xsd:token ;
+    rdfs:label "RDF 1.2 Turtle"@en ;
+    dct:description "Turtle with triple terms and base direction."@en ;
+    conf:group conf:group-rdf-syntax ;
+    conf:status conf:working-draft ;
+    dct:requires :rdf12 ;
+    dct:format fmt:Turtle ;
+    prof:hasResource
+        [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
+            prof:hasArtifact <https://www.w3.org/TR/2026/WD-rdf12-turtle-20261218/> ] ,
+        [ a prof:ResourceDescriptor ; prof:hasRole role:validation ;
+            prof:hasArtifact <https://github.com/w3c/rdf-tests/tree/main/rdf/rdf12/rdf-turtle> ;
+            rdfs:comment "folders syntax and eval"@en ] .
+
+:rdf11-trig
+    a prof:Profile ;
+    prof:hasToken "rdf11-trig"^^xsd:token ;
+    rdfs:label "RDF 1.1 TriG"@en ;
+    dct:description "TriG without triple terms."@en ;
+    conf:group conf:group-rdf-syntax ;
+    conf:status conf:recommendation ;
+    prof:isProfileOf :rdf12-trig ;
+    dct:requires :rdf11 ;
+    dct:format fmt:TriG ;
+    prof:hasResource
+        [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
+            prof:hasArtifact <https://www.w3.org/TR/2014/REC-trig-20140225/> ] ,
+        [ a prof:ResourceDescriptor ; prof:hasRole role:validation ;
+            prof:hasArtifact <https://github.com/w3c/rdf-tests/tree/main/rdf/rdf11/rdf-trig> ] .
+
+:rdf12-trig
+    a prof:Profile ;
+    prof:hasToken "rdf12-trig"^^xsd:token ;
+    rdfs:label "RDF 1.2 TriG"@en ;
+    dct:description "TriG with triple terms and base direction."@en ;
+    conf:group conf:group-rdf-syntax ;
+    conf:status conf:working-draft ;
+    dct:requires :rdf12 ;
+    dct:format fmt:TriG ;
+    prof:hasResource
+        [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
+            prof:hasArtifact <https://www.w3.org/TR/2026/WD-rdf12-trig-20261126/> ] ,
+        [ a prof:ResourceDescriptor ; prof:hasRole role:validation ;
+            prof:hasArtifact <https://github.com/w3c/rdf-tests/tree/main/rdf/rdf12/rdf-trig> ;
+            rdfs:comment "folders syntax and eval"@en ] .
+
+:rdf11-n-triples
+    a prof:Profile ;
+    prof:hasToken "rdf11-n-triples"^^xsd:token ;
+    rdfs:label "RDF 1.1 N-Triples"@en ;
+    dct:description "N-Triples without triple terms."@en ;
+    conf:group conf:group-rdf-syntax ;
+    conf:status conf:recommendation ;
+    prof:isProfileOf :rdf11-turtle , :rdf12-n-triples ;
+    dct:requires :rdf11 ;
+    dct:format fmt:N-Triples ;
+    prof:hasResource
+        [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
+            prof:hasArtifact <https://www.w3.org/TR/2014/REC-n-triples-20140225/> ] ,
+        [ a prof:ResourceDescriptor ; prof:hasRole role:validation ;
+            prof:hasArtifact <https://github.com/w3c/rdf-tests/tree/main/rdf/rdf11/rdf-n-triples> ] .
+
+:rdf12-n-triples
+    a prof:Profile ;
+    prof:hasToken "rdf12-n-triples"^^xsd:token ;
+    rdfs:label "RDF 1.2 N-Triples"@en ;
+    dct:description "N-Triples with triple terms and base direction; also the canonical form."@en ;
+    conf:group conf:group-rdf-syntax ;
+    conf:status conf:candidate-recommendation ;
+    prof:isProfileOf :rdf12-turtle ;
+    dct:requires :rdf12 ;
+    dct:format fmt:N-Triples ;
+    prof:hasResource
+        [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
+            prof:hasArtifact <https://www.w3.org/TR/2026/CR-rdf12-n-triples-20261222/> ] ,
+        [ a prof:ResourceDescriptor ; prof:hasRole role:validation ;
+            prof:hasArtifact <https://github.com/w3c/rdf-tests/tree/main/rdf/rdf12/rdf-n-triples> ;
+            rdfs:comment "folders syntax and c14n"@en ] .
+
+:rdf11-n-quads
+    a prof:Profile ;
+    prof:hasToken "rdf11-n-quads"^^xsd:token ;
+    rdfs:label "RDF 1.1 N-Quads"@en ;
+    dct:description "N-Quads without triple terms."@en ;
+    conf:group conf:group-rdf-syntax ;
+    conf:status conf:recommendation ;
+    prof:isProfileOf :rdf12-n-quads ;
+    dct:requires :rdf11 ;
+    dct:format fmt:N-Quads ;
+    prof:hasResource
+        [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
+            prof:hasArtifact <https://www.w3.org/TR/2014/REC-n-quads-20140225/> ] ,
+        [ a prof:ResourceDescriptor ; prof:hasRole role:validation ;
+            prof:hasArtifact <https://github.com/w3c/rdf-tests/tree/main/rdf/rdf11/rdf-n-quads> ] .
+
+:rdf12-n-quads
+    a prof:Profile ;
+    prof:hasToken "rdf12-n-quads"^^xsd:token ;
+    rdfs:label "RDF 1.2 N-Quads"@en ;
+    dct:description "N-Quads with triple terms and base direction; also the canonical form."@en ;
+    conf:group conf:group-rdf-syntax ;
+    conf:status conf:working-draft ;
+    dct:requires :rdf12 ;
+    dct:format fmt:N-Quads ;
+    prof:hasResource
+        [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
+            prof:hasArtifact <https://www.w3.org/TR/2026/WD-rdf12-n-quads-20261218/> ] ,
+        [ a prof:ResourceDescriptor ; prof:hasRole role:validation ;
+            prof:hasArtifact <https://github.com/w3c/rdf-tests/tree/main/rdf/rdf12/rdf-n-quads> ;
+            rdfs:comment "folders syntax and c14n"@en ] .
+
+:rdf11-xml
+    a prof:Profile ;
+    prof:hasToken "rdf11-xml"^^xsd:token ;
+    rdfs:label "RDF 1.1 RDF/XML"@en ;
+    dct:description "RDF/XML without triple terms."@en ;
+    conf:group conf:group-rdf-syntax ;
+    conf:status conf:recommendation ;
+    prof:isProfileOf :rdf12-xml ;
+    dct:requires :rdf11 ;
+    dct:format fmt:RDF_XML ;
+    prof:hasResource
+        [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
+            prof:hasArtifact <https://www.w3.org/TR/2014/REC-rdf-syntax-grammar-20140225/> ] ,
+        [ a prof:ResourceDescriptor ; prof:hasRole role:validation ;
+            prof:hasArtifact <https://github.com/w3c/rdf-tests/tree/main/rdf/rdf11/rdf-xml> ] .
+
+:rdf12-xml
+    a prof:Profile ;
+    prof:hasToken "rdf12-xml"^^xsd:token ;
+    rdfs:label "RDF 1.2 RDF/XML"@en ;
+    dct:description "RDF/XML with triple terms and base direction."@en ;
+    conf:group conf:group-rdf-syntax ;
+    conf:status conf:working-draft ;
+    dct:requires :rdf12 ;
+    dct:format fmt:RDF_XML ;
+    prof:hasResource
+        [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
+            prof:hasArtifact <https://www.w3.org/TR/2026/WD-rdf12-xml-20261210/> ] ,
+        [ a prof:ResourceDescriptor ; prof:hasRole role:validation ;
+            prof:hasArtifact <https://github.com/w3c/rdf-tests/tree/main/rdf/rdf12/rdf-xml> ;
+            rdfs:comment "folder eval"@en ] .
+
+:json-ld11
+    a prof:Profile ;
+    prof:hasToken "json-ld11"^^xsd:token ;
+    rdfs:label "JSON-LD 1.1"@en ;
+    dct:description "The syntax. RDF in and out uses toRdf and fromRdf of the API."@en ;
+    conf:group conf:group-rdf-syntax ;
+    conf:status conf:recommendation ;
+    dct:requires :rdf11 ;
+    dct:format fmt:JSON-LD ;
+    prof:hasResource
+        [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
+            prof:hasArtifact <https://www.w3.org/TR/2020/REC-json-ld11-20200716/> ] ,
+        [ a prof:ResourceDescriptor ; prof:hasRole role:validation ;
+            prof:hasArtifact <https://github.com/w3c/json-ld-api/tree/main/tests> ;
+            rdfs:comment "toRdf, fromRdf"@en ] .
+
+:json-ld11-api
+    a prof:Profile ;
+    prof:hasToken "json-ld11-api"^^xsd:token ;
+    rdfs:label "JSON-LD 1.1 API"@en ;
+    dct:description "Also expand, compact, flatten, remote documents and HTML."@en ;
+    conf:group conf:group-rdf-syntax ;
+    conf:status conf:recommendation ;
+    dct:requires :json-ld11 ;
+    prof:hasResource
+        [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
+            prof:hasArtifact <https://www.w3.org/TR/2020/REC-json-ld11-api-20200716/> ] ,
+        [ a prof:ResourceDescriptor ; prof:hasRole role:validation ;
+            prof:hasArtifact <https://github.com/w3c/json-ld-api/tree/main/tests> ] .
+
+# ----------------------------------------------------------------------
+# OWL syntaxes
+
+:owl2-functional
+    a prof:Profile ;
+    prof:hasToken "owl2-functional"^^xsd:token ;
+    rdfs:label "OWL 2 Functional-Style Syntax"@en ;
+    dct:description "The text form of the structural specification."@en ;
+    conf:group conf:group-owl-syntax ;
+    conf:status conf:recommendation ;
+    dct:format fmt:OWL_Functional ;
+    prof:hasResource
+        [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
+            prof:hasArtifact <https://www.w3.org/TR/2012/REC-owl2-syntax-20121211/> ] ,
+        [ a prof:ResourceDescriptor ; prof:hasRole role:validation ;
+            prof:hasArtifact <https://www.w3.org/2009/11/owl-test/approved/all.rdf> ;
+            rdfs:comment "some approved cases are written in it"@en ] .
+
+:owl2-xml
+    a prof:Profile ;
+    prof:hasToken "owl2-xml"^^xsd:token ;
+    rdfs:label "OWL 2 XML Serialization (OWL/XML)"@en ;
+    dct:description "OWL in XML. Not RDF/XML."@en ;
+    conf:group conf:group-owl-syntax ;
+    conf:status conf:recommendation ;
+    dct:format fmt:OWL_XML ;
+    prof:hasResource
+        [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
+            prof:hasArtifact <https://www.w3.org/TR/2012/REC-owl2-xml-serialization-20121211/> ] .
+
+:owl2-manchester
+    a prof:Profile ;
+    prof:hasToken "owl2-manchester"^^xsd:token ;
+    rdfs:label "OWL 2 Manchester Syntax"@en ;
+    dct:description "A readable text form."@en ;
+    conf:group conf:group-owl-syntax ;
+    conf:status conf:note ;
+    dct:format fmt:OWL_Manchester ;
+    prof:hasResource
+        [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
+            prof:hasArtifact <https://www.w3.org/TR/2012/NOTE-owl2-manchester-syntax-20121211/> ] .
+
+:owl2-rdf-mapping
+    a prof:Profile ;
+    prof:hasToken "owl2-rdf-mapping"^^xsd:token ;
+    rdfs:label "OWL 2 Mapping to RDF Graphs"@en ;
+    dct:description "From an ontology to RDF and back. Needed to compare the syntaxes."@en ;
+    conf:group conf:group-owl-syntax ;
+    conf:status conf:recommendation ;
+    prof:hasResource
+        [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
+            prof:hasArtifact <https://www.w3.org/TR/2012/REC-owl2-mapping-to-rdf-20121211/> ] ,
+        [ a prof:ResourceDescriptor ; prof:hasRole role:validation ;
+            prof:hasArtifact <https://www.w3.org/2009/11/owl-test/approved/all.rdf> ;
+            rdfs:comment "indirectly"@en ] .
+
+# ----------------------------------------------------------------------
+# Compatibility profiles
+
+# What one version of a product does, also where it differs from a standard. So a compatibility profile is never a
+# profile of a standard. The token is compat-<product>-<version>, and -<variant> if there is one.
+
+:compat-owlrl-7.6.2-rdfs
+    a prof:Profile ;
+    prof:hasToken "compat-owlrl-7.6.2-rdfs"^^xsd:token ;
+    rdfs:label "owlrl 7.6.2, RDFS"@en ;
+    dct:description "The closure class RDFS_Semantics."@en ;
+    conf:group conf:group-compatibility ;
+    conf:status conf:product-behaviour ;
+    conf:product conf:product-owlrl ;
+    conf:productVersion "7.6.2" ;
+    conf:variant "rdfs" ;
+    conf:closeTo :rdfs11 ;
+    prof:hasResource
+        [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
+            prof:hasArtifact <https://github.com/RDFLib/OWL-RL/tree/v7.6.2> ] .
+
+:compat-owlrl-7.6.2-owlrl
+    a prof:Profile ;
+    prof:hasToken "compat-owlrl-7.6.2-owlrl"^^xsd:token ;
+    rdfs:label "owlrl 7.6.2, OWL 2 RL"@en ;
+    dct:description "The closure class OWLRL_Semantics."@en ;
+    conf:group conf:group-compatibility ;
+    conf:status conf:product-behaviour ;
+    conf:product conf:product-owlrl ;
+    conf:productVersion "7.6.2" ;
+    conf:variant "owlrl" ;
+    conf:closeTo :owl2-rl-rdf-rules ;
+    prof:hasResource
+        [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
+            prof:hasArtifact <https://github.com/RDFLib/OWL-RL/tree/v7.6.2> ] .
+
+:compat-owlrl-7.6.2-both
+    a prof:Profile ;
+    prof:hasToken "compat-owlrl-7.6.2-both"^^xsd:token ;
+    rdfs:label "owlrl 7.6.2, RDFS and OWL 2 RL"@en ;
+    dct:description "The closure class RDFS_OWLRL_Semantics."@en ;
+    conf:group conf:group-compatibility ;
+    conf:status conf:product-behaviour ;
+    conf:product conf:product-owlrl ;
+    conf:productVersion "7.6.2" ;
+    conf:variant "both" ;
+    conf:closeTo :owl2-rl-rdf-rules-rdfs ;
+    prof:hasResource
+        [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
+            prof:hasArtifact <https://github.com/RDFLib/OWL-RL/tree/v7.6.2> ] .
+
+:compat-pyshacl-0.40.2
+    a prof:Profile ;
+    prof:hasToken "compat-pyshacl-0.40.2"^^xsd:token ;
+    rdfs:label "pySHACL 0.40.2"@en ;
+    dct:description "Validation without inference, the default. Advanced features and JavaScript are off by default; a test that needs them has to say so."@en ;
+    conf:group conf:group-compatibility ;
+    conf:status conf:product-behaviour ;
+    conf:product conf:product-pyshacl ;
+    conf:productVersion "0.40.2" ;
+    conf:closeTo :shacl10-af , :shacl10-core , :shacl10-js , :shacl10-sparql ;
+    prof:hasResource
+        [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
+            prof:hasArtifact <https://github.com/RDFLib/pySHACL/tree/v0.40.2> ] ,
+        [ a prof:ResourceDescriptor ; prof:hasRole role:validation ;
+            prof:hasArtifact <https://github.com/RDFLib/pySHACL/tree/v0.40.2/test> ] .
+
+:compat-pyshacl-0.40.2-rdfs
+    a prof:Profile ;
+    prof:hasToken "compat-pyshacl-0.40.2-rdfs"^^xsd:token ;
+    rdfs:label "pySHACL 0.40.2, inference rdfs"@en ;
+    dct:description "Inference option \"rdfs\". pySHACL uses its own class CustomRDFSSemantics here, not RDFS_Semantics of owlrl."@en ;
+    conf:group conf:group-compatibility ;
+    conf:status conf:product-behaviour ;
+    conf:product conf:product-pyshacl ;
+    conf:productVersion "0.40.2" ;
+    conf:variant "rdfs" ;
+    conf:closeTo :compat-pyshacl-0.40.2 ;
+    prof:hasResource
+        [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
+            prof:hasArtifact <https://github.com/RDFLib/pySHACL/tree/v0.40.2> ] .
+
+:compat-pyshacl-0.40.2-owlrl
+    a prof:Profile ;
+    prof:hasToken "compat-pyshacl-0.40.2-owlrl"^^xsd:token ;
+    rdfs:label "pySHACL 0.40.2, inference owlrl"@en ;
+    dct:description "Inference option \"owlrl\". pySHACL uses the class OWLRL_Semantics of owlrl, and asks for owlrl 7.6.2 or a later 7.x."@en ;
+    conf:group conf:group-compatibility ;
+    conf:status conf:product-behaviour ;
+    conf:product conf:product-pyshacl ;
+    conf:productVersion "0.40.2" ;
+    conf:variant "owlrl" ;
+    conf:closeTo :compat-owlrl-7.6.2-owlrl , :compat-pyshacl-0.40.2 ;
+    prof:hasResource
+        [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
+            prof:hasArtifact <https://github.com/RDFLib/pySHACL/tree/v0.40.2> ] .
+
+:compat-pyshacl-0.40.2-both
+    a prof:Profile ;
+    prof:hasToken "compat-pyshacl-0.40.2-both"^^xsd:token ;
+    rdfs:label "pySHACL 0.40.2, inference both"@en ;
+    dct:description "Inference option \"both\", also written \"all\" and \"rdfsowlrl\". pySHACL uses its own class CustomRDFSOWLRLSemantics here."@en ;
+    conf:group conf:group-compatibility ;
+    conf:status conf:product-behaviour ;
+    conf:product conf:product-pyshacl ;
+    conf:productVersion "0.40.2" ;
+    conf:variant "both" ;
+    conf:closeTo :compat-pyshacl-0.40.2 ;
+    prof:hasResource
+        [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
+            prof:hasArtifact <https://github.com/RDFLib/pySHACL/tree/v0.40.2> ] .
+
+:compat-rdflib-7.6.0
+    a prof:Profile ;
+    prof:hasToken "compat-rdflib-7.6.0"^^xsd:token ;
+    rdfs:label "rdflib 7.6.0"@en ;
+    dct:description "Terms, graphs, reading, writing and SPARQL as rdflib does them."@en ;
+    conf:group conf:group-compatibility ;
+    conf:status conf:product-behaviour ;
+    conf:product conf:product-rdflib ;
+    conf:productVersion "7.6.0" ;
+    conf:closeTo :rdf11 , sd:SPARQL11Query , sd:SPARQL11Update ;
+    prof:hasResource
+        [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
+            prof:hasArtifact <https://github.com/RDFLib/rdflib/tree/7.6.0> ] .
+
+:compat-rdfox-7.7-datalog
+    a prof:Profile ;
+    prof:hasToken "compat-rdfox-7.7-datalog"^^xsd:token ;
+    rdfs:label "RDFox 7.7, Datalog"@en ;
+    dct:description "The rule language as the documentation of RDFox describes it: triples in the default graph and in named graphs, NOT, AGGREGATE, BIND, FILTER and SKOLEM, with the stratification of RDFox."@en ;
+    conf:group conf:group-compatibility ;
+    conf:status conf:product-behaviour ;
+    conf:product conf:product-rdfox ;
+    conf:productVersion "7.7" ;
+    conf:variant "datalog" ;
+    conf:closeTo :datalog-built-ins , :datalog-stratified-aggregates ;
+    prof:hasResource
+        [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
+            prof:hasArtifact <https://docs.oxfordsemantic.tech/7.7/reasoning.html> ] .
+
+# ----------------------------------------------------------------------
+# Specifications. A profile names one of these as its document.
+
+<https://docs.oxfordsemantic.tech/7.7/reasoning.html>
+    dct:title "RDFox documentation: Reasoning"@en ;
+    dct:publisher conf:publisher-oxford-semantic ;
+    conf:access conf:free ;
+    owl:versionInfo "7.7" .
+
+<https://doi.org/10.1016/j.websem.2005.06.001>
+    dct:title "Completeness, decidability and complexity of entailment for RDF Schema and a semantic extension involving the OWL vocabulary"@en ;
+    dct:publisher conf:publisher-elsevier ;
+    conf:access conf:paid ;
+    dct:issued "2005-10"^^xsd:gYearMonth .
+
+<https://github.com/RDFLib/OWL-RL/tree/v7.6.2>
+    dct:title "owlrl 7.6.2, source code"@en ;
+    dct:publisher conf:publisher-rdflib ;
+    conf:access conf:free ;
+    owl:versionInfo "7.6.2" ;
+    dct:issued "2026-07-08"^^xsd:date .
+
+<https://github.com/RDFLib/pySHACL/tree/v0.40.2>
+    dct:title "pySHACL 0.40.2, source code"@en ;
+    dct:publisher conf:publisher-rdflib ;
+    conf:access conf:free ;
+    owl:versionInfo "0.40.2" ;
+    dct:issued "2026-10-28"^^xsd:date .
+
+<https://github.com/RDFLib/rdflib/tree/7.6.0>
+    dct:title "rdflib 7.6.0, source code"@en ;
+    dct:publisher conf:publisher-rdflib ;
+    conf:access conf:free ;
+    owl:versionInfo "7.6.0" ;
+    dct:issued "2026-02-13"^^xsd:date .
+
+<https://w3c-cg.github.io/N3/reports/20230703/>
+    dct:title "Notation3 Language"@en ;
+    dct:publisher conf:publisher-n3-community-group ;
+    conf:access conf:free ;
+    dct:issued "2023-07-03"^^xsd:date .
+
+<https://w3c-cg.github.io/N3/reports/20230703/builtins.html>
+    dct:title "Notation3 Builtin Functions"@en ;
+    dct:publisher conf:publisher-n3-community-group ;
+    conf:access conf:free ;
+    dct:issued "2023-07-03"^^xsd:date .
+
+<https://w3c.github.io/shacl/shacl-compact-syntax/>
+    dct:title "SHACL Compact Syntax"@en ;
+    dct:publisher conf:publisher-shacl-community-group ;
+    conf:access conf:free ;
+    dct:issued "2018-01-09"^^xsd:date .
+
+<https://www.w3.org/TR/2012/NOTE-owl2-manchester-syntax-20121211/>
+    dct:title "OWL 2 Web Ontology Language Manchester Syntax"@en ;
+    dct:publisher conf:publisher-w3c ;
+    conf:access conf:free ;
+    owl:versionInfo "2 (second edition)" ;
+    dct:issued "2012-12-11"^^xsd:date .
+
+<https://www.w3.org/TR/2012/REC-owl2-conformance-20121211/>
+    dct:title "OWL 2 Web Ontology Language Conformance"@en ;
+    dct:publisher conf:publisher-w3c ;
+    conf:access conf:free ;
+    owl:versionInfo "2 (second edition)" ;
+    dct:issued "2012-12-11"^^xsd:date .
+
+<https://www.w3.org/TR/2012/REC-owl2-direct-semantics-20121211/>
+    dct:title "OWL 2 Web Ontology Language Direct Semantics"@en ;
+    dct:publisher conf:publisher-w3c ;
+    conf:access conf:free ;
+    owl:versionInfo "2 (second edition)" ;
+    dct:issued "2012-12-11"^^xsd:date .
+
+<https://www.w3.org/TR/2012/REC-owl2-mapping-to-rdf-20121211/>
+    dct:title "OWL 2 Web Ontology Language Mapping to RDF Graphs"@en ;
+    dct:publisher conf:publisher-w3c ;
+    conf:access conf:free ;
+    owl:versionInfo "2 (second edition)" ;
+    dct:issued "2012-12-11"^^xsd:date .
+
+<https://www.w3.org/TR/2012/REC-owl2-profiles-20121211/>
+    dct:title "OWL 2 Web Ontology Language Profiles"@en ;
+    dct:publisher conf:publisher-w3c ;
+    conf:access conf:free ;
+    owl:versionInfo "2 (second edition)" ;
+    dct:issued "2012-12-11"^^xsd:date .
+
+<https://www.w3.org/TR/2012/REC-owl2-rdf-based-semantics-20121211/>
+    dct:title "OWL 2 Web Ontology Language RDF-Based Semantics"@en ;
+    dct:publisher conf:publisher-w3c ;
+    conf:access conf:free ;
+    owl:versionInfo "2 (second edition)" ;
+    dct:issued "2012-12-11"^^xsd:date .
+
+<https://www.w3.org/TR/2012/REC-owl2-syntax-20121211/>
+    dct:title "OWL 2 Web Ontology Language Structural Specification and Functional-Style Syntax"@en ;
+    dct:publisher conf:publisher-w3c ;
+    conf:access conf:free ;
+    owl:versionInfo "2 (second edition)" ;
+    dct:issued "2012-12-11"^^xsd:date .
+
+<https://www.w3.org/TR/2012/REC-owl2-xml-serialization-20121211/>
+    dct:title "OWL 2 Web Ontology Language XML Serialization"@en ;
+    dct:publisher conf:publisher-w3c ;
+    conf:access conf:free ;
+    owl:versionInfo "2 (second edition)" ;
+    dct:issued "2012-12-11"^^xsd:date .
+
+<https://www.w3.org/TR/2013/REC-rdf-sparql-XMLres-20130321/>
+    dct:title "SPARQL Query Results XML Format"@en ;
+    dct:publisher conf:publisher-w3c ;
+    conf:access conf:free ;
+    owl:versionInfo "second edition" ;
+    dct:issued "2013-03-21"^^xsd:date .
+
+<https://www.w3.org/TR/2013/REC-rif-core-20130205/>
+    dct:title "RIF Core Dialect"@en ;
+    dct:publisher conf:publisher-w3c ;
+    conf:access conf:free ;
+    owl:versionInfo "second edition" ;
+    dct:issued "2013-02-05"^^xsd:date .
+
+<https://www.w3.org/TR/2013/REC-sparql11-entailment-20130321/>
+    dct:title "SPARQL 1.1 Entailment Regimes"@en ;
+    dct:publisher conf:publisher-w3c ;
+    conf:access conf:free ;
+    owl:versionInfo "1.1" ;
+    dct:issued "2013-03-21"^^xsd:date .
+
+<https://www.w3.org/TR/2013/REC-sparql11-federated-query-20130321/>
+    dct:title "SPARQL 1.1 Federated Query"@en ;
+    dct:publisher conf:publisher-w3c ;
+    conf:access conf:free ;
+    owl:versionInfo "1.1" ;
+    dct:issued "2013-03-21"^^xsd:date .
+
+<https://www.w3.org/TR/2013/REC-sparql11-http-rdf-update-20130321/>
+    dct:title "SPARQL 1.1 Graph Store HTTP Protocol"@en ;
+    dct:publisher conf:publisher-w3c ;
+    conf:access conf:free ;
+    owl:versionInfo "1.1" ;
+    dct:issued "2013-03-21"^^xsd:date .
+
+<https://www.w3.org/TR/2013/REC-sparql11-protocol-20130321/>
+    dct:title "SPARQL 1.1 Protocol"@en ;
+    dct:publisher conf:publisher-w3c ;
+    conf:access conf:free ;
+    owl:versionInfo "1.1" ;
+    dct:issued "2013-03-21"^^xsd:date .
+
+<https://www.w3.org/TR/2013/REC-sparql11-query-20130321/>
+    dct:title "SPARQL 1.1 Query Language"@en ;
+    dct:publisher conf:publisher-w3c ;
+    conf:access conf:free ;
+    owl:versionInfo "1.1" ;
+    dct:issued "2013-03-21"^^xsd:date .
+
+<https://www.w3.org/TR/2013/REC-sparql11-results-csv-tsv-20130321/>
+    dct:title "SPARQL 1.1 Query Results CSV and TSV Formats"@en ;
+    dct:publisher conf:publisher-w3c ;
+    conf:access conf:free ;
+    owl:versionInfo "1.1" ;
+    dct:issued "2013-03-21"^^xsd:date .
+
+<https://www.w3.org/TR/2013/REC-sparql11-results-json-20130321/>
+    dct:title "SPARQL 1.1 Query Results JSON Format"@en ;
+    dct:publisher conf:publisher-w3c ;
+    conf:access conf:free ;
+    owl:versionInfo "1.1" ;
+    dct:issued "2013-03-21"^^xsd:date .
+
+<https://www.w3.org/TR/2013/REC-sparql11-service-description-20130321/>
+    dct:title "SPARQL 1.1 Service Description"@en ;
+    dct:publisher conf:publisher-w3c ;
+    conf:access conf:free ;
+    owl:versionInfo "1.1" ;
+    dct:issued "2013-03-21"^^xsd:date .
+
+<https://www.w3.org/TR/2013/REC-sparql11-update-20130321/>
+    dct:title "SPARQL 1.1 Update"@en ;
+    dct:publisher conf:publisher-w3c ;
+    conf:access conf:free ;
+    owl:versionInfo "1.1" ;
+    dct:issued "2013-03-21"^^xsd:date .
+
+<https://www.w3.org/TR/2014/REC-n-quads-20140225/>
+    dct:title "RDF 1.1 N-Quads"@en ;
+    dct:publisher conf:publisher-w3c ;
+    conf:access conf:free ;
+    owl:versionInfo "1.1" ;
+    dct:issued "2014-02-25"^^xsd:date .
+
+<https://www.w3.org/TR/2014/REC-n-triples-20140225/>
+    dct:title "RDF 1.1 N-Triples"@en ;
+    dct:publisher conf:publisher-w3c ;
+    conf:access conf:free ;
+    owl:versionInfo "1.1" ;
+    dct:issued "2014-02-25"^^xsd:date .
+
+<https://www.w3.org/TR/2014/REC-rdf-syntax-grammar-20140225/>
+    dct:title "RDF 1.1 XML Syntax"@en ;
+    dct:publisher conf:publisher-w3c ;
+    conf:access conf:free ;
+    owl:versionInfo "1.1" ;
+    dct:issued "2014-02-25"^^xsd:date .
+
+<https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/>
+    dct:title "RDF 1.1 Concepts and Abstract Syntax"@en ;
+    dct:publisher conf:publisher-w3c ;
+    conf:access conf:free ;
+    owl:versionInfo "1.1" ;
+    dct:issued "2014-02-25"^^xsd:date .
+
+<https://www.w3.org/TR/2014/REC-rdf11-mt-20140225/>
+    dct:title "RDF 1.1 Semantics"@en ;
+    dct:publisher conf:publisher-w3c ;
+    conf:access conf:free ;
+    owl:versionInfo "1.1" ;
+    dct:issued "2014-02-25"^^xsd:date .
+
+<https://www.w3.org/TR/2014/REC-trig-20140225/>
+    dct:title "RDF 1.1 TriG"@en ;
+    dct:publisher conf:publisher-w3c ;
+    conf:access conf:free ;
+    owl:versionInfo "1.1" ;
+    dct:issued "2014-02-25"^^xsd:date .
+
+<https://www.w3.org/TR/2014/REC-turtle-20140225/>
+    dct:title "RDF 1.1 Turtle"@en ;
+    dct:publisher conf:publisher-w3c ;
+    conf:access conf:free ;
+    owl:versionInfo "1.1" ;
+    dct:issued "2014-02-25"^^xsd:date .
+
+<https://www.w3.org/TR/2017/NOTE-shacl-af-20170608/>
+    dct:title "SHACL Advanced Features"@en ;
+    dct:publisher conf:publisher-w3c ;
+    conf:access conf:free ;
+    dct:issued "2017-06-08"^^xsd:date .
+
+<https://www.w3.org/TR/2017/NOTE-shacl-js-20170608/>
+    dct:title "SHACL JavaScript Extensions"@en ;
+    dct:publisher conf:publisher-w3c ;
+    conf:access conf:free ;
+    dct:issued "2017-06-08"^^xsd:date .
+
+<https://www.w3.org/TR/2017/REC-shacl-20170720/>
+    dct:title "Shapes Constraint Language (SHACL)"@en ;
+    dct:publisher conf:publisher-w3c ;
+    conf:access conf:free ;
+    owl:versionInfo "1.0" ;
+    dct:issued "2017-07-20"^^xsd:date .
+
+<https://www.w3.org/TR/2020/REC-json-ld11-20200716/>
+    dct:title "JSON-LD 1.1"@en ;
+    dct:publisher conf:publisher-w3c ;
+    conf:access conf:free ;
+    owl:versionInfo "1.1" ;
+    dct:issued "2020-07-16"^^xsd:date .
+
+<https://www.w3.org/TR/2020/REC-json-ld11-api-20200716/>
+    dct:title "JSON-LD 1.1 Processing Algorithms and API"@en ;
+    dct:publisher conf:publisher-w3c ;
+    conf:access conf:free ;
+    owl:versionInfo "1.1" ;
+    dct:issued "2020-07-16"^^xsd:date .
+
+<https://www.w3.org/TR/2026/CR-rdf12-n-triples-20261222/>
+    dct:title "RDF 1.2 N-Triples"@en ;
+    dct:publisher conf:publisher-w3c ;
+    conf:access conf:free ;
+    owl:versionInfo "1.2" ;
+    dct:issued "2026-12-22"^^xsd:date .
+
+<https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/>
+    dct:title "RDF 1.2 Concepts and Abstract Data Model"@en ;
+    dct:publisher conf:publisher-w3c ;
+    conf:access conf:free ;
+    owl:versionInfo "1.2" ;
+    dct:issued "2026-11-16"^^xsd:date .
+
+<https://www.w3.org/TR/2026/CRD-rdf12-semantics-20261217/>
+    dct:title "RDF 1.2 Semantics"@en ;
+    dct:publisher conf:publisher-w3c ;
+    conf:access conf:free ;
+    owl:versionInfo "1.2" ;
+    dct:issued "2026-12-17"^^xsd:date .
+
+<https://www.w3.org/TR/2026/WD-rdf12-n-quads-20261218/>
+    dct:title "RDF 1.2 N-Quads"@en ;
+    dct:publisher conf:publisher-w3c ;
+    conf:access conf:free ;
+    owl:versionInfo "1.2" ;
+    dct:issued "2026-12-18"^^xsd:date .
+
+<https://www.w3.org/TR/2026/WD-rdf12-trig-20261126/>
+    dct:title "RDF 1.2 TriG"@en ;
+    dct:publisher conf:publisher-w3c ;
+    conf:access conf:free ;
+    owl:versionInfo "1.2" ;
+    dct:issued "2026-11-26"^^xsd:date .
+
+<https://www.w3.org/TR/2026/WD-rdf12-turtle-20261218/>
+    dct:title "RDF 1.2 Turtle"@en ;
+    dct:publisher conf:publisher-w3c ;
+    conf:access conf:free ;
+    owl:versionInfo "1.2" ;
+    dct:issued "2026-12-18"^^xsd:date .
+
+<https://www.w3.org/TR/2026/WD-rdf12-xml-20261210/>
+    dct:title "RDF 1.2 XML Syntax"@en ;
+    dct:publisher conf:publisher-w3c ;
+    conf:access conf:free ;
+    owl:versionInfo "1.2" ;
+    dct:issued "2026-12-10"^^xsd:date .
+
+<https://www.w3.org/TR/2026/WD-shacl12-core-20261217/>
+    dct:title "SHACL 1.2 Core"@en ;
+    dct:publisher conf:publisher-w3c ;
+    conf:access conf:free ;
+    owl:versionInfo "1.2" ;
+    dct:issued "2026-12-17"^^xsd:date .
+
+<https://www.w3.org/TR/2026/WD-shacl12-inference-rules-20261218/>
+    dct:title "SHACL 1.2 Inference Rules"@en ;
+    dct:publisher conf:publisher-w3c ;
+    conf:access conf:free ;
+    owl:versionInfo "1.2" ;
+    dct:issued "2026-12-18"^^xsd:date .
+
+<https://www.w3.org/TR/2026/WD-shacl12-node-expr-20261116/>
+    dct:title "SHACL 1.2 Node Expressions"@en ;
+    dct:publisher conf:publisher-w3c ;
+    conf:access conf:free ;
+    owl:versionInfo "1.2" ;
+    dct:issued "2026-11-16"^^xsd:date .
+
+<https://www.w3.org/TR/2026/WD-shacl12-profiling-20261215/>
+    dct:title "SHACL 1.2 Profiling"@en ;
+    dct:publisher conf:publisher-w3c ;
+    conf:access conf:free ;
+    owl:versionInfo "1.2" ;
+    dct:issued "2026-12-15"^^xsd:date .
+
+<https://www.w3.org/TR/2026/WD-shacl12-sparql-20261119/>
+    dct:title "SHACL 1.2 SPARQL-Related Features"@en ;
+    dct:publisher conf:publisher-w3c ;
+    conf:access conf:free ;
+    owl:versionInfo "1.2" ;
+    dct:issued "2026-11-19"^^xsd:date .
+
+<https://www.w3.org/TR/2026/WD-shacl12-ui-20261223/>
+    dct:title "SHACL 1.2 User Interfaces"@en ;
+    dct:publisher conf:publisher-w3c ;
+    conf:access conf:free ;
+    owl:versionInfo "1.2" ;
+    dct:issued "2026-12-23"^^xsd:date .
+
+<https://www.w3.org/TR/2026/WD-sparql12-entailment-20261217/>
+    dct:title "SPARQL 1.2 Entailment Regimes"@en ;
+    dct:publisher conf:publisher-w3c ;
+    conf:access conf:free ;
+    owl:versionInfo "1.2" ;
+    dct:issued "2026-12-17"^^xsd:date .
+
+<https://www.w3.org/TR/2026/WD-sparql12-federated-query-20260423/>
+    dct:title "SPARQL 1.2 Federated Query"@en ;
+    dct:publisher conf:publisher-w3c ;
+    conf:access conf:free ;
+    owl:versionInfo "1.2" ;
+    dct:issued "2026-04-23"^^xsd:date .
+
+<https://www.w3.org/TR/2026/WD-sparql12-graph-store-protocol-20261119/>
+    dct:title "SPARQL 1.2 Graph Store Protocol"@en ;
+    dct:publisher conf:publisher-w3c ;
+    conf:access conf:free ;
+    owl:versionInfo "1.2" ;
+    dct:issued "2026-11-19"^^xsd:date .
+
+<https://www.w3.org/TR/2026/WD-sparql12-protocol-20261225/>
+    dct:title "SPARQL 1.2 Protocol"@en ;
+    dct:publisher conf:publisher-w3c ;
+    conf:access conf:free ;
+    owl:versionInfo "1.2" ;
+    dct:issued "2026-12-25"^^xsd:date .
+
+<https://www.w3.org/TR/2026/WD-sparql12-query-20261222/>
+    dct:title "SPARQL 1.2 Query Language"@en ;
+    dct:publisher conf:publisher-w3c ;
+    conf:access conf:free ;
+    owl:versionInfo "1.2" ;
+    dct:issued "2026-12-22"^^xsd:date .
+
+<https://www.w3.org/TR/2026/WD-sparql12-results-csv-tsv-20261119/>
+    dct:title "SPARQL 1.2 Query Results CSV and TSV Formats"@en ;
+    dct:publisher conf:publisher-w3c ;
+    conf:access conf:free ;
+    owl:versionInfo "1.2" ;
+    dct:issued "2026-11-19"^^xsd:date .
+
+<https://www.w3.org/TR/2026/WD-sparql12-results-json-20261217/>
+    dct:title "SPARQL 1.2 Query Results JSON Format"@en ;
+    dct:publisher conf:publisher-w3c ;
+    conf:access conf:free ;
+    owl:versionInfo "1.2" ;
+    dct:issued "2026-12-17"^^xsd:date .
+
+<https://www.w3.org/TR/2026/WD-sparql12-results-xml-20261210/>
+    dct:title "SPARQL 1.2 Query Results XML Format"@en ;
+    dct:publisher conf:publisher-w3c ;
+    conf:access conf:free ;
+    owl:versionInfo "1.2" ;
+    dct:issued "2026-12-10"^^xsd:date .
+
+<https://www.w3.org/TR/2026/WD-sparql12-rl-20261222/>
+    dct:title "SPARQL 1.2 RL"@en ;
+    dct:publisher conf:publisher-w3c ;
+    conf:access conf:free ;
+    owl:versionInfo "1.2" ;
+    dct:issued "2026-12-22"^^xsd:date .
+
+<https://www.w3.org/TR/2026/WD-sparql12-service-description-20261202/>
+    dct:title "SPARQL 1.2 Service Description"@en ;
+    dct:publisher conf:publisher-w3c ;
+    conf:access conf:free ;
+    owl:versionInfo "1.2" ;
+    dct:issued "2026-12-02"^^xsd:date .
+
+<https://www.w3.org/TR/2026/WD-sparql12-update-20261222/>
+    dct:title "SPARQL 1.2 Update"@en ;
+    dct:publisher conf:publisher-w3c ;
+    conf:access conf:free ;
+    owl:versionInfo "1.2" ;
+    dct:issued "2026-12-22"^^xsd:date .

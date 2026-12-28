@@ -1,0 +1,32 @@
+---
+title: "RDF 1.2 N-Triples"
+description: "N-Triples with triple terms and base direction; also the canonical form."
+permalink: /rdf12-n-triples/
+grapharch:
+  subject: "https://ekgf.org/conformance-profiles/rdf12-n-triples"
+---
+
+<!-- Made from profiles.ttl by scripts/generate.py. Do not change this file. -->
+
+# RDF 1.2 N-Triples
+
+N-Triples with triple terms and base direction; also the canonical form.
+
+## Facts
+
+| | |
+| --- | --- |
+| **Token** | `rdf12-n-triples` |
+| **Address** | `https://ekgf.org/conformance-profiles/rdf12-n-triples` |
+| **Group** | [RDF syntaxes](../terms.md#group-rdf-syntax) |
+| **Status** | [Candidate Recommendation](../terms.md#candidate-recommendation) |
+| **Specification** | [RDF 1.2 N-Triples](https://www.w3.org/TR/2026/CR-rdf12-n-triples-20261222/) (version 1.2, 2026-12-22) |
+| **Publisher** | [W3C](../terms.md#publisher-w3c) |
+| **Access** | [free](../terms.md#free) |
+| **Is a profile of** | [RDF 1.2 Turtle](rdf12-turtle.md) |
+| **Has the profiles** | [RDF 1.1 N-Triples](rdf11-n-triples.md) |
+| **Requires** | [RDF 1.2 Full](rdf12.md) |
+| **Format** | <http://www.w3.org/ns/formats/N-Triples> |
+| **Tests** | <https://github.com/w3c/rdf-tests/tree/main/rdf/rdf12/rdf-n-triples>: folders syntax and c14n |
+
+The same facts for programs: [profiles.ttl](https://ekgf.org/conformance-profiles/list/profiles.ttl) (Turtle).

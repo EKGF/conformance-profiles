@@ -1,0 +1,26 @@
+---
+title: "Positive Datalog"
+description: "Recursion, no negation, no functions."
+permalink: /datalog-positive/
+grapharch:
+  subject: "https://ekgf.org/conformance-profiles/datalog-positive"
+---
+
+<!-- Made from profiles.ttl by scripts/generate.py. Do not change this file. -->
+
+# Positive Datalog
+
+Recursion, no negation, no functions.
+
+## Facts
+
+| | |
+| --- | --- |
+| **Token** | `datalog-positive` |
+| **Address** | `https://ekgf.org/conformance-profiles/datalog-positive` |
+| **Group** | [Datalog](../terms.md#group-datalog) |
+| **Status** | [no standard](../terms.md#no-standard) |
+| **Is a profile of** | [Datalog with stratified negation](datalog-stratified.md) |
+| **Has the profiles** | [Datalog without recursion](datalog-nonrecursive.md) |
+
+The same facts for programs: [profiles.ttl](https://ekgf.org/conformance-profiles/list/profiles.ttl) (Turtle).

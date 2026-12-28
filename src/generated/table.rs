@@ -1,0 +1,142 @@
+// Made from profiles.ttl by scripts/generate.py. Do not change this file.
+
+use crate::{Profile, record::Record};
+
+/// The address that our own profiles start with.
+pub(crate) const BASE: &str = "https://ekgf.org/conformance-profiles/";
+
+/// The records of each group, in the order of the profiles.
+static GROUPS: [&[Record]; 14] = [
+    super::profiles_rdf::RECORDS,
+    super::profiles_entailment::RECORDS,
+    super::profiles_datatypes::RECORDS,
+    super::profiles_owl_language::RECORDS,
+    super::profiles_owl_semantics::RECORDS,
+    super::profiles_sparql11::RECORDS,
+    super::profiles_sparql12::RECORDS,
+    super::profiles_shacl10::RECORDS,
+    super::profiles_shacl12::RECORDS,
+    super::profiles_rules::RECORDS,
+    super::profiles_datalog::RECORDS,
+    super::profiles_rdf_syntax::RECORDS,
+    super::profiles_owl_syntax::RECORDS,
+    super::profiles_compatibility::RECORDS,
+];
+
+/// Every profile, in the order of `profiles.ttl`.
+static ALL: [Profile; 95] = [
+    Profile::RDF11,
+    Profile::RDF12_BASIC,
+    Profile::RDF12,
+    Profile::SIMPLE_ENTAILMENT,
+    Profile::RDF_ENTAILMENT,
+    Profile::RDFS,
+    Profile::D_ENTAILMENT,
+    Profile::RDF11_SIMPLE_ENTAILMENT,
+    Profile::RDF11_RDF_ENTAILMENT,
+    Profile::RDFS11,
+    Profile::RDF12_SIMPLE_ENTAILMENT,
+    Profile::RDF12_RDF_ENTAILMENT,
+    Profile::RDFS12,
+    Profile::RDFS_PLUS,
+    Profile::DATATYPES_RDF11,
+    Profile::DATATYPES_RDF12,
+    Profile::DATATYPES_OWL2_RL,
+    Profile::OWL2_FULL,
+    Profile::OWL2_DL,
+    Profile::OWL2_EL,
+    Profile::OWL2_QL,
+    Profile::OWL2_RL,
+    Profile::OWL2_DIRECT_SEMANTICS,
+    Profile::OWL2_RDF_BASED_SEMANTICS,
+    Profile::OWL2_RL_RDF_RULES,
+    Profile::OWL2_RL_RDF_RULES_RDFS,
+    Profile::PD_STAR,
+    Profile::SPARQL11_QUERY,
+    Profile::SPARQL11_UPDATE,
+    Profile::SPARQL11_RESULTS_JSON,
+    Profile::SPARQL11_RESULTS_CSV_TSV,
+    Profile::SPARQL11_RESULTS_XML,
+    Profile::SPARQL11_PROTOCOL,
+    Profile::SPARQL11_SERVICE_DESCRIPTION,
+    Profile::SPARQL11_FEDERATED_QUERY,
+    Profile::SPARQL11_GRAPH_STORE_PROTOCOL,
+    Profile::SPARQL11_ENTAILMENT,
+    Profile::SPARQL12_QUERY,
+    Profile::SPARQL12_QUERY_BASIC,
+    Profile::SPARQL12_UPDATE,
+    Profile::SPARQL12_RESULTS_JSON,
+    Profile::SPARQL12_RESULTS_CSV_TSV,
+    Profile::SPARQL12_RESULTS_XML,
+    Profile::SPARQL12_PROTOCOL,
+    Profile::SPARQL12_SERVICE_DESCRIPTION,
+    Profile::SPARQL12_FEDERATED_QUERY,
+    Profile::SPARQL12_GRAPH_STORE_PROTOCOL,
+    Profile::SPARQL12_ENTAILMENT,
+    Profile::SPARQL12_RL,
+    Profile::SHACL10_CORE,
+    Profile::SHACL10_SPARQL,
+    Profile::SHACL10_AF,
+    Profile::SHACL10_JS,
+    Profile::SHACL10_COMPACT_SYNTAX,
+    Profile::SHACL12_CORE,
+    Profile::SHACL12_SPARQL,
+    Profile::SHACL12_NODE_EXPR,
+    Profile::SHACL12_INFERENCE_RULES,
+    Profile::SHACL12_PROFILING,
+    Profile::SHACL12_UI,
+    Profile::SHACL12_UNION,
+    Profile::N3,
+    Profile::N3_BUILTINS,
+    Profile::RIF_CORE,
+    Profile::RIF_CORE_ENTAILMENT,
+    Profile::DATALOG_NONRECURSIVE,
+    Profile::DATALOG_POSITIVE,
+    Profile::DATALOG_STRATIFIED,
+    Profile::DATALOG_STRATIFIED_AGGREGATES,
+    Profile::DATALOG_BUILT_INS,
+    Profile::RDF11_TURTLE,
+    Profile::RDF12_TURTLE,
+    Profile::RDF11_TRIG,
+    Profile::RDF12_TRIG,
+    Profile::RDF11_N_TRIPLES,
+    Profile::RDF12_N_TRIPLES,
+    Profile::RDF11_N_QUADS,
+    Profile::RDF12_N_QUADS,
+    Profile::RDF11_XML,
+    Profile::RDF12_XML,
+    Profile::JSON_LD11,
+    Profile::JSON_LD11_API,
+    Profile::OWL2_FUNCTIONAL,
+    Profile::OWL2_XML,
+    Profile::OWL2_MANCHESTER,
+    Profile::OWL2_RDF_MAPPING,
+    Profile::COMPAT_OWLRL_7_6_2_RDFS,
+    Profile::COMPAT_OWLRL_7_6_2_OWLRL,
+    Profile::COMPAT_OWLRL_7_6_2_BOTH,
+    Profile::COMPAT_PYSHACL_0_40_2,
+    Profile::COMPAT_PYSHACL_0_40_2_RDFS,
+    Profile::COMPAT_PYSHACL_0_40_2_OWLRL,
+    Profile::COMPAT_PYSHACL_0_40_2_BOTH,
+    Profile::COMPAT_RDFLIB_7_6_0,
+    Profile::COMPAT_RDFOX_7_7_DATALOG,
+];
+
+impl Profile {
+    /// All profiles, in the order of the list: by group, and in a group from
+    /// general to special. A later version can have more, in another order.
+    #[must_use]
+    pub const fn all() -> &'static [Self] { &ALL }
+}
+
+/// The record with this number. Only `Profile` has these numbers.
+pub(crate) fn record(number: u16) -> &'static Record {
+    let mut rest = usize::from(number);
+    for group in GROUPS {
+        match group.get(rest) {
+            Some(record) => return record,
+            None => rest -= group.len(),
+        }
+    }
+    unreachable!("every profile has a record")
+}

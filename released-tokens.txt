@@ -1,0 +1,3 @@
+# The tokens and addresses of all profiles that were ever in a release, sorted by token.
+# Never remove or change a line. `python3 scripts/release_tokens.py` adds the new ones
+# before a release. It is empty because there has been no release yet.

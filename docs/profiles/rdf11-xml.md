@@ -1,0 +1,31 @@
+---
+title: "RDF 1.1 RDF/XML"
+description: "RDF/XML without triple terms."
+permalink: /rdf11-xml/
+grapharch:
+  subject: "https://ekgf.org/conformance-profiles/rdf11-xml"
+---
+
+<!-- Made from profiles.ttl by scripts/generate.py. Do not change this file. -->
+
+# RDF 1.1 RDF/XML
+
+RDF/XML without triple terms.
+
+## Facts
+
+| | |
+| --- | --- |
+| **Token** | `rdf11-xml` |
+| **Address** | `https://ekgf.org/conformance-profiles/rdf11-xml` |
+| **Group** | [RDF syntaxes](../terms.md#group-rdf-syntax) |
+| **Status** | [Recommendation](../terms.md#recommendation) |
+| **Specification** | [RDF 1.1 XML Syntax](https://www.w3.org/TR/2014/REC-rdf-syntax-grammar-20140225/) (version 1.1, 2014-02-25) |
+| **Publisher** | [W3C](../terms.md#publisher-w3c) |
+| **Access** | [free](../terms.md#free) |
+| **Is a profile of** | [RDF 1.2 RDF/XML](rdf12-xml.md) |
+| **Requires** | [RDF 1.1](rdf11.md) |
+| **Format** | <http://www.w3.org/ns/formats/RDF_XML> |
+| **Tests** | <https://github.com/w3c/rdf-tests/tree/main/rdf/rdf11/rdf-xml> |
+
+The same facts for programs: [profiles.ttl](https://ekgf.org/conformance-profiles/list/profiles.ttl) (Turtle).

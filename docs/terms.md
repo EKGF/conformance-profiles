@@ -1,0 +1,445 @@
+---
+title: "Terms"
+description: "The words of our own that describe the profiles."
+permalink: /terms/
+---
+
+<!-- Made from profiles.ttl by scripts/generate.py. Do not change this file. -->
+
+# Terms
+
+These are the words of our own in the data. The other words come from the [Profiles Vocabulary](https://www.w3.org/TR/dx-prof/), Dublin Core, SKOS and RDF Schema.
+
+<a id="Product"></a>
+
+## conf:Product
+
+**Product** (Class). A program or library whose behaviour a compatibility profile describes.
+
+`https://ekgf.org/conformance-profiles/terms#Product`
+
+<a id="group"></a>
+
+## conf:group
+
+**group** (ObjectProperty). The part of the list that a profile belongs to.
+
+`https://ekgf.org/conformance-profiles/terms#group`
+
+<a id="position"></a>
+
+## conf:position
+
+**position** (DatatypeProperty). The place of a group in the list.
+
+`https://ekgf.org/conformance-profiles/terms#position`
+
+<a id="status"></a>
+
+## conf:status
+
+**status** (ObjectProperty). How far the specification of a profile has come.
+
+`https://ekgf.org/conformance-profiles/terms#status`
+
+<a id="closeTo"></a>
+
+## conf:closeTo
+
+**close to** (ObjectProperty). A profile that has much in common with this one, where neither is a profile of the other. Use it when prof:isProfileOf would say too much.
+
+`https://ekgf.org/conformance-profiles/terms#closeTo`
+
+<a id="access"></a>
+
+## conf:access
+
+**access** (ObjectProperty). Whether anyone can read the text of a specification without paying.
+
+`https://ekgf.org/conformance-profiles/terms#access`
+
+<a id="publisherKind"></a>
+
+## conf:publisherKind
+
+**kind of publisher** (ObjectProperty). What sort of organization or group a publisher is.
+
+`https://ekgf.org/conformance-profiles/terms#publisherKind`
+
+<a id="product"></a>
+
+## conf:product
+
+**product** (ObjectProperty). The product whose behaviour a compatibility profile describes.
+
+`https://ekgf.org/conformance-profiles/terms#product`
+
+<a id="productVersion"></a>
+
+## conf:productVersion
+
+**product version** (DatatypeProperty). The version of that product. Another version can give other results, so it gets its own profile.
+
+`https://ekgf.org/conformance-profiles/terms#productVersion`
+
+<a id="variant"></a>
+
+## conf:variant
+
+**variant** (DatatypeProperty). The mode of the product, if it has more than one.
+
+`https://ekgf.org/conformance-profiles/terms#variant`
+
+<a id="statuses"></a>
+
+## conf:statuses
+
+**Statuses** (ConceptScheme). The values of conf:status.
+
+`https://ekgf.org/conformance-profiles/terms#statuses`
+
+<a id="international-standard"></a>
+
+## conf:international-standard
+
+**International Standard** (Concept). A finished standard of an international standards organization, such as ISO/IEC.
+
+`https://ekgf.org/conformance-profiles/terms#international-standard`
+
+<a id="recommendation"></a>
+
+## conf:recommendation
+
+**Recommendation** (Concept). A W3C Recommendation: a finished standard.
+
+`https://ekgf.org/conformance-profiles/terms#recommendation`
+
+<a id="candidate-recommendation"></a>
+
+## conf:candidate-recommendation
+
+**Candidate Recommendation** (Concept). A W3C Candidate Recommendation: complete, and waiting for implementations.
+
+`https://ekgf.org/conformance-profiles/terms#candidate-recommendation`
+
+<a id="candidate-recommendation-draft"></a>
+
+## conf:candidate-recommendation-draft
+
+**Candidate Recommendation Draft** (Concept). A W3C draft with changes to a Candidate Recommendation.
+
+`https://ekgf.org/conformance-profiles/terms#candidate-recommendation-draft`
+
+<a id="working-draft"></a>
+
+## conf:working-draft
+
+**Working Draft** (Concept). A W3C Working Draft. It can still change in every way.
+
+`https://ekgf.org/conformance-profiles/terms#working-draft`
+
+<a id="note"></a>
+
+## conf:note
+
+**Note** (Concept). A W3C Note. It is not a standard.
+
+`https://ekgf.org/conformance-profiles/terms#note`
+
+<a id="community-group-report"></a>
+
+## conf:community-group-report
+
+**Community Group report** (Concept). A report of a W3C Community Group. It is not a standard and not on its way to become one.
+
+`https://ekgf.org/conformance-profiles/terms#community-group-report`
+
+<a id="community-specification"></a>
+
+## conf:community-specification
+
+**Community specification** (Concept). A specification that a community or a company publishes outside a standards organization.
+
+`https://ekgf.org/conformance-profiles/terms#community-specification`
+
+<a id="no-standard"></a>
+
+## conf:no-standard
+
+**no standard** (Concept). No standards body publishes this profile.
+
+`https://ekgf.org/conformance-profiles/terms#no-standard`
+
+<a id="product-behaviour"></a>
+
+## conf:product-behaviour
+
+**behaviour of a product** (Concept). What one version of a product does.
+
+`https://ekgf.org/conformance-profiles/terms#product-behaviour`
+
+<a id="accesses"></a>
+
+## conf:accesses
+
+**Access** (ConceptScheme). The values of conf:access.
+
+`https://ekgf.org/conformance-profiles/terms#accesses`
+
+<a id="free"></a>
+
+## conf:free
+
+**free** (Concept). Anyone can read the text without paying.
+
+`https://ekgf.org/conformance-profiles/terms#free`
+
+<a id="paid"></a>
+
+## conf:paid
+
+**paid** (Concept). The official text is for sale.
+
+`https://ekgf.org/conformance-profiles/terms#paid`
+
+<a id="publisher-kinds"></a>
+
+## conf:publisher-kinds
+
+**Kinds of publishers** (ConceptScheme). The values of conf:publisherKind.
+
+`https://ekgf.org/conformance-profiles/terms#publisher-kinds`
+
+<a id="standards-organization"></a>
+
+## conf:standards-organization
+
+**standards organization** (Concept). An organization whose task is to make standards.
+
+`https://ekgf.org/conformance-profiles/terms#standards-organization`
+
+<a id="community"></a>
+
+## conf:community
+
+**community** (Concept). A group of people or organizations that works in public, without the task of a standards organization.
+
+`https://ekgf.org/conformance-profiles/terms#community`
+
+<a id="product-maker"></a>
+
+## conf:product-maker
+
+**product maker** (Concept). The people or the company behind a product.
+
+`https://ekgf.org/conformance-profiles/terms#product-maker`
+
+<a id="scientific-publisher"></a>
+
+## conf:scientific-publisher
+
+**scientific publisher** (Concept). A publisher of journals or books.
+
+`https://ekgf.org/conformance-profiles/terms#scientific-publisher`
+
+<a id="publisher-w3c"></a>
+
+## conf:publisher-w3c
+
+**W3C** (Agent). The World Wide Web Consortium: its working groups publish the standards for RDF, OWL, SPARQL and SHACL.
+
+`https://ekgf.org/conformance-profiles/terms#publisher-w3c`
+
+<a id="publisher-n3-community-group"></a>
+
+## conf:publisher-n3-community-group
+
+**W3C N3 Community Group** (Agent). A group at the W3C where anyone can take part. Its reports are not standards of the W3C.
+
+`https://ekgf.org/conformance-profiles/terms#publisher-n3-community-group`
+
+<a id="publisher-shacl-community-group"></a>
+
+## conf:publisher-shacl-community-group
+
+**W3C SHACL Community Group** (Agent). A group at the W3C where anyone can take part. Its reports are not standards of the W3C.
+
+`https://ekgf.org/conformance-profiles/terms#publisher-shacl-community-group`
+
+<a id="publisher-rdflib"></a>
+
+## conf:publisher-rdflib
+
+**RDFLib project** (Agent). The people behind rdflib, owlrl and pySHACL.
+
+`https://ekgf.org/conformance-profiles/terms#publisher-rdflib`
+
+<a id="publisher-oxford-semantic"></a>
+
+## conf:publisher-oxford-semantic
+
+**Oxford Semantic Technologies** (Agent). The company behind RDFox.
+
+`https://ekgf.org/conformance-profiles/terms#publisher-oxford-semantic`
+
+<a id="publisher-elsevier"></a>
+
+## conf:publisher-elsevier
+
+**Elsevier** (Agent). The publisher of the Journal of Web Semantics.
+
+`https://ekgf.org/conformance-profiles/terms#publisher-elsevier`
+
+<a id="product-owlrl"></a>
+
+## conf:product-owlrl
+
+**owlrl** (Product). A Python package that adds the results of RDFS and OWL 2 RL rules to an rdflib graph.
+
+`https://ekgf.org/conformance-profiles/terms#product-owlrl`
+
+<a id="product-pyshacl"></a>
+
+## conf:product-pyshacl
+
+**pySHACL** (Product). A SHACL validator in Python.
+
+`https://ekgf.org/conformance-profiles/terms#product-pyshacl`
+
+<a id="product-rdflib"></a>
+
+## conf:product-rdflib
+
+**rdflib** (Product). A Python library for RDF, with a SPARQL engine.
+
+`https://ekgf.org/conformance-profiles/terms#product-rdflib`
+
+<a id="product-rdfox"></a>
+
+## conf:product-rdfox
+
+**RDFox** (Product). A store for RDF with a Datalog rule engine.
+
+`https://ekgf.org/conformance-profiles/terms#product-rdfox`
+
+<a id="groups"></a>
+
+## conf:groups
+
+**Groups** (ConceptScheme). The values of conf:group.
+
+`https://ekgf.org/conformance-profiles/terms#groups`
+
+<a id="group-rdf"></a>
+
+## conf:group-rdf
+
+**RDF data model** (Concept). Graphs and datasets: which kinds of statements can be in the data.
+
+`https://ekgf.org/conformance-profiles/terms#group-rdf`
+
+<a id="group-entailment"></a>
+
+## conf:group-entailment
+
+**RDF and RDFS entailment** (Concept). What follows from an RDF graph, with and without the RDF Schema vocabulary.
+
+`https://ekgf.org/conformance-profiles/terms#group-entailment`
+
+<a id="group-datatypes"></a>
+
+## conf:group-datatypes
+
+**Sets of recognized datatypes** (Concept). Which datatypes a reasoner recognizes.
+
+`https://ekgf.org/conformance-profiles/terms#group-datatypes`
+
+<a id="group-owl-language"></a>
+
+## conf:group-owl-language
+
+**OWL 2 language** (Concept). Which OWL 2 ontologies are allowed.
+
+`https://ekgf.org/conformance-profiles/terms#group-owl-language`
+
+<a id="group-owl-semantics"></a>
+
+## conf:group-owl-semantics
+
+**OWL semantics and rules** (Concept). What follows from an OWL ontology.
+
+`https://ekgf.org/conformance-profiles/terms#group-owl-semantics`
+
+<a id="group-sparql11"></a>
+
+## conf:group-sparql11
+
+**SPARQL 1.1** (Concept). Queries, updates, protocols and result formats of SPARQL 1.1.
+
+`https://ekgf.org/conformance-profiles/terms#group-sparql11`
+
+<a id="group-sparql12"></a>
+
+## conf:group-sparql12
+
+**SPARQL 1.2** (Concept). Queries, updates, rules, protocols and result formats of SPARQL 1.2.
+
+`https://ekgf.org/conformance-profiles/terms#group-sparql12`
+
+<a id="group-shacl10"></a>
+
+## conf:group-shacl10
+
+**SHACL 1.0** (Concept). Validation with SHACL of 2017 and its extensions.
+
+`https://ekgf.org/conformance-profiles/terms#group-shacl10`
+
+<a id="group-shacl12"></a>
+
+## conf:group-shacl12
+
+**SHACL 1.2** (Concept). The parts of SHACL 1.2.
+
+`https://ekgf.org/conformance-profiles/terms#group-shacl12`
+
+<a id="group-rules"></a>
+
+## conf:group-rules
+
+**N3 and RIF** (Concept). Two rule languages for RDF.
+
+`https://ekgf.org/conformance-profiles/terms#group-rules`
+
+<a id="group-datalog"></a>
+
+## conf:group-datalog
+
+**Datalog** (Concept). Levels of Datalog, by what a rule can contain.
+
+`https://ekgf.org/conformance-profiles/terms#group-datalog`
+
+<a id="group-rdf-syntax"></a>
+
+## conf:group-rdf-syntax
+
+**RDF syntaxes** (Concept). Text formats for RDF graphs and datasets.
+
+`https://ekgf.org/conformance-profiles/terms#group-rdf-syntax`
+
+<a id="group-owl-syntax"></a>
+
+## conf:group-owl-syntax
+
+**OWL syntaxes** (Concept). Text formats for OWL 2 ontologies.
+
+`https://ekgf.org/conformance-profiles/terms#group-owl-syntax`
+
+<a id="group-compatibility"></a>
+
+## conf:group-compatibility
+
+**Compatibility profiles** (Concept). What one version of a product does.
+
+`https://ekgf.org/conformance-profiles/terms#group-compatibility`
+
+The same facts for programs: [profiles.ttl](https://ekgf.org/conformance-profiles/list/profiles.ttl) (Turtle).

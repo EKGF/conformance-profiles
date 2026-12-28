@@ -1,0 +1,31 @@
+---
+title: "RDF 1.1 N-Quads"
+description: "N-Quads without triple terms."
+permalink: /rdf11-n-quads/
+grapharch:
+  subject: "https://ekgf.org/conformance-profiles/rdf11-n-quads"
+---
+
+<!-- Made from profiles.ttl by scripts/generate.py. Do not change this file. -->
+
+# RDF 1.1 N-Quads
+
+N-Quads without triple terms.
+
+## Facts
+
+| | |
+| --- | --- |
+| **Token** | `rdf11-n-quads` |
+| **Address** | `https://ekgf.org/conformance-profiles/rdf11-n-quads` |
+| **Group** | [RDF syntaxes](../terms.md#group-rdf-syntax) |
+| **Status** | [Recommendation](../terms.md#recommendation) |
+| **Specification** | [RDF 1.1 N-Quads](https://www.w3.org/TR/2014/REC-n-quads-20140225/) (version 1.1, 2014-02-25) |
+| **Publisher** | [W3C](../terms.md#publisher-w3c) |
+| **Access** | [free](../terms.md#free) |
+| **Is a profile of** | [RDF 1.2 N-Quads](rdf12-n-quads.md) |
+| **Requires** | [RDF 1.1](rdf11.md) |
+| **Format** | <http://www.w3.org/ns/formats/N-Quads> |
+| **Tests** | <https://github.com/w3c/rdf-tests/tree/main/rdf/rdf11/rdf-n-quads> |
+
+The same facts for programs: [profiles.ttl](https://ekgf.org/conformance-profiles/list/profiles.ttl) (Turtle).
