@@ -24,9 +24,7 @@ Most projects need two or three standards together, not one. Start with what you
 | Search a graph that is stored in SQL tables | [Property graphs](families/property-graphs.md) | [`sql-pgq-2023`](profiles/property-graphs/sql-pgq-2023.md) |
 | Replace a program, and get the same results | [Copies of products](families/products.md) | The profile of the version that you use now |
 
-## Three questions that often come up
-
-### Checking or concluding?
+## Checking or concluding?
 
 SHACL and OWL look alike, because both speak about classes and properties. They do different things with a gap in the data.
 
@@ -37,7 +35,7 @@ Suppose that every bakery must have an address, and the data has a bakery withou
 
 Use SHACL to check data. Use OWL to define what words mean and to derive facts. Many projects use both.
 
-### A standard, or something else?
+## A standard, or something else?
 
 | Kind | What it means for you | Examples |
 | --- | --- | --- |
@@ -46,7 +44,7 @@ Use SHACL to check data. Use OWL to define what words mean and to derive facts. 
 | Specification of a community | It is open and useful, but no standards body has accepted it | [`n3`](profiles/n3/n3.md), [`opencypher-9`](profiles/property-graphs/opencypher-9.md), [`gremlin-3.8`](profiles/property-graphs/gremlin-3.8.md) |
 | Language of a product | One company decides about it | [`neo4j-cypher-25`](profiles/property-graphs/neo4j-cypher-25.md) |
 
-### RDF or property graphs?
+## RDF or property graphs?
 
 Neither is better. They were made for different work. [Two kinds of graphs](families/two-kinds-of-graphs.md) puts them side by side.
 

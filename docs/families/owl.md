@@ -42,7 +42,7 @@ flowchart BT
 
 The arrow means "is a part of". The three smaller ones overlap, but none is a part of another.
 
-| Size | Made for | What it gives up |
+| Size and profile | Made for | What it gives up |
 | --- | --- | --- |
 | [`owl2-el`](../profiles/owl/owl2-el.md) | Vocabularies with very many classes, as in medicine | For example "not", "or", and relations in two directions |
 | [`owl2-ql`](../profiles/owl/owl2-ql.md) | Few definitions and a great many facts in an SQL database. A question about the ontology can be rewritten as a question to that database | For example chains of relations, and "is the same as" |
