@@ -29,7 +29,7 @@ impl Profile {
     /// SPARQL 1.2 RL. Rules in a syntax like SPARQL, with recursion, stratified
     /// negation, assignment, grouping and aggregates. Not related to OWL 2 RL.
     #[cfg(feature = "drafts")]
-    pub const SPARQL12_RL: Self = Self::numbered(88);
+    pub const SPARQL12_RL: Self = Self::numbered(92);
 }
 
 pub(super) static RECORDS: &[Record] = &[

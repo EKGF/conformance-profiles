@@ -6,21 +6,21 @@ impl Profile {
     /// Datalog built-ins. Filters and calculated values. An extra that goes
     /// with any level above. Each case names its functions.
     #[cfg(feature = "drafts")]
-    pub const DATALOG_BUILT_INS: Self = Self::numbered(93);
+    pub const DATALOG_BUILT_INS: Self = Self::numbered(97);
     /// Datalog without recursion. Positive rules without a cycle.
     #[cfg(feature = "drafts")]
-    pub const DATALOG_NONRECURSIVE: Self = Self::numbered(89);
+    pub const DATALOG_NONRECURSIVE: Self = Self::numbered(93);
     /// Positive Datalog. Recursion, no negation, no functions.
     #[cfg(feature = "drafts")]
-    pub const DATALOG_POSITIVE: Self = Self::numbered(90);
+    pub const DATALOG_POSITIVE: Self = Self::numbered(94);
     /// Datalog with stratified negation. Positive Datalog plus "not", without a
     /// cycle through "not".
     #[cfg(feature = "drafts")]
-    pub const DATALOG_STRATIFIED: Self = Self::numbered(91);
+    pub const DATALOG_STRATIFIED: Self = Self::numbered(95);
     /// Datalog with stratified aggregates. Also count, sum, min, max, avg,
     /// without a cycle through an aggregate.
     #[cfg(feature = "drafts")]
-    pub const DATALOG_STRATIFIED_AGGREGATES: Self = Self::numbered(92);
+    pub const DATALOG_STRATIFIED_AGGREGATES: Self = Self::numbered(96);
 }
 
 #[cfg(feature = "drafts")]

@@ -1,6 +1,6 @@
 ---
 title: "SHACL 1.2 Node Expressions"
-nav_order: 8
+nav_order: 11
 permalink: /shacl12-node-expr/
 grapharch:
   subject: "http://www.w3.org/ns/shacl/profile/node-expr"

@@ -23,6 +23,9 @@ pub enum Status {
     WorkingDraft,
     /// Note: a W3C Note. It is not a standard.
     Note,
+    /// Editor's Draft: a text of the editors of a W3C Working Group. The group
+    /// has not published it as its own.
+    EditorsDraft,
     /// Community Group report: a report of a W3C Community Group. It is not a
     /// standard and not on its way to become one.
     CommunityGroupReport,
@@ -52,6 +55,7 @@ impl Status {
             Self::CandidateRecommendationDraft,
             Self::WorkingDraft,
             Self::Note,
+            Self::EditorsDraft,
             Self::CommunityGroupReport,
             Self::CommunitySpecification,
             Self::NoStandard,
@@ -73,6 +77,7 @@ impl Status {
             },
             Self::WorkingDraft => "working-draft",
             Self::Note => "note",
+            Self::EditorsDraft => "editors-draft",
             Self::CommunityGroupReport => "community-group-report",
             Self::CommunitySpecification => "community-specification",
             Self::NoStandard => "no-standard",
@@ -94,6 +99,7 @@ impl Status {
             },
             Self::WorkingDraft => "Working Draft",
             Self::Note => "Note",
+            Self::EditorsDraft => "Editor's Draft",
             Self::CommunityGroupReport => "Community Group report",
             Self::CommunitySpecification => "Community specification",
             Self::NoStandard => "no standard",
@@ -125,6 +131,10 @@ impl Status {
                 "A W3C Working Draft. It can still change in every way."
             },
             Self::Note => "A W3C Note. It is not a standard.",
+            Self::EditorsDraft => {
+                "A text of the editors of a W3C Working Group. The group has \
+                 not published it as its own."
+            },
             Self::CommunityGroupReport => {
                 "A report of a W3C Community Group. It is not a standard and \
                  not on its way to become one."
@@ -149,7 +159,7 @@ impl Status {
     /// The address of the term.
     #[must_use]
     pub const fn iri(self) -> Iri {
-        match self { Self::InternationalStandard => Iri::new("https://ekgf.org/conformance-profiles/terms#international-standard"),Self::Recommendation => Iri::new("https://ekgf.org/conformance-profiles/terms#recommendation"),Self::CandidateRecommendation => Iri::new("https://ekgf.org/conformance-profiles/terms#candidate-recommendation"),Self::CandidateRecommendationDraft => Iri::new("https://ekgf.org/conformance-profiles/terms#candidate-recommendation-draft"),Self::WorkingDraft => Iri::new("https://ekgf.org/conformance-profiles/terms#working-draft"),Self::Note => Iri::new("https://ekgf.org/conformance-profiles/terms#note"),Self::CommunityGroupReport => Iri::new("https://ekgf.org/conformance-profiles/terms#community-group-report"),Self::CommunitySpecification => Iri::new("https://ekgf.org/conformance-profiles/terms#community-specification"),Self::NoStandard => Iri::new("https://ekgf.org/conformance-profiles/terms#no-standard"),Self::ProductLanguage => Iri::new("https://ekgf.org/conformance-profiles/terms#product-language"),Self::ProductFormat => Iri::new("https://ekgf.org/conformance-profiles/terms#product-format"),Self::ProductBehaviour => Iri::new("https://ekgf.org/conformance-profiles/terms#product-behaviour"), }
+        match self { Self::InternationalStandard => Iri::new("https://ekgf.org/conformance-profiles/terms#international-standard"),Self::Recommendation => Iri::new("https://ekgf.org/conformance-profiles/terms#recommendation"),Self::CandidateRecommendation => Iri::new("https://ekgf.org/conformance-profiles/terms#candidate-recommendation"),Self::CandidateRecommendationDraft => Iri::new("https://ekgf.org/conformance-profiles/terms#candidate-recommendation-draft"),Self::WorkingDraft => Iri::new("https://ekgf.org/conformance-profiles/terms#working-draft"),Self::Note => Iri::new("https://ekgf.org/conformance-profiles/terms#note"),Self::EditorsDraft => Iri::new("https://ekgf.org/conformance-profiles/terms#editors-draft"),Self::CommunityGroupReport => Iri::new("https://ekgf.org/conformance-profiles/terms#community-group-report"),Self::CommunitySpecification => Iri::new("https://ekgf.org/conformance-profiles/terms#community-specification"),Self::NoStandard => Iri::new("https://ekgf.org/conformance-profiles/terms#no-standard"),Self::ProductLanguage => Iri::new("https://ekgf.org/conformance-profiles/terms#product-language"),Self::ProductFormat => Iri::new("https://ekgf.org/conformance-profiles/terms#product-format"),Self::ProductBehaviour => Iri::new("https://ekgf.org/conformance-profiles/terms#product-behaviour"), }
     }
 }
 

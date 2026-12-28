@@ -3,6 +3,15 @@
 use crate::{Access, Date, Publisher, specification::Document};
 
 #[cfg(feature = "drafts")]
+pub(super) static W3C_GITHUB_IO_DATA_SHAPES_SHACL12_CS: Document = Document {
+    title:     "SHACL Compact Syntax",
+    version:   Some("1.2"),
+    date:      Some(Date::new(2025, Some(8), Some(4))),
+    publisher: Publisher::W3c,
+    access:    Access::Free,
+};
+
+#[cfg(feature = "drafts")]
 pub(super) static WD_SHACL12_CORE_20261217: Document = Document {
     title:     "SHACL 1.2 Core",
     version:   Some("1.2"),

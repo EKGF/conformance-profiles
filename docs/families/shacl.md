@@ -81,6 +81,9 @@ An arrow means "requires".
 | --- | --- | --- |
 | [`shacl12-core`](../profiles/shacl/shacl12-core.md) | Shapes, checks, report | 17 December 2026 |
 | [`shacl12-sparql`](../profiles/shacl/shacl12-sparql.md) | Checks, values and functions written in SPARQL | 19 November 2026 |
+| [`shacl12-sparql-validation`](../profiles/shacl/shacl12-sparql-validation.md) | One of its three parts: checks | 19 November 2026 |
+| [`shacl12-sparql-node-expr`](../profiles/shacl/shacl12-sparql-node-expr.md) | One of its three parts: values | 19 November 2026 |
+| [`shacl12-sparql-functions`](../profiles/shacl/shacl12-sparql-functions.md) | One of its three parts: functions | 19 November 2026 |
 | [`shacl12-node-expr`](../profiles/shacl/shacl12-node-expr.md) | **Node expressions**: small calculations inside a shape | 16 November 2026 |
 | [`shacl12-inference-rules`](../profiles/shacl/shacl12-inference-rules.md) | Rules that add facts | 18 December 2026 |
 | [`shacl12-profiling`](../profiles/shacl/shacl12-profiling.md) | Describing and packaging profiles, with shapes | 15 December 2026 |
@@ -94,7 +97,9 @@ What is new compared with 1.0, among other things:
 - Lists of allowed classes and datatypes in one check.
 - A message and a severity for a single check.
 
-A new compact form was planned too. On 28 December 2026 the working group's page lists it as abandoned.
+A product can have one of the three SPARQL parts without the others. The specification says so, and the tests say which part they need.
+
+A new compact form was planned too, [`shacl12-compact-syntax`](../profiles/shacl/shacl12-compact-syntax.md). On 28 December 2026 the working group's page lists it as abandoned.
 
 > [!NOTE]
 > The names are not yet settled. In the drafts, rules have moved between documents. For example, W3C's address that ends in `shacl12-rules` now leads to SPARQL 1.2 RL, which is no part of SHACL. In this list it is [`sparql12-rl`](../profiles/rules/sparql12-rl.md), on the page about [rules](rules.md).
@@ -111,10 +116,15 @@ The tests are in [w3c/data-shapes](https://github.com/w3c/data-shapes). A test h
 | --- | ---: | ---: |
 | Core | 98 | 173 |
 | SPARQL | 22 | 100 |
+| – validation | – | 89 |
+| – node expressions | – | 5 |
+| – functions | – | 5 |
 | Node expressions | – | 284 |
 | Inference rules | – | 48 |
 | User interfaces | – | 4 |
 | Profiling | – | none yet |
+
+One of the 100 SPARQL cases for 1.2 needs only Core. The compact syntax has 32 pairs of texts, the same ones for 1.0 and 1.2.
 
 The suite has two levels. **Full** means that the whole report is right. **Partial** means that only the answer "conforms, yes or no" is right. Always say which one a result is about.
 

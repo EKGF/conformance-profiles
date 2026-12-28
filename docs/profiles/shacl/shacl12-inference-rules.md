@@ -1,6 +1,6 @@
 ---
 title: "SHACL 1.2 Inference Rules"
-nav_order: 9
+nav_order: 12
 permalink: /shacl12-inference-rules/
 grapharch:
   subject: "http://www.w3.org/ns/shacl/profile/rules"

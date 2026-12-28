@@ -41,6 +41,7 @@ Look at the **status** of the text. For W3C:
 | **Candidate Recommendation** | Complete, says the group. Now others should try it out. There are two kinds: a *Snapshot* and a *Draft* with newer changes | Yes |
 | **Working Draft** | Published for comments. The group may not agree on everything yet | Yes, a lot |
 | **Group Note** | A useful text that isn't meant to be a standard | Not a standard |
+| **Editor's Draft** | The working copy of the editors. The group has not published it | Yes, every day, and it can also be given up |
 | **Community Group report** | From an open group that uses W3C's website. Not approved by W3C | Not a standard |
 | **Member or Team Submission** | Sent in by members or staff, for discussion | Not a standard |
 

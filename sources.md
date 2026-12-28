@@ -123,6 +123,8 @@ First versions, also from the API: OWL 2 first edition 2009-10-27, RIF first edi
 | sparql | Query forms, parts, news of 1.2, `SERVICE`, what CSV loses | Repositories w3c/sparql-query, -update, -protocol, -results-*, -federated-query, -service-description, -graph-store-protocol, -entailment |
 | shacl | Core and SPARQL parts, report, subclasses in the data | Archive and repository [w3c/data-shapes](https://github.com/w3c/data-shapes) |
 | shacl | News of 1.2; compact syntax listed as abandoned | `shacl12-overview` (editor's draft) and the README of the same repository |
+| shacl | Three kinds of SPARQL processors, and which test needs which | Section "Conformance" of `shacl12-sparql`; `mf:requires` in the tests of [w3c/data-shapes](https://github.com/w3c/data-shapes), counted at commit `1dcbcbd` |
+| shacl | The compact syntax of 1.0 and 1.2 has the same grammar and tests | Folders `shacl-compact-syntax` and `shacl12-cs` of the same repository, compared without line ends |
 | shacl | Full and partial compliance | The test suite document in the same repository |
 | rules | RIF Core, BLD, PRD | Archive of RIF Overview and RIF Core |
 | rules | `RULE`, layers, groups | `sparql12-rl` in w3c/data-shapes |

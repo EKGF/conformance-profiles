@@ -181,10 +181,14 @@ The parts of SHACL 1.2.
 | --- | --- | --- | --- |
 | [SHACL 1.2 Core](shacl/shacl12-core.md) `shacl12-core` | [Working Draft](../terms.md#working-draft) | [draft](../terms.md#draft) | [W3C](../terms.md#publisher-w3c) |
 | [SHACL 1.2 SPARQL-Related Features](shacl/shacl12-sparql.md) `shacl12-sparql` | [Working Draft](../terms.md#working-draft) | [draft](../terms.md#draft) | [W3C](../terms.md#publisher-w3c) |
+| [SHACL 1.2 SPARQL, validation](shacl/shacl12-sparql-validation.md) `shacl12-sparql-validation` | [Working Draft](../terms.md#working-draft) | [draft](../terms.md#draft) | [W3C](../terms.md#publisher-w3c) |
+| [SHACL 1.2 SPARQL, node expressions](shacl/shacl12-sparql-node-expr.md) `shacl12-sparql-node-expr` | [Working Draft](../terms.md#working-draft) | [draft](../terms.md#draft) | [W3C](../terms.md#publisher-w3c) |
+| [SHACL 1.2 SPARQL, custom functions](shacl/shacl12-sparql-functions.md) `shacl12-sparql-functions` | [Working Draft](../terms.md#working-draft) | [draft](../terms.md#draft) | [W3C](../terms.md#publisher-w3c) |
 | [SHACL 1.2 Node Expressions](shacl/shacl12-node-expr.md) `shacl12-node-expr` | [Working Draft](../terms.md#working-draft) | [draft](../terms.md#draft) | [W3C](../terms.md#publisher-w3c) |
 | [SHACL 1.2 Inference Rules](shacl/shacl12-inference-rules.md) `shacl12-inference-rules` | [Working Draft](../terms.md#working-draft) | [draft](../terms.md#draft) | [W3C](../terms.md#publisher-w3c) |
 | [SHACL 1.2 Profiling](shacl/shacl12-profiling.md) `shacl12-profiling` | [Working Draft](../terms.md#working-draft) | [draft](../terms.md#draft) | [W3C](../terms.md#publisher-w3c) |
 | [SHACL 1.2 User Interfaces](shacl/shacl12-ui.md) `shacl12-ui` | [Working Draft](../terms.md#working-draft) | [draft](../terms.md#draft) | [W3C](../terms.md#publisher-w3c) |
+| [SHACL 1.2 Compact Syntax](shacl/shacl12-compact-syntax.md) `shacl12-compact-syntax` | [Editor's Draft](../terms.md#editors-draft) | [draft](../terms.md#draft) | [W3C](../terms.md#publisher-w3c) |
 | [SHACL 1.2, all parts](shacl/shacl12-union.md) `shacl12-union` | [Working Draft](../terms.md#working-draft) | [draft](../terms.md#draft) |  |
 
 ## Rules and Datalog

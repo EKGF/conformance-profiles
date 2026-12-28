@@ -158,6 +158,12 @@ conf:note a skos:Concept ;
     skos:inScheme conf:statuses ;
     rdfs:isDefinedBy <> .
 
+conf:editors-draft a skos:Concept ;
+    skos:prefLabel "Editor's Draft"@en ;
+    skos:definition "A text of the editors of a W3C Working Group. The group has not published it as its own."@en ;
+    skos:inScheme conf:statuses ;
+    rdfs:isDefinedBy <> .
+
 conf:community-group-report a skos:Concept ;
     skos:prefLabel "Community Group report"@en ;
     skos:definition "A report of a W3C Community Group. It is not a standard and not on its way to become one."@en ;
@@ -1513,12 +1519,64 @@ shp:sparql
     conf:status conf:working-draft ;
     conf:stability conf:draft ;
     dct:requires shp:core ;
+    dct:hasPart :shacl12-sparql-validation , :shacl12-sparql-node-expr , :shacl12-sparql-functions ;
     prof:hasResource
         [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
             prof:hasArtifact <https://www.w3.org/TR/2026/WD-shacl12-sparql-20261119/> ] ,
         [ a prof:ResourceDescriptor ; prof:hasRole role:validation ;
             prof:hasArtifact <https://github.com/w3c/data-shapes/tree/gh-pages/shacl12-test-suite/tests/sparql> ;
             rdfs:comment "100 cases on 28 December 2026"@en ] .
+
+# The specification describes these three kinds of processors apart, and a processor can be one of them alone. The W3C has
+# no address for them, only for the whole document.
+
+:shacl12-sparql-validation
+    a prof:Profile ;
+    prof:hasToken "shacl12-sparql-validation"^^xsd:token ;
+    rdfs:label "SHACL 1.2 SPARQL, validation"@en ;
+    dct:description "Constraints and constraint components written in SPARQL. The specification calls such a product a SHACL-SPARQL validation processor."@en ;
+    conf:group conf:group-shacl12 ;
+    conf:status conf:working-draft ;
+    conf:stability conf:draft ;
+    dct:requires shp:core ;
+    prof:hasResource
+        [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
+            prof:hasArtifact <https://www.w3.org/TR/2026/WD-shacl12-sparql-20261119/> ] ,
+        [ a prof:ResourceDescriptor ; prof:hasRole role:validation ;
+            prof:hasArtifact <https://github.com/w3c/data-shapes/tree/gh-pages/shacl12-test-suite/tests/sparql> ;
+            rdfs:comment "89 cases on 28 December 2026, marked SPARQLValidation"@en ] .
+
+:shacl12-sparql-node-expr
+    a prof:Profile ;
+    prof:hasToken "shacl12-sparql-node-expr"^^xsd:token ;
+    rdfs:label "SHACL 1.2 SPARQL, node expressions"@en ;
+    dct:description "Node expressions written as a SPARQL query or expression. The specification calls such a product a SPARQL node expression processor."@en ;
+    conf:group conf:group-shacl12 ;
+    conf:status conf:working-draft ;
+    conf:stability conf:draft ;
+    dct:requires shp:core ;
+    prof:hasResource
+        [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
+            prof:hasArtifact <https://www.w3.org/TR/2026/WD-shacl12-sparql-20261119/> ] ,
+        [ a prof:ResourceDescriptor ; prof:hasRole role:validation ;
+            prof:hasArtifact <https://github.com/w3c/data-shapes/tree/gh-pages/shacl12-test-suite/tests/sparql> ;
+            rdfs:comment "5 cases on 28 December 2026, marked SPARQLNodeExpr"@en ] .
+
+:shacl12-sparql-functions
+    a prof:Profile ;
+    prof:hasToken "shacl12-sparql-functions"^^xsd:token ;
+    rdfs:label "SHACL 1.2 SPARQL, custom functions"@en ;
+    dct:description "Functions of your own, written in SPARQL. The specification calls such a product a SPARQL custom function processor."@en ;
+    conf:group conf:group-shacl12 ;
+    conf:status conf:working-draft ;
+    conf:stability conf:draft ;
+    dct:requires shp:core ;
+    prof:hasResource
+        [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
+            prof:hasArtifact <https://www.w3.org/TR/2026/WD-shacl12-sparql-20261119/> ] ,
+        [ a prof:ResourceDescriptor ; prof:hasRole role:validation ;
+            prof:hasArtifact <https://github.com/w3c/data-shapes/tree/gh-pages/shacl12-test-suite/tests/sparql> ;
+            rdfs:comment "5 cases on 28 December 2026, marked SPARQLCustomFunctions"@en ] .
 
 shp:node-expr
     a prof:Profile ;
@@ -1579,6 +1637,24 @@ shp:ui
         [ a prof:ResourceDescriptor ; prof:hasRole role:validation ;
             prof:hasArtifact <https://github.com/w3c/data-shapes/tree/gh-pages/shacl12-test-suite/tests/ui> ;
             rdfs:comment "4 cases on 28 December 2026"@en ] .
+
+# The Data Shapes Working Group took the text of the Community Group over in August 2025 and later listed it as abandoned. Its
+# grammar and its tests are those of :shacl10-compact-syntax, so a product that passes one passes the other.
+:shacl12-compact-syntax
+    a prof:Profile ;
+    prof:hasToken "shacl12-compact-syntax"^^xsd:token ;
+    rdfs:label "SHACL 1.2 Compact Syntax"@en ;
+    dct:description "A short text form for a part of SHACL Core. An abandoned draft for SHACL 1.2, with the same grammar as the version for 1.0."@en ;
+    conf:group conf:group-shacl12 ;
+    conf:status conf:editors-draft ;
+    conf:stability conf:draft ;
+    conf:closeTo :shacl10-compact-syntax ;
+    prof:hasResource
+        [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
+            prof:hasArtifact <https://w3c.github.io/data-shapes/shacl12-cs/> ] ,
+        [ a prof:ResourceDescriptor ; prof:hasRole role:validation ;
+            prof:hasArtifact <https://github.com/w3c/data-shapes/tree/gh-pages/shacl12-cs/tests> ;
+            rdfs:comment "32 cases on 28 December 2026, the same as for 1.0"@en ] .
 
 shp:union
     a prof:Profile ;
@@ -2606,6 +2682,13 @@ ent:RIF
     dct:publisher conf:publisher-n3-community-group ;
     conf:access conf:free ;
     dct:issued "2023-07-03"^^xsd:date .
+
+<https://w3c.github.io/data-shapes/shacl12-cs/>
+    dct:title "SHACL Compact Syntax"@en ;
+    dct:publisher conf:publisher-w3c ;
+    conf:access conf:free ;
+    owl:versionInfo "1.2" ;
+    dct:issued "2025-08-04"^^xsd:date .
 
 <https://w3c.github.io/shacl/shacl-compact-syntax/>
     dct:title "SHACL Compact Syntax"@en ;

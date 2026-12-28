@@ -171,6 +171,14 @@ These are the words of our own in the data. The other words come from the [Profi
 
 `https://ekgf.org/conformance-profiles/terms#note`
 
+<a id="editors-draft"></a>
+
+## conf:editors-draft
+
+**Editor's Draft** (Concept). A text of the editors of a W3C Working Group. The group has not published it as its own.
+
+`https://ekgf.org/conformance-profiles/terms#editors-draft`
+
 <a id="community-group-report"></a>
 
 ## conf:community-group-report

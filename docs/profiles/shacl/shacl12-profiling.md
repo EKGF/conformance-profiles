@@ -1,6 +1,6 @@
 ---
 title: "SHACL 1.2 Profiling"
-nav_order: 10
+nav_order: 13
 permalink: /shacl12-profiling/
 grapharch:
   subject: "http://www.w3.org/ns/shacl/profile/profiling"

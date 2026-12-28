@@ -1,6 +1,6 @@
 ---
 title: "SHACL 1.2 User Interfaces"
-nav_order: 11
+nav_order: 14
 permalink: /shacl12-ui/
 grapharch:
   subject: "http://www.w3.org/ns/shacl/profile/ui"
