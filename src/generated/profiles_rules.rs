@@ -31,8 +31,8 @@ impl Profile {
     #[cfg(feature = "drafts")]
     pub const SPARQL12_RL: Self = Self::numbered(93);
     /// SPARQL 1.2 RL, stratified. Well-formed rules that fit in layers: no rule
-    /// depends on its own result through a negation or an aggregate (section
-    /// 4.4).
+    /// depends on its own result through a negation, an aggregate, a
+    /// calculation or a new term (section 4.4).
     #[cfg(feature = "drafts")]
     pub const SPARQL12_RL_STRATIFIED: Self = Self::numbered(95);
     /// SPARQL 1.2 RL, well-formed. Rules in which each variable has a value
@@ -150,8 +150,8 @@ pub(super) static DRAFTS: &[Record] = &[
         ),
         label:         "SPARQL 1.2 RL, stratified",
         description:   "Well-formed rules that fit in layers: no rule depends \
-                        on its own result through a negation or an aggregate \
-                        (section 4.4).",
+                        on its own result through a negation, an aggregate, a \
+                        calculation or a new term (section 4.4).",
         group:         Group::Rules,
         status:        Status::WorkingDraft,
         stability:     Stability::Draft,

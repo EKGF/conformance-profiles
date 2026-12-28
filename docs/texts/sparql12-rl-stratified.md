@@ -1,5 +1,5 @@
 The **draft** of SPARQL 1.2 RL has two conditions for a set of rules. This is the second. It looks at all rules together: they must fit in layers, so that each layer is finished before the next one reads it.
 
-*Who has no debts gets credit. Who gets credit has debts.* These two rules go round in a circle through the word "no". There is no order in which they can be finished, so they have no layers, and the draft doesn't say what their results are. The same holds for a circle through a count or a sum. A circle without them is allowed.
+*Who has no debts gets credit. Who gets credit has debts.* These two rules go round in a circle through the word "no". There is no order in which they can be finished, so they have no layers, and the draft doesn't say what their results are. The same holds for a circle through a rule that counts or sums, that calculates a value, or that makes something new: a blank node, or a triple term with a variable. Such a rule runs only once. A circle without any of these is allowed.
 
-Rules with this profile are also [`sparql12-rl-well-formed`](../profiles/rules/sparql12-rl-well-formed.md), so the draft defines their results. More on the page [Rules and Datalog](../families/rules.md).
+In this list, rules with this profile are also [`sparql12-rl-well-formed`](../profiles/rules/sparql12-rl-well-formed.md). That relation is our choice: the draft defines results only for rules with both conditions, but it doesn't call one a part of the other. More on the page [Rules and Datalog](../families/rules.md).

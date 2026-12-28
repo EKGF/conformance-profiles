@@ -1755,7 +1755,7 @@ ent:RIF
     a prof:Profile ;
     prof:hasToken "sparql12-rl-stratified"^^xsd:token ;
     rdfs:label "SPARQL 1.2 RL, stratified"@en ;
-    dct:description "Well-formed rules that fit in layers: no rule depends on its own result through a negation or an aggregate (section 4.4)."@en ;
+    dct:description "Well-formed rules that fit in layers: no rule depends on its own result through a negation, an aggregate, a calculation or a new term (section 4.4)."@en ;
     conf:group conf:group-rules ;
     conf:status conf:working-draft ;
     conf:stability conf:draft ;

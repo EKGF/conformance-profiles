@@ -131,6 +131,8 @@ First versions, also from the API: OWL 2 first edition 2009-10-27, RIF first edi
 | rules | RIF Core, BLD, PRD | Archive of RIF Overview and RIF Core |
 | rules | `RULE`, layers, groups | `sparql12-rl` in w3c/data-shapes |
 | rules | Results are only defined for rules that are well-formed and have a stratification | Sections 2, 4.2.4 and 4.4.1 of <https://www.w3.org/TR/2026/WD-sparql12-rl-20261222/> |
+| rules | Which rules run only once, and which dependencies are closed | Sections 4.1 and 4.3 of the same draft |
+| rules | A stratified set of rules is also well-formed | Our choice, not in the draft. We read the 21 tests for layers: in each, every variable has a value before it is used |
 | rules | Datalog | Title and date of Ceri, Gottlob, Tanca: <https://api.crossref.org/works/10.1109/69.43410>. Chapters of the book: <http://webdam.inria.fr/Alice/>. The levels are our own |
 | rules | SWRL | Archive of <https://www.w3.org/submissions/SWRL/> |
 | n3 | Everything about the language, "not a W3C Standard" | <https://w3c-cg.github.io/N3/reports/20230703/> and `builtins.html` beside it; archive of the Team Submission |
