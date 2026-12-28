@@ -7,8 +7,8 @@ RDF Schema, OWL 2, SPARQL, SHACL, N3, RIF and Datalog, and the behaviour of some
 need the same short name for the same thing. This list has such names, with a description, the specification, its
 status and how the names relate.
 
-- [All profiles](docs/profiles/README.md)
-- [How to add a profile](CONTRIBUTING.md)
+- [All profiles](https://ekgf.org/conformance-profiles/profiles/)
+- [How to add a profile](https://ekgf.org/conformance-profiles/CONTRIBUTING/)
 - The list for programs: <https://ekgf.org/conformance-profiles/list/profiles.ttl> (Turtle)
 
 ## What a profile is
@@ -83,4 +83,4 @@ our reading of the specification, and not a statement of the W3C or another publ
 
 ## Licence
 
-[MIT](LICENSE)
+[MIT](https://github.com/EKGF/conformance-profiles/blob/main/LICENSE)
