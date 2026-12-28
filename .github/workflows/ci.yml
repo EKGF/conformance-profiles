@@ -36,6 +36,28 @@ jobs:
         env:
           RUSTDOCFLAGS: -D warnings
       - run: python -B -m unittest discover -s scripts/tests
+  python:
+    name: scripts with Python ${{ matrix.python }}
+    strategy:
+      matrix:
+        python: ["3.11", "3.x"]
+    runs-on: ubuntu-latest
+    env:
+      # An error for each file that is read or written without an encoding: Windows does not take UTF-8.
+      PYTHONWARNDEFAULTENCODING: 1
+      PYTHONWARNINGS: error::EncodingWarning
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python }}
+      # The generator formats the Rust files that it makes.
+      - name: Install the pinned toolchain
+        run: rustup show active-toolchain || rustup toolchain install
+      - run: python -B scripts/generate.py --check
+      - run: python -B -m unittest discover -s scripts/tests
   data:
     name: compare with rdflib, and pack
     runs-on: ubuntu-latest

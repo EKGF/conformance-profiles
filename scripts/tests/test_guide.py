@@ -87,7 +87,7 @@ class Guide(unittest.TestCase):
         return sum(int(match[1]) for match in found)
 
     def test_the_pages_cannot_be_tokens(self):
-        roots = {re.search(r'(?m)^permalink: /([^/\n]*)', (DOCS / page).read_text())[1]
+        roots = {re.search(r'(?m)^permalink: /([^/\n]*)', (DOCS / page).read_text(encoding='utf-8'))[1]
                  for page in self.pages if not page.startswith('texts/')}
         self.assertLessEqual(roots - {''}, RESERVED)
         self.assertLessEqual({'choose', 'families', 'guide'}, roots)

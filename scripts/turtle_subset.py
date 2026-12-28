@@ -13,6 +13,12 @@ RDF = 'http://www.w3.org/1999/02/22-rdf-syntax-ns#'
 XSD = 'http://www.w3.org/2001/XMLSchema#'
 
 
+def resolve(base: str, reference: str) -> str:
+    """The address that a reference stands for. Before Python 3.14, urljoin loses a '#' at the end."""
+    address = urljoin(base, reference)
+    return address + '#' if reference.endswith('#') and not address.endswith('#') else address
+
+
 class TurtleError(Exception):
     """The text is not in the supported part of Turtle."""
 
@@ -89,7 +95,7 @@ class Reader:
     def _iri(self) -> Iri:
         kind, text, line = self._next('iri', 'name')
         if kind == 'iri':
-            value = urljoin(self.base, text[1:-1])
+            value = resolve(self.base, text[1:-1])
         else:
             prefix, local = text.split(':', 1)
             if prefix not in self.prefixes:
