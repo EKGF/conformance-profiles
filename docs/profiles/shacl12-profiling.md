@@ -19,6 +19,7 @@ How to package shapes and how to describe profiles of SHACL, with the Profiles V
 | **Address** | `http://www.w3.org/ns/shacl/profile/profiling` (of the publisher of the specification) |
 | **Group** | [SHACL 1.2](../terms.md#group-shacl12) |
 | **Status** | [Working Draft](../terms.md#working-draft) |
+| **Token is** | [draft](../terms.md#draft) |
 | **Specification** | [SHACL 1.2 Profiling](https://www.w3.org/TR/2026/WD-shacl12-profiling-20261215/) (version 1.2, 2026-12-15) |
 | **Publisher** | [W3C](../terms.md#publisher-w3c) |
 | **Access** | [free](../terms.md#free) |

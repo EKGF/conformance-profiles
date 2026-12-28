@@ -1,7 +1,7 @@
 //! The crate says the same as `profiles.ttl`, and a released token stays.
 
 use {
-    conformance_profiles::Profile,
+    conformance_profiles::{Profile, Stability},
     std::{fs, path::Path, process::Command},
 };
 
@@ -31,8 +31,14 @@ fn the_made_files_are_up_to_date() {
 fn the_crate_has_the_tokens_of_the_source_in_the_same_order() {
     let source = read("profiles.ttl");
     let tokens: Vec<_> = source
-        .lines()
-        .filter_map(|line| line.trim().strip_prefix("prof:hasToken \""))
+        .split("prof:hasToken \"")
+        .skip(1)
+        .filter(|rest| {
+            // The stability is after the token and before the next profile.
+            let stability = rest.split("conf:stability conf:").nth(1);
+            cfg!(feature = "drafts") ||
+                stability.is_some_and(|text| text.starts_with("stable"))
+        })
         .filter_map(|rest| rest.split('"').next())
         .collect();
     let profiles: Vec<_> = Profile::all().iter().map(|p| p.token()).collect();
@@ -48,8 +54,10 @@ fn lost(released: &str) -> Vec<&str> {
             let Some((token, iri)) = line.split_once(' ') else {
                 return true;
             };
-            Profile::from_token(token)
-                .map_or(true, |profile| profile.iri().as_str() != iri)
+            Profile::from_token(token).map_or(true, |profile| {
+                profile.iri().as_str() != iri ||
+                    profile.stability() != Stability::Stable
+            })
         })
         .collect()
 }
@@ -80,7 +88,10 @@ fn a_crate_that_can_be_released_has_all_tokens_in_the_list() {
         return;
     }
     let released = read("released-tokens.txt");
-    for profile in Profile::all() {
+    for profile in Profile::all()
+        .iter()
+        .filter(|profile| profile.stability() == Stability::Stable)
+    {
         let line = format!("{} {}", profile.token(), profile.iri());
         assert!(
             released.lines().any(|found| found == line),

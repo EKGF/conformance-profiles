@@ -19,6 +19,7 @@ SERVICE.
 | **Address** | `https://ekgf.org/conformance-profiles/sparql12-federated-query` |
 | **Group** | [SPARQL 1.2](../terms.md#group-sparql12) |
 | **Status** | [Working Draft](../terms.md#working-draft) |
+| **Token is** | [draft](../terms.md#draft) |
 | **Specification** | [SPARQL 1.2 Federated Query](https://www.w3.org/TR/2026/WD-sparql12-federated-query-20260423/) (version 1.2, 2026-04-23) |
 | **Publisher** | [W3C](../terms.md#publisher-w3c) |
 | **Access** | [free](../terms.md#free) |

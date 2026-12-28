@@ -19,6 +19,7 @@ xsd:string, rdf:langString, rdf:dirLangString.
 | **Address** | `https://ekgf.org/conformance-profiles/datatypes-rdf12` |
 | **Group** | [Sets of recognized datatypes](../terms.md#group-datatypes) |
 | **Status** | [Candidate Recommendation Draft](../terms.md#candidate-recommendation-draft) |
+| **Token is** | [draft](../terms.md#draft) |
 | **Specification** | [RDF 1.2 Semantics](https://www.w3.org/TR/2026/CRD-rdf12-semantics-20261217/) (version 1.2, 2026-12-17) |
 | **Publisher** | [W3C](../terms.md#publisher-w3c) |
 | **Access** | [free](../terms.md#free) |

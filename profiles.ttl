@@ -67,6 +67,25 @@ conf:closeTo a owl:ObjectProperty ;
     rdfs:range prof:Profile ;
     rdfs:isDefinedBy <> .
 
+conf:stability a owl:ObjectProperty ;
+    rdfs:label "stability"@en ;
+    skos:definition "Whether the token of a profile can still change."@en ;
+    rdfs:domain prof:Profile ;
+    rdfs:range skos:Concept ;
+    rdfs:isDefinedBy <> .
+
+conf:options a owl:ObjectProperty ;
+    rdfs:label "options"@en ;
+    skos:definition "A set of options that a claim for this profile can name. An option is a parameter of the claim, and not a profile."@en ;
+    rdfs:domain prof:Profile ;
+    rdfs:range conf:OptionSet ;
+    rdfs:isDefinedBy <> .
+
+conf:OptionSet a owl:Class ;
+    rdfs:label "Option set"@en ;
+    skos:definition "A set of options with names by a publisher. This list says where the names come from, and does not repeat them."@en ;
+    rdfs:isDefinedBy <> .
+
 conf:access a owl:ObjectProperty ;
     rdfs:label "access"@en ;
     skos:definition "Whether anyone can read the text of a specification without paying."@en ;
@@ -162,6 +181,23 @@ conf:product-behaviour a skos:Concept ;
     skos:inScheme conf:statuses ;
     rdfs:isDefinedBy <> .
 
+conf:stabilities a skos:ConceptScheme ;
+    rdfs:label "Stabilities"@en ;
+    skos:definition "The values of conf:stability."@en ;
+    rdfs:isDefinedBy <> .
+
+conf:stable a skos:Concept ;
+    skos:prefLabel "stable"@en ;
+    skos:definition "The token, its meaning and its address are settled. After a release they never change."@en ;
+    skos:inScheme conf:stabilities ;
+    rdfs:isDefinedBy <> .
+
+conf:draft a skos:Concept ;
+    skos:prefLabel "draft"@en ;
+    skos:definition "The token can still change or disappear, for example because the specification is a draft. It is not in a release."@en ;
+    skos:inScheme conf:stabilities ;
+    rdfs:isDefinedBy <> .
+
 conf:accesses a skos:ConceptScheme ;
     rdfs:label "Access"@en ;
     skos:definition "The values of conf:access."@en ;
@@ -250,6 +286,14 @@ conf:publisher-elsevier a foaf:Agent ;
     skos:definition "The publisher of the Journal of Web Semantics."@en ;
     foaf:homepage <https://www.elsevier.com/> ;
     conf:publisherKind conf:scientific-publisher ;
+    rdfs:isDefinedBy <> .
+
+# Sets of options.
+
+conf:options-recognized-datatypes a conf:OptionSet ;
+    rdfs:label "recognized datatypes"@en ;
+    skos:definition "The datatypes that a reasoner recognizes. Each has an IRI as its name."@en ;
+    dct:publisher conf:publisher-w3c ;
     rdfs:isDefinedBy <> .
 
 # Products of compatibility profiles.
@@ -394,6 +438,7 @@ conf:group-compatibility a skos:Concept ;
     dct:description "Graphs and datasets without triple terms. W3C version label \"1.1\"."@en ;
     conf:group conf:group-rdf ;
     conf:status conf:recommendation ;
+    conf:stability conf:stable ;
     prof:isProfileOf :rdf12-basic ;
     prof:hasResource
         [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
@@ -409,6 +454,7 @@ conf:group-compatibility a skos:Concept ;
     dct:description "RDF 1.2 without triple terms. W3C version label \"1.2-basic\"."@en ;
     conf:group conf:group-rdf ;
     conf:status conf:candidate-recommendation-draft ;
+    conf:stability conf:draft ;
     prof:isProfileOf :rdf12 ;
     prof:hasResource
         [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
@@ -424,6 +470,7 @@ conf:group-compatibility a skos:Concept ;
     dct:description "Also triple terms and text with a base direction. W3C version label \"1.2\"."@en ;
     conf:group conf:group-rdf ;
     conf:status conf:candidate-recommendation-draft ;
+    conf:stability conf:draft ;
     prof:hasResource
         [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
             prof:hasArtifact <https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/> ] ,
@@ -444,6 +491,7 @@ ent:Simple
     dct:description "Blank nodes mean \"something\", and nothing else follows. The other regimes extend it. The IRI has no version; the specification named here is the current Recommendation."@en ;
     conf:group conf:group-entailment ;
     conf:status conf:recommendation ;
+    conf:stability conf:stable ;
     prof:hasResource
         [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
             prof:hasArtifact <https://www.w3.org/TR/2014/REC-rdf11-mt-20140225/> ] .
@@ -455,6 +503,7 @@ ent:RDF
     dct:description "Simple entailment plus the RDF vocabulary and the datatypes that RDF requires. The IRI has no version; the specification named here is the current Recommendation."@en ;
     conf:group conf:group-entailment ;
     conf:status conf:recommendation ;
+    conf:stability conf:stable ;
     prof:isProfileOf ent:Simple ;
     prof:hasResource
         [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
@@ -467,6 +516,7 @@ ent:RDFS
     dct:description "RDF entailment plus classes, properties, domains and ranges, with the axiomatic triples. The IRI has no version; the specification named here is the current Recommendation."@en ;
     conf:group conf:group-entailment ;
     conf:status conf:recommendation ;
+    conf:stability conf:stable ;
     prof:isProfileOf ent:RDF ;
     prof:hasResource
         [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
@@ -479,6 +529,8 @@ ent:D
     dct:description "Entailment with a set D of recognized datatypes. D is a parameter, so a test has to name it. The IRI has no version; the specification named here is the current Recommendation."@en ;
     conf:group conf:group-entailment ;
     conf:status conf:recommendation ;
+    conf:stability conf:stable ;
+    conf:options conf:options-recognized-datatypes ;
     prof:isProfileOf ent:Simple ;
     prof:hasResource
         [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
@@ -491,6 +543,7 @@ ent:D
     dct:description "Simple entailment of RDF 1.1."@en ;
     conf:group conf:group-entailment ;
     conf:status conf:recommendation ;
+    conf:stability conf:stable ;
     prof:isProfileOf ent:Simple ;
     prof:hasResource
         [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
@@ -506,6 +559,7 @@ ent:D
     dct:description "Always recognizes xsd:string and rdf:langString."@en ;
     conf:group conf:group-entailment ;
     conf:status conf:recommendation ;
+    conf:stability conf:stable ;
     prof:isProfileOf :rdf11-simple-entailment , ent:RDF ;
     prof:hasResource
         [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
@@ -521,6 +575,7 @@ ent:D
     dct:description "RDFS entailment of RDF 1.1, with the infinite list of container properties."@en ;
     conf:group conf:group-entailment ;
     conf:status conf:recommendation ;
+    conf:stability conf:stable ;
     prof:isProfileOf :rdf11-rdf-entailment , ent:RDFS ;
     prof:hasResource
         [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
@@ -536,6 +591,7 @@ ent:D
     dct:description "Simple entailment of RDF 1.2."@en ;
     conf:group conf:group-entailment ;
     conf:status conf:candidate-recommendation-draft ;
+    conf:stability conf:draft ;
     prof:isProfileOf ent:Simple ;
     prof:hasResource
         [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
@@ -551,6 +607,7 @@ ent:D
     dct:description "Always recognizes xsd:string, rdf:langString and rdf:dirLangString."@en ;
     conf:group conf:group-entailment ;
     conf:status conf:candidate-recommendation-draft ;
+    conf:stability conf:draft ;
     prof:isProfileOf :rdf12-simple-entailment , ent:RDF ;
     prof:hasResource
         [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
@@ -566,6 +623,7 @@ ent:D
     dct:description "RDFS entailment of RDF 1.2, with the infinite list of container properties."@en ;
     conf:group conf:group-entailment ;
     conf:status conf:candidate-recommendation-draft ;
+    conf:stability conf:draft ;
     prof:isProfileOf :rdf12-rdf-entailment , ent:RDFS ;
     prof:hasResource
         [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
@@ -581,6 +639,7 @@ ent:D
     dct:description "The name of an entailment regime in one W3C test for RDF 1.2 (opaque-iri, not yet approved). No W3C text says which rules it has. This profile exists only to read that test."@en ;
     conf:group conf:group-entailment ;
     conf:status conf:no-standard ;
+    conf:stability conf:draft ;
     prof:hasResource
         [ a prof:ResourceDescriptor ; prof:hasRole role:validation ;
             prof:hasArtifact <https://github.com/w3c/rdf-tests/tree/main/rdf/rdf12/rdf-semantics> ;
@@ -598,6 +657,7 @@ ent:D
     dct:description "xsd:string, rdf:langString."@en ;
     conf:group conf:group-datatypes ;
     conf:status conf:recommendation ;
+    conf:stability conf:stable ;
     prof:hasResource
         [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
             prof:hasArtifact <https://www.w3.org/TR/2014/REC-rdf11-mt-20140225/> ] .
@@ -609,6 +669,7 @@ ent:D
     dct:description "xsd:string, rdf:langString, rdf:dirLangString."@en ;
     conf:group conf:group-datatypes ;
     conf:status conf:candidate-recommendation-draft ;
+    conf:stability conf:draft ;
     prof:hasResource
         [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
             prof:hasArtifact <https://www.w3.org/TR/2026/CRD-rdf12-semantics-20261217/> ] .
@@ -620,6 +681,7 @@ ent:D
     dct:description "The 32 names in the list of the OWL 2 RL profile. Not owl:real and owl:rational."@en ;
     conf:group conf:group-datatypes ;
     conf:status conf:recommendation ;
+    conf:stability conf:stable ;
     prof:hasResource
         [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
             prof:hasArtifact <https://www.w3.org/TR/2012/REC-owl2-profiles-20121211/> ] .
@@ -637,6 +699,7 @@ owlp:Full
     dct:description "No restrictions. The specification of the OWL 2 profiles does not call this a profile, but the W3C gave it an IRI."@en ;
     conf:group conf:group-owl-language ;
     conf:status conf:recommendation ;
+    conf:stability conf:stable ;
     prof:hasResource
         [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
             prof:hasArtifact <https://www.w3.org/TR/2012/REC-owl2-conformance-20121211/> ] ,
@@ -651,6 +714,7 @@ owlp:DL
     dct:description "Ontologies that follow the restrictions of section 3 of the structural specification."@en ;
     conf:group conf:group-owl-language ;
     conf:status conf:recommendation ;
+    conf:stability conf:stable ;
     prof:isProfileOf owlp:Full ;
     prof:hasResource
         [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
@@ -666,6 +730,7 @@ owlp:EL
     dct:description "A part of OWL 2 DL for ontologies with very many classes and properties."@en ;
     conf:group conf:group-owl-language ;
     conf:status conf:recommendation ;
+    conf:stability conf:stable ;
     prof:isProfileOf owlp:DL ;
     prof:hasResource
         [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
@@ -681,6 +746,7 @@ owlp:QL
     dct:description "A part of OWL 2 DL for queries over large amounts of data. A query can be rewritten to SQL."@en ;
     conf:group conf:group-owl-language ;
     conf:status conf:recommendation ;
+    conf:stability conf:stable ;
     prof:isProfileOf owlp:DL ;
     prof:hasResource
         [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
@@ -696,6 +762,7 @@ owlp:RL
     dct:description "A part of OWL 2 DL that rules can process. It says which ontologies are allowed, not what follows from them: see owl2-rl-rdf-rules for that."@en ;
     conf:group conf:group-owl-language ;
     conf:status conf:recommendation ;
+    conf:stability conf:draft ;
     prof:isProfileOf owlp:DL ;
     prof:hasResource
         [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
@@ -718,6 +785,7 @@ ent:OWL-Direct
     dct:description "Meaning of OWL 2 DL ontologies. Combine it with a language profile."@en ;
     conf:group conf:group-owl-semantics ;
     conf:status conf:recommendation ;
+    conf:stability conf:stable ;
     prof:hasResource
         [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
             prof:hasArtifact <https://www.w3.org/TR/2012/REC-owl2-direct-semantics-20121211/> ] ,
@@ -732,6 +800,7 @@ ent:OWL-RDF-Based
     dct:description "Meaning of any RDF graph with OWL terms. Includes the meaning of RDFS with datatypes."@en ;
     conf:group conf:group-owl-semantics ;
     conf:status conf:recommendation ;
+    conf:stability conf:stable ;
     prof:isProfileOf :owl2-rl-rdf-rules , ent:RDFS ;
     prof:hasResource
         [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
@@ -747,13 +816,13 @@ ent:OWL-RDF-Based
     dct:description "The rules of section 4.3 (tables 4 to 9), on any RDF graph. The W3C calls them a partial axiomatization of the RDF-Based Semantics. They leave out the axiomatic triples of RDF and RDFS and some entailment rules of RDFS."@en ;
     conf:group conf:group-owl-semantics ;
     conf:status conf:recommendation ;
+    conf:stability conf:draft ;
     dct:requires :datatypes-owl2-rl ;
     prof:hasResource
         [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
             prof:hasArtifact <https://www.w3.org/TR/2012/REC-owl2-profiles-20121211/#Reasoning_in_OWL_2_RL_and_RDF_Graphs_using_Rules> ] ,
         [ a prof:ResourceDescriptor ; prof:hasRole role:validation ;
-            prof:hasArtifact <https://www.w3.org/2009/11/owl-test/approved/profile-RL.rdf> ;
-            rdfs:comment "the archive also has RL-RDF-rules-tests.rdf"@en ] .
+            prof:hasArtifact <https://www.w3.org/2009/11/owl-test/approved/profile-RL.rdf> ] .
 
 :owl2-rl-rdf-rules-rdfs
     a prof:Profile ;
@@ -762,6 +831,7 @@ ent:OWL-RDF-Based
     dct:description "The rules together with all of RDFS. The specification allows this combination (MAY), but gives it no name."@en ;
     conf:group conf:group-owl-semantics ;
     conf:status conf:no-standard ;
+    conf:stability conf:draft ;
     prof:isProfileOf :owl2-rl-rdf-rules , ent:RDFS ;
     prof:hasResource
         [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
@@ -774,6 +844,7 @@ ent:OWL-RDF-Based
     dct:description "The pD* semantics of H. J. ter Horst: RDF Schema with a semantic extension that involves the OWL vocabulary of 2004. A journal article, not a W3C text. The OWL 2 specification names it as an inspiration for OWL 2 RL."@en ;
     conf:group conf:group-owl-semantics ;
     conf:status conf:no-standard ;
+    conf:stability conf:draft ;
     conf:closeTo :owl2-rl-rdf-rules ;
     prof:hasResource
         [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
@@ -789,6 +860,7 @@ sd:SPARQL11Query
     dct:description "SELECT, ASK, CONSTRUCT and DESCRIBE."@en ;
     conf:group conf:group-sparql11 ;
     conf:status conf:recommendation ;
+    conf:stability conf:stable ;
     prof:isProfileOf :sparql12-query-basic ;
     prof:hasResource
         [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
@@ -803,6 +875,7 @@ sd:SPARQL11Update
     dct:description "Changes to a graph store."@en ;
     conf:group conf:group-sparql11 ;
     conf:status conf:recommendation ;
+    conf:stability conf:stable ;
     dct:requires sd:SPARQL11Query ;
     prof:hasResource
         [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
@@ -818,6 +891,7 @@ sd:SPARQL11Update
     dct:description "Results of SELECT and ASK in JSON."@en ;
     conf:group conf:group-sparql11 ;
     conf:status conf:recommendation ;
+    conf:stability conf:stable ;
     dct:format fmt:SPARQL_Results_JSON ;
     prof:hasResource
         [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
@@ -833,6 +907,7 @@ sd:SPARQL11Update
     dct:description "Results of SELECT in CSV and TSV."@en ;
     conf:group conf:group-sparql11 ;
     conf:status conf:recommendation ;
+    conf:stability conf:stable ;
     dct:format fmt:SPARQL_Results_CSV , fmt:SPARQL_Results_TSV ;
     prof:hasResource
         [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
@@ -848,6 +923,7 @@ sd:SPARQL11Update
     dct:description "Results of SELECT and ASK in XML."@en ;
     conf:group conf:group-sparql11 ;
     conf:status conf:recommendation ;
+    conf:stability conf:stable ;
     dct:format fmt:SPARQL_Results_XML ;
     prof:hasResource
         [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
@@ -863,6 +939,7 @@ sd:SPARQL11Update
     dct:description "Queries and updates over HTTP."@en ;
     conf:group conf:group-sparql11 ;
     conf:status conf:recommendation ;
+    conf:stability conf:stable ;
     prof:hasResource
         [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
             prof:hasArtifact <https://www.w3.org/TR/2013/REC-sparql11-protocol-20130321/> ] ,
@@ -876,6 +953,7 @@ sd:SPARQL11Update
     dct:description "What an endpoint says about itself, in RDF."@en ;
     conf:group conf:group-sparql11 ;
     conf:status conf:recommendation ;
+    conf:stability conf:stable ;
     prof:hasResource
         [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
             prof:hasArtifact <https://www.w3.org/TR/2013/REC-sparql11-service-description-20130321/> ] ,
@@ -889,6 +967,7 @@ sd:SPARQL11Update
     dct:description "SERVICE."@en ;
     conf:group conf:group-sparql11 ;
     conf:status conf:recommendation ;
+    conf:stability conf:stable ;
     dct:requires sd:SPARQL11Query ;
     prof:hasResource
         [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
@@ -904,6 +983,7 @@ sd:SPARQL11Update
     dct:description "Read and change whole graphs over HTTP. The W3C short name is sparql11-http-rdf-update."@en ;
     conf:group conf:group-sparql11 ;
     conf:status conf:recommendation ;
+    conf:stability conf:stable ;
     prof:hasResource
         [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
             prof:hasArtifact <https://www.w3.org/TR/2013/REC-sparql11-http-rdf-update-20130321/> ] ,
@@ -918,6 +998,7 @@ sd:SPARQL11Update
     dct:description "Queries whose answers use entailment: RDF, RDFS, D, OWL Direct, OWL RDF-Based and RIF Core. A test also names its regime."@en ;
     conf:group conf:group-sparql11 ;
     conf:status conf:recommendation ;
+    conf:stability conf:stable ;
     dct:requires sd:SPARQL11Query ;
     prof:hasResource
         [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
@@ -939,6 +1020,7 @@ sd:SPARQL11Update
     dct:description "SPARQL 1.1 Query plus triple terms, base direction and more. Version label \"1.2\"."@en ;
     conf:group conf:group-sparql12 ;
     conf:status conf:working-draft ;
+    conf:stability conf:draft ;
     prof:hasResource
         [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
             prof:hasArtifact <https://www.w3.org/TR/2026/WD-sparql12-query-20261222/> ] ,
@@ -952,6 +1034,7 @@ sd:SPARQL11Update
     dct:description "Without triple terms, and without triple patterns inside a triple pattern. Version label \"1.2-basic\"."@en ;
     conf:group conf:group-sparql12 ;
     conf:status conf:working-draft ;
+    conf:stability conf:draft ;
     prof:isProfileOf :sparql12-query ;
     prof:hasResource
         [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
@@ -967,6 +1050,7 @@ sd:SPARQL11Update
     dct:description "Changes to a graph store."@en ;
     conf:group conf:group-sparql12 ;
     conf:status conf:working-draft ;
+    conf:stability conf:draft ;
     dct:requires :sparql12-query ;
     prof:hasResource
         [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
@@ -979,6 +1063,7 @@ sd:SPARQL11Update
     dct:description "Also triple terms and base direction."@en ;
     conf:group conf:group-sparql12 ;
     conf:status conf:working-draft ;
+    conf:stability conf:draft ;
     dct:format fmt:SPARQL_Results_JSON ;
     prof:hasResource
         [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
@@ -991,6 +1076,7 @@ sd:SPARQL11Update
     dct:description "Results of SELECT."@en ;
     conf:group conf:group-sparql12 ;
     conf:status conf:working-draft ;
+    conf:stability conf:draft ;
     dct:format fmt:SPARQL_Results_CSV , fmt:SPARQL_Results_TSV ;
     prof:hasResource
         [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
@@ -1003,6 +1089,7 @@ sd:SPARQL11Update
     dct:description "Also triple terms and base direction."@en ;
     conf:group conf:group-sparql12 ;
     conf:status conf:working-draft ;
+    conf:stability conf:draft ;
     dct:format fmt:SPARQL_Results_XML ;
     prof:hasResource
         [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
@@ -1015,6 +1102,7 @@ sd:SPARQL11Update
     dct:description "Queries and updates over HTTP."@en ;
     conf:group conf:group-sparql12 ;
     conf:status conf:working-draft ;
+    conf:stability conf:draft ;
     prof:hasResource
         [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
             prof:hasArtifact <https://www.w3.org/TR/2026/WD-sparql12-protocol-20261225/> ] .
@@ -1026,6 +1114,7 @@ sd:SPARQL11Update
     dct:description "What an endpoint says about itself."@en ;
     conf:group conf:group-sparql12 ;
     conf:status conf:working-draft ;
+    conf:stability conf:draft ;
     prof:hasResource
         [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
             prof:hasArtifact <https://www.w3.org/TR/2026/WD-sparql12-service-description-20261202/> ] .
@@ -1037,6 +1126,7 @@ sd:SPARQL11Update
     dct:description "SERVICE."@en ;
     conf:group conf:group-sparql12 ;
     conf:status conf:working-draft ;
+    conf:stability conf:draft ;
     dct:requires :sparql12-query ;
     prof:hasResource
         [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
@@ -1049,6 +1139,7 @@ sd:SPARQL11Update
     dct:description "Whole graphs over HTTP."@en ;
     conf:group conf:group-sparql12 ;
     conf:status conf:working-draft ;
+    conf:stability conf:draft ;
     prof:hasResource
         [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
             prof:hasArtifact <https://www.w3.org/TR/2026/WD-sparql12-graph-store-protocol-20261119/> ] .
@@ -1060,6 +1151,7 @@ sd:SPARQL11Update
     dct:description "The same regimes and IRIs as in 1.1."@en ;
     conf:group conf:group-sparql12 ;
     conf:status conf:working-draft ;
+    conf:stability conf:draft ;
     dct:requires :sparql12-query ;
     prof:hasResource
         [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
@@ -1072,6 +1164,7 @@ sd:SPARQL11Update
     dct:description "Rules in a syntax like SPARQL, with recursion, stratified negation, assignment, grouping and aggregates. Not related to OWL 2 RL."@en ;
     conf:group conf:group-sparql12 ;
     conf:status conf:working-draft ;
+    conf:stability conf:draft ;
     prof:hasResource
         [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
             prof:hasArtifact <https://www.w3.org/TR/2026/WD-sparql12-rl-20261222/> ] ,
@@ -1089,6 +1182,7 @@ sd:SPARQL11Update
     dct:description "Part 1 of the specification: targets, shapes, constraints, paths and the validation report."@en ;
     conf:group conf:group-shacl10 ;
     conf:status conf:recommendation ;
+    conf:stability conf:stable ;
     prof:hasResource
         [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
             prof:hasArtifact <https://www.w3.org/TR/2017/REC-shacl-20170720/#core-components> ] ,
@@ -1102,6 +1196,7 @@ sd:SPARQL11Update
     dct:description "Part 2 of the specification: all of SHACL Core plus constraints and constraint components in SPARQL."@en ;
     conf:group conf:group-shacl10 ;
     conf:status conf:recommendation ;
+    conf:stability conf:stable ;
     dct:requires :shacl10-core ;
     prof:hasResource
         [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
@@ -1116,6 +1211,7 @@ sd:SPARQL11Update
     dct:description "Custom targets, annotation properties, functions, node expressions, expression constraints and rules."@en ;
     conf:group conf:group-shacl10 ;
     conf:status conf:note ;
+    conf:stability conf:stable ;
     dct:requires :shacl10-sparql ;
     prof:hasResource
         [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
@@ -1128,6 +1224,7 @@ sd:SPARQL11Update
     dct:description "Constraints, functions, rules and targets in JavaScript."@en ;
     conf:group conf:group-shacl10 ;
     conf:status conf:note ;
+    conf:stability conf:stable ;
     dct:requires :shacl10-core ;
     prof:hasResource
         [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
@@ -1140,6 +1237,7 @@ sd:SPARQL11Update
     dct:description "A short text form for a part of SHACL Core. Started by the W3C working group and continued by the SHACL Community Group."@en ;
     conf:group conf:group-shacl10 ;
     conf:status conf:community-group-report ;
+    conf:stability conf:draft ;
     prof:hasResource
         [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
             prof:hasArtifact <https://w3c.github.io/shacl/shacl-compact-syntax/> ] ,
@@ -1169,6 +1267,7 @@ shp:core
     dct:description "Shapes, constraints, paths, simple node expressions, report."@en ;
     conf:group conf:group-shacl12 ;
     conf:status conf:working-draft ;
+    conf:stability conf:draft ;
     prof:hasResource
         [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
             prof:hasArtifact <https://www.w3.org/TR/2026/WD-shacl12-core-20261217/> ] ,
@@ -1182,6 +1281,7 @@ shp:sparql
     dct:description "Three parts that a processor can have separately. The W3C test suite calls them SPARQLValidation, SPARQLNodeExpr and SPARQLCustomFunctions."@en ;
     conf:group conf:group-shacl12 ;
     conf:status conf:working-draft ;
+    conf:stability conf:draft ;
     dct:requires shp:core ;
     prof:hasResource
         [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
@@ -1196,6 +1296,7 @@ shp:node-expr
     dct:description "Functions that compute nodes, and constraints that use them. Dynamic SHACL is optional."@en ;
     conf:group conf:group-shacl12 ;
     conf:status conf:working-draft ;
+    conf:stability conf:draft ;
     dct:requires shp:core ;
     prof:hasResource
         [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
@@ -1210,6 +1311,7 @@ shp:rules
     dct:description "Triple rules, SPARQL rules, conditions, layers and order, and rule templates."@en ;
     conf:group conf:group-shacl12 ;
     conf:status conf:working-draft ;
+    conf:stability conf:draft ;
     dct:requires shp:core ;
     prof:hasResource
         [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
@@ -1224,6 +1326,7 @@ shp:profiling
     dct:description "How to package shapes and how to describe profiles of SHACL, with the Profiles Vocabulary."@en ;
     conf:group conf:group-shacl12 ;
     conf:status conf:working-draft ;
+    conf:stability conf:draft ;
     dct:requires shp:core ;
     prof:hasResource
         [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
@@ -1236,6 +1339,7 @@ shp:ui
     dct:description "Forms and views from shapes."@en ;
     conf:group conf:group-shacl12 ;
     conf:status conf:working-draft ;
+    conf:stability conf:draft ;
     prof:hasResource
         [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
             prof:hasArtifact <https://www.w3.org/TR/2026/WD-shacl12-ui-20261223/> ] ,
@@ -1249,6 +1353,7 @@ shp:union
     dct:description "The six parts of SHACL 1.2 together. There is no single specification document. SPARQL 1.2 RL is not one of the parts."@en ;
     conf:group conf:group-shacl12 ;
     conf:status conf:working-draft ;
+    conf:stability conf:draft ;
     dct:hasPart shp:core , shp:sparql , shp:node-expr , shp:rules , shp:profiling , shp:ui .
 
 # ----------------------------------------------------------------------
@@ -1261,6 +1366,7 @@ shp:union
     dct:description "Language: RDF with formulas, variables and rules. Reasoning with it is a second type of test."@en ;
     conf:group conf:group-rules ;
     conf:status conf:community-group-report ;
+    conf:stability conf:draft ;
     dct:format fmt:N3 ;
     prof:hasResource
         [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
@@ -1276,6 +1382,7 @@ shp:union
     dct:description "The functions of Notation3, a separate document of the same group."@en ;
     conf:group conf:group-rules ;
     conf:status conf:community-group-report ;
+    conf:stability conf:draft ;
     dct:requires :n3 ;
     prof:hasResource
         [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
@@ -1288,6 +1395,7 @@ shp:union
     dct:description "Datalog with frames, IRIs, XML Schema datatypes and the built-in functions of RIF DTB."@en ;
     conf:group conf:group-rules ;
     conf:status conf:recommendation ;
+    conf:stability conf:stable ;
     dct:format fmt:RIF_XML ;
     prof:hasResource
         [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
@@ -1303,6 +1411,7 @@ ent:RIF
     dct:description "The regime that a query uses with a RIF document. Not the language itself."@en ;
     conf:group conf:group-rules ;
     conf:status conf:recommendation ;
+    conf:stability conf:stable ;
     dct:requires :rif-core ;
     prof:hasResource
         [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
@@ -1324,6 +1433,7 @@ ent:RIF
     dct:description "Positive rules without a cycle."@en ;
     conf:group conf:group-datalog ;
     conf:status conf:no-standard ;
+    conf:stability conf:draft ;
     prof:isProfileOf :datalog-positive .
 
 :datalog-positive
@@ -1333,6 +1443,7 @@ ent:RIF
     dct:description "Recursion, no negation, no functions."@en ;
     conf:group conf:group-datalog ;
     conf:status conf:no-standard ;
+    conf:stability conf:draft ;
     prof:isProfileOf :datalog-stratified .
 
 :datalog-stratified
@@ -1342,6 +1453,7 @@ ent:RIF
     dct:description "Positive Datalog plus \"not\", without a cycle through \"not\"."@en ;
     conf:group conf:group-datalog ;
     conf:status conf:no-standard ;
+    conf:stability conf:draft ;
     prof:isProfileOf :datalog-stratified-aggregates .
 
 :datalog-stratified-aggregates
@@ -1350,7 +1462,8 @@ ent:RIF
     rdfs:label "Datalog with stratified aggregates"@en ;
     dct:description "Also count, sum, min, max, avg, without a cycle through an aggregate."@en ;
     conf:group conf:group-datalog ;
-    conf:status conf:no-standard .
+    conf:status conf:no-standard ;
+    conf:stability conf:draft .
 
 :datalog-built-ins
     a prof:Profile ;
@@ -1358,7 +1471,8 @@ ent:RIF
     rdfs:label "Datalog built-ins"@en ;
     dct:description "Filters and calculated values. An extra that goes with any level above. Each case names its functions."@en ;
     conf:group conf:group-datalog ;
-    conf:status conf:no-standard .
+    conf:status conf:no-standard ;
+    conf:stability conf:draft .
 
 # ----------------------------------------------------------------------
 # RDF syntaxes
@@ -1372,6 +1486,7 @@ ent:RIF
     dct:description "Turtle without triple terms."@en ;
     conf:group conf:group-rdf-syntax ;
     conf:status conf:recommendation ;
+    conf:stability conf:stable ;
     prof:isProfileOf :rdf12-turtle ;
     dct:requires :rdf11 ;
     dct:format fmt:Turtle ;
@@ -1388,6 +1503,7 @@ ent:RIF
     dct:description "Turtle with triple terms and base direction."@en ;
     conf:group conf:group-rdf-syntax ;
     conf:status conf:working-draft ;
+    conf:stability conf:draft ;
     dct:requires :rdf12 ;
     dct:format fmt:Turtle ;
     prof:hasResource
@@ -1404,6 +1520,7 @@ ent:RIF
     dct:description "TriG without triple terms."@en ;
     conf:group conf:group-rdf-syntax ;
     conf:status conf:recommendation ;
+    conf:stability conf:stable ;
     prof:isProfileOf :rdf12-trig ;
     dct:requires :rdf11 ;
     dct:format fmt:TriG ;
@@ -1420,6 +1537,7 @@ ent:RIF
     dct:description "TriG with triple terms and base direction."@en ;
     conf:group conf:group-rdf-syntax ;
     conf:status conf:working-draft ;
+    conf:stability conf:draft ;
     dct:requires :rdf12 ;
     dct:format fmt:TriG ;
     prof:hasResource
@@ -1436,6 +1554,7 @@ ent:RIF
     dct:description "N-Triples without triple terms."@en ;
     conf:group conf:group-rdf-syntax ;
     conf:status conf:recommendation ;
+    conf:stability conf:stable ;
     prof:isProfileOf :rdf11-turtle , :rdf12-n-triples ;
     dct:requires :rdf11 ;
     dct:format fmt:N-Triples ;
@@ -1452,6 +1571,7 @@ ent:RIF
     dct:description "N-Triples with triple terms and base direction; also the canonical form."@en ;
     conf:group conf:group-rdf-syntax ;
     conf:status conf:candidate-recommendation ;
+    conf:stability conf:draft ;
     prof:isProfileOf :rdf12-turtle ;
     dct:requires :rdf12 ;
     dct:format fmt:N-Triples ;
@@ -1469,6 +1589,7 @@ ent:RIF
     dct:description "N-Quads without triple terms."@en ;
     conf:group conf:group-rdf-syntax ;
     conf:status conf:recommendation ;
+    conf:stability conf:stable ;
     prof:isProfileOf :rdf12-n-quads ;
     dct:requires :rdf11 ;
     dct:format fmt:N-Quads ;
@@ -1485,6 +1606,7 @@ ent:RIF
     dct:description "N-Quads with triple terms and base direction; also the canonical form."@en ;
     conf:group conf:group-rdf-syntax ;
     conf:status conf:working-draft ;
+    conf:stability conf:draft ;
     dct:requires :rdf12 ;
     dct:format fmt:N-Quads ;
     prof:hasResource
@@ -1501,6 +1623,7 @@ ent:RIF
     dct:description "RDF/XML without triple terms."@en ;
     conf:group conf:group-rdf-syntax ;
     conf:status conf:recommendation ;
+    conf:stability conf:stable ;
     prof:isProfileOf :rdf12-xml ;
     dct:requires :rdf11 ;
     dct:format fmt:RDF_XML ;
@@ -1517,6 +1640,7 @@ ent:RIF
     dct:description "RDF/XML with triple terms and base direction."@en ;
     conf:group conf:group-rdf-syntax ;
     conf:status conf:working-draft ;
+    conf:stability conf:draft ;
     dct:requires :rdf12 ;
     dct:format fmt:RDF_XML ;
     prof:hasResource
@@ -1533,6 +1657,7 @@ ent:RIF
     dct:description "The syntax. RDF in and out uses toRdf and fromRdf of the API."@en ;
     conf:group conf:group-rdf-syntax ;
     conf:status conf:recommendation ;
+    conf:stability conf:stable ;
     dct:requires :rdf11 ;
     dct:format fmt:JSON-LD ;
     prof:hasResource
@@ -1549,6 +1674,7 @@ ent:RIF
     dct:description "Also expand, compact, flatten, remote documents and HTML."@en ;
     conf:group conf:group-rdf-syntax ;
     conf:status conf:recommendation ;
+    conf:stability conf:stable ;
     dct:requires :json-ld11 ;
     prof:hasResource
         [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
@@ -1566,6 +1692,7 @@ ent:RIF
     dct:description "The text form of the structural specification."@en ;
     conf:group conf:group-owl-syntax ;
     conf:status conf:recommendation ;
+    conf:stability conf:stable ;
     dct:format fmt:OWL_Functional ;
     prof:hasResource
         [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
@@ -1581,6 +1708,7 @@ ent:RIF
     dct:description "OWL in XML. Not RDF/XML."@en ;
     conf:group conf:group-owl-syntax ;
     conf:status conf:recommendation ;
+    conf:stability conf:stable ;
     dct:format fmt:OWL_XML ;
     prof:hasResource
         [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
@@ -1593,6 +1721,7 @@ ent:RIF
     dct:description "A readable text form."@en ;
     conf:group conf:group-owl-syntax ;
     conf:status conf:note ;
+    conf:stability conf:stable ;
     dct:format fmt:OWL_Manchester ;
     prof:hasResource
         [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
@@ -1605,6 +1734,7 @@ ent:RIF
     dct:description "From an ontology to RDF and back. Needed to compare the syntaxes."@en ;
     conf:group conf:group-owl-syntax ;
     conf:status conf:recommendation ;
+    conf:stability conf:stable ;
     prof:hasResource
         [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
             prof:hasArtifact <https://www.w3.org/TR/2012/REC-owl2-mapping-to-rdf-20121211/> ] ,
@@ -1625,6 +1755,7 @@ ent:RIF
     dct:description "The closure class RDFS_Semantics."@en ;
     conf:group conf:group-compatibility ;
     conf:status conf:product-behaviour ;
+    conf:stability conf:stable ;
     conf:product conf:product-owlrl ;
     conf:productVersion "7.6.2" ;
     conf:variant "rdfs" ;
@@ -1640,6 +1771,7 @@ ent:RIF
     dct:description "The closure class OWLRL_Semantics."@en ;
     conf:group conf:group-compatibility ;
     conf:status conf:product-behaviour ;
+    conf:stability conf:stable ;
     conf:product conf:product-owlrl ;
     conf:productVersion "7.6.2" ;
     conf:variant "owlrl" ;
@@ -1655,6 +1787,7 @@ ent:RIF
     dct:description "The closure class RDFS_OWLRL_Semantics."@en ;
     conf:group conf:group-compatibility ;
     conf:status conf:product-behaviour ;
+    conf:stability conf:stable ;
     conf:product conf:product-owlrl ;
     conf:productVersion "7.6.2" ;
     conf:variant "both" ;
@@ -1670,6 +1803,7 @@ ent:RIF
     dct:description "Validation without inference, the default. Advanced features and JavaScript are off by default; a test that needs them has to say so."@en ;
     conf:group conf:group-compatibility ;
     conf:status conf:product-behaviour ;
+    conf:stability conf:stable ;
     conf:product conf:product-pyshacl ;
     conf:productVersion "0.40.2" ;
     conf:closeTo :shacl10-af , :shacl10-core , :shacl10-js , :shacl10-sparql ;
@@ -1686,6 +1820,7 @@ ent:RIF
     dct:description "Inference option \"rdfs\". pySHACL uses its own class CustomRDFSSemantics here, not RDFS_Semantics of owlrl."@en ;
     conf:group conf:group-compatibility ;
     conf:status conf:product-behaviour ;
+    conf:stability conf:stable ;
     conf:product conf:product-pyshacl ;
     conf:productVersion "0.40.2" ;
     conf:variant "rdfs" ;
@@ -1701,6 +1836,7 @@ ent:RIF
     dct:description "Inference option \"owlrl\". pySHACL uses the class OWLRL_Semantics of owlrl, and asks for owlrl 7.6.2 or a later 7.x."@en ;
     conf:group conf:group-compatibility ;
     conf:status conf:product-behaviour ;
+    conf:stability conf:stable ;
     conf:product conf:product-pyshacl ;
     conf:productVersion "0.40.2" ;
     conf:variant "owlrl" ;
@@ -1716,6 +1852,7 @@ ent:RIF
     dct:description "Inference option \"both\", also written \"all\" and \"rdfsowlrl\". pySHACL uses its own class CustomRDFSOWLRLSemantics here."@en ;
     conf:group conf:group-compatibility ;
     conf:status conf:product-behaviour ;
+    conf:stability conf:stable ;
     conf:product conf:product-pyshacl ;
     conf:productVersion "0.40.2" ;
     conf:variant "both" ;
@@ -1731,6 +1868,7 @@ ent:RIF
     dct:description "Terms, graphs, reading, writing and SPARQL as rdflib does them."@en ;
     conf:group conf:group-compatibility ;
     conf:status conf:product-behaviour ;
+    conf:stability conf:stable ;
     conf:product conf:product-rdflib ;
     conf:productVersion "7.6.0" ;
     conf:closeTo :rdf11 , sd:SPARQL11Query , sd:SPARQL11Update ;
@@ -1745,6 +1883,7 @@ ent:RIF
     dct:description "The rule language as the documentation of RDFox describes it: triples in the default graph and in named graphs, NOT, AGGREGATE, BIND, FILTER and SKOLEM, with the stratification of RDFox."@en ;
     conf:group conf:group-compatibility ;
     conf:status conf:product-behaviour ;
+    conf:stability conf:draft ;
     conf:product conf:product-rdfox ;
     conf:productVersion "7.7" ;
     conf:variant "datalog" ;

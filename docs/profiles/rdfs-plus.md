@@ -19,6 +19,7 @@ The name of an entailment regime in one W3C test for RDF 1.2 (opaque-iri, not ye
 | **Address** | `https://ekgf.org/conformance-profiles/rdfs-plus` |
 | **Group** | [RDF and RDFS entailment](../terms.md#group-entailment) |
 | **Status** | [no standard](../terms.md#no-standard) |
+| **Token is** | [draft](../terms.md#draft) |
 | **Tests** | <https://github.com/w3c/rdf-tests/tree/main/rdf/rdf12/rdf-semantics>: 1 case, opaque-iri |
 
 The same facts for programs: [profiles.ttl](https://ekgf.org/conformance-profiles/list/profiles.ttl) (Turtle).

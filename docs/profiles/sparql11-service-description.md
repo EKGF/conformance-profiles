@@ -19,6 +19,7 @@ What an endpoint says about itself, in RDF.
 | **Address** | `https://ekgf.org/conformance-profiles/sparql11-service-description` |
 | **Group** | [SPARQL 1.1](../terms.md#group-sparql11) |
 | **Status** | [Recommendation](../terms.md#recommendation) |
+| **Token is** | [stable](../terms.md#stable) |
 | **Specification** | [SPARQL 1.1 Service Description](https://www.w3.org/TR/2013/REC-sparql11-service-description-20130321/) (version 1.1, 2013-03-21) |
 | **Publisher** | [W3C](../terms.md#publisher-w3c) |
 | **Access** | [free](../terms.md#free) |

@@ -19,6 +19,7 @@ Shapes, constraints, paths, simple node expressions, report.
 | **Address** | `http://www.w3.org/ns/shacl/profile/core` (of the publisher of the specification) |
 | **Group** | [SHACL 1.2](../terms.md#group-shacl12) |
 | **Status** | [Working Draft](../terms.md#working-draft) |
+| **Token is** | [draft](../terms.md#draft) |
 | **Specification** | [SHACL 1.2 Core](https://www.w3.org/TR/2026/WD-shacl12-core-20261217/) (version 1.2, 2026-12-17) |
 | **Publisher** | [W3C](../terms.md#publisher-w3c) |
 | **Access** | [free](../terms.md#free) |

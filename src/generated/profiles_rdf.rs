@@ -1,32 +1,20 @@
 // Made from profiles.ttl by scripts/generate.py. Do not change this file.
 
-use crate::{
-    Access,
-    Date,
-    Group,
-    Iri,
-    Profile,
-    Publisher,
-    Status,
-    record::Record,
-    specification::{Document, Specification},
+use {
+    super::documents_rdf::REC_RDF11_CONCEPTS_20140225,
+    crate::{
+        Group,
+        Iri,
+        Profile,
+        Stability,
+        Status,
+        record::Record,
+        specification::Specification,
+    },
 };
 
-pub(super) static REC_RDF11_CONCEPTS_20140225: Document = Document {
-    title:     "RDF 1.1 Concepts and Abstract Syntax",
-    version:   Some("1.1"),
-    date:      Some(Date::new(2014, Some(2), Some(25))),
-    publisher: Publisher::W3c,
-    access:    Access::Free,
-};
-
-pub(super) static CRD_RDF12_CONCEPTS_20261116: Document = Document {
-    title:     "RDF 1.2 Concepts and Abstract Data Model",
-    version:   Some("1.2"),
-    date:      Some(Date::new(2026, Some(11), Some(16))),
-    publisher: Publisher::W3c,
-    access:    Access::Free,
-};
+#[cfg(feature = "drafts")]
+use super::documents_rdf::CRD_RDF12_CONCEPTS_20261116;
 
 impl Profile {
     /// RDF 1.1. Graphs and datasets without triple terms. W3C version label
@@ -34,31 +22,40 @@ impl Profile {
     pub const RDF11: Self = Self::numbered(0);
     /// RDF 1.2 Full. Also triple terms and text with a base direction. W3C
     /// version label "1.2".
-    pub const RDF12: Self = Self::numbered(2);
+    #[cfg(feature = "drafts")]
+    pub const RDF12: Self = Self::numbered(52);
     /// RDF 1.2 Basic. RDF 1.2 without triple terms. W3C version label
     /// "1.2-basic".
-    pub const RDF12_BASIC: Self = Self::numbered(1);
+    #[cfg(feature = "drafts")]
+    pub const RDF12_BASIC: Self = Self::numbered(51);
 }
 
-pub(super) static RECORDS: &[Record] = &[
-    Record {
-        token:         "rdf11",
-        iri:           Iri::new("https://ekgf.org/conformance-profiles/rdf11"),
-        label:         "RDF 1.1",
-        description:   "Graphs and datasets without triple terms. W3C version \
-                        label \"1.1\".",
-        group:         Group::Rdf,
-        status:        Status::Recommendation,
-        specification: Some(Specification::new(
-            &REC_RDF11_CONCEPTS_20140225,
-            Iri::new("https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/"),
-        )),
-        compatibility: None,
-        is_profile_of: &[Profile::RDF12_BASIC],
-        requires:      &[],
-        parts:         &[],
-        close_to:      &[],
-    },
+pub(super) static RECORDS: &[Record] = &[Record {
+    token:         "rdf11",
+    iri:           Iri::new("https://ekgf.org/conformance-profiles/rdf11"),
+    label:         "RDF 1.1",
+    description:   "Graphs and datasets without triple terms. W3C version \
+                    label \"1.1\".",
+    group:         Group::Rdf,
+    status:        Status::Recommendation,
+    stability:     Stability::Stable,
+    options:       &[],
+    specification: Some(Specification::new(
+        &REC_RDF11_CONCEPTS_20140225,
+        Iri::new("https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/"),
+    )),
+    compatibility: None,
+    is_profile_of: &[
+        #[cfg(feature = "drafts")]
+        Profile::RDF12_BASIC,
+    ],
+    requires:      &[],
+    parts:         &[],
+    replaces:      &[],
+    close_to:      &[],
+}];
+#[cfg(feature = "drafts")]
+pub(super) static DRAFTS: &[Record] = &[
     Record {
         token:         "rdf12-basic",
         iri:           Iri::new(
@@ -69,14 +66,20 @@ pub(super) static RECORDS: &[Record] = &[
                         \"1.2-basic\".",
         group:         Group::Rdf,
         status:        Status::CandidateRecommendationDraft,
+        stability:     Stability::Draft,
+        options:       &[],
         specification: Some(Specification::new(
             &CRD_RDF12_CONCEPTS_20261116,
             Iri::new("https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/"),
         )),
         compatibility: None,
-        is_profile_of: &[Profile::RDF12],
+        is_profile_of: &[
+            #[cfg(feature = "drafts")]
+            Profile::RDF12,
+        ],
         requires:      &[],
         parts:         &[],
+        replaces:      &[],
         close_to:      &[],
     },
     Record {
@@ -87,6 +90,8 @@ pub(super) static RECORDS: &[Record] = &[
                         version label \"1.2\".",
         group:         Group::Rdf,
         status:        Status::CandidateRecommendationDraft,
+        stability:     Stability::Draft,
+        options:       &[],
         specification: Some(Specification::new(
             &CRD_RDF12_CONCEPTS_20261116,
             Iri::new("https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/"),
@@ -95,6 +100,7 @@ pub(super) static RECORDS: &[Record] = &[
         is_profile_of: &[],
         requires:      &[],
         parts:         &[],
+        replaces:      &[],
         close_to:      &[],
     },
 ];

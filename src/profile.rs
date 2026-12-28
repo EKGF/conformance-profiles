@@ -3,7 +3,9 @@ use {
         Compatibility,
         Group,
         Iri,
+        OptionSet,
         Specification,
+        Stability,
         Status,
         UnknownProfile,
         generated::{BASE, record},
@@ -34,12 +36,19 @@ use {
 ///
 /// fn supported(profile: Profile) -> bool {
 ///     match profile {
-///         Profile::RDFS11 | Profile::OWL2_RL_RDF_RULES => true,
+///         Profile::RDFS11 | Profile::OWL2_EL => true,
 ///         _ => false,
 ///     }
 /// }
 /// assert!(supported(Profile::RDFS11));
 /// ```
+///
+/// # Drafts
+///
+/// A token stays for ever once it is in a release. So a profile that is not
+/// settled is a draft, and this crate has it only with the feature `drafts`. A
+/// draft can change or disappear in every version. Do not use the feature in a
+/// library that others depend on.
 ///
 /// Profiles sort by token, so the order stays the same when others are added.
 #[derive(Clone, Copy, PartialEq, Eq, Hash)]
@@ -82,7 +91,7 @@ impl Profile {
             .ok_or_else(|| UnknownProfile::Iri(iri.to_owned()))
     }
 
-    /// The name for programs. After a release it never changes.
+    /// The name for programs. It never changes, unless it is a draft.
     #[must_use]
     pub fn token(self) -> &'static str { self.record().token }
 
@@ -110,6 +119,17 @@ impl Profile {
     /// How far its specification has come.
     #[must_use]
     pub fn status(self) -> Status { self.record().status }
+
+    /// Whether the token can still change.
+    #[must_use]
+    pub fn stability(self) -> Stability { self.record().stability }
+
+    /// The options that a claim for this profile can name, such as the
+    /// datatypes that a reasoner recognizes. An option is a parameter of the
+    /// claim and not a profile. The publisher gives the names, and this crate
+    /// does not have them.
+    #[must_use]
+    pub fn options(self) -> &'static [OptionSet] { self.record().options }
 
     /// The text that says what it is. Some profiles have none, such as the
     /// levels of Datalog.

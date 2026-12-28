@@ -19,6 +19,7 @@ Read and change whole graphs over HTTP. The W3C short name is sparql11-http-rdf-
 | **Address** | `https://ekgf.org/conformance-profiles/sparql11-graph-store-protocol` |
 | **Group** | [SPARQL 1.1](../terms.md#group-sparql11) |
 | **Status** | [Recommendation](../terms.md#recommendation) |
+| **Token is** | [stable](../terms.md#stable) |
 | **Specification** | [SPARQL 1.1 Graph Store HTTP Protocol](https://www.w3.org/TR/2013/REC-sparql11-http-rdf-update-20130321/) (version 1.1, 2013-03-21) |
 | **Publisher** | [W3C](../terms.md#publisher-w3c) |
 | **Access** | [free](../terms.md#free) |

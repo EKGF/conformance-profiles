@@ -19,6 +19,7 @@ The rules together with all of RDFS. The specification allows this combination (
 | **Address** | `https://ekgf.org/conformance-profiles/owl2-rl-rdf-rules-rdfs` |
 | **Group** | [OWL semantics and rules](../terms.md#group-owl-semantics) |
 | **Status** | [no standard](../terms.md#no-standard) |
+| **Token is** | [draft](../terms.md#draft) |
 | **Specification** | [OWL 2 Web Ontology Language Profiles](https://www.w3.org/TR/2012/REC-owl2-profiles-20121211/#Reasoning_in_OWL_2_RL_and_RDF_Graphs_using_Rules) (version 2 (second edition), 2012-12-11) |
 | **Publisher** | [W3C](../terms.md#publisher-w3c) |
 | **Access** | [free](../terms.md#free) |

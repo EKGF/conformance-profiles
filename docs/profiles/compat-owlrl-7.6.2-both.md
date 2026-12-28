@@ -19,6 +19,7 @@ The closure class RDFS\_OWLRL\_Semantics.
 | **Address** | `https://ekgf.org/conformance-profiles/compat-owlrl-7.6.2-both` |
 | **Group** | [Compatibility profiles](../terms.md#group-compatibility) |
 | **Status** | [behaviour of a product](../terms.md#product-behaviour) |
+| **Token is** | [stable](../terms.md#stable) |
 | **Product** | [owlrl](../terms.md#product-owlrl) |
 | **Product version** | 7.6.2 |
 | **Variant** | `both` |

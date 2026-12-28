@@ -19,6 +19,7 @@ Custom targets, annotation properties, functions, node expressions, expression c
 | **Address** | `https://ekgf.org/conformance-profiles/shacl10-af` |
 | **Group** | [SHACL 1.0](../terms.md#group-shacl10) |
 | **Status** | [Note](../terms.md#note) |
+| **Token is** | [stable](../terms.md#stable) |
 | **Specification** | [SHACL Advanced Features](https://www.w3.org/TR/2017/NOTE-shacl-af-20170608/) (2017-06-08) |
 | **Publisher** | [W3C](../terms.md#publisher-w3c) |
 | **Access** | [free](../terms.md#free) |

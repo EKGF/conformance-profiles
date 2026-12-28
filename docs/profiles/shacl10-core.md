@@ -19,6 +19,7 @@ Part 1 of the specification: targets, shapes, constraints, paths and the validat
 | **Address** | `https://ekgf.org/conformance-profiles/shacl10-core` |
 | **Group** | [SHACL 1.0](../terms.md#group-shacl10) |
 | **Status** | [Recommendation](../terms.md#recommendation) |
+| **Token is** | [stable](../terms.md#stable) |
 | **Specification** | [Shapes Constraint Language (SHACL)](https://www.w3.org/TR/2017/REC-shacl-20170720/#core-components) (version 1.0, 2017-07-20) |
 | **Publisher** | [W3C](../terms.md#publisher-w3c) |
 | **Access** | [free](../terms.md#free) |

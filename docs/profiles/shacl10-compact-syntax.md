@@ -19,6 +19,7 @@ A short text form for a part of SHACL Core. Started by the W3C working group and
 | **Address** | `https://ekgf.org/conformance-profiles/shacl10-compact-syntax` |
 | **Group** | [SHACL 1.0](../terms.md#group-shacl10) |
 | **Status** | [Community Group report](../terms.md#community-group-report) |
+| **Token is** | [draft](../terms.md#draft) |
 | **Specification** | [SHACL Compact Syntax](https://w3c.github.io/shacl/shacl-compact-syntax/) (2018-01-09) |
 | **Publisher** | [W3C SHACL Community Group](../terms.md#publisher-shacl-community-group) |
 | **Access** | [free](../terms.md#free) |

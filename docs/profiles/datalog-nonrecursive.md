@@ -19,6 +19,7 @@ Positive rules without a cycle.
 | **Address** | `https://ekgf.org/conformance-profiles/datalog-nonrecursive` |
 | **Group** | [Datalog](../terms.md#group-datalog) |
 | **Status** | [no standard](../terms.md#no-standard) |
+| **Token is** | [draft](../terms.md#draft) |
 | **Is a profile of** | [Positive Datalog](datalog-positive.md) |
 
 The same facts for programs: [profiles.ttl](https://ekgf.org/conformance-profiles/list/profiles.ttl) (Turtle).

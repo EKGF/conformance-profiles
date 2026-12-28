@@ -19,6 +19,7 @@ Results of SELECT.
 | **Address** | `https://ekgf.org/conformance-profiles/sparql12-results-csv-tsv` |
 | **Group** | [SPARQL 1.2](../terms.md#group-sparql12) |
 | **Status** | [Working Draft](../terms.md#working-draft) |
+| **Token is** | [draft](../terms.md#draft) |
 | **Specification** | [SPARQL 1.2 Query Results CSV and TSV Formats](https://www.w3.org/TR/2026/WD-sparql12-results-csv-tsv-20261119/) (version 1.2, 2026-11-19) |
 | **Publisher** | [W3C](../terms.md#publisher-w3c) |
 | **Access** | [free](../terms.md#free) |

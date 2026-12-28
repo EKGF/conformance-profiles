@@ -11,10 +11,15 @@
 3. Add it to `profiles.ttl` in its group, from general to special. Copy a neighbour and change it.
 4. Describe its specification at the end of the file: title, publisher, access, version and date. Read them from the
    text itself, and give the address of that version, not of the latest one.
-5. Say `prof:isProfileOf` only if the specification supports it. If it says too much, use `conf:closeTo`.
-6. Run `python3 scripts/generate.py`, and commit what it changes.
+5. Make it `conf:draft`. Make it `conf:stable` when its specification is finished, the token and the address are settled,
+   and somebody needs it: that is for ever.
+6. Say `prof:isProfileOf` only if the specification supports it. If it says too much, use `conf:closeTo`.
+7. Run `python3 scripts/generate.py`, and commit what it changes.
 
-A new publisher, status, group or product is a new term of ours in the same file. The generator refuses a file with a
+If a specification has options that a product can choose, do not make a profile for each. Point to an option set with
+`conf:options`, and do not copy the publisher's names.
+
+A new publisher, status, group, option set or product is a new term of ours in the same file. The generator refuses a file with a
 mistake and says why.
 
 If the publisher's own texts disagree, take no side: leave the relation out and say so in a comment.
@@ -35,6 +40,7 @@ the settings of the website, and lists the texts by hand that still have the old
 ```sh
 cargo clippy --lib --tests --all-features -- -D warnings
 cargo test --all-features
+cargo test
 python3 -B -m unittest discover -s scripts/tests
 uv run scripts/compare_with_rdflib.py
 grapharch build --offline --strict . --output output/grapharch
@@ -55,6 +61,6 @@ GitHub Pages cannot answer the same address with Turtle for programs. That is wh
 
 ## Release
 
-A release can only add tokens. Run `python3 scripts/release_tokens.py` before it: it adds the new tokens to
+A release can only add tokens. Run `python3 scripts/release_tokens.py` before it: it adds the new stable tokens to
 `released-tokens.txt`, and a test fails when a token from that file is gone. Nothing can be released
 while `Cargo.toml` has `publish = false`.

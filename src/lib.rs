@@ -8,6 +8,10 @@ mod error;
     clippy::match_same_arms,
     reason = "the texts come from the data"
 )]
+#[cfg_attr(
+    not(feature = "drafts"),
+    allow(unused_imports, reason = "some are only for drafts")
+)]
 mod generated;
 mod iri;
 mod profile;
@@ -21,7 +25,16 @@ pub use {
     compatibility::{Compatibility, Variant, Version},
     date::Date,
     error::UnknownProfile,
-    generated::{Access, Group, Product, Publisher, PublisherKind, Status},
+    generated::{
+        Access,
+        Group,
+        OptionSet,
+        Product,
+        Publisher,
+        PublisherKind,
+        Stability,
+        Status,
+    },
     iri::Iri,
     profile::Profile,
     specification::Specification,

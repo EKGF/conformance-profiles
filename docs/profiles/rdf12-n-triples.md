@@ -19,6 +19,7 @@ N-Triples with triple terms and base direction; also the canonical form.
 | **Address** | `https://ekgf.org/conformance-profiles/rdf12-n-triples` |
 | **Group** | [RDF syntaxes](../terms.md#group-rdf-syntax) |
 | **Status** | [Candidate Recommendation](../terms.md#candidate-recommendation) |
+| **Token is** | [draft](../terms.md#draft) |
 | **Specification** | [RDF 1.2 N-Triples](https://www.w3.org/TR/2026/CR-rdf12-n-triples-20261222/) (version 1.2, 2026-12-22) |
 | **Publisher** | [W3C](../terms.md#publisher-w3c) |
 | **Access** | [free](../terms.md#free) |

@@ -19,6 +19,7 @@ OWL in XML. Not RDF/XML.
 | **Address** | `https://ekgf.org/conformance-profiles/owl2-xml` |
 | **Group** | [OWL syntaxes](../terms.md#group-owl-syntax) |
 | **Status** | [Recommendation](../terms.md#recommendation) |
+| **Token is** | [stable](../terms.md#stable) |
 | **Specification** | [OWL 2 Web Ontology Language XML Serialization](https://www.w3.org/TR/2012/REC-owl2-xml-serialization-20121211/) (version 2 (second edition), 2012-12-11) |
 | **Publisher** | [W3C](../terms.md#publisher-w3c) |
 | **Access** | [free](../terms.md#free) |

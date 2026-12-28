@@ -42,6 +42,19 @@ class Rules(unittest.TestCase):
         self.refuse('hasToken "shacl12-core"^^xsd:token ;',
                     'hasToken "shacl12-core"^^xsd:token ; dct:requires shp:sparql ;', 'circle')
 
+    def test_drafts(self):
+        self.refuse('    conf:stability conf:stable ;\n', '', '0 values')
+        # rdfs is a profile of simple-entailment through rdf-entailment.
+        at = TEXT.index('hasToken "rdf-entailment"')
+        text = TEXT[:at] + TEXT[at:].replace('conf:stability conf:stable', 'conf:stability conf:draft', 1)
+        with self.assertRaisesRegex(DataError, 'only through a draft'):
+            Data(text)
+
+    def test_close_is_said_once(self):
+        self.refuse('hasToken "rdfs11"^^xsd:token ;',
+                    'hasToken "rdfs11"^^xsd:token ; conf:closeTo :compat-owlrl-7.6.2-rdfs ;',
+                    'at one side only')
+
     def test_the_status_agrees_with_the_address(self):
         self.refuse('conf:group conf:group-rdf ;\n    conf:status conf:recommendation',
                     'conf:group conf:group-rdf ;\n    conf:status conf:working-draft',
@@ -67,21 +80,22 @@ class Rules(unittest.TestCase):
 
     def test_the_data_is_not_tied_to_the_w3c(self):
         data = Data(TEXT + '''
-            conf:publisher-iso a foaf:Agent ; rdfs:label "ISO"@en ; skos:definition "A publisher."@en ;
+            conf:publisher-example-body a foaf:Agent ; rdfs:label "Example"@en ; skos:definition "A publisher."@en ;
                 conf:publisherKind conf:standards-organization .
             <https://example.org/standard/1> dct:title "A language"@en ; dct:issued "2024-04"^^xsd:gYearMonth ;
-                dct:publisher conf:publisher-iso ; conf:access conf:paid .
+                dct:publisher conf:publisher-example-body ; conf:access conf:paid .
             conf:group-graphs a skos:Concept ; skos:prefLabel "Graphs"@en ; skos:definition "Other graphs."@en ;
                 skos:inScheme conf:groups .
             :language-2024 a prof:Profile ; prof:hasToken "language-2024"^^xsd:token ; rdfs:label "Language"@en ;
                 dct:description "A language."@en ; conf:group conf:group-graphs ;
-                conf:status conf:international-standard ; conf:closeTo sd:SPARQL11Query ;
+                conf:status conf:international-standard ; conf:stability conf:stable ;
+                conf:closeTo sd:SPARQL11Query ;
                 prof:hasResource [ prof:hasRole role:specification ;
                     prof:hasArtifact <https://example.org/standard/1> ] .''')
         files = RustSource(data).files()
-        self.assertIn('Publisher::Iso', files['profiles_graphs.rs'])
+        self.assertIn('Publisher::ExampleBody', files['documents_graphs.rs'])
         self.assertIn('close_to: &[Profile::SPARQL11_QUERY]', files['profiles_graphs.rs'])
-        self.assertIn('| [ISO](../terms.md#publisher-iso) |',
+        self.assertIn('| [Example](../terms.md#publisher-example-body) |',
                       Pages(data, {}).files()['profiles/README.md'])
 
     def test_something_unknown(self):

@@ -19,6 +19,7 @@ Functions that compute nodes, and constraints that use them. Dynamic SHACL is op
 | **Address** | `http://www.w3.org/ns/shacl/profile/node-expr` (of the publisher of the specification) |
 | **Group** | [SHACL 1.2](../terms.md#group-shacl12) |
 | **Status** | [Working Draft](../terms.md#working-draft) |
+| **Token is** | [draft](../terms.md#draft) |
 | **Specification** | [SHACL 1.2 Node Expressions](https://www.w3.org/TR/2026/WD-shacl12-node-expr-20261116/) (version 1.2, 2026-11-16) |
 | **Publisher** | [W3C](../terms.md#publisher-w3c) |
 | **Access** | [free](../terms.md#free) |

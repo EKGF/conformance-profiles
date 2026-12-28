@@ -19,6 +19,7 @@ N-Quads without triple terms.
 | **Address** | `https://ekgf.org/conformance-profiles/rdf11-n-quads` |
 | **Group** | [RDF syntaxes](../terms.md#group-rdf-syntax) |
 | **Status** | [Recommendation](../terms.md#recommendation) |
+| **Token is** | [stable](../terms.md#stable) |
 | **Specification** | [RDF 1.1 N-Quads](https://www.w3.org/TR/2014/REC-n-quads-20140225/) (version 1.1, 2014-02-25) |
 | **Publisher** | [W3C](../terms.md#publisher-w3c) |
 | **Access** | [free](../terms.md#free) |

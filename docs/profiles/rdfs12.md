@@ -19,6 +19,7 @@ RDFS entailment of RDF 1.2, with the infinite list of container properties.
 | **Address** | `https://ekgf.org/conformance-profiles/rdfs12` |
 | **Group** | [RDF and RDFS entailment](../terms.md#group-entailment) |
 | **Status** | [Candidate Recommendation Draft](../terms.md#candidate-recommendation-draft) |
+| **Token is** | [draft](../terms.md#draft) |
 | **Specification** | [RDF 1.2 Semantics](https://www.w3.org/TR/2026/CRD-rdf12-semantics-20261217/) (version 1.2, 2026-12-17) |
 | **Publisher** | [W3C](../terms.md#publisher-w3c) |
 | **Access** | [free](../terms.md#free) |

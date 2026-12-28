@@ -19,6 +19,7 @@ The 32 names in the list of the OWL 2 RL profile. Not owl:real and owl:rational.
 | **Address** | `https://ekgf.org/conformance-profiles/datatypes-owl2-rl` |
 | **Group** | [Sets of recognized datatypes](../terms.md#group-datatypes) |
 | **Status** | [Recommendation](../terms.md#recommendation) |
+| **Token is** | [stable](../terms.md#stable) |
 | **Specification** | [OWL 2 Web Ontology Language Profiles](https://www.w3.org/TR/2012/REC-owl2-profiles-20121211/) (version 2 (second edition), 2012-12-11) |
 | **Publisher** | [W3C](../terms.md#publisher-w3c) |
 | **Access** | [free](../terms.md#free) |

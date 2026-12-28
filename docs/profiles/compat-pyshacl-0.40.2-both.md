@@ -19,6 +19,7 @@ Inference option "both", also written "all" and "rdfsowlrl". pySHACL uses its ow
 | **Address** | `https://ekgf.org/conformance-profiles/compat-pyshacl-0.40.2-both` |
 | **Group** | [Compatibility profiles](../terms.md#group-compatibility) |
 | **Status** | [behaviour of a product](../terms.md#product-behaviour) |
+| **Token is** | [stable](../terms.md#stable) |
 | **Product** | [pySHACL](../terms.md#product-pyshacl) |
 | **Product version** | 0.40.2 |
 | **Variant** | `both` |

@@ -19,6 +19,7 @@ RDF 1.2 without triple terms. W3C version label "1.2-basic".
 | **Address** | `https://ekgf.org/conformance-profiles/rdf12-basic` |
 | **Group** | [RDF data model](../terms.md#group-rdf) |
 | **Status** | [Candidate Recommendation Draft](../terms.md#candidate-recommendation-draft) |
+| **Token is** | [draft](../terms.md#draft) |
 | **Specification** | [RDF 1.2 Concepts and Abstract Data Model](https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/) (version 1.2, 2026-11-16) |
 | **Publisher** | [W3C](../terms.md#publisher-w3c) |
 | **Access** | [free](../terms.md#free) |

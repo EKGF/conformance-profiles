@@ -19,6 +19,7 @@ Inference option "rdfs". pySHACL uses its own class CustomRDFSSemantics here, no
 | **Address** | `https://ekgf.org/conformance-profiles/compat-pyshacl-0.40.2-rdfs` |
 | **Group** | [Compatibility profiles](../terms.md#group-compatibility) |
 | **Status** | [behaviour of a product](../terms.md#product-behaviour) |
+| **Token is** | [stable](../terms.md#stable) |
 | **Product** | [pySHACL](../terms.md#product-pyshacl) |
 | **Product version** | 0.40.2 |
 | **Variant** | `rdfs` |

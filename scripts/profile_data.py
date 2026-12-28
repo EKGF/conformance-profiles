@@ -66,10 +66,13 @@ class Profile:
     description: str
     group: str
     status: str
+    stability: str
     is_profile_of: list[str]
     requires: list[str]
     parts: list[str]
+    replaces: list[str]
     close_to: list[str]
+    options: list[str]
     formats: list[str]
     document: str = ''
     specification: str = ''
@@ -77,6 +80,10 @@ class Profile:
     product: str = ''
     product_version: str = ''
     variant: str = ''
+
+    @property
+    def is_draft(self) -> bool:
+        return self.stability.endswith('#draft')
 
 
 class Data:
@@ -100,6 +107,8 @@ class Data:
         self.accesses = self._terms('accesses')
         self.publisher_kinds = self._terms('publisher-kinds')
         self.publishers = self._typed(FOAF + 'Agent', 'publisher-')
+        self.stabilities = self._terms('stabilities')
+        self.option_sets = self._typed(self.conf + 'OptionSet', 'options-')
         self.products = self._typed(self.conf + 'Product', 'product-')
         self.documents = {s.value: self._document(s) for s, f in self._facts.items()
                           if DCT + 'title' in f and s.value != self.base}
@@ -180,7 +189,8 @@ class Data:
         return Term(subject.value, local, local[len(prefix):], self._label(subject),
                     self._text(subject, SKOS + 'definition'),
                     self._link(subject, FOAF + 'homepage', True),
-                    self._link(subject, self.conf + 'publisherKind', True))
+                    self._link(subject, self.conf + 'publisherKind', True)
+                    or self._link(subject, DCT + 'publisher', True))
 
     def _terms(self, scheme: str, prefix: str = '') -> dict[str, Term]:
         wanted = Iri(self.conf + scheme)
@@ -210,8 +220,9 @@ class Data:
     def _profile(self, subject: Iri) -> Profile:
         allowed = {RDF + 'type', PROF + 'hasToken', RDFS + 'label', DCT + 'description',
                    PROF + 'isProfileOf', PROF + 'hasResource', DCT + 'requires', DCT + 'hasPart',
-                   DCT + 'format'} | {self.conf + n for n in (
-                       'group', 'status', 'closeTo', 'product', 'productVersion', 'variant')}
+                   DCT + 'replaces', DCT + 'format'} | {self.conf + n for n in (
+                       'group', 'status', 'stability', 'options', 'closeTo', 'product', 'productVersion',
+                       'variant')}
         for predicate in self._facts[subject]:
             if predicate not in allowed:
                 raise DataError(f'{subject.value} has the unexpected property {predicate}')
@@ -222,8 +233,11 @@ class Data:
             token.value, subject.value, self._text(subject, RDFS + 'label'),
             self._text(subject, DCT + 'description'),
             self._link(subject, self.conf + 'group'), self._link(subject, self.conf + 'status'),
+            self._link(subject, self.conf + 'stability'),
             self._links(subject, PROF + 'isProfileOf'), self._links(subject, DCT + 'requires'),
-            self._links(subject, DCT + 'hasPart'), self._links(subject, self.conf + 'closeTo'),
+            self._links(subject, DCT + 'hasPart'), self._links(subject, DCT + 'replaces'),
+            self._links(subject, self.conf + 'closeTo'),
+            self._links(subject, self.conf + 'options'),
             self._links(subject, DCT + 'format'),
             product=self._link(subject, self.conf + 'product', True),
             product_version=self._text(subject, self.conf + 'productVersion', True),
@@ -240,6 +254,8 @@ class Data:
         note = self._text(node, RDFS + 'comment', True)
         if role == ROLE + 'validation':
             profile.tests.append(Artifact(address, note))
+        elif note:
+            raise DataError(f'{profile.token}: put the note {note!r} in the description')
         elif role == ROLE + 'specification' and not profile.document:
             profile.document, profile.specification = address.split('#')[0], address
             self._member(profile.document, self.documents, profile.token)
@@ -275,6 +291,8 @@ class Data:
             self._member(address, used, 'a specification that no profile uses')
         for publisher in self.publishers.values():
             self._member(publisher.kind, self.publisher_kinds, publisher.iri)
+        for options in self.option_sets.values():
+            self._member(options.kind, self.publishers, options.iri)
 
     def _check_profiles(self):
         profiles, tokens = self.by_iri(), set()
@@ -288,17 +306,40 @@ class Data:
                 raise DataError(f'{p.iri} does not end in its token {p.token}')
             self._member(p.group, self.groups, p.token)
             self._member(p.status, self.statuses, p.token)
-            for related in p.is_profile_of + p.requires + p.parts + p.close_to:
+            self._member(p.stability, self.stabilities, p.token)
+            for options in p.options:
+                self._member(options, self.option_sets, p.token)
+            for related in p.is_profile_of + p.requires + p.parts + p.replaces + p.close_to:
                 self._member(related, profiles, p.token)
                 if related == p.iri:
                     raise DataError(f'{p.token} has a relation with itself')
+            for related in p.close_to:
+                if p.iri in profiles[related].close_to:
+                    raise DataError(f'{p.token} and {related}: say at one side only that they are close')
             self._check_status(p)
             self._check_compatibility(p, profiles)
         names = {re.sub('[.-]', '_', token) for token in tokens}
         if len(names) != len(tokens):
             raise DataError('two tokens differ only in "." and "-"')
-        for relation in ('is_profile_of', 'requires', 'parts'):
+        for relation in ('is_profile_of', 'requires', 'parts', 'replaces'):
             self._check_circles(relation, profiles)
+        for p in self.profiles:
+            self._check_without_drafts(p, profiles)
+
+    @staticmethod
+    def _check_without_drafts(p: Profile, profiles):
+        """A release has no drafts, so what goes through a draft is lost there."""
+        def above(iri: str, with_drafts: bool) -> set[str]:
+            found = set()
+            for base in profiles[iri].is_profile_of:
+                if with_drafts or not profiles[base].is_draft:
+                    found |= {base} | above(base, with_drafts)
+            return found
+
+        lost = {iri for iri in above(p.iri, True) - above(p.iri, False)
+                if not profiles[iri].is_draft}
+        if lost and not p.is_draft:
+            raise DataError(f'{p.token} is a profile of {sorted(lost)} only through a draft')
 
     def _check_status(self, p: Profile):
         """The address of a W3C text says which kind of text it is."""

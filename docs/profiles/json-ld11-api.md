@@ -19,6 +19,7 @@ Also expand, compact, flatten, remote documents and HTML.
 | **Address** | `https://ekgf.org/conformance-profiles/json-ld11-api` |
 | **Group** | [RDF syntaxes](../terms.md#group-rdf-syntax) |
 | **Status** | [Recommendation](../terms.md#recommendation) |
+| **Token is** | [stable](../terms.md#stable) |
 | **Specification** | [JSON-LD 1.1 Processing Algorithms and API](https://www.w3.org/TR/2020/REC-json-ld11-api-20200716/) (version 1.1, 2020-07-16) |
 | **Publisher** | [W3C](../terms.md#publisher-w3c) |
 | **Access** | [free](../terms.md#free) |

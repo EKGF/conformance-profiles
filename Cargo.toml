@@ -19,6 +19,8 @@ publish = false
 all-features = true
 
 [features]
+# Also the profiles whose token can still change. See the documentation of `Profile`.
+drafts = []
 # Read and write a profile as its token.
 serde = ["dep:serde"]
 

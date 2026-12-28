@@ -19,6 +19,7 @@ Rules in a syntax like SPARQL, with recursion, stratified negation, assignment, 
 | **Address** | `https://ekgf.org/conformance-profiles/sparql12-rl` |
 | **Group** | [SPARQL 1.2](../terms.md#group-sparql12) |
 | **Status** | [Working Draft](../terms.md#working-draft) |
+| **Token is** | [draft](../terms.md#draft) |
 | **Specification** | [SPARQL 1.2 RL](https://www.w3.org/TR/2026/WD-sparql12-rl-20261222/) (version 1.2, 2026-12-22) |
 | **Publisher** | [W3C](../terms.md#publisher-w3c) |
 | **Access** | [free](../terms.md#free) |

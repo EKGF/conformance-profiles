@@ -4,10 +4,12 @@ use {
     conformance_profiles::{
         Access,
         Group,
+        OptionSet,
         Product,
         Profile,
         Publisher,
         PublisherKind,
+        Stability,
         Status,
         UnknownProfile,
     },
@@ -73,7 +75,7 @@ fn an_address_of_our_own_is_the_base_and_the_token() {
         );
     }
     assert!(Profile::RDFS11.has_own_iri());
-    assert!(!Profile::SHACL12_CORE.has_own_iri());
+    assert!(!Profile::RDFS.has_own_iri());
 }
 
 #[test]
@@ -161,7 +163,7 @@ fn the_walk_goes_up_and_down() {
 
 #[test]
 fn a_specification_has_its_facts() {
-    let text = Profile::OWL2_RL_RDF_RULES
+    let text = Profile::DATATYPES_OWL2_RL
         .specification()
         .expect("it has a specification");
     assert_eq!(
@@ -180,8 +182,15 @@ fn a_specification_has_its_facts() {
         PublisherKind::StandardsOrganization
     );
     assert_eq!(text.access(), Access::Free);
-    assert!(text.address().as_str().contains('#'));
+    let part = Profile::SHACL10_CORE.specification().expect("it has one");
+    assert!(part.address().as_str().ends_with("#core-components"));
 
+    assert_ne!(Profile::RDF11.specification(), Some(text));
+}
+
+#[cfg(feature = "drafts")]
+#[test]
+fn a_specification_can_have_less_facts_and_cost_money() {
     let article = Profile::PD_STAR.specification().expect("an article");
     assert_eq!(
         article.date().map(|date| date.to_string()).as_deref(),
@@ -189,7 +198,6 @@ fn a_specification_has_its_facts() {
     );
     assert_eq!(article.version(), None);
     assert_eq!(article.access(), Access::Paid);
-    assert_ne!(article, text);
 }
 
 #[test]
@@ -228,6 +236,30 @@ fn a_compatibility_profile_has_a_product_and_is_no_profile_of_a_standard() {
     }
 }
 
+#[test]
+fn drafts_are_there_only_with_the_feature() {
+    let drafts = all().filter(|p| p.stability() == Stability::Draft).count();
+    assert_eq!(drafts > 0, cfg!(feature = "drafts"));
+    assert!(all().any(|p| p.stability() == Stability::Stable));
+    assert_eq!(
+        Profile::from_token("shacl12-core").is_ok(),
+        cfg!(feature = "drafts")
+    );
+}
+
+#[test]
+fn a_profile_can_have_options() {
+    assert_eq!(Profile::D_ENTAILMENT.options(), [
+        OptionSet::RecognizedDatatypes
+    ]);
+    assert_eq!(
+        OptionSet::RecognizedDatatypes.publisher(),
+        Publisher::W3c
+    );
+    assert_eq!(Profile::RDF11.options(), []);
+}
+
+#[cfg(feature = "drafts")]
 #[test]
 fn the_data_takes_no_side_about_the_parts_of_shacl_12() {
     let union = Profile::SHACL12_UNION;

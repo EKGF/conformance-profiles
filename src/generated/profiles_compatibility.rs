@@ -1,81 +1,57 @@
 // Made from profiles.ttl by scripts/generate.py. Do not change this file.
 
-use crate::{
-    Access,
-    Date,
-    Group,
-    Iri,
-    Product,
-    Profile,
-    Publisher,
-    Status,
-    compatibility::{Compatibility, Variant, Version},
-    record::Record,
-    specification::{Document, Specification},
+use {
+    super::documents_compatibility::{
+        GITHUB_COM_RDFLIB_OWL_RL_TREE_V7_6_2,
+        GITHUB_COM_RDFLIB_PYSHACL_TREE_V0_40_2,
+        GITHUB_COM_RDFLIB_RDFLIB_TREE_7_6_0,
+    },
+    crate::{
+        Group,
+        Iri,
+        Product,
+        Profile,
+        Stability,
+        Status,
+        compatibility::{Compatibility, Variant, Version},
+        record::Record,
+        specification::Specification,
+    },
 };
 
-pub(super) static GITHUB_COM_RDFLIB_OWL_RL_TREE_V7_6_2: Document = Document {
-    title:     "owlrl 7.6.2, source code",
-    version:   Some("7.6.2"),
-    date:      Some(Date::new(2026, Some(7), Some(8))),
-    publisher: Publisher::Rdflib,
-    access:    Access::Free,
-};
-
-pub(super) static GITHUB_COM_RDFLIB_PYSHACL_TREE_V0_40_2: Document = Document {
-    title:     "pySHACL 0.40.2, source code",
-    version:   Some("0.40.2"),
-    date:      Some(Date::new(2026, Some(10), Some(28))),
-    publisher: Publisher::Rdflib,
-    access:    Access::Free,
-};
-
-pub(super) static GITHUB_COM_RDFLIB_RDFLIB_TREE_7_6_0: Document = Document {
-    title:     "rdflib 7.6.0, source code",
-    version:   Some("7.6.0"),
-    date:      Some(Date::new(2026, Some(2), Some(13))),
-    publisher: Publisher::Rdflib,
-    access:    Access::Free,
-};
-
-pub(super) static DOCS_OXFORDSEMANTIC_TECH_7_7_REASONING_HTML: Document =
-    Document {
-        title:     "RDFox documentation: Reasoning",
-        version:   Some("7.7"),
-        date:      None,
-        publisher: Publisher::OxfordSemantic,
-        access:    Access::Free,
-    };
+#[cfg(feature = "drafts")]
+use super::documents_compatibility::DOCS_OXFORDSEMANTIC_TECH_7_7_REASONING_HTML;
 
 impl Profile {
     /// owlrl 7.6.2, RDFS and OWL 2 RL. The closure class
     /// RDFS\_OWLRL\_Semantics.
-    pub const COMPAT_OWLRL_7_6_2_BOTH: Self = Self::numbered(88);
+    pub const COMPAT_OWLRL_7_6_2_BOTH: Self = Self::numbered(45);
     /// owlrl 7.6.2, OWL 2 RL. The closure class OWLRL\_Semantics.
-    pub const COMPAT_OWLRL_7_6_2_OWLRL: Self = Self::numbered(87);
+    pub const COMPAT_OWLRL_7_6_2_OWLRL: Self = Self::numbered(44);
     /// owlrl 7.6.2, RDFS. The closure class RDFS\_Semantics.
-    pub const COMPAT_OWLRL_7_6_2_RDFS: Self = Self::numbered(86);
+    pub const COMPAT_OWLRL_7_6_2_RDFS: Self = Self::numbered(43);
     /// pySHACL 0.40.2. Validation without inference, the default. Advanced
     /// features and JavaScript are off by default; a test that needs them has
     /// to say so.
-    pub const COMPAT_PYSHACL_0_40_2: Self = Self::numbered(89);
+    pub const COMPAT_PYSHACL_0_40_2: Self = Self::numbered(46);
     /// pySHACL 0.40.2, inference both. Inference option "both", also written
     /// "all" and "rdfsowlrl". pySHACL uses its own class
     /// CustomRDFSOWLRLSemantics here.
-    pub const COMPAT_PYSHACL_0_40_2_BOTH: Self = Self::numbered(92);
+    pub const COMPAT_PYSHACL_0_40_2_BOTH: Self = Self::numbered(49);
     /// pySHACL 0.40.2, inference owlrl. Inference option "owlrl". pySHACL uses
     /// the class OWLRL\_Semantics of owlrl, and asks for owlrl 7.6.2 or a later
     /// 7.x.
-    pub const COMPAT_PYSHACL_0_40_2_OWLRL: Self = Self::numbered(91);
+    pub const COMPAT_PYSHACL_0_40_2_OWLRL: Self = Self::numbered(48);
     /// pySHACL 0.40.2, inference rdfs. Inference option "rdfs". pySHACL uses
     /// its own class CustomRDFSSemantics here, not RDFS\_Semantics of owlrl.
-    pub const COMPAT_PYSHACL_0_40_2_RDFS: Self = Self::numbered(90);
+    pub const COMPAT_PYSHACL_0_40_2_RDFS: Self = Self::numbered(47);
     /// rdflib 7.6.0. Terms, graphs, reading, writing and SPARQL as rdflib does
     /// them.
-    pub const COMPAT_RDFLIB_7_6_0: Self = Self::numbered(93);
+    pub const COMPAT_RDFLIB_7_6_0: Self = Self::numbered(50);
     /// RDFox 7.7, Datalog. The rule language as the documentation of RDFox
     /// describes it: triples in the default graph and in named graphs, NOT,
     /// AGGREGATE, BIND, FILTER and SKOLEM, with the stratification of RDFox.
+    #[cfg(feature = "drafts")]
     pub const COMPAT_RDFOX_7_7_DATALOG: Self = Self::numbered(94);
 }
 
@@ -89,6 +65,8 @@ pub(super) static RECORDS: &[Record] = &[
         description:   "The closure class RDFS_Semantics.",
         group:         Group::Compatibility,
         status:        Status::ProductBehaviour,
+        stability:     Stability::Stable,
+        options:       &[],
         specification: Some(Specification::new(
             &GITHUB_COM_RDFLIB_OWL_RL_TREE_V7_6_2,
             Iri::new("https://github.com/RDFLib/OWL-RL/tree/v7.6.2"),
@@ -101,6 +79,7 @@ pub(super) static RECORDS: &[Record] = &[
         is_profile_of: &[],
         requires:      &[],
         parts:         &[],
+        replaces:      &[],
         close_to:      &[Profile::RDFS11],
     },
     Record {
@@ -112,6 +91,8 @@ pub(super) static RECORDS: &[Record] = &[
         description:   "The closure class OWLRL_Semantics.",
         group:         Group::Compatibility,
         status:        Status::ProductBehaviour,
+        stability:     Stability::Stable,
+        options:       &[],
         specification: Some(Specification::new(
             &GITHUB_COM_RDFLIB_OWL_RL_TREE_V7_6_2,
             Iri::new("https://github.com/RDFLib/OWL-RL/tree/v7.6.2"),
@@ -124,7 +105,11 @@ pub(super) static RECORDS: &[Record] = &[
         is_profile_of: &[],
         requires:      &[],
         parts:         &[],
-        close_to:      &[Profile::OWL2_RL_RDF_RULES],
+        replaces:      &[],
+        close_to:      &[
+            #[cfg(feature = "drafts")]
+            Profile::OWL2_RL_RDF_RULES,
+        ],
     },
     Record {
         token:         "compat-owlrl-7.6.2-both",
@@ -135,6 +120,8 @@ pub(super) static RECORDS: &[Record] = &[
         description:   "The closure class RDFS_OWLRL_Semantics.",
         group:         Group::Compatibility,
         status:        Status::ProductBehaviour,
+        stability:     Stability::Stable,
+        options:       &[],
         specification: Some(Specification::new(
             &GITHUB_COM_RDFLIB_OWL_RL_TREE_V7_6_2,
             Iri::new("https://github.com/RDFLib/OWL-RL/tree/v7.6.2"),
@@ -147,7 +134,11 @@ pub(super) static RECORDS: &[Record] = &[
         is_profile_of: &[],
         requires:      &[],
         parts:         &[],
-        close_to:      &[Profile::OWL2_RL_RDF_RULES_RDFS],
+        replaces:      &[],
+        close_to:      &[
+            #[cfg(feature = "drafts")]
+            Profile::OWL2_RL_RDF_RULES_RDFS,
+        ],
     },
     Record {
         token:         "compat-pyshacl-0.40.2",
@@ -160,6 +151,8 @@ pub(super) static RECORDS: &[Record] = &[
                         that needs them has to say so.",
         group:         Group::Compatibility,
         status:        Status::ProductBehaviour,
+        stability:     Stability::Stable,
+        options:       &[],
         specification: Some(Specification::new(
             &GITHUB_COM_RDFLIB_PYSHACL_TREE_V0_40_2,
             Iri::new("https://github.com/RDFLib/pySHACL/tree/v0.40.2"),
@@ -172,6 +165,7 @@ pub(super) static RECORDS: &[Record] = &[
         is_profile_of: &[],
         requires:      &[],
         parts:         &[],
+        replaces:      &[],
         close_to:      &[
             Profile::SHACL10_AF,
             Profile::SHACL10_CORE,
@@ -189,6 +183,8 @@ pub(super) static RECORDS: &[Record] = &[
                         CustomRDFSSemantics here, not RDFS_Semantics of owlrl.",
         group:         Group::Compatibility,
         status:        Status::ProductBehaviour,
+        stability:     Stability::Stable,
+        options:       &[],
         specification: Some(Specification::new(
             &GITHUB_COM_RDFLIB_PYSHACL_TREE_V0_40_2,
             Iri::new("https://github.com/RDFLib/pySHACL/tree/v0.40.2"),
@@ -201,6 +197,7 @@ pub(super) static RECORDS: &[Record] = &[
         is_profile_of: &[],
         requires:      &[],
         parts:         &[],
+        replaces:      &[],
         close_to:      &[Profile::COMPAT_PYSHACL_0_40_2],
     },
     Record {
@@ -214,6 +211,8 @@ pub(super) static RECORDS: &[Record] = &[
                         a later 7.x.",
         group:         Group::Compatibility,
         status:        Status::ProductBehaviour,
+        stability:     Stability::Stable,
+        options:       &[],
         specification: Some(Specification::new(
             &GITHUB_COM_RDFLIB_PYSHACL_TREE_V0_40_2,
             Iri::new("https://github.com/RDFLib/pySHACL/tree/v0.40.2"),
@@ -226,6 +225,7 @@ pub(super) static RECORDS: &[Record] = &[
         is_profile_of: &[],
         requires:      &[],
         parts:         &[],
+        replaces:      &[],
         close_to:      &[
             Profile::COMPAT_OWLRL_7_6_2_OWLRL,
             Profile::COMPAT_PYSHACL_0_40_2,
@@ -242,6 +242,8 @@ pub(super) static RECORDS: &[Record] = &[
                         CustomRDFSOWLRLSemantics here.",
         group:         Group::Compatibility,
         status:        Status::ProductBehaviour,
+        stability:     Stability::Stable,
+        options:       &[],
         specification: Some(Specification::new(
             &GITHUB_COM_RDFLIB_PYSHACL_TREE_V0_40_2,
             Iri::new("https://github.com/RDFLib/pySHACL/tree/v0.40.2"),
@@ -254,6 +256,7 @@ pub(super) static RECORDS: &[Record] = &[
         is_profile_of: &[],
         requires:      &[],
         parts:         &[],
+        replaces:      &[],
         close_to:      &[Profile::COMPAT_PYSHACL_0_40_2],
     },
     Record {
@@ -266,6 +269,8 @@ pub(super) static RECORDS: &[Record] = &[
                         does them.",
         group:         Group::Compatibility,
         status:        Status::ProductBehaviour,
+        stability:     Stability::Stable,
+        options:       &[],
         specification: Some(Specification::new(
             &GITHUB_COM_RDFLIB_RDFLIB_TREE_7_6_0,
             Iri::new("https://github.com/RDFLib/rdflib/tree/7.6.0"),
@@ -278,39 +283,46 @@ pub(super) static RECORDS: &[Record] = &[
         is_profile_of: &[],
         requires:      &[],
         parts:         &[],
+        replaces:      &[],
         close_to:      &[
             Profile::RDF11,
             Profile::SPARQL11_QUERY,
             Profile::SPARQL11_UPDATE,
         ],
     },
-    Record {
-        token:         "compat-rdfox-7.7-datalog",
-        iri:           Iri::new(
-            "https://ekgf.org/conformance-profiles/compat-rdfox-7.7-datalog",
-        ),
-        label:         "RDFox 7.7, Datalog",
-        description:   "The rule language as the documentation of RDFox \
-                        describes it: triples in the default graph and in \
-                        named graphs, NOT, AGGREGATE, BIND, FILTER and \
-                        SKOLEM, with the stratification of RDFox.",
-        group:         Group::Compatibility,
-        status:        Status::ProductBehaviour,
-        specification: Some(Specification::new(
-            &DOCS_OXFORDSEMANTIC_TECH_7_7_REASONING_HTML,
-            Iri::new("https://docs.oxfordsemantic.tech/7.7/reasoning.html"),
-        )),
-        compatibility: Some(Compatibility::new(
-            Product::Rdfox,
-            Version::new("7.7"),
-            Some(Variant::new("datalog")),
-        )),
-        is_profile_of: &[],
-        requires:      &[],
-        parts:         &[],
-        close_to:      &[
-            Profile::DATALOG_BUILT_INS,
-            Profile::DATALOG_STRATIFIED_AGGREGATES,
-        ],
-    },
 ];
+#[cfg(feature = "drafts")]
+pub(super) static DRAFTS: &[Record] = &[Record {
+    token:         "compat-rdfox-7.7-datalog",
+    iri:           Iri::new(
+        "https://ekgf.org/conformance-profiles/compat-rdfox-7.7-datalog",
+    ),
+    label:         "RDFox 7.7, Datalog",
+    description:   "The rule language as the documentation of RDFox describes \
+                    it: triples in the default graph and in named graphs, \
+                    NOT, AGGREGATE, BIND, FILTER and SKOLEM, with the \
+                    stratification of RDFox.",
+    group:         Group::Compatibility,
+    status:        Status::ProductBehaviour,
+    stability:     Stability::Draft,
+    options:       &[],
+    specification: Some(Specification::new(
+        &DOCS_OXFORDSEMANTIC_TECH_7_7_REASONING_HTML,
+        Iri::new("https://docs.oxfordsemantic.tech/7.7/reasoning.html"),
+    )),
+    compatibility: Some(Compatibility::new(
+        Product::Rdfox,
+        Version::new("7.7"),
+        Some(Variant::new("datalog")),
+    )),
+    is_profile_of: &[],
+    requires:      &[],
+    parts:         &[],
+    replaces:      &[],
+    close_to:      &[
+        #[cfg(feature = "drafts")]
+        Profile::DATALOG_BUILT_INS,
+        #[cfg(feature = "drafts")]
+        Profile::DATALOG_STRATIFIED_AGGREGATES,
+    ],
+}];

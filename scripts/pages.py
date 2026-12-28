@@ -69,7 +69,8 @@ class Pages:
         rows = [('Token', f'`{p.token}`'),
                 ('Address', f'`{p.iri}`' + ('' if self.data.is_ours(p.iri) else
                                             ' (of the publisher of the specification)')),
-                ('Group', self.term(p.group)), ('Status', self.term(p.status))]
+                ('Group', self.term(p.group)), ('Status', self.term(p.status)),
+                ('Token is', self.term(p.stability))]
         if p.product:
             rows += [('Product', self.term(p.product)), ('Product version', p.product_version)]
             rows += [('Variant', f'`{p.variant}`')] if p.variant else []
@@ -89,9 +90,13 @@ class Pages:
             ('Is required by', [q.iri for q in everyone if p.iri in q.requires]),
             ('Has the parts', p.parts),
             ('Is a part of', [q.iri for q in everyone if p.iri in q.parts]),
+            ('Replaces', p.replaces),
+            ('Is replaced by', [q.iri for q in everyone if p.iri in q.replaces]),
             ('Is close to', p.close_to),
             ('Also close to it', [q.iri for q in everyone if p.iri in q.close_to]),
         ) if iris]
+        for options in p.options:
+            rows.append(('Options of a claim', self.term(options)))
         if p.formats:
             rows.append(('Format', ', '.join(f'<{iri}>' for iri in p.formats)))
         for test in p.tests:
@@ -112,18 +117,20 @@ class Pages:
         parts = [self.front('All profiles', 'profiles', self.data.description),
                  plain(self.data.description), '',
                  'A program uses the token. The table says whose specification it is, how far '
-                 'that has come, and whether the address of the profile is ours.', '']
+                 'that has come, and whether the address of the profile is ours. The token of a draft '
+                 'can still change.', '']
         for group in self.data.groups.values():
             parts += [f'## {plain(group.label)}', '', plain(group.definition), '',
-                      '| Profile | Token | Publisher | Status | Address |',
-                      '| --- | --- | --- | --- | --- |']
+                      '| Profile | Token | Token is | Publisher | Status | Address |',
+                      '| --- | --- | --- | --- | --- | --- |']
             for p in self.data.profiles:
                 if p.group != group.iri:
                     continue
                 publisher = (self.term(self.data.documents[p.document].publisher)
                              if p.document else '')
                 owner = 'ours' if self.data.is_ours(p.iri) else f'`{p.iri}`'
-                parts.append(f'| {link(p.label, p.token + ".md")} | `{p.token}` | {publisher} '
+                parts.append(f'| {link(p.label, p.token + ".md")} | `{p.token}` '
+                             f'| {self.term(p.stability)} | {publisher} '
                              f'| {self.term(p.status)} | {owner} |')
             parts.append('')
         return '\n'.join(parts + [self.data_link()]) + '\n'

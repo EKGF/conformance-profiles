@@ -19,6 +19,7 @@ Positive Datalog plus "not", without a cycle through "not".
 | **Address** | `https://ekgf.org/conformance-profiles/datalog-stratified` |
 | **Group** | [Datalog](../terms.md#group-datalog) |
 | **Status** | [no standard](../terms.md#no-standard) |
+| **Token is** | [draft](../terms.md#draft) |
 | **Is a profile of** | [Datalog with stratified aggregates](datalog-stratified-aggregates.md) |
 | **Has the profiles** | [Positive Datalog](datalog-positive.md) |
 

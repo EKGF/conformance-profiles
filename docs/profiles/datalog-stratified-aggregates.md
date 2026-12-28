@@ -19,6 +19,7 @@ Also count, sum, min, max, avg, without a cycle through an aggregate.
 | **Address** | `https://ekgf.org/conformance-profiles/datalog-stratified-aggregates` |
 | **Group** | [Datalog](../terms.md#group-datalog) |
 | **Status** | [no standard](../terms.md#no-standard) |
+| **Token is** | [draft](../terms.md#draft) |
 | **Has the profiles** | [Datalog with stratified negation](datalog-stratified.md) |
 | **Also close to it** | [RDFox 7.7, Datalog](compat-rdfox-7.7-datalog.md) |
 

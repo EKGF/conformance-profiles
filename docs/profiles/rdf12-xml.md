@@ -19,6 +19,7 @@ RDF/XML with triple terms and base direction.
 | **Address** | `https://ekgf.org/conformance-profiles/rdf12-xml` |
 | **Group** | [RDF syntaxes](../terms.md#group-rdf-syntax) |
 | **Status** | [Working Draft](../terms.md#working-draft) |
+| **Token is** | [draft](../terms.md#draft) |
 | **Specification** | [RDF 1.2 XML Syntax](https://www.w3.org/TR/2026/WD-rdf12-xml-20261210/) (version 1.2, 2026-12-10) |
 | **Publisher** | [W3C](../terms.md#publisher-w3c) |
 | **Access** | [free](../terms.md#free) |

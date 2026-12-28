@@ -19,6 +19,7 @@ Results of SELECT and ASK in JSON.
 | **Address** | `https://ekgf.org/conformance-profiles/sparql11-results-json` |
 | **Group** | [SPARQL 1.1](../terms.md#group-sparql11) |
 | **Status** | [Recommendation](../terms.md#recommendation) |
+| **Token is** | [stable](../terms.md#stable) |
 | **Specification** | [SPARQL 1.1 Query Results JSON Format](https://www.w3.org/TR/2013/REC-sparql11-results-json-20130321/) (version 1.1, 2013-03-21) |
 | **Publisher** | [W3C](../terms.md#publisher-w3c) |
 | **Access** | [free](../terms.md#free) |

@@ -19,6 +19,7 @@ The syntax. RDF in and out uses toRdf and fromRdf of the API.
 | **Address** | `https://ekgf.org/conformance-profiles/json-ld11` |
 | **Group** | [RDF syntaxes](../terms.md#group-rdf-syntax) |
 | **Status** | [Recommendation](../terms.md#recommendation) |
+| **Token is** | [stable](../terms.md#stable) |
 | **Specification** | [JSON-LD 1.1](https://www.w3.org/TR/2020/REC-json-ld11-20200716/) (version 1.1, 2020-07-16) |
 | **Publisher** | [W3C](../terms.md#publisher-w3c) |
 | **Access** | [free](../terms.md#free) |

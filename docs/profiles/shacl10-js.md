@@ -19,6 +19,7 @@ Constraints, functions, rules and targets in JavaScript.
 | **Address** | `https://ekgf.org/conformance-profiles/shacl10-js` |
 | **Group** | [SHACL 1.0](../terms.md#group-shacl10) |
 | **Status** | [Note](../terms.md#note) |
+| **Token is** | [stable](../terms.md#stable) |
 | **Specification** | [SHACL JavaScript Extensions](https://www.w3.org/TR/2017/NOTE-shacl-js-20170608/) (2017-06-08) |
 | **Publisher** | [W3C](../terms.md#publisher-w3c) |
 | **Access** | [free](../terms.md#free) |

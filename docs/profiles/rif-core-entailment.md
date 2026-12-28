@@ -19,6 +19,7 @@ The regime that a query uses with a RIF document. Not the language itself.
 | **Address** | `http://www.w3.org/ns/entailment/RIF` (of the publisher of the specification) |
 | **Group** | [N3 and RIF](../terms.md#group-rules) |
 | **Status** | [Recommendation](../terms.md#recommendation) |
+| **Token is** | [stable](../terms.md#stable) |
 | **Specification** | [SPARQL 1.1 Entailment Regimes](https://www.w3.org/TR/2013/REC-sparql11-entailment-20130321/) (version 1.1, 2013-03-21) |
 | **Publisher** | [W3C](../terms.md#publisher-w3c) |
 | **Access** | [free](../terms.md#free) |

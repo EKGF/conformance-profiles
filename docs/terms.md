@@ -50,6 +50,30 @@ These are the words of our own in the data. The other words come from the [Profi
 
 `https://ekgf.org/conformance-profiles/terms#closeTo`
 
+<a id="stability"></a>
+
+## conf:stability
+
+**stability** (ObjectProperty). Whether the token of a profile can still change.
+
+`https://ekgf.org/conformance-profiles/terms#stability`
+
+<a id="options"></a>
+
+## conf:options
+
+**options** (ObjectProperty). A set of options that a claim for this profile can name. An option is a parameter of the claim, and not a profile.
+
+`https://ekgf.org/conformance-profiles/terms#options`
+
+<a id="OptionSet"></a>
+
+## conf:OptionSet
+
+**Option set** (Class). A set of options with names by a publisher. This list says where the names come from, and does not repeat them.
+
+`https://ekgf.org/conformance-profiles/terms#OptionSet`
+
 <a id="access"></a>
 
 ## conf:access
@@ -178,6 +202,30 @@ These are the words of our own in the data. The other words come from the [Profi
 
 `https://ekgf.org/conformance-profiles/terms#product-behaviour`
 
+<a id="stabilities"></a>
+
+## conf:stabilities
+
+**Stabilities** (ConceptScheme). The values of conf:stability.
+
+`https://ekgf.org/conformance-profiles/terms#stabilities`
+
+<a id="stable"></a>
+
+## conf:stable
+
+**stable** (Concept). The token, its meaning and its address are settled. After a release they never change.
+
+`https://ekgf.org/conformance-profiles/terms#stable`
+
+<a id="draft"></a>
+
+## conf:draft
+
+**draft** (Concept). The token can still change or disappear, for example because the specification is a draft. It is not in a release.
+
+`https://ekgf.org/conformance-profiles/terms#draft`
+
 <a id="accesses"></a>
 
 ## conf:accesses
@@ -289,6 +337,14 @@ These are the words of our own in the data. The other words come from the [Profi
 **Elsevier** (Agent). The publisher of the Journal of Web Semantics.
 
 `https://ekgf.org/conformance-profiles/terms#publisher-elsevier`
+
+<a id="options-recognized-datatypes"></a>
+
+## conf:options-recognized-datatypes
+
+**recognized datatypes** (OptionSet). The datatypes that a reasoner recognizes. Each has an IRI as its name.
+
+`https://ekgf.org/conformance-profiles/terms#options-recognized-datatypes`
 
 <a id="product-owlrl"></a>
 

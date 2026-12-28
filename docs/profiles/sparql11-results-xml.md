@@ -19,6 +19,7 @@ Results of SELECT and ASK in XML.
 | **Address** | `https://ekgf.org/conformance-profiles/sparql11-results-xml` |
 | **Group** | [SPARQL 1.1](../terms.md#group-sparql11) |
 | **Status** | [Recommendation](../terms.md#recommendation) |
+| **Token is** | [stable](../terms.md#stable) |
 | **Specification** | [SPARQL Query Results XML Format](https://www.w3.org/TR/2013/REC-rdf-sparql-XMLres-20130321/) (version second edition, 2013-03-21) |
 | **Publisher** | [W3C](../terms.md#publisher-w3c) |
 | **Access** | [free](../terms.md#free) |

@@ -19,6 +19,7 @@ Filters and calculated values. An extra that goes with any level above. Each cas
 | **Address** | `https://ekgf.org/conformance-profiles/datalog-built-ins` |
 | **Group** | [Datalog](../terms.md#group-datalog) |
 | **Status** | [no standard](../terms.md#no-standard) |
+| **Token is** | [draft](../terms.md#draft) |
 | **Also close to it** | [RDFox 7.7, Datalog](compat-rdfox-7.7-datalog.md) |
 
 The same facts for programs: [profiles.ttl](https://ekgf.org/conformance-profiles/list/profiles.ttl) (Turtle).

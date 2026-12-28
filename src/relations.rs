@@ -47,6 +47,11 @@ impl Profile {
     #[must_use]
     pub fn parts(self) -> &'static [Self] { self.record().parts }
 
+    /// Older versions that this one takes the place of. It is not a profile of
+    /// them if something was removed.
+    #[must_use]
+    pub fn replaces(self) -> &'static [Self] { self.record().replaces }
+
     /// Profiles that have much in common with this one, where neither is a
     /// profile of the other. A compatibility profile names the standards here
     /// that its product is about.
@@ -100,11 +105,11 @@ mod tests {
     fn a_walk_ends_in_a_circle_and_gives_each_profile_once() {
         let circle = |profile| {
             match profile {
-                Profile::RDF11 => vec![Profile::RDF12, Profile::RDF12_BASIC],
-                _ => vec![Profile::RDF11, Profile::RDF12, Profile::RDF12_BASIC],
+                Profile::RDFS => vec![Profile::RDF11, Profile::OWL2_DL],
+                _ => vec![Profile::RDFS, Profile::RDF11, Profile::OWL2_DL],
             }
         };
-        let found: Vec<_> = Walk::new(Profile::RDF11, circle).collect();
-        assert_eq!(found, [Profile::RDF12, Profile::RDF12_BASIC]);
+        let found: Vec<_> = Walk::new(Profile::RDFS, circle).collect();
+        assert_eq!(found, [Profile::RDF11, Profile::OWL2_DL]);
     }
 }

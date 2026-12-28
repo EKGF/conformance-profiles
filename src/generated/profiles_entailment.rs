@@ -1,69 +1,62 @@
 // Made from profiles.ttl by scripts/generate.py. Do not change this file.
 
-use crate::{
-    Access,
-    Date,
-    Group,
-    Iri,
-    Profile,
-    Publisher,
-    Status,
-    record::Record,
-    specification::{Document, Specification},
+use {
+    super::documents_entailment::REC_RDF11_MT_20140225,
+    crate::{
+        Group,
+        Iri,
+        OptionSet,
+        Profile,
+        Stability,
+        Status,
+        record::Record,
+        specification::Specification,
+    },
 };
 
-pub(super) static REC_RDF11_MT_20140225: Document = Document {
-    title:     "RDF 1.1 Semantics",
-    version:   Some("1.1"),
-    date:      Some(Date::new(2014, Some(2), Some(25))),
-    publisher: Publisher::W3c,
-    access:    Access::Free,
-};
-
-pub(super) static CRD_RDF12_SEMANTICS_20261217: Document = Document {
-    title:     "RDF 1.2 Semantics",
-    version:   Some("1.2"),
-    date:      Some(Date::new(2026, Some(12), Some(17))),
-    publisher: Publisher::W3c,
-    access:    Access::Free,
-};
+#[cfg(feature = "drafts")]
+use super::documents_entailment::CRD_RDF12_SEMANTICS_20261217;
 
 impl Profile {
     /// Datatype entailment (any version). Entailment with a set D of recognized
     /// datatypes. D is a parameter, so a test has to name it. The IRI has no
     /// version; the specification named here is the current Recommendation.
-    pub const D_ENTAILMENT: Self = Self::numbered(6);
+    pub const D_ENTAILMENT: Self = Self::numbered(4);
     /// RDF 1.1 RDF entailment. Always recognizes xsd:string and rdf:langString.
-    pub const RDF11_RDF_ENTAILMENT: Self = Self::numbered(8);
+    pub const RDF11_RDF_ENTAILMENT: Self = Self::numbered(6);
     /// RDF 1.1 simple entailment. Simple entailment of RDF 1.1.
-    pub const RDF11_SIMPLE_ENTAILMENT: Self = Self::numbered(7);
+    pub const RDF11_SIMPLE_ENTAILMENT: Self = Self::numbered(5);
     /// RDF 1.2 RDF entailment. Always recognizes xsd:string, rdf:langString and
     /// rdf:dirLangString.
-    pub const RDF12_RDF_ENTAILMENT: Self = Self::numbered(11);
+    #[cfg(feature = "drafts")]
+    pub const RDF12_RDF_ENTAILMENT: Self = Self::numbered(54);
     /// RDF 1.2 simple entailment. Simple entailment of RDF 1.2.
-    pub const RDF12_SIMPLE_ENTAILMENT: Self = Self::numbered(10);
+    #[cfg(feature = "drafts")]
+    pub const RDF12_SIMPLE_ENTAILMENT: Self = Self::numbered(53);
     /// RDFS entailment (any version). RDF entailment plus classes, properties,
     /// domains and ranges, with the axiomatic triples. The IRI has no version;
     /// the specification named here is the current Recommendation.
-    pub const RDFS: Self = Self::numbered(5);
+    pub const RDFS: Self = Self::numbered(3);
     /// RDFS 1.1. RDFS entailment of RDF 1.1, with the infinite list of
     /// container properties.
-    pub const RDFS11: Self = Self::numbered(9);
+    pub const RDFS11: Self = Self::numbered(7);
     /// RDFS 1.2. RDFS entailment of RDF 1.2, with the infinite list of
     /// container properties.
-    pub const RDFS12: Self = Self::numbered(12);
+    #[cfg(feature = "drafts")]
+    pub const RDFS12: Self = Self::numbered(55);
     /// RDFS-Plus. The name of an entailment regime in one W3C test for RDF 1.2
     /// (opaque-iri, not yet approved). No W3C text says which rules it has.
     /// This profile exists only to read that test.
-    pub const RDFS_PLUS: Self = Self::numbered(13);
+    #[cfg(feature = "drafts")]
+    pub const RDFS_PLUS: Self = Self::numbered(56);
     /// RDF entailment (any version). Simple entailment plus the RDF vocabulary
     /// and the datatypes that RDF requires. The IRI has no version; the
     /// specification named here is the current Recommendation.
-    pub const RDF_ENTAILMENT: Self = Self::numbered(4);
+    pub const RDF_ENTAILMENT: Self = Self::numbered(2);
     /// Simple entailment (any version). Blank nodes mean "something", and
     /// nothing else follows. The other regimes extend it. The IRI has no
     /// version; the specification named here is the current Recommendation.
-    pub const SIMPLE_ENTAILMENT: Self = Self::numbered(3);
+    pub const SIMPLE_ENTAILMENT: Self = Self::numbered(1);
 }
 
 pub(super) static RECORDS: &[Record] = &[
@@ -77,6 +70,8 @@ pub(super) static RECORDS: &[Record] = &[
                         Recommendation.",
         group:         Group::Entailment,
         status:        Status::Recommendation,
+        stability:     Stability::Stable,
+        options:       &[],
         specification: Some(Specification::new(
             &REC_RDF11_MT_20140225,
             Iri::new("https://www.w3.org/TR/2014/REC-rdf11-mt-20140225/"),
@@ -85,6 +80,7 @@ pub(super) static RECORDS: &[Record] = &[
         is_profile_of: &[],
         requires:      &[],
         parts:         &[],
+        replaces:      &[],
         close_to:      &[],
     },
     Record {
@@ -97,6 +93,8 @@ pub(super) static RECORDS: &[Record] = &[
                         Recommendation.",
         group:         Group::Entailment,
         status:        Status::Recommendation,
+        stability:     Stability::Stable,
+        options:       &[],
         specification: Some(Specification::new(
             &REC_RDF11_MT_20140225,
             Iri::new("https://www.w3.org/TR/2014/REC-rdf11-mt-20140225/"),
@@ -105,6 +103,7 @@ pub(super) static RECORDS: &[Record] = &[
         is_profile_of: &[Profile::SIMPLE_ENTAILMENT],
         requires:      &[],
         parts:         &[],
+        replaces:      &[],
         close_to:      &[],
     },
     Record {
@@ -117,6 +116,8 @@ pub(super) static RECORDS: &[Record] = &[
                         Recommendation.",
         group:         Group::Entailment,
         status:        Status::Recommendation,
+        stability:     Stability::Stable,
+        options:       &[],
         specification: Some(Specification::new(
             &REC_RDF11_MT_20140225,
             Iri::new("https://www.w3.org/TR/2014/REC-rdf11-mt-20140225/"),
@@ -125,6 +126,7 @@ pub(super) static RECORDS: &[Record] = &[
         is_profile_of: &[Profile::RDF_ENTAILMENT],
         requires:      &[],
         parts:         &[],
+        replaces:      &[],
         close_to:      &[],
     },
     Record {
@@ -137,6 +139,8 @@ pub(super) static RECORDS: &[Record] = &[
                         Recommendation.",
         group:         Group::Entailment,
         status:        Status::Recommendation,
+        stability:     Stability::Stable,
+        options:       &[OptionSet::RecognizedDatatypes],
         specification: Some(Specification::new(
             &REC_RDF11_MT_20140225,
             Iri::new("https://www.w3.org/TR/2014/REC-rdf11-mt-20140225/"),
@@ -145,6 +149,7 @@ pub(super) static RECORDS: &[Record] = &[
         is_profile_of: &[Profile::SIMPLE_ENTAILMENT],
         requires:      &[],
         parts:         &[],
+        replaces:      &[],
         close_to:      &[],
     },
     Record {
@@ -156,6 +161,8 @@ pub(super) static RECORDS: &[Record] = &[
         description:   "Simple entailment of RDF 1.1.",
         group:         Group::Entailment,
         status:        Status::Recommendation,
+        stability:     Stability::Stable,
+        options:       &[],
         specification: Some(Specification::new(
             &REC_RDF11_MT_20140225,
             Iri::new("https://www.w3.org/TR/2014/REC-rdf11-mt-20140225/"),
@@ -164,6 +171,7 @@ pub(super) static RECORDS: &[Record] = &[
         is_profile_of: &[Profile::SIMPLE_ENTAILMENT],
         requires:      &[],
         parts:         &[],
+        replaces:      &[],
         close_to:      &[],
     },
     Record {
@@ -175,6 +183,8 @@ pub(super) static RECORDS: &[Record] = &[
         description:   "Always recognizes xsd:string and rdf:langString.",
         group:         Group::Entailment,
         status:        Status::Recommendation,
+        stability:     Stability::Stable,
+        options:       &[],
         specification: Some(Specification::new(
             &REC_RDF11_MT_20140225,
             Iri::new("https://www.w3.org/TR/2014/REC-rdf11-mt-20140225/"),
@@ -186,6 +196,7 @@ pub(super) static RECORDS: &[Record] = &[
         ],
         requires:      &[],
         parts:         &[],
+        replaces:      &[],
         close_to:      &[],
     },
     Record {
@@ -196,6 +207,8 @@ pub(super) static RECORDS: &[Record] = &[
                         container properties.",
         group:         Group::Entailment,
         status:        Status::Recommendation,
+        stability:     Stability::Stable,
+        options:       &[],
         specification: Some(Specification::new(
             &REC_RDF11_MT_20140225,
             Iri::new("https://www.w3.org/TR/2014/REC-rdf11-mt-20140225/"),
@@ -204,8 +217,12 @@ pub(super) static RECORDS: &[Record] = &[
         is_profile_of: &[Profile::RDF11_RDF_ENTAILMENT, Profile::RDFS],
         requires:      &[],
         parts:         &[],
+        replaces:      &[],
         close_to:      &[],
     },
+];
+#[cfg(feature = "drafts")]
+pub(super) static DRAFTS: &[Record] = &[
     Record {
         token:         "rdf12-simple-entailment",
         iri:           Iri::new(
@@ -215,6 +232,8 @@ pub(super) static RECORDS: &[Record] = &[
         description:   "Simple entailment of RDF 1.2.",
         group:         Group::Entailment,
         status:        Status::CandidateRecommendationDraft,
+        stability:     Stability::Draft,
+        options:       &[],
         specification: Some(Specification::new(
             &CRD_RDF12_SEMANTICS_20261217,
             Iri::new(
@@ -225,6 +244,7 @@ pub(super) static RECORDS: &[Record] = &[
         is_profile_of: &[Profile::SIMPLE_ENTAILMENT],
         requires:      &[],
         parts:         &[],
+        replaces:      &[],
         close_to:      &[],
     },
     Record {
@@ -237,6 +257,8 @@ pub(super) static RECORDS: &[Record] = &[
                         rdf:dirLangString.",
         group:         Group::Entailment,
         status:        Status::CandidateRecommendationDraft,
+        stability:     Stability::Draft,
+        options:       &[],
         specification: Some(Specification::new(
             &CRD_RDF12_SEMANTICS_20261217,
             Iri::new(
@@ -245,11 +267,13 @@ pub(super) static RECORDS: &[Record] = &[
         )),
         compatibility: None,
         is_profile_of: &[
+            #[cfg(feature = "drafts")]
             Profile::RDF12_SIMPLE_ENTAILMENT,
             Profile::RDF_ENTAILMENT,
         ],
         requires:      &[],
         parts:         &[],
+        replaces:      &[],
         close_to:      &[],
     },
     Record {
@@ -260,6 +284,8 @@ pub(super) static RECORDS: &[Record] = &[
                         container properties.",
         group:         Group::Entailment,
         status:        Status::CandidateRecommendationDraft,
+        stability:     Stability::Draft,
+        options:       &[],
         specification: Some(Specification::new(
             &CRD_RDF12_SEMANTICS_20261217,
             Iri::new(
@@ -267,9 +293,14 @@ pub(super) static RECORDS: &[Record] = &[
             ),
         )),
         compatibility: None,
-        is_profile_of: &[Profile::RDF12_RDF_ENTAILMENT, Profile::RDFS],
+        is_profile_of: &[
+            #[cfg(feature = "drafts")]
+            Profile::RDF12_RDF_ENTAILMENT,
+            Profile::RDFS,
+        ],
         requires:      &[],
         parts:         &[],
+        replaces:      &[],
         close_to:      &[],
     },
     Record {
@@ -284,11 +315,14 @@ pub(super) static RECORDS: &[Record] = &[
                         read that test.",
         group:         Group::Entailment,
         status:        Status::NoStandard,
+        stability:     Stability::Draft,
+        options:       &[],
         specification: None,
         compatibility: None,
         is_profile_of: &[],
         requires:      &[],
         parts:         &[],
+        replaces:      &[],
         close_to:      &[],
     },
 ];

@@ -19,6 +19,7 @@ Datalog with frames, IRIs, XML Schema datatypes and the built-in functions of RI
 | **Address** | `https://ekgf.org/conformance-profiles/rif-core` |
 | **Group** | [N3 and RIF](../terms.md#group-rules) |
 | **Status** | [Recommendation](../terms.md#recommendation) |
+| **Token is** | [stable](../terms.md#stable) |
 | **Specification** | [RIF Core Dialect](https://www.w3.org/TR/2013/REC-rif-core-20130205/) (version second edition, 2013-02-05) |
 | **Publisher** | [W3C](../terms.md#publisher-w3c) |
 | **Access** | [free](../terms.md#free) |

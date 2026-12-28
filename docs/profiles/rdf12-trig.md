@@ -19,6 +19,7 @@ TriG with triple terms and base direction.
 | **Address** | `https://ekgf.org/conformance-profiles/rdf12-trig` |
 | **Group** | [RDF syntaxes](../terms.md#group-rdf-syntax) |
 | **Status** | [Working Draft](../terms.md#working-draft) |
+| **Token is** | [draft](../terms.md#draft) |
 | **Specification** | [RDF 1.2 TriG](https://www.w3.org/TR/2026/WD-rdf12-trig-20261126/) (version 1.2, 2026-11-26) |
 | **Publisher** | [W3C](../terms.md#publisher-w3c) |
 | **Access** | [free](../terms.md#free) |

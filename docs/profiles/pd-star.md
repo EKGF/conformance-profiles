@@ -19,6 +19,7 @@ The pD\* semantics of H. J. ter Horst: RDF Schema with a semantic extension that
 | **Address** | `https://ekgf.org/conformance-profiles/pd-star` |
 | **Group** | [OWL semantics and rules](../terms.md#group-owl-semantics) |
 | **Status** | [no standard](../terms.md#no-standard) |
+| **Token is** | [draft](../terms.md#draft) |
 | **Specification** | [Completeness, decidability and complexity of entailment for RDF Schema and a semantic extension involving the OWL vocabulary](https://doi.org/10.1016/j.websem.2005.06.001) (2005-10) |
 | **Publisher** | [Elsevier](../terms.md#publisher-elsevier) |
 | **Access** | [paid](../terms.md#paid) |

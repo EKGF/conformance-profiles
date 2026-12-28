@@ -1,67 +1,43 @@
 // Made from profiles.ttl by scripts/generate.py. Do not change this file.
 
-use crate::{
-    Access,
-    Date,
-    Group,
-    Iri,
-    Profile,
-    Publisher,
-    Status,
-    record::Record,
-    specification::{Document, Specification},
+use {
+    super::documents_shacl10::{
+        NOTE_SHACL_AF_20170608,
+        NOTE_SHACL_JS_20170608,
+        REC_SHACL_20170720,
+    },
+    crate::{
+        Group,
+        Iri,
+        Profile,
+        Stability,
+        Status,
+        record::Record,
+        specification::Specification,
+    },
 };
 
-pub(super) static REC_SHACL_20170720: Document = Document {
-    title:     "Shapes Constraint Language (SHACL)",
-    version:   Some("1.0"),
-    date:      Some(Date::new(2017, Some(7), Some(20))),
-    publisher: Publisher::W3c,
-    access:    Access::Free,
-};
-
-pub(super) static NOTE_SHACL_AF_20170608: Document = Document {
-    title:     "SHACL Advanced Features",
-    version:   None,
-    date:      Some(Date::new(2017, Some(6), Some(8))),
-    publisher: Publisher::W3c,
-    access:    Access::Free,
-};
-
-pub(super) static NOTE_SHACL_JS_20170608: Document = Document {
-    title:     "SHACL JavaScript Extensions",
-    version:   None,
-    date:      Some(Date::new(2017, Some(6), Some(8))),
-    publisher: Publisher::W3c,
-    access:    Access::Free,
-};
-
-pub(super) static W3C_GITHUB_IO_SHACL_SHACL_COMPACT_SYNTAX: Document =
-    Document {
-        title:     "SHACL Compact Syntax",
-        version:   None,
-        date:      Some(Date::new(2018, Some(1), Some(9))),
-        publisher: Publisher::ShaclCommunityGroup,
-        access:    Access::Free,
-    };
+#[cfg(feature = "drafts")]
+use super::documents_shacl10::W3C_GITHUB_IO_SHACL_SHACL_COMPACT_SYNTAX;
 
 impl Profile {
     /// SHACL Advanced Features. Custom targets, annotation properties,
     /// functions, node expressions, expression constraints and rules.
-    pub const SHACL10_AF: Self = Self::numbered(51);
+    pub const SHACL10_AF: Self = Self::numbered(28);
     /// SHACL Compact Syntax. A short text form for a part of SHACL Core.
     /// Started by the W3C working group and continued by the SHACL Community
     /// Group.
-    pub const SHACL10_COMPACT_SYNTAX: Self = Self::numbered(53);
+    #[cfg(feature = "drafts")]
+    pub const SHACL10_COMPACT_SYNTAX: Self = Self::numbered(74);
     /// SHACL 1.0 Core. Part 1 of the specification: targets, shapes,
     /// constraints, paths and the validation report.
-    pub const SHACL10_CORE: Self = Self::numbered(49);
+    pub const SHACL10_CORE: Self = Self::numbered(26);
     /// SHACL JavaScript Extensions. Constraints, functions, rules and targets
     /// in JavaScript.
-    pub const SHACL10_JS: Self = Self::numbered(52);
+    pub const SHACL10_JS: Self = Self::numbered(29);
     /// SHACL 1.0 SPARQL. Part 2 of the specification: all of SHACL Core plus
     /// constraints and constraint components in SPARQL.
-    pub const SHACL10_SPARQL: Self = Self::numbered(50);
+    pub const SHACL10_SPARQL: Self = Self::numbered(27);
 }
 
 pub(super) static RECORDS: &[Record] = &[Record {
@@ -71,11 +47,14 @@ pub(super) static RECORDS: &[Record] = &[Record {
     description: "Part 1 of the specification: targets, shapes, constraints, paths and the validation report.",
     group: Group::Shacl10,
     status: Status::Recommendation,
+    stability: Stability::Stable,
+    options: &[],
     specification: Some(Specification::new(&REC_SHACL_20170720, Iri::new("https://www.w3.org/TR/2017/REC-shacl-20170720/#core-components"))),
     compatibility: None,
     is_profile_of: &[],
     requires: &[],
     parts: &[],
+    replaces: &[],
     close_to: &[],
 },Record {
     token: "shacl10-sparql",
@@ -84,11 +63,14 @@ pub(super) static RECORDS: &[Record] = &[Record {
     description: "Part 2 of the specification: all of SHACL Core plus constraints and constraint components in SPARQL.",
     group: Group::Shacl10,
     status: Status::Recommendation,
+    stability: Stability::Stable,
+    options: &[],
     specification: Some(Specification::new(&REC_SHACL_20170720, Iri::new("https://www.w3.org/TR/2017/REC-shacl-20170720/#sparql-constraints"))),
     compatibility: None,
     is_profile_of: &[],
     requires: &[Profile::SHACL10_CORE],
     parts: &[],
+    replaces: &[],
     close_to: &[],
 },Record {
     token: "shacl10-af",
@@ -97,11 +79,14 @@ pub(super) static RECORDS: &[Record] = &[Record {
     description: "Custom targets, annotation properties, functions, node expressions, expression constraints and rules.",
     group: Group::Shacl10,
     status: Status::Note,
+    stability: Stability::Stable,
+    options: &[],
     specification: Some(Specification::new(&NOTE_SHACL_AF_20170608, Iri::new("https://www.w3.org/TR/2017/NOTE-shacl-af-20170608/"))),
     compatibility: None,
     is_profile_of: &[],
     requires: &[Profile::SHACL10_SPARQL],
     parts: &[],
+    replaces: &[],
     close_to: &[],
 },Record {
     token: "shacl10-js",
@@ -110,23 +95,38 @@ pub(super) static RECORDS: &[Record] = &[Record {
     description: "Constraints, functions, rules and targets in JavaScript.",
     group: Group::Shacl10,
     status: Status::Note,
+    stability: Stability::Stable,
+    options: &[],
     specification: Some(Specification::new(&NOTE_SHACL_JS_20170608, Iri::new("https://www.w3.org/TR/2017/NOTE-shacl-js-20170608/"))),
     compatibility: None,
     is_profile_of: &[],
     requires: &[Profile::SHACL10_CORE],
     parts: &[],
+    replaces: &[],
     close_to: &[],
-},Record {
-    token: "shacl10-compact-syntax",
-    iri: Iri::new("https://ekgf.org/conformance-profiles/shacl10-compact-syntax"),
-    label: "SHACL Compact Syntax",
-    description: "A short text form for a part of SHACL Core. Started by the W3C working group and continued by the SHACL Community Group.",
-    group: Group::Shacl10,
-    status: Status::CommunityGroupReport,
-    specification: Some(Specification::new(&W3C_GITHUB_IO_SHACL_SHACL_COMPACT_SYNTAX, Iri::new("https://w3c.github.io/shacl/shacl-compact-syntax/"))),
+}];
+#[cfg(feature = "drafts")]
+pub(super) static DRAFTS: &[Record] = &[Record {
+    token:         "shacl10-compact-syntax",
+    iri:           Iri::new(
+        "https://ekgf.org/conformance-profiles/shacl10-compact-syntax",
+    ),
+    label:         "SHACL Compact Syntax",
+    description:   "A short text form for a part of SHACL Core. Started by \
+                    the W3C working group and continued by the SHACL \
+                    Community Group.",
+    group:         Group::Shacl10,
+    status:        Status::CommunityGroupReport,
+    stability:     Stability::Draft,
+    options:       &[],
+    specification: Some(Specification::new(
+        &W3C_GITHUB_IO_SHACL_SHACL_COMPACT_SYNTAX,
+        Iri::new("https://w3c.github.io/shacl/shacl-compact-syntax/"),
+    )),
     compatibility: None,
     is_profile_of: &[],
-    requires: &[],
-    parts: &[],
-    close_to: &[],
+    requires:      &[],
+    parts:         &[],
+    replaces:      &[],
+    close_to:      &[],
 }];

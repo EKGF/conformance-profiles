@@ -14,12 +14,13 @@ status and how the names relate.
 ## What a profile is
 
 A profile is a named set of rules that a document or a product can follow. It can be a whole standard
-(`sparql12-query`), a part of one (`owl2-el`), one version (`rdfs11`) or a way of reasoning (`owl2-rl-rdf-rules`).
+(`sparql11-query`), a part of one (`owl2-el`), one version (`rdfs11`) or a way of reasoning (`rdf-entailment`).
 Each has:
 
-- a **token**, such as `rdfs11`, for programs. After a release a token never changes and never gets another meaning.
+- a **token**, such as `rdfs11`, for programs. Once it is in a release, a token never changes and never gets another meaning.
 - an **address**, such as `https://ekgf.org/conformance-profiles/rdfs11`, with a page about it.
 - a **status**: a finished standard, a draft, a report of a community, or something that no standards body defines.
+- a **stability**: `stable` or `draft`. The token of a draft can still change, and a release does not have it.
 - mostly a **specification**, with its version, date, publisher, and whether you can read it without paying.
 
 Profiles have these relations:
@@ -29,10 +30,14 @@ Profiles have these relations:
 | is a profile of | A language: every document of this profile is also one of the other. Reasoning: everything that follows under the other also follows under this one. |
 | requires | A product needs the other one too. |
 | has the parts | It is made of the others. |
+| replaces | It takes the place of an older version. |
 | is close to | They have much in common, but neither is a profile of the other. |
 
 "Is a profile of" says nothing about what does *not* follow. So a test that something does not follow counts only for
 the profile it was written for.
+
+Some profiles have **options**: names that a claim adds, such as the datatypes that a reasoner recognizes. An option is a
+parameter and not a profile of its own. The publisher gives the names, and this list says only where they come from.
 
 ## Compatibility profiles
 
@@ -53,8 +58,8 @@ fn main() -> Result<(), UnknownProfile> {
     assert_eq!(profile.label(), "RDFS 1.1");
     assert!(profile.is_same_or_profile_of(Profile::SIMPLE_ENTAILMENT));
 
-    let core = Profile::from_iri("http://www.w3.org/ns/shacl/profile/core")?;
-    assert_eq!(core.token(), "shacl12-core");
+    let el = Profile::from_iri("http://www.w3.org/ns/owl-profile/EL")?;
+    assert_eq!(el.token(), "owl2-el");
 
     let copy = Profile::COMPAT_OWLRL_7_6_2_RDFS.compatibility().unwrap();
     assert_eq!(copy.version().as_str(), "7.6.2");
@@ -64,7 +69,8 @@ fn main() -> Result<(), UnknownProfile> {
 }
 ```
 
-The crate has no dependencies. With the feature `serde` a profile is read and written as its token.
+The crate has no dependencies. With the feature `serde` a profile is read and written as its token. The feature `drafts` adds
+the profiles that are still a draft; they can change or disappear in every version.
 
 `Profile` has a constant for each profile and is not an enum, so that a new profile never breaks your program. The
 documentation of the type has the reasons.

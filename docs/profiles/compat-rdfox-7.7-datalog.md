@@ -19,6 +19,7 @@ The rule language as the documentation of RDFox describes it: triples in the def
 | **Address** | `https://ekgf.org/conformance-profiles/compat-rdfox-7.7-datalog` |
 | **Group** | [Compatibility profiles](../terms.md#group-compatibility) |
 | **Status** | [behaviour of a product](../terms.md#product-behaviour) |
+| **Token is** | [draft](../terms.md#draft) |
 | **Product** | [RDFox](../terms.md#product-rdfox) |
 | **Product version** | 7.7 |
 | **Variant** | `datalog` |

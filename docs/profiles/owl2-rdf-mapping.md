@@ -19,6 +19,7 @@ From an ontology to RDF and back. Needed to compare the syntaxes.
 | **Address** | `https://ekgf.org/conformance-profiles/owl2-rdf-mapping` |
 | **Group** | [OWL syntaxes](../terms.md#group-owl-syntax) |
 | **Status** | [Recommendation](../terms.md#recommendation) |
+| **Token is** | [stable](../terms.md#stable) |
 | **Specification** | [OWL 2 Web Ontology Language Mapping to RDF Graphs](https://www.w3.org/TR/2012/REC-owl2-mapping-to-rdf-20121211/) (version 2 (second edition), 2012-12-11) |
 | **Publisher** | [W3C](../terms.md#publisher-w3c) |
 | **Access** | [free](../terms.md#free) |

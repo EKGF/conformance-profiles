@@ -19,6 +19,7 @@ Terms, graphs, reading, writing and SPARQL as rdflib does them.
 | **Address** | `https://ekgf.org/conformance-profiles/compat-rdflib-7.6.0` |
 | **Group** | [Compatibility profiles](../terms.md#group-compatibility) |
 | **Status** | [behaviour of a product](../terms.md#product-behaviour) |
+| **Token is** | [stable](../terms.md#stable) |
 | **Product** | [rdflib](../terms.md#product-rdflib) |
 | **Product version** | 7.6.0 |
 | **Specification** | [rdflib 7.6.0, source code](https://github.com/RDFLib/rdflib/tree/7.6.0) (version 7.6.0, 2026-02-13) |

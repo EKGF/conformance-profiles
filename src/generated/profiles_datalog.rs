@@ -1,35 +1,44 @@
 // Made from profiles.ttl by scripts/generate.py. Do not change this file.
 
-use crate::{Group, Iri, Profile, Status, record::Record};
+use crate::{Group, Iri, Profile, Stability, Status, record::Record};
 
 impl Profile {
     /// Datalog built-ins. Filters and calculated values. An extra that goes
     /// with any level above. Each case names its functions.
-    pub const DATALOG_BUILT_INS: Self = Self::numbered(69);
+    #[cfg(feature = "drafts")]
+    pub const DATALOG_BUILT_INS: Self = Self::numbered(88);
     /// Datalog without recursion. Positive rules without a cycle.
-    pub const DATALOG_NONRECURSIVE: Self = Self::numbered(65);
+    #[cfg(feature = "drafts")]
+    pub const DATALOG_NONRECURSIVE: Self = Self::numbered(84);
     /// Positive Datalog. Recursion, no negation, no functions.
-    pub const DATALOG_POSITIVE: Self = Self::numbered(66);
+    #[cfg(feature = "drafts")]
+    pub const DATALOG_POSITIVE: Self = Self::numbered(85);
     /// Datalog with stratified negation. Positive Datalog plus "not", without a
     /// cycle through "not".
-    pub const DATALOG_STRATIFIED: Self = Self::numbered(67);
+    #[cfg(feature = "drafts")]
+    pub const DATALOG_STRATIFIED: Self = Self::numbered(86);
     /// Datalog with stratified aggregates. Also count, sum, min, max, avg,
     /// without a cycle through an aggregate.
-    pub const DATALOG_STRATIFIED_AGGREGATES: Self = Self::numbered(68);
+    #[cfg(feature = "drafts")]
+    pub const DATALOG_STRATIFIED_AGGREGATES: Self = Self::numbered(87);
 }
 
-pub(super) static RECORDS: &[Record] = &[Record {
+#[cfg(feature = "drafts")]
+pub(super) static DRAFTS: &[Record] = &[Record {
     token: "datalog-nonrecursive",
     iri: Iri::new("https://ekgf.org/conformance-profiles/datalog-nonrecursive"),
     label: "Datalog without recursion",
     description: "Positive rules without a cycle.",
     group: Group::Datalog,
     status: Status::NoStandard,
+    stability: Stability::Draft,
+    options: &[],
     specification: None,
     compatibility: None,
-    is_profile_of: &[Profile::DATALOG_POSITIVE],
+    is_profile_of: &[#[cfg(feature = "drafts")] Profile::DATALOG_POSITIVE],
     requires: &[],
     parts: &[],
+    replaces: &[],
     close_to: &[],
 },Record {
     token: "datalog-positive",
@@ -38,11 +47,14 @@ pub(super) static RECORDS: &[Record] = &[Record {
     description: "Recursion, no negation, no functions.",
     group: Group::Datalog,
     status: Status::NoStandard,
+    stability: Stability::Draft,
+    options: &[],
     specification: None,
     compatibility: None,
-    is_profile_of: &[Profile::DATALOG_STRATIFIED],
+    is_profile_of: &[#[cfg(feature = "drafts")] Profile::DATALOG_STRATIFIED],
     requires: &[],
     parts: &[],
+    replaces: &[],
     close_to: &[],
 },Record {
     token: "datalog-stratified",
@@ -51,11 +63,14 @@ pub(super) static RECORDS: &[Record] = &[Record {
     description: "Positive Datalog plus \"not\", without a cycle through \"not\".",
     group: Group::Datalog,
     status: Status::NoStandard,
+    stability: Stability::Draft,
+    options: &[],
     specification: None,
     compatibility: None,
-    is_profile_of: &[Profile::DATALOG_STRATIFIED_AGGREGATES],
+    is_profile_of: &[#[cfg(feature = "drafts")] Profile::DATALOG_STRATIFIED_AGGREGATES],
     requires: &[],
     parts: &[],
+    replaces: &[],
     close_to: &[],
 },Record {
     token: "datalog-stratified-aggregates",
@@ -64,11 +79,14 @@ pub(super) static RECORDS: &[Record] = &[Record {
     description: "Also count, sum, min, max, avg, without a cycle through an aggregate.",
     group: Group::Datalog,
     status: Status::NoStandard,
+    stability: Stability::Draft,
+    options: &[],
     specification: None,
     compatibility: None,
     is_profile_of: &[],
     requires: &[],
     parts: &[],
+    replaces: &[],
     close_to: &[],
 },Record {
     token: "datalog-built-ins",
@@ -77,10 +95,13 @@ pub(super) static RECORDS: &[Record] = &[Record {
     description: "Filters and calculated values. An extra that goes with any level above. Each case names its functions.",
     group: Group::Datalog,
     status: Status::NoStandard,
+    stability: Stability::Draft,
+    options: &[],
     specification: None,
     compatibility: None,
     is_profile_of: &[],
     requires: &[],
     parts: &[],
+    replaces: &[],
     close_to: &[],
 }];
