@@ -1,6 +1,6 @@
 ---
 title: "SPARQL 1.1 Update"
-nav_order: 2
+nav_order: 3
 permalink: /sparql11-update/
 grapharch:
   subject: "http://www.w3.org/ns/sparql-service-description#SPARQL11Update"
@@ -29,7 +29,7 @@ It uses the patterns of [`sparql11-query`](sparql11-query.md), so a product need
 | **Token** | `sparql11-update` |
 | **Address** | `http://www.w3.org/ns/sparql-service-description#SPARQL11Update` (of the publisher of the specification) |
 | **Family** | [SPARQL](../../families/sparql.md) |
-| **Group** | [SPARQL 1.1](../../terms.md#group-sparql11) |
+| **Group** | [SPARQL 1.0 and 1.1](../../terms.md#group-sparql11) |
 | **Status** | [Recommendation](../../terms.md#recommendation) |
 | **Token is** | [stable](../../terms.md#stable) |
 | **Specification** | [SPARQL 1.1 Update](https://www.w3.org/TR/2013/REC-sparql11-update-20130321/) (version 1.1, 2013-03-21) |

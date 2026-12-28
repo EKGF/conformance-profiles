@@ -1,6 +1,6 @@
 ---
 title: "Positive Datalog"
-nav_order: 5
+nav_order: 7
 permalink: /datalog-positive/
 grapharch:
   subject: "https://ekgf.org/conformance-profiles/datalog-positive"

@@ -122,12 +122,13 @@ Text formats for OWL 2 ontologies.
 
 Questions, changes, and the way to send them over the Web. More on the page [SPARQL](../families/sparql.md).
 
-### SPARQL 1.1
+### SPARQL 1.0 and 1.1
 
-Queries, updates, protocols and result formats of SPARQL 1.1.
+Queries of SPARQL 1.0, and queries, updates, protocols and result formats of SPARQL 1.1.
 
 | Profile and token | Status | Token is | Publisher |
 | --- | --- | --- | --- |
+| [SPARQL 1.0 Query](sparql/sparql10-query.md) `sparql10-query` | [Recommendation](../terms.md#recommendation) | [draft](../terms.md#draft) | [W3C](../terms.md#publisher-w3c) |
 | [SPARQL 1.1 Query](sparql/sparql11-query.md) `sparql11-query` | [Recommendation](../terms.md#recommendation) | [stable](../terms.md#stable) | [W3C](../terms.md#publisher-w3c) |
 | [SPARQL 1.1 Update](sparql/sparql11-update.md) `sparql11-update` | [Recommendation](../terms.md#recommendation) | [stable](../terms.md#stable) | [W3C](../terms.md#publisher-w3c) |
 | [SPARQL 1.1 results in JSON](sparql/sparql11-results-json.md) `sparql11-results-json` | [Recommendation](../terms.md#recommendation) | [stable](../terms.md#stable) | [W3C](../terms.md#publisher-w3c) |
@@ -204,6 +205,8 @@ Rule languages of the W3C.
 | [RIF Core](rules/rif-core.md) `rif-core` | [Recommendation](../terms.md#recommendation) | [stable](../terms.md#stable) | [W3C](../terms.md#publisher-w3c) |
 | [RIF Core entailment in SPARQL](rules/rif-core-entailment.md) `rif-core-entailment` | [Recommendation](../terms.md#recommendation) | [stable](../terms.md#stable) | [W3C](../terms.md#publisher-w3c) |
 | [SPARQL 1.2 RL](rules/sparql12-rl.md) `sparql12-rl` | [Working Draft](../terms.md#working-draft) | [draft](../terms.md#draft) | [W3C](../terms.md#publisher-w3c) |
+| [SPARQL 1.2 RL, well-formed](rules/sparql12-rl-well-formed.md) `sparql12-rl-well-formed` | [Working Draft](../terms.md#working-draft) | [draft](../terms.md#draft) | [W3C](../terms.md#publisher-w3c) |
+| [SPARQL 1.2 RL, stratified](rules/sparql12-rl-stratified.md) `sparql12-rl-stratified` | [Working Draft](../terms.md#working-draft) | [draft](../terms.md#draft) | [W3C](../terms.md#publisher-w3c) |
 
 ### Datalog
 

@@ -1,6 +1,6 @@
 ---
 title: "SPARQL 1.1 results in JSON"
-nav_order: 3
+nav_order: 4
 permalink: /sparql11-results-json/
 grapharch:
   subject: "https://ekgf.org/conformance-profiles/sparql11-results-json"
@@ -22,7 +22,7 @@ The answer to a `CONSTRUCT` query is RDF. For that you need a [format for RDF](.
 | **Token** | `sparql11-results-json` |
 | **Address** | `https://ekgf.org/conformance-profiles/sparql11-results-json` |
 | **Family** | [SPARQL](../../families/sparql.md) |
-| **Group** | [SPARQL 1.1](../../terms.md#group-sparql11) |
+| **Group** | [SPARQL 1.0 and 1.1](../../terms.md#group-sparql11) |
 | **Status** | [Recommendation](../../terms.md#recommendation) |
 | **Token is** | [stable](../../terms.md#stable) |
 | **Specification** | [SPARQL 1.1 Query Results JSON Format](https://www.w3.org/TR/2013/REC-sparql11-results-json-20130321/) (version 1.1, 2013-03-21) |

@@ -1,6 +1,6 @@
 ---
 title: "SPARQL 1.2 Protocol"
-nav_order: 17
+nav_order: 18
 permalink: /sparql12-protocol/
 grapharch:
   subject: "https://ekgf.org/conformance-profiles/sparql12-protocol"

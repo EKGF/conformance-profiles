@@ -24,7 +24,14 @@ use {
     },
 };
 
+#[cfg(feature = "drafts")]
+use super::documents_sparql11::REC_RDF_SPARQL_QUERY_20080115;
+
 impl Profile {
+    /// SPARQL 1.0 Query. The first version: queries only, without counting,
+    /// subqueries and paths. Its tests are over RDF 1.1.
+    #[cfg(feature = "drafts")]
+    pub const SPARQL10_QUERY: Self = Self::numbered(69);
     /// SPARQL 1.1 Entailment Regimes. Queries whose answers use entailment:
     /// RDF, RDFS, D, OWL Direct, OWL RDF-Based and RIF Core. A test also names
     /// its regime.
@@ -211,4 +218,28 @@ pub(super) static RECORDS: &[Record] = &[Record {
     parts: &[],
     replaces: &[],
     close_to: &[],
+}];
+#[cfg(feature = "drafts")]
+pub(super) static DRAFTS: &[Record] = &[Record {
+    token:         "sparql10-query",
+    iri:           Iri::new(
+        "http://www.w3.org/ns/sparql-service-description#SPARQL10Query",
+    ),
+    label:         "SPARQL 1.0 Query",
+    description:   "The first version: queries only, without counting, \
+                    subqueries and paths. Its tests are over RDF 1.1.",
+    group:         Group::Sparql11,
+    status:        Status::Recommendation,
+    stability:     Stability::Draft,
+    options:       &[],
+    specification: Some(Specification::new(
+        &REC_RDF_SPARQL_QUERY_20080115,
+        Iri::new("https://www.w3.org/TR/2008/REC-rdf-sparql-query-20080115/"),
+    )),
+    compatibility: None,
+    is_profile_of: &[Profile::SPARQL11_QUERY],
+    requires:      &[],
+    parts:         &[],
+    replaces:      &[],
+    close_to:      &[],
 }];

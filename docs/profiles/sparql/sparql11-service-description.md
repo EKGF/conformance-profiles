@@ -1,6 +1,6 @@
 ---
 title: "SPARQL 1.1 Service Description"
-nav_order: 7
+nav_order: 8
 permalink: /sparql11-service-description/
 grapharch:
   subject: "https://ekgf.org/conformance-profiles/sparql11-service-description"
@@ -22,7 +22,7 @@ You get it when you open the address of the service without a query. A descripti
 | **Token** | `sparql11-service-description` |
 | **Address** | `https://ekgf.org/conformance-profiles/sparql11-service-description` |
 | **Family** | [SPARQL](../../families/sparql.md) |
-| **Group** | [SPARQL 1.1](../../terms.md#group-sparql11) |
+| **Group** | [SPARQL 1.0 and 1.1](../../terms.md#group-sparql11) |
 | **Status** | [Recommendation](../../terms.md#recommendation) |
 | **Token is** | [stable](../../terms.md#stable) |
 | **Specification** | [SPARQL 1.1 Service Description](https://www.w3.org/TR/2013/REC-sparql11-service-description-20130321/) (version 1.1, 2013-03-21) |

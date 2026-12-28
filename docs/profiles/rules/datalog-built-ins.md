@@ -1,6 +1,6 @@
 ---
 title: "Datalog built-ins"
-nav_order: 8
+nav_order: 10
 permalink: /datalog-built-ins/
 grapharch:
   subject: "https://ekgf.org/conformance-profiles/datalog-built-ins"

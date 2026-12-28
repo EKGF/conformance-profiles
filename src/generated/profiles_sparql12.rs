@@ -33,39 +33,39 @@ use crate::{
 impl Profile {
     /// SPARQL 1.2 Entailment Regimes. The same regimes and IRIs as in 1.1.
     #[cfg(feature = "drafts")]
-    pub const SPARQL12_ENTAILMENT: Self = Self::numbered(79);
+    pub const SPARQL12_ENTAILMENT: Self = Self::numbered(80);
     /// SPARQL 1.2 Federated Query. SERVICE.
     #[cfg(feature = "drafts")]
-    pub const SPARQL12_FEDERATED_QUERY: Self = Self::numbered(77);
+    pub const SPARQL12_FEDERATED_QUERY: Self = Self::numbered(78);
     /// SPARQL 1.2 Graph Store Protocol. Whole graphs over HTTP.
     #[cfg(feature = "drafts")]
-    pub const SPARQL12_GRAPH_STORE_PROTOCOL: Self = Self::numbered(78);
+    pub const SPARQL12_GRAPH_STORE_PROTOCOL: Self = Self::numbered(79);
     /// SPARQL 1.2 Protocol. Queries and updates over HTTP.
     #[cfg(feature = "drafts")]
-    pub const SPARQL12_PROTOCOL: Self = Self::numbered(75);
+    pub const SPARQL12_PROTOCOL: Self = Self::numbered(76);
     /// SPARQL 1.2 Query. SPARQL 1.1 Query plus triple terms, base direction and
     /// more. Version label "1.2".
     #[cfg(feature = "drafts")]
-    pub const SPARQL12_QUERY: Self = Self::numbered(69);
+    pub const SPARQL12_QUERY: Self = Self::numbered(70);
     /// SPARQL 1.2 Query, basic. Without triple terms, and without triple
     /// patterns inside a triple pattern. Version label "1.2-basic".
     #[cfg(feature = "drafts")]
-    pub const SPARQL12_QUERY_BASIC: Self = Self::numbered(70);
+    pub const SPARQL12_QUERY_BASIC: Self = Self::numbered(71);
     /// SPARQL 1.2 results in CSV and TSV. Results of SELECT.
     #[cfg(feature = "drafts")]
-    pub const SPARQL12_RESULTS_CSV_TSV: Self = Self::numbered(73);
+    pub const SPARQL12_RESULTS_CSV_TSV: Self = Self::numbered(74);
     /// SPARQL 1.2 results in JSON. Also triple terms and base direction.
     #[cfg(feature = "drafts")]
-    pub const SPARQL12_RESULTS_JSON: Self = Self::numbered(72);
+    pub const SPARQL12_RESULTS_JSON: Self = Self::numbered(73);
     /// SPARQL 1.2 results in XML. Also triple terms and base direction.
     #[cfg(feature = "drafts")]
-    pub const SPARQL12_RESULTS_XML: Self = Self::numbered(74);
+    pub const SPARQL12_RESULTS_XML: Self = Self::numbered(75);
     /// SPARQL 1.2 Service Description. What an endpoint says about itself.
     #[cfg(feature = "drafts")]
-    pub const SPARQL12_SERVICE_DESCRIPTION: Self = Self::numbered(76);
+    pub const SPARQL12_SERVICE_DESCRIPTION: Self = Self::numbered(77);
     /// SPARQL 1.2 Update. Changes to a graph store.
     #[cfg(feature = "drafts")]
-    pub const SPARQL12_UPDATE: Self = Self::numbered(71);
+    pub const SPARQL12_UPDATE: Self = Self::numbered(72);
 }
 
 #[cfg(feature = "drafts")]

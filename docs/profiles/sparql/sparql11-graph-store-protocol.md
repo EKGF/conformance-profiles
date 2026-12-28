@@ -1,6 +1,6 @@
 ---
 title: "SPARQL 1.1 Graph Store HTTP Protocol"
-nav_order: 9
+nav_order: 10
 permalink: /sparql11-graph-store-protocol/
 grapharch:
   subject: "https://ekgf.org/conformance-profiles/sparql11-graph-store-protocol"
@@ -24,7 +24,7 @@ W3C's address for the document ends in `sparql11-http-rdf-update`, an older name
 | **Token** | `sparql11-graph-store-protocol` |
 | **Address** | `https://ekgf.org/conformance-profiles/sparql11-graph-store-protocol` |
 | **Family** | [SPARQL](../../families/sparql.md) |
-| **Group** | [SPARQL 1.1](../../terms.md#group-sparql11) |
+| **Group** | [SPARQL 1.0 and 1.1](../../terms.md#group-sparql11) |
 | **Status** | [Recommendation](../../terms.md#recommendation) |
 | **Token is** | [stable](../../terms.md#stable) |
 | **Specification** | [SPARQL 1.1 Graph Store HTTP Protocol](https://www.w3.org/TR/2013/REC-sparql11-http-rdf-update-20130321/) (version 1.1, 2013-03-21) |

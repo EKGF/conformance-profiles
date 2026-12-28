@@ -29,50 +29,50 @@ impl Profile {
     /// abandoned draft for SHACL 1.2, with the same grammar as the version for
     /// 1.0.
     #[cfg(feature = "drafts")]
-    pub const SHACL12_COMPACT_SYNTAX: Self = Self::numbered(90);
+    pub const SHACL12_COMPACT_SYNTAX: Self = Self::numbered(91);
     /// SHACL 1.2 Core. Shapes, constraints, paths, simple node expressions,
     /// report.
     #[cfg(feature = "drafts")]
-    pub const SHACL12_CORE: Self = Self::numbered(81);
+    pub const SHACL12_CORE: Self = Self::numbered(82);
     /// SHACL 1.2 Inference Rules. Triple rules, SPARQL rules, conditions,
     /// layers and order, and rule templates.
     #[cfg(feature = "drafts")]
-    pub const SHACL12_INFERENCE_RULES: Self = Self::numbered(87);
+    pub const SHACL12_INFERENCE_RULES: Self = Self::numbered(88);
     /// SHACL 1.2 Node Expressions. Functions that compute nodes, and
     /// constraints that use them. Dynamic SHACL is optional.
     #[cfg(feature = "drafts")]
-    pub const SHACL12_NODE_EXPR: Self = Self::numbered(86);
+    pub const SHACL12_NODE_EXPR: Self = Self::numbered(87);
     /// SHACL 1.2 Profiling. How to package shapes and how to describe profiles
     /// of SHACL, with the Profiles Vocabulary.
     #[cfg(feature = "drafts")]
-    pub const SHACL12_PROFILING: Self = Self::numbered(88);
+    pub const SHACL12_PROFILING: Self = Self::numbered(89);
     /// SHACL 1.2 SPARQL-Related Features. Three parts that a processor can have
     /// separately. The W3C test suite calls them SPARQLValidation,
     /// SPARQLNodeExpr and SPARQLCustomFunctions.
     #[cfg(feature = "drafts")]
-    pub const SHACL12_SPARQL: Self = Self::numbered(82);
+    pub const SHACL12_SPARQL: Self = Self::numbered(83);
     /// SHACL 1.2 SPARQL, custom functions. Functions of your own, written in
     /// SPARQL. The specification calls such a product a SPARQL custom function
     /// processor.
     #[cfg(feature = "drafts")]
-    pub const SHACL12_SPARQL_FUNCTIONS: Self = Self::numbered(85);
+    pub const SHACL12_SPARQL_FUNCTIONS: Self = Self::numbered(86);
     /// SHACL 1.2 SPARQL, node expressions. Node expressions written as a SPARQL
     /// query or expression. The specification calls such a product a SPARQL
     /// node expression processor.
     #[cfg(feature = "drafts")]
-    pub const SHACL12_SPARQL_NODE_EXPR: Self = Self::numbered(84);
+    pub const SHACL12_SPARQL_NODE_EXPR: Self = Self::numbered(85);
     /// SHACL 1.2 SPARQL, validation. Constraints and constraint components
     /// written in SPARQL. The specification calls such a product a SHACL-SPARQL
     /// validation processor.
     #[cfg(feature = "drafts")]
-    pub const SHACL12_SPARQL_VALIDATION: Self = Self::numbered(83);
+    pub const SHACL12_SPARQL_VALIDATION: Self = Self::numbered(84);
     /// SHACL 1.2 User Interfaces. Forms and views from shapes.
     #[cfg(feature = "drafts")]
-    pub const SHACL12_UI: Self = Self::numbered(89);
+    pub const SHACL12_UI: Self = Self::numbered(90);
     /// SHACL 1.2, all parts. The six parts of SHACL 1.2 together. There is no
     /// single specification document. SPARQL 1.2 RL is not one of the parts.
     #[cfg(feature = "drafts")]
-    pub const SHACL12_UNION: Self = Self::numbered(91);
+    pub const SHACL12_UNION: Self = Self::numbered(92);
 }
 
 #[cfg(feature = "drafts")]

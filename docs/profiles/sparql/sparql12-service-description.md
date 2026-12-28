@@ -1,6 +1,6 @@
 ---
 title: "SPARQL 1.2 Service Description"
-nav_order: 18
+nav_order: 19
 permalink: /sparql12-service-description/
 grapharch:
   subject: "https://ekgf.org/conformance-profiles/sparql12-service-description"

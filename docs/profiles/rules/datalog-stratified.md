@@ -1,6 +1,6 @@
 ---
 title: "Datalog with stratified negation"
-nav_order: 6
+nav_order: 8
 permalink: /datalog-stratified/
 grapharch:
   subject: "https://ekgf.org/conformance-profiles/datalog-stratified"

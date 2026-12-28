@@ -1,6 +1,6 @@
 ---
 title: "Datalog with stratified aggregates"
-nav_order: 7
+nav_order: 9
 permalink: /datalog-stratified-aggregates/
 grapharch:
   subject: "https://ekgf.org/conformance-profiles/datalog-stratified-aggregates"

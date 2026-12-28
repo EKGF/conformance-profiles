@@ -126,8 +126,11 @@ First versions, also from the API: OWL 2 first edition 2009-10-27, RIF first edi
 | shacl | Three kinds of SPARQL processors, and which test needs which | Section "Conformance" of `shacl12-sparql`; `mf:requires` in the tests of [w3c/data-shapes](https://github.com/w3c/data-shapes), counted at commit `1dcbcbd` |
 | shacl | The compact syntax of 1.0 and 1.2 has the same grammar and tests | Folders `shacl-compact-syntax` and `shacl12-cs` of the same repository, compared without line ends |
 | shacl | Full and partial compliance | The test suite document in the same repository |
+| sparql | 1.1 adds features to 1.0; the 484 tests of 1.0 and their change to RDF 1.1 | Status of <https://www.w3.org/TR/2008/REC-rdf-sparql-query-20080115/>; [w3c/rdf-tests](https://github.com/w3c/rdf-tests), counted at commit `d50a268` |
+| sparql | The address `sd:SPARQL10Query` | <https://www.w3.org/ns/sparql-service-description> |
 | rules | RIF Core, BLD, PRD | Archive of RIF Overview and RIF Core |
 | rules | `RULE`, layers, groups | `sparql12-rl` in w3c/data-shapes |
+| rules | Results are only defined for rules that are well-formed and have a stratification | Sections 2, 4.2.4 and 4.4.1 of <https://www.w3.org/TR/2026/WD-sparql12-rl-20261222/> |
 | rules | Datalog | Title and date of Ceri, Gottlob, Tanca: <https://api.crossref.org/works/10.1109/69.43410>. Chapters of the book: <http://webdam.inria.fr/Alice/>. The levels are our own |
 | rules | SWRL | Archive of <https://www.w3.org/submissions/SWRL/> |
 | n3 | Everything about the language, "not a W3C Standard" | <https://w3c-cg.github.io/N3/reports/20230703/> and `builtins.html` beside it; archive of the Team Submission |

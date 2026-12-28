@@ -52,20 +52,20 @@ impl Profile {
     /// RDF 1.2 N-Quads. N-Quads with triple terms and base direction; also the
     /// canonical form.
     #[cfg(feature = "drafts")]
-    pub const RDF12_N_QUADS: Self = Self::numbered(103);
+    pub const RDF12_N_QUADS: Self = Self::numbered(106);
     /// RDF 1.2 N-Triples. N-Triples with triple terms and base direction; also
     /// the canonical form.
     #[cfg(feature = "drafts")]
-    pub const RDF12_N_TRIPLES: Self = Self::numbered(102);
+    pub const RDF12_N_TRIPLES: Self = Self::numbered(105);
     /// RDF 1.2 TriG. TriG with triple terms and base direction.
     #[cfg(feature = "drafts")]
-    pub const RDF12_TRIG: Self = Self::numbered(101);
+    pub const RDF12_TRIG: Self = Self::numbered(104);
     /// RDF 1.2 Turtle. Turtle with triple terms and base direction.
     #[cfg(feature = "drafts")]
-    pub const RDF12_TURTLE: Self = Self::numbered(100);
+    pub const RDF12_TURTLE: Self = Self::numbered(103);
     /// RDF 1.2 RDF/XML. RDF/XML with triple terms and base direction.
     #[cfg(feature = "drafts")]
-    pub const RDF12_XML: Self = Self::numbered(104);
+    pub const RDF12_XML: Self = Self::numbered(107);
 }
 
 pub(super) static RECORDS: &[Record] = &[
