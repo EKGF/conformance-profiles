@@ -1,6 +1,5 @@
 ---
 title: "owlrl 7.6.2, RDFS"
-description: "The closure class RDFS_Semantics."
 permalink: /compat-owlrl-7.6.2-rdfs/
 grapharch:
   subject: "https://ekgf.org/conformance-profiles/compat-owlrl-7.6.2-rdfs"
@@ -14,7 +13,7 @@ The closure class RDFS\_Semantics.
 
 ## Facts
 
-| | |
+| Fact | Value |
 | --- | --- |
 | **Token** | `compat-owlrl-7.6.2-rdfs` |
 | **Address** | `https://ekgf.org/conformance-profiles/compat-owlrl-7.6.2-rdfs` |

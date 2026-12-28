@@ -1,6 +1,5 @@
 ---
 title: "Notation3 built-in functions"
-description: "The functions of Notation3, a separate document of the same group."
 permalink: /n3-builtins/
 grapharch:
   subject: "https://ekgf.org/conformance-profiles/n3-builtins"
@@ -14,7 +13,7 @@ The functions of Notation3, a separate document of the same group.
 
 ## Facts
 
-| | |
+| Fact | Value |
 | --- | --- |
 | **Token** | `n3-builtins` |
 | **Address** | `https://ekgf.org/conformance-profiles/n3-builtins` |

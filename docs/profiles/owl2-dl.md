@@ -1,6 +1,5 @@
 ---
 title: "OWL 2 DL"
-description: "Ontologies that follow the restrictions of section 3 of the structural specification."
 permalink: /owl2-dl/
 grapharch:
   subject: "http://www.w3.org/ns/owl-profile/DL"
@@ -14,7 +13,7 @@ Ontologies that follow the restrictions of section 3 of the structural specifica
 
 ## Facts
 
-| | |
+| Fact | Value |
 | --- | --- |
 | **Token** | `owl2-dl` |
 | **Address** | `http://www.w3.org/ns/owl-profile/DL` (of the publisher of the specification) |

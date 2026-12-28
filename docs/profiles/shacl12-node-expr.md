@@ -1,6 +1,5 @@
 ---
 title: "SHACL 1.2 Node Expressions"
-description: "Functions that compute nodes, and constraints that use them. Dynamic SHACL is optional."
 permalink: /shacl12-node-expr/
 grapharch:
   subject: "http://www.w3.org/ns/shacl/profile/node-expr"
@@ -14,7 +13,7 @@ Functions that compute nodes, and constraints that use them. Dynamic SHACL is op
 
 ## Facts
 
-| | |
+| Fact | Value |
 | --- | --- |
 | **Token** | `shacl12-node-expr` |
 | **Address** | `http://www.w3.org/ns/shacl/profile/node-expr` (of the publisher of the specification) |

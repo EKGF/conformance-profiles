@@ -1,6 +1,5 @@
 ---
 title: "SHACL 1.0 Core"
-description: "Part 1 of the specification: targets, shapes, constraints, paths and the validation report."
 permalink: /shacl10-core/
 grapharch:
   subject: "https://ekgf.org/conformance-profiles/shacl10-core"
@@ -14,7 +13,7 @@ Part 1 of the specification: targets, shapes, constraints, paths and the validat
 
 ## Facts
 
-| | |
+| Fact | Value |
 | --- | --- |
 | **Token** | `shacl10-core` |
 | **Address** | `https://ekgf.org/conformance-profiles/shacl10-core` |

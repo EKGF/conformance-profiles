@@ -1,6 +1,5 @@
 ---
 title: "pySHACL 0.40.2, inference rdfs"
-description: "Inference option \"rdfs\". pySHACL uses its own class CustomRDFSSemantics here, not RDFS_Semantics of owlrl."
 permalink: /compat-pyshacl-0.40.2-rdfs/
 grapharch:
   subject: "https://ekgf.org/conformance-profiles/compat-pyshacl-0.40.2-rdfs"
@@ -14,7 +13,7 @@ Inference option "rdfs". pySHACL uses its own class CustomRDFSSemantics here, no
 
 ## Facts
 
-| | |
+| Fact | Value |
 | --- | --- |
 | **Token** | `compat-pyshacl-0.40.2-rdfs` |
 | **Address** | `https://ekgf.org/conformance-profiles/compat-pyshacl-0.40.2-rdfs` |

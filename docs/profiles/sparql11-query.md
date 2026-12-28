@@ -1,6 +1,5 @@
 ---
 title: "SPARQL 1.1 Query"
-description: "SELECT, ASK, CONSTRUCT and DESCRIBE."
 permalink: /sparql11-query/
 grapharch:
   subject: "http://www.w3.org/ns/sparql-service-description#SPARQL11Query"
@@ -14,7 +13,7 @@ SELECT, ASK, CONSTRUCT and DESCRIBE.
 
 ## Facts
 
-| | |
+| Fact | Value |
 | --- | --- |
 | **Token** | `sparql11-query` |
 | **Address** | `http://www.w3.org/ns/sparql-service-description#SPARQL11Query` (of the publisher of the specification) |

@@ -1,6 +1,5 @@
 ---
 title: "owlrl 7.6.2, OWL 2 RL"
-description: "The closure class OWLRL_Semantics."
 permalink: /compat-owlrl-7.6.2-owlrl/
 grapharch:
   subject: "https://ekgf.org/conformance-profiles/compat-owlrl-7.6.2-owlrl"
@@ -14,7 +13,7 @@ The closure class OWLRL\_Semantics.
 
 ## Facts
 
-| | |
+| Fact | Value |
 | --- | --- |
 | **Token** | `compat-owlrl-7.6.2-owlrl` |
 | **Address** | `https://ekgf.org/conformance-profiles/compat-owlrl-7.6.2-owlrl` |

@@ -1,6 +1,5 @@
 ---
 title: "SHACL Advanced Features"
-description: "Custom targets, annotation properties, functions, node expressions, expression constraints and rules."
 permalink: /shacl10-af/
 grapharch:
   subject: "https://ekgf.org/conformance-profiles/shacl10-af"
@@ -14,7 +13,7 @@ Custom targets, annotation properties, functions, node expressions, expression c
 
 ## Facts
 
-| | |
+| Fact | Value |
 | --- | --- |
 | **Token** | `shacl10-af` |
 | **Address** | `https://ekgf.org/conformance-profiles/shacl10-af` |

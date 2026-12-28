@@ -1,6 +1,5 @@
 ---
 title: "RDF 1.2 N-Quads"
-description: "N-Quads with triple terms and base direction; also the canonical form."
 permalink: /rdf12-n-quads/
 grapharch:
   subject: "https://ekgf.org/conformance-profiles/rdf12-n-quads"
@@ -14,7 +13,7 @@ N-Quads with triple terms and base direction; also the canonical form.
 
 ## Facts
 
-| | |
+| Fact | Value |
 | --- | --- |
 | **Token** | `rdf12-n-quads` |
 | **Address** | `https://ekgf.org/conformance-profiles/rdf12-n-quads` |

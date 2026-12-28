@@ -1,6 +1,5 @@
 ---
 title: "SPARQL 1.1 results in JSON"
-description: "Results of SELECT and ASK in JSON."
 permalink: /sparql11-results-json/
 grapharch:
   subject: "https://ekgf.org/conformance-profiles/sparql11-results-json"
@@ -14,7 +13,7 @@ Results of SELECT and ASK in JSON.
 
 ## Facts
 
-| | |
+| Fact | Value |
 | --- | --- |
 | **Token** | `sparql11-results-json` |
 | **Address** | `https://ekgf.org/conformance-profiles/sparql11-results-json` |

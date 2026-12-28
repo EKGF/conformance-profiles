@@ -1,6 +1,5 @@
 ---
 title: "SPARQL 1.1 Federated Query"
-description: "SERVICE."
 permalink: /sparql11-federated-query/
 grapharch:
   subject: "https://ekgf.org/conformance-profiles/sparql11-federated-query"
@@ -14,7 +13,7 @@ SERVICE.
 
 ## Facts
 
-| | |
+| Fact | Value |
 | --- | --- |
 | **Token** | `sparql11-federated-query` |
 | **Address** | `https://ekgf.org/conformance-profiles/sparql11-federated-query` |

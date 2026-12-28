@@ -1,6 +1,5 @@
 ---
 title: "RDF 1.2 Turtle"
-description: "Turtle with triple terms and base direction."
 permalink: /rdf12-turtle/
 grapharch:
   subject: "https://ekgf.org/conformance-profiles/rdf12-turtle"
@@ -14,7 +13,7 @@ Turtle with triple terms and base direction.
 
 ## Facts
 
-| | |
+| Fact | Value |
 | --- | --- |
 | **Token** | `rdf12-turtle` |
 | **Address** | `https://ekgf.org/conformance-profiles/rdf12-turtle` |

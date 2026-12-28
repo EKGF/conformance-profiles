@@ -1,6 +1,5 @@
 ---
 title: "pySHACL 0.40.2, inference both"
-description: "Inference option \"both\", also written \"all\" and \"rdfsowlrl\". pySHACL uses its own class CustomRDFSOWLRLSemantics here."
 permalink: /compat-pyshacl-0.40.2-both/
 grapharch:
   subject: "https://ekgf.org/conformance-profiles/compat-pyshacl-0.40.2-both"
@@ -14,7 +13,7 @@ Inference option "both", also written "all" and "rdfsowlrl". pySHACL uses its ow
 
 ## Facts
 
-| | |
+| Fact | Value |
 | --- | --- |
 | **Token** | `compat-pyshacl-0.40.2-both` |
 | **Address** | `https://ekgf.org/conformance-profiles/compat-pyshacl-0.40.2-both` |

@@ -1,6 +1,5 @@
 ---
 title: "RDFox 7.7, Datalog"
-description: "The rule language as the documentation of RDFox describes it: triples in the default graph and in named graphs, NOT, AGGREGATE, BIND, FILTER and SKOLEM, with the stratification of RDFox."
 permalink: /compat-rdfox-7.7-datalog/
 grapharch:
   subject: "https://ekgf.org/conformance-profiles/compat-rdfox-7.7-datalog"
@@ -14,7 +13,7 @@ The rule language as the documentation of RDFox describes it: triples in the def
 
 ## Facts
 
-| | |
+| Fact | Value |
 | --- | --- |
 | **Token** | `compat-rdfox-7.7-datalog` |
 | **Address** | `https://ekgf.org/conformance-profiles/compat-rdfox-7.7-datalog` |

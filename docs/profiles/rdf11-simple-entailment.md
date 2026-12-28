@@ -1,6 +1,5 @@
 ---
 title: "RDF 1.1 simple entailment"
-description: "Simple entailment of RDF 1.1."
 permalink: /rdf11-simple-entailment/
 grapharch:
   subject: "https://ekgf.org/conformance-profiles/rdf11-simple-entailment"
@@ -14,7 +13,7 @@ Simple entailment of RDF 1.1.
 
 ## Facts
 
-| | |
+| Fact | Value |
 | --- | --- |
 | **Token** | `rdf11-simple-entailment` |
 | **Address** | `https://ekgf.org/conformance-profiles/rdf11-simple-entailment` |

@@ -1,6 +1,5 @@
 ---
 title: "SPARQL 1.2 Query, basic"
-description: "Without triple terms, and without triple patterns inside a triple pattern. Version label \"1.2-basic\"."
 permalink: /sparql12-query-basic/
 grapharch:
   subject: "https://ekgf.org/conformance-profiles/sparql12-query-basic"
@@ -14,7 +13,7 @@ Without triple terms, and without triple patterns inside a triple pattern. Versi
 
 ## Facts
 
-| | |
+| Fact | Value |
 | --- | --- |
 | **Token** | `sparql12-query-basic` |
 | **Address** | `https://ekgf.org/conformance-profiles/sparql12-query-basic` |

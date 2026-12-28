@@ -17,7 +17,7 @@ class CheckSite(unittest.TestCase):
         self.data = Data.load()
         self.site = Path(tempfile.mkdtemp())
         self.addCleanup(shutil.rmtree, self.site)
-        link = f'<a href="{self.data.data_file}">data</a>'
+        link = '<a href="../list/profiles.ttl">data</a>'
         self.write('index.html', 'home')
         for profile in self.data.profiles:
             self.write(f'{profile.token}/index.html', f'<code>{profile.token}</code> {link}')
@@ -50,7 +50,7 @@ class CheckSite(unittest.TestCase):
 
     def test_wrong_pages(self):
         good = (self.site / 'rdfs11/index.html').read_text(encoding='utf-8')
-        self.write('rdfs11/index.html', 'rdfs11')
+        self.write('rdfs11/index.html', '<code>rdfs11</code>')
         self.expect('rdfs11: the page has no link')
         self.write('rdfs11/index.html', good.replace('rdfs11', 'rdfs'))
         self.expect('does not have the token')

@@ -1,6 +1,5 @@
 ---
 title: "OWL 2 RDF-Based Semantics"
-description: "Meaning of any RDF graph with OWL terms. Includes the meaning of RDFS with datatypes."
 permalink: /owl2-rdf-based-semantics/
 grapharch:
   subject: "http://www.w3.org/ns/entailment/OWL-RDF-Based"
@@ -14,7 +13,7 @@ Meaning of any RDF graph with OWL terms. Includes the meaning of RDFS with datat
 
 ## Facts
 
-| | |
+| Fact | Value |
 | --- | --- |
 | **Token** | `owl2-rdf-based-semantics` |
 | **Address** | `http://www.w3.org/ns/entailment/OWL-RDF-Based` (of the publisher of the specification) |

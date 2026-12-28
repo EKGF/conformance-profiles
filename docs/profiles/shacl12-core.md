@@ -1,6 +1,5 @@
 ---
 title: "SHACL 1.2 Core"
-description: "Shapes, constraints, paths, simple node expressions, report."
 permalink: /shacl12-core/
 grapharch:
   subject: "http://www.w3.org/ns/shacl/profile/core"
@@ -14,7 +13,7 @@ Shapes, constraints, paths, simple node expressions, report.
 
 ## Facts
 
-| | |
+| Fact | Value |
 | --- | --- |
 | **Token** | `shacl12-core` |
 | **Address** | `http://www.w3.org/ns/shacl/profile/core` (of the publisher of the specification) |

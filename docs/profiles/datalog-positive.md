@@ -1,6 +1,5 @@
 ---
 title: "Positive Datalog"
-description: "Recursion, no negation, no functions."
 permalink: /datalog-positive/
 grapharch:
   subject: "https://ekgf.org/conformance-profiles/datalog-positive"
@@ -14,7 +13,7 @@ Recursion, no negation, no functions.
 
 ## Facts
 
-| | |
+| Fact | Value |
 | --- | --- |
 | **Token** | `datalog-positive` |
 | **Address** | `https://ekgf.org/conformance-profiles/datalog-positive` |

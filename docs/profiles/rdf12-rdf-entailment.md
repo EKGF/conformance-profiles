@@ -1,6 +1,5 @@
 ---
 title: "RDF 1.2 RDF entailment"
-description: "Always recognizes xsd:string, rdf:langString and rdf:dirLangString."
 permalink: /rdf12-rdf-entailment/
 grapharch:
   subject: "https://ekgf.org/conformance-profiles/rdf12-rdf-entailment"
@@ -14,7 +13,7 @@ Always recognizes xsd:string, rdf:langString and rdf:dirLangString.
 
 ## Facts
 
-| | |
+| Fact | Value |
 | --- | --- |
 | **Token** | `rdf12-rdf-entailment` |
 | **Address** | `https://ekgf.org/conformance-profiles/rdf12-rdf-entailment` |

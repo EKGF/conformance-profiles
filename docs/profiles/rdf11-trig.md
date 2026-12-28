@@ -1,6 +1,5 @@
 ---
 title: "RDF 1.1 TriG"
-description: "TriG without triple terms."
 permalink: /rdf11-trig/
 grapharch:
   subject: "https://ekgf.org/conformance-profiles/rdf11-trig"
@@ -14,7 +13,7 @@ TriG without triple terms.
 
 ## Facts
 
-| | |
+| Fact | Value |
 | --- | --- |
 | **Token** | `rdf11-trig` |
 | **Address** | `https://ekgf.org/conformance-profiles/rdf11-trig` |

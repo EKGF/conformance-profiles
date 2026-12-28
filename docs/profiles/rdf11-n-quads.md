@@ -1,6 +1,5 @@
 ---
 title: "RDF 1.1 N-Quads"
-description: "N-Quads without triple terms."
 permalink: /rdf11-n-quads/
 grapharch:
   subject: "https://ekgf.org/conformance-profiles/rdf11-n-quads"
@@ -14,7 +13,7 @@ N-Quads without triple terms.
 
 ## Facts
 
-| | |
+| Fact | Value |
 | --- | --- |
 | **Token** | `rdf11-n-quads` |
 | **Address** | `https://ekgf.org/conformance-profiles/rdf11-n-quads` |

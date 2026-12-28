@@ -1,6 +1,5 @@
 ---
 title: "SPARQL 1.1 Entailment Regimes"
-description: "Queries whose answers use entailment: RDF, RDFS, D, OWL Direct, OWL RDF-Based and RIF Core. A test also names its regime."
 permalink: /sparql11-entailment/
 grapharch:
   subject: "https://ekgf.org/conformance-profiles/sparql11-entailment"
@@ -14,7 +13,7 @@ Queries whose answers use entailment: RDF, RDFS, D, OWL Direct, OWL RDF-Based an
 
 ## Facts
 
-| | |
+| Fact | Value |
 | --- | --- |
 | **Token** | `sparql11-entailment` |
 | **Address** | `https://ekgf.org/conformance-profiles/sparql11-entailment` |

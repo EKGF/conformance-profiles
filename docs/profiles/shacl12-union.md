@@ -1,6 +1,5 @@
 ---
 title: "SHACL 1.2, all parts"
-description: "The six parts of SHACL 1.2 together. There is no single specification document. SPARQL 1.2 RL is not one of the parts."
 permalink: /shacl12-union/
 grapharch:
   subject: "http://www.w3.org/ns/shacl/profile/union"
@@ -14,7 +13,7 @@ The six parts of SHACL 1.2 together. There is no single specification document. 
 
 ## Facts
 
-| | |
+| Fact | Value |
 | --- | --- |
 | **Token** | `shacl12-union` |
 | **Address** | `http://www.w3.org/ns/shacl/profile/union` (of the publisher of the specification) |

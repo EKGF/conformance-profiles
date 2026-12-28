@@ -1,6 +1,5 @@
 ---
 title: "OWL 2 Full"
-description: "No restrictions. The specification of the OWL 2 profiles does not call this a profile, but the W3C gave it an IRI."
 permalink: /owl2-full/
 grapharch:
   subject: "http://www.w3.org/ns/owl-profile/Full"
@@ -14,7 +13,7 @@ No restrictions. The specification of the OWL 2 profiles does not call this a pr
 
 ## Facts
 
-| | |
+| Fact | Value |
 | --- | --- |
 | **Token** | `owl2-full` |
 | **Address** | `http://www.w3.org/ns/owl-profile/Full` (of the publisher of the specification) |

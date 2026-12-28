@@ -1,6 +1,5 @@
 ---
 title: "SHACL 1.2 User Interfaces"
-description: "Forms and views from shapes."
 permalink: /shacl12-ui/
 grapharch:
   subject: "http://www.w3.org/ns/shacl/profile/ui"
@@ -14,7 +13,7 @@ Forms and views from shapes.
 
 ## Facts
 
-| | |
+| Fact | Value |
 | --- | --- |
 | **Token** | `shacl12-ui` |
 | **Address** | `http://www.w3.org/ns/shacl/profile/ui` (of the publisher of the specification) |

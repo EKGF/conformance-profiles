@@ -1,6 +1,5 @@
 ---
 title: "Datalog built-ins"
-description: "Filters and calculated values. An extra that goes with any level above. Each case names its functions."
 permalink: /datalog-built-ins/
 grapharch:
   subject: "https://ekgf.org/conformance-profiles/datalog-built-ins"
@@ -14,7 +13,7 @@ Filters and calculated values. An extra that goes with any level above. Each cas
 
 ## Facts
 
-| | |
+| Fact | Value |
 | --- | --- |
 | **Token** | `datalog-built-ins` |
 | **Address** | `https://ekgf.org/conformance-profiles/datalog-built-ins` |

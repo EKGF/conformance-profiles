@@ -1,6 +1,5 @@
 ---
 title: "SPARQL 1.2 Entailment Regimes"
-description: "The same regimes and IRIs as in 1.1."
 permalink: /sparql12-entailment/
 grapharch:
   subject: "https://ekgf.org/conformance-profiles/sparql12-entailment"
@@ -14,7 +13,7 @@ The same regimes and IRIs as in 1.1.
 
 ## Facts
 
-| | |
+| Fact | Value |
 | --- | --- |
 | **Token** | `sparql12-entailment` |
 | **Address** | `https://ekgf.org/conformance-profiles/sparql12-entailment` |

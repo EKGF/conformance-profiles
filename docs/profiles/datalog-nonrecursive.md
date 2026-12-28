@@ -1,6 +1,5 @@
 ---
 title: "Datalog without recursion"
-description: "Positive rules without a cycle."
 permalink: /datalog-nonrecursive/
 grapharch:
   subject: "https://ekgf.org/conformance-profiles/datalog-nonrecursive"
@@ -14,7 +13,7 @@ Positive rules without a cycle.
 
 ## Facts
 
-| | |
+| Fact | Value |
 | --- | --- |
 | **Token** | `datalog-nonrecursive` |
 | **Address** | `https://ekgf.org/conformance-profiles/datalog-nonrecursive` |

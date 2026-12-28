@@ -1,6 +1,5 @@
 ---
 title: "pySHACL 0.40.2, inference owlrl"
-description: "Inference option \"owlrl\". pySHACL uses the class OWLRL_Semantics of owlrl, and asks for owlrl 7.6.2 or a later 7.x."
 permalink: /compat-pyshacl-0.40.2-owlrl/
 grapharch:
   subject: "https://ekgf.org/conformance-profiles/compat-pyshacl-0.40.2-owlrl"
@@ -14,7 +13,7 @@ Inference option "owlrl". pySHACL uses the class OWLRL\_Semantics of owlrl, and 
 
 ## Facts
 
-| | |
+| Fact | Value |
 | --- | --- |
 | **Token** | `compat-pyshacl-0.40.2-owlrl` |
 | **Address** | `https://ekgf.org/conformance-profiles/compat-pyshacl-0.40.2-owlrl` |

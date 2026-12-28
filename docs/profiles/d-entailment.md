@@ -1,6 +1,5 @@
 ---
 title: "Datatype entailment (any version)"
-description: "Entailment with a set D of recognized datatypes. D is a parameter, so a test has to name it. The IRI has no version; the specification named here is the current Recommendation."
 permalink: /d-entailment/
 grapharch:
   subject: "http://www.w3.org/ns/entailment/D"
@@ -14,7 +13,7 @@ Entailment with a set D of recognized datatypes. D is a parameter, so a test has
 
 ## Facts
 
-| | |
+| Fact | Value |
 | --- | --- |
 | **Token** | `d-entailment` |
 | **Address** | `http://www.w3.org/ns/entailment/D` (of the publisher of the specification) |

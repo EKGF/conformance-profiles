@@ -1,6 +1,5 @@
 ---
 title: "SPARQL 1.1 Update"
-description: "Changes to a graph store."
 permalink: /sparql11-update/
 grapharch:
   subject: "http://www.w3.org/ns/sparql-service-description#SPARQL11Update"
@@ -14,7 +13,7 @@ Changes to a graph store.
 
 ## Facts
 
-| | |
+| Fact | Value |
 | --- | --- |
 | **Token** | `sparql11-update` |
 | **Address** | `http://www.w3.org/ns/sparql-service-description#SPARQL11Update` (of the publisher of the specification) |

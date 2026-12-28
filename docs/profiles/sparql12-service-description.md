@@ -1,6 +1,5 @@
 ---
 title: "SPARQL 1.2 Service Description"
-description: "What an endpoint says about itself."
 permalink: /sparql12-service-description/
 grapharch:
   subject: "https://ekgf.org/conformance-profiles/sparql12-service-description"
@@ -14,7 +13,7 @@ What an endpoint says about itself.
 
 ## Facts
 
-| | |
+| Fact | Value |
 | --- | --- |
 | **Token** | `sparql12-service-description` |
 | **Address** | `https://ekgf.org/conformance-profiles/sparql12-service-description` |

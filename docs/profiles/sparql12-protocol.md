@@ -1,6 +1,5 @@
 ---
 title: "SPARQL 1.2 Protocol"
-description: "Queries and updates over HTTP."
 permalink: /sparql12-protocol/
 grapharch:
   subject: "https://ekgf.org/conformance-profiles/sparql12-protocol"
@@ -14,7 +13,7 @@ Queries and updates over HTTP.
 
 ## Facts
 
-| | |
+| Fact | Value |
 | --- | --- |
 | **Token** | `sparql12-protocol` |
 | **Address** | `https://ekgf.org/conformance-profiles/sparql12-protocol` |

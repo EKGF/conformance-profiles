@@ -1,6 +1,5 @@
 ---
 title: "rdflib 7.6.0"
-description: "Terms, graphs, reading, writing and SPARQL as rdflib does them."
 permalink: /compat-rdflib-7.6.0/
 grapharch:
   subject: "https://ekgf.org/conformance-profiles/compat-rdflib-7.6.0"
@@ -14,7 +13,7 @@ Terms, graphs, reading, writing and SPARQL as rdflib does them.
 
 ## Facts
 
-| | |
+| Fact | Value |
 | --- | --- |
 | **Token** | `compat-rdflib-7.6.0` |
 | **Address** | `https://ekgf.org/conformance-profiles/compat-rdflib-7.6.0` |

@@ -1,6 +1,5 @@
 ---
 title: "Datalog with stratified aggregates"
-description: "Also count, sum, min, max, avg, without a cycle through an aggregate."
 permalink: /datalog-stratified-aggregates/
 grapharch:
   subject: "https://ekgf.org/conformance-profiles/datalog-stratified-aggregates"
@@ -14,7 +13,7 @@ Also count, sum, min, max, avg, without a cycle through an aggregate.
 
 ## Facts
 
-| | |
+| Fact | Value |
 | --- | --- |
 | **Token** | `datalog-stratified-aggregates` |
 | **Address** | `https://ekgf.org/conformance-profiles/datalog-stratified-aggregates` |

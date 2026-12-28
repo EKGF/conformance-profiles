@@ -1,6 +1,5 @@
 ---
 title: "pySHACL 0.40.2"
-description: "Validation without inference, the default. Advanced features and JavaScript are off by default; a test that needs them has to say so."
 permalink: /compat-pyshacl-0.40.2/
 grapharch:
   subject: "https://ekgf.org/conformance-profiles/compat-pyshacl-0.40.2"
@@ -14,7 +13,7 @@ Validation without inference, the default. Advanced features and JavaScript are 
 
 ## Facts
 
-| | |
+| Fact | Value |
 | --- | --- |
 | **Token** | `compat-pyshacl-0.40.2` |
 | **Address** | `https://ekgf.org/conformance-profiles/compat-pyshacl-0.40.2` |

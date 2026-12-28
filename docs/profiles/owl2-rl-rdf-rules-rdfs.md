@@ -1,6 +1,5 @@
 ---
 title: "OWL 2 RL/RDF rules with RDFS"
-description: "The rules together with all of RDFS. The specification allows this combination (MAY), but gives it no name."
 permalink: /owl2-rl-rdf-rules-rdfs/
 grapharch:
   subject: "https://ekgf.org/conformance-profiles/owl2-rl-rdf-rules-rdfs"
@@ -14,7 +13,7 @@ The rules together with all of RDFS. The specification allows this combination (
 
 ## Facts
 
-| | |
+| Fact | Value |
 | --- | --- |
 | **Token** | `owl2-rl-rdf-rules-rdfs` |
 | **Address** | `https://ekgf.org/conformance-profiles/owl2-rl-rdf-rules-rdfs` |

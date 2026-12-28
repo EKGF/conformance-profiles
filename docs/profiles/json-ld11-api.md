@@ -1,6 +1,5 @@
 ---
 title: "JSON-LD 1.1 API"
-description: "Also expand, compact, flatten, remote documents and HTML."
 permalink: /json-ld11-api/
 grapharch:
   subject: "https://ekgf.org/conformance-profiles/json-ld11-api"
@@ -14,7 +13,7 @@ Also expand, compact, flatten, remote documents and HTML.
 
 ## Facts
 
-| | |
+| Fact | Value |
 | --- | --- |
 | **Token** | `json-ld11-api` |
 | **Address** | `https://ekgf.org/conformance-profiles/json-ld11-api` |

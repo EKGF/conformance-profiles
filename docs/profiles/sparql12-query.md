@@ -1,6 +1,5 @@
 ---
 title: "SPARQL 1.2 Query"
-description: "SPARQL 1.1 Query plus triple terms, base direction and more. Version label \"1.2\"."
 permalink: /sparql12-query/
 grapharch:
   subject: "https://ekgf.org/conformance-profiles/sparql12-query"
@@ -14,7 +13,7 @@ SPARQL 1.1 Query plus triple terms, base direction and more. Version label "1.2"
 
 ## Facts
 
-| | |
+| Fact | Value |
 | --- | --- |
 | **Token** | `sparql12-query` |
 | **Address** | `https://ekgf.org/conformance-profiles/sparql12-query` |

@@ -1,6 +1,5 @@
 ---
 title: "SHACL 1.2 Profiling"
-description: "How to package shapes and how to describe profiles of SHACL, with the Profiles Vocabulary."
 permalink: /shacl12-profiling/
 grapharch:
   subject: "http://www.w3.org/ns/shacl/profile/profiling"
@@ -14,7 +13,7 @@ How to package shapes and how to describe profiles of SHACL, with the Profiles V
 
 ## Facts
 
-| | |
+| Fact | Value |
 | --- | --- |
 | **Token** | `shacl12-profiling` |
 | **Address** | `http://www.w3.org/ns/shacl/profile/profiling` (of the publisher of the specification) |

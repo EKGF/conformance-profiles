@@ -1,6 +1,5 @@
 ---
 title: "SPARQL 1.2 results in CSV and TSV"
-description: "Results of SELECT."
 permalink: /sparql12-results-csv-tsv/
 grapharch:
   subject: "https://ekgf.org/conformance-profiles/sparql12-results-csv-tsv"
@@ -14,7 +13,7 @@ Results of SELECT.
 
 ## Facts
 
-| | |
+| Fact | Value |
 | --- | --- |
 | **Token** | `sparql12-results-csv-tsv` |
 | **Address** | `https://ekgf.org/conformance-profiles/sparql12-results-csv-tsv` |

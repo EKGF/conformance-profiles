@@ -1,6 +1,5 @@
 ---
 title: "Simple entailment (any version)"
-description: "Blank nodes mean \"something\", and nothing else follows. The other regimes extend it. The IRI has no version; the specification named here is the current Recommendation."
 permalink: /simple-entailment/
 grapharch:
   subject: "http://www.w3.org/ns/entailment/Simple"
@@ -14,7 +13,7 @@ Blank nodes mean "something", and nothing else follows. The other regimes extend
 
 ## Facts
 
-| | |
+| Fact | Value |
 | --- | --- |
 | **Token** | `simple-entailment` |
 | **Address** | `http://www.w3.org/ns/entailment/Simple` (of the publisher of the specification) |

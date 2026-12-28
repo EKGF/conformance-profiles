@@ -1,6 +1,5 @@
 ---
 title: "RIF Core"
-description: "Datalog with frames, IRIs, XML Schema datatypes and the built-in functions of RIF DTB."
 permalink: /rif-core/
 grapharch:
   subject: "https://ekgf.org/conformance-profiles/rif-core"
@@ -14,7 +13,7 @@ Datalog with frames, IRIs, XML Schema datatypes and the built-in functions of RI
 
 ## Facts
 
-| | |
+| Fact | Value |
 | --- | --- |
 | **Token** | `rif-core` |
 | **Address** | `https://ekgf.org/conformance-profiles/rif-core` |

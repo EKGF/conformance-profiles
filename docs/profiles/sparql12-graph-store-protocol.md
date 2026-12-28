@@ -1,6 +1,5 @@
 ---
 title: "SPARQL 1.2 Graph Store Protocol"
-description: "Whole graphs over HTTP."
 permalink: /sparql12-graph-store-protocol/
 grapharch:
   subject: "https://ekgf.org/conformance-profiles/sparql12-graph-store-protocol"
@@ -14,7 +13,7 @@ Whole graphs over HTTP.
 
 ## Facts
 
-| | |
+| Fact | Value |
 | --- | --- |
 | **Token** | `sparql12-graph-store-protocol` |
 | **Address** | `https://ekgf.org/conformance-profiles/sparql12-graph-store-protocol` |

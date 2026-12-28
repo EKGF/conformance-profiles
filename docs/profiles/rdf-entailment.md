@@ -1,6 +1,5 @@
 ---
 title: "RDF entailment (any version)"
-description: "Simple entailment plus the RDF vocabulary and the datatypes that RDF requires. The IRI has no version; the specification named here is the current Recommendation."
 permalink: /rdf-entailment/
 grapharch:
   subject: "http://www.w3.org/ns/entailment/RDF"
@@ -14,7 +13,7 @@ Simple entailment plus the RDF vocabulary and the datatypes that RDF requires. T
 
 ## Facts
 
-| | |
+| Fact | Value |
 | --- | --- |
 | **Token** | `rdf-entailment` |
 | **Address** | `http://www.w3.org/ns/entailment/RDF` (of the publisher of the specification) |

@@ -1,6 +1,5 @@
 ---
 title: "SHACL JavaScript Extensions"
-description: "Constraints, functions, rules and targets in JavaScript."
 permalink: /shacl10-js/
 grapharch:
   subject: "https://ekgf.org/conformance-profiles/shacl10-js"
@@ -14,7 +13,7 @@ Constraints, functions, rules and targets in JavaScript.
 
 ## Facts
 
-| | |
+| Fact | Value |
 | --- | --- |
 | **Token** | `shacl10-js` |
 | **Address** | `https://ekgf.org/conformance-profiles/shacl10-js` |

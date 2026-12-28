@@ -1,6 +1,5 @@
 ---
 title: "SPARQL 1.1 Graph Store HTTP Protocol"
-description: "Read and change whole graphs over HTTP. The W3C short name is sparql11-http-rdf-update."
 permalink: /sparql11-graph-store-protocol/
 grapharch:
   subject: "https://ekgf.org/conformance-profiles/sparql11-graph-store-protocol"
@@ -14,7 +13,7 @@ Read and change whole graphs over HTTP. The W3C short name is sparql11-http-rdf-
 
 ## Facts
 
-| | |
+| Fact | Value |
 | --- | --- |
 | **Token** | `sparql11-graph-store-protocol` |
 | **Address** | `https://ekgf.org/conformance-profiles/sparql11-graph-store-protocol` |

@@ -1,6 +1,5 @@
 ---
 title: "RDF 1.2 RDF/XML"
-description: "RDF/XML with triple terms and base direction."
 permalink: /rdf12-xml/
 grapharch:
   subject: "https://ekgf.org/conformance-profiles/rdf12-xml"
@@ -14,7 +13,7 @@ RDF/XML with triple terms and base direction.
 
 ## Facts
 
-| | |
+| Fact | Value |
 | --- | --- |
 | **Token** | `rdf12-xml` |
 | **Address** | `https://ekgf.org/conformance-profiles/rdf12-xml` |

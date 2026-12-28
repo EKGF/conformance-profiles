@@ -1,6 +1,5 @@
 ---
 title: "RDF 1.2 Full"
-description: "Also triple terms and text with a base direction. W3C version label \"1.2\"."
 permalink: /rdf12/
 grapharch:
   subject: "https://ekgf.org/conformance-profiles/rdf12"
@@ -14,7 +13,7 @@ Also triple terms and text with a base direction. W3C version label "1.2".
 
 ## Facts
 
-| | |
+| Fact | Value |
 | --- | --- |
 | **Token** | `rdf12` |
 | **Address** | `https://ekgf.org/conformance-profiles/rdf12` |

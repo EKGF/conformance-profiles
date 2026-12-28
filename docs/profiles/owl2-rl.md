@@ -1,6 +1,5 @@
 ---
 title: "OWL 2 RL"
-description: "A part of OWL 2 DL that rules can process. It says which ontologies are allowed, not what follows from them: see owl2-rl-rdf-rules for that."
 permalink: /owl2-rl/
 grapharch:
   subject: "http://www.w3.org/ns/owl-profile/RL"
@@ -14,7 +13,7 @@ A part of OWL 2 DL that rules can process. It says which ontologies are allowed,
 
 ## Facts
 
-| | |
+| Fact | Value |
 | --- | --- |
 | **Token** | `owl2-rl` |
 | **Address** | `http://www.w3.org/ns/owl-profile/RL` (of the publisher of the specification) |

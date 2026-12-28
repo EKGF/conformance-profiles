@@ -1,7 +1,7 @@
 ---
 title: "All profiles"
-description: "Names for the parts and versions of RDF, OWL, SPARQL, SHACL and rule languages that a product can be tested against."
 permalink: /profiles/
+description: "Names for the parts and versions of RDF, OWL, SPARQL, SHACL and rule languages that a product can be tested against."
 ---
 
 <!-- Made from profiles.ttl by scripts/generate.py. Do not change this file. -->

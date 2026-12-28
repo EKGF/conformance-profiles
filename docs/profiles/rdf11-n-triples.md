@@ -1,6 +1,5 @@
 ---
 title: "RDF 1.1 N-Triples"
-description: "N-Triples without triple terms."
 permalink: /rdf11-n-triples/
 grapharch:
   subject: "https://ekgf.org/conformance-profiles/rdf11-n-triples"
@@ -14,7 +13,7 @@ N-Triples without triple terms.
 
 ## Facts
 
-| | |
+| Fact | Value |
 | --- | --- |
 | **Token** | `rdf11-n-triples` |
 | **Address** | `https://ekgf.org/conformance-profiles/rdf11-n-triples` |

@@ -1,6 +1,5 @@
 ---
 title: "SHACL 1.2 SPARQL-Related Features"
-description: "Three parts that a processor can have separately. The W3C test suite calls them SPARQLValidation, SPARQLNodeExpr and SPARQLCustomFunctions."
 permalink: /shacl12-sparql/
 grapharch:
   subject: "http://www.w3.org/ns/shacl/profile/sparql"
@@ -14,7 +13,7 @@ Three parts that a processor can have separately. The W3C test suite calls them 
 
 ## Facts
 
-| | |
+| Fact | Value |
 | --- | --- |
 | **Token** | `shacl12-sparql` |
 | **Address** | `http://www.w3.org/ns/shacl/profile/sparql` (of the publisher of the specification) |

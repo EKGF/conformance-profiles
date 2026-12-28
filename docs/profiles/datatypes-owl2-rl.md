@@ -1,6 +1,5 @@
 ---
 title: "Datatypes of OWL 2 RL"
-description: "The 32 names in the list of the OWL 2 RL profile. Not owl:real and owl:rational."
 permalink: /datatypes-owl2-rl/
 grapharch:
   subject: "https://ekgf.org/conformance-profiles/datatypes-owl2-rl"
@@ -14,7 +13,7 @@ The 32 names in the list of the OWL 2 RL profile. Not owl:real and owl:rational.
 
 ## Facts
 
-| | |
+| Fact | Value |
 | --- | --- |
 | **Token** | `datatypes-owl2-rl` |
 | **Address** | `https://ekgf.org/conformance-profiles/datatypes-owl2-rl` |

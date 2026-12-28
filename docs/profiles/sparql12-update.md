@@ -1,6 +1,5 @@
 ---
 title: "SPARQL 1.2 Update"
-description: "Changes to a graph store."
 permalink: /sparql12-update/
 grapharch:
   subject: "https://ekgf.org/conformance-profiles/sparql12-update"
@@ -14,7 +13,7 @@ Changes to a graph store.
 
 ## Facts
 
-| | |
+| Fact | Value |
 | --- | --- |
 | **Token** | `sparql12-update` |
 | **Address** | `https://ekgf.org/conformance-profiles/sparql12-update` |

@@ -1,6 +1,5 @@
 ---
 title: "SPARQL 1.2 RL"
-description: "Rules in a syntax like SPARQL, with recursion, stratified negation, assignment, grouping and aggregates. Not related to OWL 2 RL."
 permalink: /sparql12-rl/
 grapharch:
   subject: "https://ekgf.org/conformance-profiles/sparql12-rl"
@@ -14,7 +13,7 @@ Rules in a syntax like SPARQL, with recursion, stratified negation, assignment, 
 
 ## Facts
 
-| | |
+| Fact | Value |
 | --- | --- |
 | **Token** | `sparql12-rl` |
 | **Address** | `https://ekgf.org/conformance-profiles/sparql12-rl` |

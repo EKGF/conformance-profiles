@@ -1,6 +1,5 @@
 ---
 title: "RIF Core entailment in SPARQL"
-description: "The regime that a query uses with a RIF document. Not the language itself."
 permalink: /rif-core-entailment/
 grapharch:
   subject: "http://www.w3.org/ns/entailment/RIF"
@@ -14,7 +13,7 @@ The regime that a query uses with a RIF document. Not the language itself.
 
 ## Facts
 
-| | |
+| Fact | Value |
 | --- | --- |
 | **Token** | `rif-core-entailment` |
 | **Address** | `http://www.w3.org/ns/entailment/RIF` (of the publisher of the specification) |

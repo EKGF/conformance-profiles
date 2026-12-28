@@ -1,6 +1,5 @@
 ---
 title: "OWL 2 Direct Semantics"
-description: "Meaning of OWL 2 DL ontologies. Combine it with a language profile."
 permalink: /owl2-direct-semantics/
 grapharch:
   subject: "http://www.w3.org/ns/entailment/OWL-Direct"
@@ -14,7 +13,7 @@ Meaning of OWL 2 DL ontologies. Combine it with a language profile.
 
 ## Facts
 
-| | |
+| Fact | Value |
 | --- | --- |
 | **Token** | `owl2-direct-semantics` |
 | **Address** | `http://www.w3.org/ns/entailment/OWL-Direct` (of the publisher of the specification) |

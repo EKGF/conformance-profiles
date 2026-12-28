@@ -1,7 +1,7 @@
 ---
 title: "Terms"
-description: "The words of our own that describe the profiles."
 permalink: /terms/
+description: "The words of our own that describe the profiles."
 ---
 
 <!-- Made from profiles.ttl by scripts/generate.py. Do not change this file. -->

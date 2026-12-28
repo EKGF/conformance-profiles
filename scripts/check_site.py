@@ -8,18 +8,21 @@ from __future__ import annotations
 import sys
 from html.parser import HTMLParser
 from pathlib import Path
+from urllib.parse import urljoin
 
 from profile_data import SOURCE, Data
 
 
 class Page(HTMLParser):
-    """The ids, links and text of a page, and whether it sends the reader on."""
+    """The ids, links and code of a page, and whether it sends the reader on."""
 
-    def __init__(self, html: str):
+    def __init__(self, html: str, address: str):
         super().__init__()
         self.ids: list[str] = []
         self.links: set[str] = set()
-        self.text = ''
+        self.code: list[str] = []
+        self.address = address
+        self._in_code = False
         self.redirect = False
         self.feed(html)
 
@@ -28,12 +31,20 @@ class Page(HTMLParser):
         if values.get('id'):
             self.ids.append(values['id'])
         if tag == 'a' and values.get('href'):
-            self.links.add(values['href'])
+            self.links.add(urljoin(self.address, values['href']))
+        if tag == 'code':
+            self.code.append('')
+            self._in_code = True
         if tag == 'meta' and (values.get('http-equiv') or '').lower() == 'refresh':
             self.redirect = True
 
+    def handle_endtag(self, tag):
+        if tag == 'code':
+            self._in_code = False
+
     def handle_data(self, data):
-        self.text += data
+        if self._in_code:
+            self.code[-1] += data
 
 
 def problems(site: Path, data: Data) -> list[str]:
@@ -48,7 +59,9 @@ def problems(site: Path, data: Data) -> list[str]:
         route, _, anchor = address.removeprefix(data.base).partition('#')
         if route not in pages:
             path = site / route / 'index.html'
-            pages[route] = Page(path.read_text(encoding='utf-8')) if path.is_file() else None
+            # GitHub Pages sends the address without a slash on to the one with a slash.
+            pages[route] = (Page(path.read_text(encoding='utf-8'), f'{data.base}{route}/')
+                            if path.is_file() else None)
             page = pages[route]
             if page and page.redirect:
                 found.append(f'{address}: the page only sends the reader on')
@@ -59,7 +72,7 @@ def problems(site: Path, data: Data) -> list[str]:
             found.append(f'{address}: no page')
         elif anchor and page.ids.count(anchor) != 1:
             found.append(f'{address}: {page.ids.count(anchor)} places with this name')
-        elif not anchor and f' {route} ' not in f' {" ".join(page.text.split())} ':
+        elif not anchor and route not in page.code:
             found.append(f'{address}: the page does not have the token')
     copy = site / data.data_file.removeprefix(data.base)
     if not copy.is_file():

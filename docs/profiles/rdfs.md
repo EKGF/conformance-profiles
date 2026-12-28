@@ -1,6 +1,5 @@
 ---
 title: "RDFS entailment (any version)"
-description: "RDF entailment plus classes, properties, domains and ranges, with the axiomatic triples. The IRI has no version; the specification named here is the current Recommendation."
 permalink: /rdfs/
 grapharch:
   subject: "http://www.w3.org/ns/entailment/RDFS"
@@ -14,7 +13,7 @@ RDF entailment plus classes, properties, domains and ranges, with the axiomatic 
 
 ## Facts
 
-| | |
+| Fact | Value |
 | --- | --- |
 | **Token** | `rdfs` |
 | **Address** | `http://www.w3.org/ns/entailment/RDFS` (of the publisher of the specification) |

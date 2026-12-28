@@ -1,6 +1,5 @@
 ---
 title: "Datatypes that RDF 1.1 requires"
-description: "xsd:string, rdf:langString."
 permalink: /datatypes-rdf11/
 grapharch:
   subject: "https://ekgf.org/conformance-profiles/datatypes-rdf11"
@@ -14,7 +13,7 @@ xsd:string, rdf:langString.
 
 ## Facts
 
-| | |
+| Fact | Value |
 | --- | --- |
 | **Token** | `datatypes-rdf11` |
 | **Address** | `https://ekgf.org/conformance-profiles/datatypes-rdf11` |

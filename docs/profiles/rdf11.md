@@ -1,6 +1,5 @@
 ---
 title: "RDF 1.1"
-description: "Graphs and datasets without triple terms. W3C version label \"1.1\"."
 permalink: /rdf11/
 grapharch:
   subject: "https://ekgf.org/conformance-profiles/rdf11"
@@ -14,7 +13,7 @@ Graphs and datasets without triple terms. W3C version label "1.1".
 
 ## Facts
 
-| | |
+| Fact | Value |
 | --- | --- |
 | **Token** | `rdf11` |
 | **Address** | `https://ekgf.org/conformance-profiles/rdf11` |

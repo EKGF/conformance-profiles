@@ -1,6 +1,5 @@
 ---
 title: "OWL 2 Mapping to RDF Graphs"
-description: "From an ontology to RDF and back. Needed to compare the syntaxes."
 permalink: /owl2-rdf-mapping/
 grapharch:
   subject: "https://ekgf.org/conformance-profiles/owl2-rdf-mapping"
@@ -14,7 +13,7 @@ From an ontology to RDF and back. Needed to compare the syntaxes.
 
 ## Facts
 
-| | |
+| Fact | Value |
 | --- | --- |
 | **Token** | `owl2-rdf-mapping` |
 | **Address** | `https://ekgf.org/conformance-profiles/owl2-rdf-mapping` |

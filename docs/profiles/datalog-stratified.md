@@ -1,6 +1,5 @@
 ---
 title: "Datalog with stratified negation"
-description: "Positive Datalog plus \"not\", without a cycle through \"not\"."
 permalink: /datalog-stratified/
 grapharch:
   subject: "https://ekgf.org/conformance-profiles/datalog-stratified"
@@ -14,7 +13,7 @@ Positive Datalog plus "not", without a cycle through "not".
 
 ## Facts
 
-| | |
+| Fact | Value |
 | --- | --- |
 | **Token** | `datalog-stratified` |
 | **Address** | `https://ekgf.org/conformance-profiles/datalog-stratified` |

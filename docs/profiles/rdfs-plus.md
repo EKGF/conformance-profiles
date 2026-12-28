@@ -1,6 +1,5 @@
 ---
 title: "RDFS-Plus"
-description: "The name of an entailment regime in one W3C test for RDF 1.2 (opaque-iri, not yet approved). No W3C text says which rules it has. This profile exists only to read that test."
 permalink: /rdfs-plus/
 grapharch:
   subject: "https://ekgf.org/conformance-profiles/rdfs-plus"
@@ -14,7 +13,7 @@ The name of an entailment regime in one W3C test for RDF 1.2 (opaque-iri, not ye
 
 ## Facts
 
-| | |
+| Fact | Value |
 | --- | --- |
 | **Token** | `rdfs-plus` |
 | **Address** | `https://ekgf.org/conformance-profiles/rdfs-plus` |

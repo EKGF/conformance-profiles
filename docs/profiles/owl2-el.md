@@ -1,6 +1,5 @@
 ---
 title: "OWL 2 EL"
-description: "A part of OWL 2 DL for ontologies with very many classes and properties."
 permalink: /owl2-el/
 grapharch:
   subject: "http://www.w3.org/ns/owl-profile/EL"
@@ -14,7 +13,7 @@ A part of OWL 2 DL for ontologies with very many classes and properties.
 
 ## Facts
 
-| | |
+| Fact | Value |
 | --- | --- |
 | **Token** | `owl2-el` |
 | **Address** | `http://www.w3.org/ns/owl-profile/EL` (of the publisher of the specification) |

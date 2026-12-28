@@ -1,6 +1,5 @@
 ---
 title: "OWL 2 RL/RDF rules"
-description: "The rules of section 4.3 (tables 4 to 9), on any RDF graph. The W3C calls them a partial axiomatization of the RDF-Based Semantics. They leave out the axiomatic triples of RDF and RDFS and some entailment rules of RDFS."
 permalink: /owl2-rl-rdf-rules/
 grapharch:
   subject: "https://ekgf.org/conformance-profiles/owl2-rl-rdf-rules"
@@ -14,7 +13,7 @@ The rules of section 4.3 (tables 4 to 9), on any RDF graph. The W3C calls them a
 
 ## Facts
 
-| | |
+| Fact | Value |
 | --- | --- |
 | **Token** | `owl2-rl-rdf-rules` |
 | **Address** | `https://ekgf.org/conformance-profiles/owl2-rl-rdf-rules` |

@@ -1,6 +1,5 @@
 ---
 title: "RDF 1.2 N-Triples"
-description: "N-Triples with triple terms and base direction; also the canonical form."
 permalink: /rdf12-n-triples/
 grapharch:
   subject: "https://ekgf.org/conformance-profiles/rdf12-n-triples"
@@ -14,7 +13,7 @@ N-Triples with triple terms and base direction; also the canonical form.
 
 ## Facts
 
-| | |
+| Fact | Value |
 | --- | --- |
 | **Token** | `rdf12-n-triples` |
 | **Address** | `https://ekgf.org/conformance-profiles/rdf12-n-triples` |

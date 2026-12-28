@@ -1,6 +1,5 @@
 ---
 title: "RDF 1.1 RDF/XML"
-description: "RDF/XML without triple terms."
 permalink: /rdf11-xml/
 grapharch:
   subject: "https://ekgf.org/conformance-profiles/rdf11-xml"
@@ -14,7 +13,7 @@ RDF/XML without triple terms.
 
 ## Facts
 
-| | |
+| Fact | Value |
 | --- | --- |
 | **Token** | `rdf11-xml` |
 | **Address** | `https://ekgf.org/conformance-profiles/rdf11-xml` |

@@ -1,6 +1,5 @@
 ---
 title: "SPARQL 1.1 results in XML"
-description: "Results of SELECT and ASK in XML."
 permalink: /sparql11-results-xml/
 grapharch:
   subject: "https://ekgf.org/conformance-profiles/sparql11-results-xml"
@@ -14,7 +13,7 @@ Results of SELECT and ASK in XML.
 
 ## Facts
 
-| | |
+| Fact | Value |
 | --- | --- |
 | **Token** | `sparql11-results-xml` |
 | **Address** | `https://ekgf.org/conformance-profiles/sparql11-results-xml` |

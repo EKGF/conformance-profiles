@@ -1,6 +1,5 @@
 ---
 title: "OWL 2 Functional-Style Syntax"
-description: "The text form of the structural specification."
 permalink: /owl2-functional/
 grapharch:
   subject: "https://ekgf.org/conformance-profiles/owl2-functional"
@@ -14,7 +13,7 @@ The text form of the structural specification.
 
 ## Facts
 
-| | |
+| Fact | Value |
 | --- | --- |
 | **Token** | `owl2-functional` |
 | **Address** | `https://ekgf.org/conformance-profiles/owl2-functional` |

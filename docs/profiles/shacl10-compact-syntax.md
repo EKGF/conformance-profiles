@@ -1,6 +1,5 @@
 ---
 title: "SHACL Compact Syntax"
-description: "A short text form for a part of SHACL Core. Started by the W3C working group and continued by the SHACL Community Group."
 permalink: /shacl10-compact-syntax/
 grapharch:
   subject: "https://ekgf.org/conformance-profiles/shacl10-compact-syntax"
@@ -14,7 +13,7 @@ A short text form for a part of SHACL Core. Started by the W3C working group and
 
 ## Facts
 
-| | |
+| Fact | Value |
 | --- | --- |
 | **Token** | `shacl10-compact-syntax` |
 | **Address** | `https://ekgf.org/conformance-profiles/shacl10-compact-syntax` |

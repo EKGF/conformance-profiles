@@ -1,6 +1,5 @@
 ---
 title: "OWL 2 QL"
-description: "A part of OWL 2 DL for queries over large amounts of data. A query can be rewritten to SQL."
 permalink: /owl2-ql/
 grapharch:
   subject: "http://www.w3.org/ns/owl-profile/QL"
@@ -14,7 +13,7 @@ A part of OWL 2 DL for queries over large amounts of data. A query can be rewrit
 
 ## Facts
 
-| | |
+| Fact | Value |
 | --- | --- |
 | **Token** | `owl2-ql` |
 | **Address** | `http://www.w3.org/ns/owl-profile/QL` (of the publisher of the specification) |

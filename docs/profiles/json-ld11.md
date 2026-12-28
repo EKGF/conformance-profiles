@@ -1,6 +1,5 @@
 ---
 title: "JSON-LD 1.1"
-description: "The syntax. RDF in and out uses toRdf and fromRdf of the API."
 permalink: /json-ld11/
 grapharch:
   subject: "https://ekgf.org/conformance-profiles/json-ld11"
@@ -14,7 +13,7 @@ The syntax. RDF in and out uses toRdf and fromRdf of the API.
 
 ## Facts
 
-| | |
+| Fact | Value |
 | --- | --- |
 | **Token** | `json-ld11` |
 | **Address** | `https://ekgf.org/conformance-profiles/json-ld11` |

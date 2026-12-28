@@ -1,6 +1,5 @@
 ---
 title: "RDF 1.2 TriG"
-description: "TriG with triple terms and base direction."
 permalink: /rdf12-trig/
 grapharch:
   subject: "https://ekgf.org/conformance-profiles/rdf12-trig"
@@ -14,7 +13,7 @@ TriG with triple terms and base direction.
 
 ## Facts
 
-| | |
+| Fact | Value |
 | --- | --- |
 | **Token** | `rdf12-trig` |
 | **Address** | `https://ekgf.org/conformance-profiles/rdf12-trig` |

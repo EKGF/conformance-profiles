@@ -1,6 +1,5 @@
 ---
 title: "RDF 1.1 Turtle"
-description: "Turtle without triple terms."
 permalink: /rdf11-turtle/
 grapharch:
   subject: "https://ekgf.org/conformance-profiles/rdf11-turtle"
@@ -14,7 +13,7 @@ Turtle without triple terms.
 
 ## Facts
 
-| | |
+| Fact | Value |
 | --- | --- |
 | **Token** | `rdf11-turtle` |
 | **Address** | `https://ekgf.org/conformance-profiles/rdf11-turtle` |

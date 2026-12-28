@@ -1,6 +1,5 @@
 ---
 title: "OWL 2 XML Serialization (OWL/XML)"
-description: "OWL in XML. Not RDF/XML."
 permalink: /owl2-xml/
 grapharch:
   subject: "https://ekgf.org/conformance-profiles/owl2-xml"
@@ -14,7 +13,7 @@ OWL in XML. Not RDF/XML.
 
 ## Facts
 
-| | |
+| Fact | Value |
 | --- | --- |
 | **Token** | `owl2-xml` |
 | **Address** | `https://ekgf.org/conformance-profiles/owl2-xml` |

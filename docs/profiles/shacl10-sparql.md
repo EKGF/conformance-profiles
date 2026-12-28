@@ -1,6 +1,5 @@
 ---
 title: "SHACL 1.0 SPARQL"
-description: "Part 2 of the specification: all of SHACL Core plus constraints and constraint components in SPARQL."
 permalink: /shacl10-sparql/
 grapharch:
   subject: "https://ekgf.org/conformance-profiles/shacl10-sparql"
@@ -14,7 +13,7 @@ Part 2 of the specification: all of SHACL Core plus constraints and constraint c
 
 ## Facts
 
-| | |
+| Fact | Value |
 | --- | --- |
 | **Token** | `shacl10-sparql` |
 | **Address** | `https://ekgf.org/conformance-profiles/shacl10-sparql` |

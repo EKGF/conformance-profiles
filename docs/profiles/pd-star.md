@@ -1,6 +1,5 @@
 ---
 title: "pD* (ter Horst)"
-description: "The pD* semantics of H. J. ter Horst: RDF Schema with a semantic extension that involves the OWL vocabulary of 2004. A journal article, not a W3C text. The OWL 2 specification names it as an inspiration for OWL 2 RL."
 permalink: /pd-star/
 grapharch:
   subject: "https://ekgf.org/conformance-profiles/pd-star"
@@ -14,7 +13,7 @@ The pD\* semantics of H. J. ter Horst: RDF Schema with a semantic extension that
 
 ## Facts
 
-| | |
+| Fact | Value |
 | --- | --- |
 | **Token** | `pd-star` |
 | **Address** | `https://ekgf.org/conformance-profiles/pd-star` |

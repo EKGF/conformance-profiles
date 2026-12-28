@@ -1,6 +1,5 @@
 ---
 title: "OWL 2 Manchester Syntax"
-description: "A readable text form."
 permalink: /owl2-manchester/
 grapharch:
   subject: "https://ekgf.org/conformance-profiles/owl2-manchester"
@@ -14,7 +13,7 @@ A readable text form.
 
 ## Facts
 
-| | |
+| Fact | Value |
 | --- | --- |
 | **Token** | `owl2-manchester` |
 | **Address** | `https://ekgf.org/conformance-profiles/owl2-manchester` |

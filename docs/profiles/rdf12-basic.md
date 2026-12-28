@@ -1,6 +1,5 @@
 ---
 title: "RDF 1.2 Basic"
-description: "RDF 1.2 without triple terms. W3C version label \"1.2-basic\"."
 permalink: /rdf12-basic/
 grapharch:
   subject: "https://ekgf.org/conformance-profiles/rdf12-basic"
@@ -14,7 +13,7 @@ RDF 1.2 without triple terms. W3C version label "1.2-basic".
 
 ## Facts
 
-| | |
+| Fact | Value |
 | --- | --- |
 | **Token** | `rdf12-basic` |
 | **Address** | `https://ekgf.org/conformance-profiles/rdf12-basic` |

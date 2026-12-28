@@ -1,6 +1,5 @@
 ---
 title: "SHACL 1.2 Inference Rules"
-description: "Triple rules, SPARQL rules, conditions, layers and order, and rule templates."
 permalink: /shacl12-inference-rules/
 grapharch:
   subject: "http://www.w3.org/ns/shacl/profile/rules"
@@ -14,7 +13,7 @@ Triple rules, SPARQL rules, conditions, layers and order, and rule templates.
 
 ## Facts
 
-| | |
+| Fact | Value |
 | --- | --- |
 | **Token** | `shacl12-inference-rules` |
 | **Address** | `http://www.w3.org/ns/shacl/profile/rules` (of the publisher of the specification) |

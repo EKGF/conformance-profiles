@@ -1,6 +1,5 @@
 ---
 title: "RDFS 1.2"
-description: "RDFS entailment of RDF 1.2, with the infinite list of container properties."
 permalink: /rdfs12/
 grapharch:
   subject: "https://ekgf.org/conformance-profiles/rdfs12"
@@ -14,7 +13,7 @@ RDFS entailment of RDF 1.2, with the infinite list of container properties.
 
 ## Facts
 
-| | |
+| Fact | Value |
 | --- | --- |
 | **Token** | `rdfs12` |
 | **Address** | `https://ekgf.org/conformance-profiles/rdfs12` |

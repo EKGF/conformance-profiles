@@ -51,10 +51,10 @@ class Pages:
 
     @staticmethod
     def front(title: str, route: str, description: str, subject: str = '') -> str:
-        lines = ['---', f'title: {quoted(title)}', f'description: {quoted(description)}',
-                 f'permalink: /{route}/']
-        if subject:
-            lines += ['grapharch:', f'  subject: {quoted(subject)}']
+        lines = ['---', f'title: {quoted(title)}', f'permalink: /{route}/']
+        # A page about a subject takes the description from the data; a second one is a conflict.
+        lines += (['grapharch:', f'  subject: {quoted(subject)}'] if subject
+                  else [f'description: {quoted(description)}'])
         return '\n'.join(lines + ['---', '', MADE, f'# {plain(title)}', ''])
 
     def term(self, iri: str, folder: str = '../') -> str:
@@ -100,7 +100,7 @@ class Pages:
         parts = [self.front(p.label, p.token, p.description, p.iri), plain(p.description), '']
         if p.token in self.texts:
             parts += [self.texts[p.token].strip(), '']
-        parts += ['## Facts', '', '| | |', '| --- | --- |',
+        parts += ['## Facts', '', '| Fact | Value |', '| --- | --- |',
                   *(f'| **{name}** | {value} |' for name, value in rows), '',
                   self.data_link()]
         return '\n'.join(parts) + '\n'

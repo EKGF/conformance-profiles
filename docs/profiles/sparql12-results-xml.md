@@ -1,6 +1,5 @@
 ---
 title: "SPARQL 1.2 results in XML"
-description: "Also triple terms and base direction."
 permalink: /sparql12-results-xml/
 grapharch:
   subject: "https://ekgf.org/conformance-profiles/sparql12-results-xml"
@@ -14,7 +13,7 @@ Also triple terms and base direction.
 
 ## Facts
 
-| | |
+| Fact | Value |
 | --- | --- |
 | **Token** | `sparql12-results-xml` |
 | **Address** | `https://ekgf.org/conformance-profiles/sparql12-results-xml` |
