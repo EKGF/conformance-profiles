@@ -1,6 +1,6 @@
 ---
 title: "Datalog without recursion"
-nav_order: 4
+nav_order: 6
 permalink: /datalog-nonrecursive/
 grapharch:
   subject: "https://ekgf.org/conformance-profiles/datalog-nonrecursive"

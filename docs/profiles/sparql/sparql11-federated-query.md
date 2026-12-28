@@ -1,6 +1,6 @@
 ---
 title: "SPARQL 1.1 Federated Query"
-nav_order: 8
+nav_order: 9
 permalink: /sparql11-federated-query/
 grapharch:
   subject: "https://ekgf.org/conformance-profiles/sparql11-federated-query"
@@ -24,7 +24,7 @@ It is an extension of [`sparql11-query`](sparql11-query.md). More on the page [S
 | **Token** | `sparql11-federated-query` |
 | **Address** | `https://ekgf.org/conformance-profiles/sparql11-federated-query` |
 | **Family** | [SPARQL](../../families/sparql.md) |
-| **Group** | [SPARQL 1.1](../../terms.md#group-sparql11) |
+| **Group** | [SPARQL 1.0 and 1.1](../../terms.md#group-sparql11) |
 | **Status** | [Recommendation](../../terms.md#recommendation) |
 | **Token is** | [stable](../../terms.md#stable) |
 | **Specification** | [SPARQL 1.1 Federated Query](https://www.w3.org/TR/2013/REC-sparql11-federated-query-20130321/) (version 1.1, 2013-03-21) |

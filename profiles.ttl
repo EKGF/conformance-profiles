@@ -542,8 +542,8 @@ conf:group-owl-semantics a skos:Concept ;
     rdfs:isDefinedBy <> .
 
 conf:group-sparql11 a skos:Concept ;
-    skos:prefLabel "SPARQL 1.1"@en ;
-    skos:definition "Queries, updates, protocols and result formats of SPARQL 1.1."@en ;
+    skos:prefLabel "SPARQL 1.0 and 1.1"@en ;
+    skos:definition "Queries of SPARQL 1.0, and queries, updates, protocols and result formats of SPARQL 1.1."@en ;
     skos:inScheme conf:groups ;
     skos:broader conf:family-sparql ;
     conf:position 6 ;
@@ -1095,7 +1095,24 @@ ent:OWL-RDF-Based
             prof:hasArtifact <https://doi.org/10.1016/j.websem.2005.06.001> ] .
 
 # ----------------------------------------------------------------------
-# SPARQL 1.1
+# SPARQL 1.0 and 1.1
+
+# The status of the text of 2008 says that 1.1 "adds features to this 2008 version". The W3C changed the tests later, to fit RDF 1.1.
+sd:SPARQL10Query
+    a prof:Profile ;
+    prof:hasToken "sparql10-query"^^xsd:token ;
+    rdfs:label "SPARQL 1.0 Query"@en ;
+    dct:description "The first version: queries only, without counting, subqueries and paths. Its tests are over RDF 1.1."@en ;
+    conf:group conf:group-sparql11 ;
+    conf:status conf:recommendation ;
+    conf:stability conf:draft ;
+    prof:isProfileOf sd:SPARQL11Query ;
+    prof:hasResource
+        [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
+            prof:hasArtifact <https://www.w3.org/TR/2008/REC-rdf-sparql-query-20080115/> ] ,
+        [ a prof:ResourceDescriptor ; prof:hasRole role:validation ;
+            prof:hasArtifact <https://github.com/w3c/rdf-tests/tree/main/sparql/sparql10> ;
+            rdfs:comment "484 cases on 28 December 2026: results 285, syntax 199"@en ] .
 
 sd:SPARQL11Query
     a prof:Profile ;
@@ -1715,6 +1732,40 @@ ent:RIF
         [ a prof:ResourceDescriptor ; prof:hasRole role:validation ;
             prof:hasArtifact <https://github.com/w3c/data-shapes/tree/gh-pages/shacl12-test-suite/tests/sparql-rl> ;
             rdfs:comment "394 cases on 28 December 2026: syntax 212, well-formed rules 86, layers 21, results 75"@en ] .
+
+# Two conditions for a set of rules. The draft defines results only for rules that satisfy both. A set with layers is also well-formed here,
+# as in the tests of the W3C.
+:sparql12-rl-well-formed
+    a prof:Profile ;
+    prof:hasToken "sparql12-rl-well-formed"^^xsd:token ;
+    rdfs:label "SPARQL 1.2 RL, well-formed"@en ;
+    dct:description "Rules in which each variable has a value before it is used, and each blank node stays in one pattern (section 4.2)."@en ;
+    conf:group conf:group-rules ;
+    conf:status conf:working-draft ;
+    conf:stability conf:draft ;
+    prof:isProfileOf :sparql12-rl ;
+    prof:hasResource
+        [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
+            prof:hasArtifact <https://www.w3.org/TR/2026/WD-sparql12-rl-20261222/> ] ,
+        [ a prof:ResourceDescriptor ; prof:hasRole role:validation ;
+            prof:hasArtifact <https://github.com/w3c/data-shapes/tree/gh-pages/shacl12-test-suite/tests/sparql-rl> ;
+            rdfs:comment "86 cases on 28 December 2026"@en ] .
+
+:sparql12-rl-stratified
+    a prof:Profile ;
+    prof:hasToken "sparql12-rl-stratified"^^xsd:token ;
+    rdfs:label "SPARQL 1.2 RL, stratified"@en ;
+    dct:description "Well-formed rules that fit in layers: no rule depends on its own result through a negation, an aggregate, a calculation or a new term (section 4.4)."@en ;
+    conf:group conf:group-rules ;
+    conf:status conf:working-draft ;
+    conf:stability conf:draft ;
+    prof:isProfileOf :sparql12-rl-well-formed ;
+    prof:hasResource
+        [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
+            prof:hasArtifact <https://www.w3.org/TR/2026/WD-sparql12-rl-20261222/> ] ,
+        [ a prof:ResourceDescriptor ; prof:hasRole role:validation ;
+            prof:hasArtifact <https://github.com/w3c/data-shapes/tree/gh-pages/shacl12-test-suite/tests/sparql-rl> ;
+            rdfs:comment "21 cases on 28 December 2026"@en ] .
 
 # ----------------------------------------------------------------------
 # Datalog
@@ -2793,6 +2844,13 @@ ent:RIF
     conf:access conf:free ;
     owl:versionInfo "1.1" ;
     dct:issued "2013-03-21"^^xsd:date .
+
+<https://www.w3.org/TR/2008/REC-rdf-sparql-query-20080115/>
+    dct:title "SPARQL Query Language for RDF"@en ;
+    dct:publisher conf:publisher-w3c ;
+    conf:access conf:free ;
+    owl:versionInfo "1.0" ;
+    dct:issued "2008-01-15"^^xsd:date .
 
 <https://www.w3.org/TR/2013/REC-sparql11-query-20130321/>
     dct:title "SPARQL 1.1 Query Language"@en ;

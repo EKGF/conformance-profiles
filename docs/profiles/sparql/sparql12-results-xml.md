@@ -1,6 +1,6 @@
 ---
 title: "SPARQL 1.2 results in XML"
-nav_order: 16
+nav_order: 17
 permalink: /sparql12-results-xml/
 grapharch:
   subject: "https://ekgf.org/conformance-profiles/sparql12-results-xml"

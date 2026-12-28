@@ -1,6 +1,6 @@
 ---
 title: "SPARQL 1.2 Entailment Regimes"
-nav_order: 21
+nav_order: 22
 permalink: /sparql12-entailment/
 grapharch:
   subject: "https://ekgf.org/conformance-profiles/sparql12-entailment"

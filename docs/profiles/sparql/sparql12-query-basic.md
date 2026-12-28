@@ -1,6 +1,6 @@
 ---
 title: "SPARQL 1.2 Query, basic"
-nav_order: 12
+nav_order: 13
 permalink: /sparql12-query-basic/
 grapharch:
   subject: "https://ekgf.org/conformance-profiles/sparql12-query-basic"

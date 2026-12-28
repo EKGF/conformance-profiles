@@ -74,6 +74,8 @@ The list has [`rif-core`](../profiles/rules/rif-core.md), and [`rif-core-entailm
 
 [`sparql12-rl`](../profiles/rules/sparql12-rl.md) has recursion, "not" in layers, calculations, and grouping with counts and sums. The first draft is of 9 December 2025, and its old address ends in `shacl12-rules`. It changes quickly, so always name the date.
 
+The draft says what the results are only when the rules satisfy two conditions. Each variable has a value before a rule uses it: [`sparql12-rl-well-formed`](../profiles/rules/sparql12-rl-well-formed.md). And the rules fit in layers: [`sparql12-rl-stratified`](../profiles/rules/sparql12-rl-stratified.md).
+
 It has nothing to do with [`owl2-rl`](../profiles/owl/owl2-rl.md). There, RL is a size of OWL 2.
 
 ## The official tests

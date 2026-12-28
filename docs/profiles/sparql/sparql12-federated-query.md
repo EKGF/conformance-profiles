@@ -1,6 +1,6 @@
 ---
 title: "SPARQL 1.2 Federated Query"
-nav_order: 19
+nav_order: 20
 permalink: /sparql12-federated-query/
 grapharch:
   subject: "https://ekgf.org/conformance-profiles/sparql12-federated-query"

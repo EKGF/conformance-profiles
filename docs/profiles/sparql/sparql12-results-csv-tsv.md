@@ -1,6 +1,6 @@
 ---
 title: "SPARQL 1.2 results in CSV and TSV"
-nav_order: 15
+nav_order: 16
 permalink: /sparql12-results-csv-tsv/
 grapharch:
   subject: "https://ekgf.org/conformance-profiles/sparql12-results-csv-tsv"

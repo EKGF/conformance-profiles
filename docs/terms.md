@@ -647,7 +647,7 @@ These are the words of our own in the data. The other words come from the [Profi
 
 ## conf:group-sparql11
 
-**SPARQL 1.1** (Concept). Queries, updates, protocols and result formats of SPARQL 1.1.
+**SPARQL 1.0 and 1.1** (Concept). Queries of SPARQL 1.0, and queries, updates, protocols and result formats of SPARQL 1.1.
 
 `https://ekgf.org/conformance-profiles/terms#group-sparql11`
 

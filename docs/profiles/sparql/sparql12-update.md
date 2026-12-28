@@ -1,6 +1,6 @@
 ---
 title: "SPARQL 1.2 Update"
-nav_order: 13
+nav_order: 14
 permalink: /sparql12-update/
 grapharch:
   subject: "https://ekgf.org/conformance-profiles/sparql12-update"

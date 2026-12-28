@@ -20,8 +20,8 @@ pub enum Group {
     OwlLanguage,
     /// OWL semantics and rules: What follows from an OWL ontology.
     OwlSemantics,
-    /// SPARQL 1.1: Queries, updates, protocols and result formats of SPARQL
-    /// 1.1.
+    /// SPARQL 1.0 and 1.1: Queries of SPARQL 1.0, and queries, updates,
+    /// protocols and result formats of SPARQL 1.1.
     Sparql11,
     /// SPARQL 1.2: Queries, updates, rules, protocols and result formats of
     /// SPARQL 1.2.
@@ -119,7 +119,7 @@ impl Group {
             Self::Datatypes => "Sets of recognized datatypes",
             Self::OwlLanguage => "OWL 2 language",
             Self::OwlSemantics => "OWL semantics and rules",
-            Self::Sparql11 => "SPARQL 1.1",
+            Self::Sparql11 => "SPARQL 1.0 and 1.1",
             Self::Sparql12 => "SPARQL 1.2",
             Self::Shacl10 => "SHACL 1.0",
             Self::Shacl12 => "SHACL 1.2",
@@ -154,7 +154,8 @@ impl Group {
             Self::OwlLanguage => "Which OWL 2 ontologies are allowed.",
             Self::OwlSemantics => "What follows from an OWL ontology.",
             Self::Sparql11 => {
-                "Queries, updates, protocols and result formats of SPARQL 1.1."
+                "Queries of SPARQL 1.0, and queries, updates, protocols and \
+                 result formats of SPARQL 1.1."
             },
             Self::Sparql12 => {
                 "Queries, updates, rules, protocols and result formats of \

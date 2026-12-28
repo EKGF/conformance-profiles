@@ -34,6 +34,7 @@ It has nothing to do with OWL 2 RL ([`owl2-rl`](../owl/owl2-rl.md)). It is also 
 | **Specification** | [SPARQL 1.2 RL](https://www.w3.org/TR/2026/WD-sparql12-rl-20261222/) (version 1.2, 2026-12-22) |
 | **Publisher** | [W3C](../../terms.md#publisher-w3c) |
 | **Access** | [free](../../terms.md#free) |
+| **Has the profiles** | [SPARQL 1.2 RL, well-formed](../rules/sparql12-rl-well-formed.md) |
 | **Tests** | <https://github.com/w3c/data-shapes/tree/gh-pages/shacl12-test-suite/tests/sparql-rl>: 394 cases on 28 December 2026: syntax 212, well-formed rules 86, layers 21, results 75 |
 
 The same facts for programs: [profiles.ttl](https://ekgf.org/conformance-profiles/list/profiles.ttl) (Turtle).

@@ -29,6 +29,8 @@ static LISTS: &[&[Record]] = &[
     #[cfg(feature = "drafts")]
     super::profiles_owl_semantics::DRAFTS,
     #[cfg(feature = "drafts")]
+    super::profiles_sparql11::DRAFTS,
+    #[cfg(feature = "drafts")]
     super::profiles_sparql12::DRAFTS,
     #[cfg(feature = "drafts")]
     super::profiles_shacl10::DRAFTS,
@@ -92,6 +94,8 @@ static ALL: &[Profile] = &[
     Profile::OWL2_RL_RDF_RULES_RDFS,
     #[cfg(feature = "drafts")]
     Profile::PD_STAR,
+    #[cfg(feature = "drafts")]
+    Profile::SPARQL10_QUERY,
     Profile::SPARQL11_QUERY,
     Profile::SPARQL11_UPDATE,
     Profile::SPARQL11_RESULTS_JSON,
@@ -156,6 +160,10 @@ static ALL: &[Profile] = &[
     Profile::RIF_CORE_ENTAILMENT,
     #[cfg(feature = "drafts")]
     Profile::SPARQL12_RL,
+    #[cfg(feature = "drafts")]
+    Profile::SPARQL12_RL_WELL_FORMED,
+    #[cfg(feature = "drafts")]
+    Profile::SPARQL12_RL_STRATIFIED,
     #[cfg(feature = "drafts")]
     Profile::DATALOG_NONRECURSIVE,
     #[cfg(feature = "drafts")]

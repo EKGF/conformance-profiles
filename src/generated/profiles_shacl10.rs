@@ -28,7 +28,7 @@ impl Profile {
     /// Started by the W3C working group and continued by the SHACL Community
     /// Group. The working group lists a version for SHACL 1.2 as abandoned.
     #[cfg(feature = "drafts")]
-    pub const SHACL10_COMPACT_SYNTAX: Self = Self::numbered(80);
+    pub const SHACL10_COMPACT_SYNTAX: Self = Self::numbered(81);
     /// SHACL 1.0 Core. Part 1 of the specification: targets, shapes,
     /// constraints, paths and the validation report.
     pub const SHACL10_CORE: Self = Self::numbered(28);

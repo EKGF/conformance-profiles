@@ -1,6 +1,6 @@
 ---
 title: "SPARQL 1.2 Graph Store Protocol"
-nav_order: 20
+nav_order: 21
 permalink: /sparql12-graph-store-protocol/
 grapharch:
   subject: "https://ekgf.org/conformance-profiles/sparql12-graph-store-protocol"

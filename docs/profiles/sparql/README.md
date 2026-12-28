@@ -11,12 +11,13 @@ description: "The profiles of the family \"SPARQL\"."
 
 Questions, changes, and the way to send them over the Web. More on the page [SPARQL](../../families/sparql.md).
 
-## SPARQL 1.1
+## SPARQL 1.0 and 1.1
 
-Queries, updates, protocols and result formats of SPARQL 1.1.
+Queries of SPARQL 1.0, and queries, updates, protocols and result formats of SPARQL 1.1.
 
 | Profile and token | Status | Token is | Publisher |
 | --- | --- | --- | --- |
+| [SPARQL 1.0 Query](sparql10-query.md) `sparql10-query` | [Recommendation](../../terms.md#recommendation) | [draft](../../terms.md#draft) | [W3C](../../terms.md#publisher-w3c) |
 | [SPARQL 1.1 Query](sparql11-query.md) `sparql11-query` | [Recommendation](../../terms.md#recommendation) | [stable](../../terms.md#stable) | [W3C](../../terms.md#publisher-w3c) |
 | [SPARQL 1.1 Update](sparql11-update.md) `sparql11-update` | [Recommendation](../../terms.md#recommendation) | [stable](../../terms.md#stable) | [W3C](../../terms.md#publisher-w3c) |
 | [SPARQL 1.1 results in JSON](sparql11-results-json.md) `sparql11-results-json` | [Recommendation](../../terms.md#recommendation) | [stable](../../terms.md#stable) | [W3C](../../terms.md#publisher-w3c) |

@@ -1,6 +1,6 @@
 ---
 title: "SPARQL 1.2 results in JSON"
-nav_order: 14
+nav_order: 15
 permalink: /sparql12-results-json/
 grapharch:
   subject: "https://ekgf.org/conformance-profiles/sparql12-results-json"

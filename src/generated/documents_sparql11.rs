@@ -42,6 +42,15 @@ pub(super) static REC_SPARQL11_PROTOCOL_20130321: Document = Document {
     access:    Access::Free,
 };
 
+#[cfg(feature = "drafts")]
+pub(super) static REC_RDF_SPARQL_QUERY_20080115: Document = Document {
+    title:     "SPARQL Query Language for RDF",
+    version:   Some("1.0"),
+    date:      Some(Date::new(2008, Some(1), Some(15))),
+    publisher: Publisher::W3c,
+    access:    Access::Free,
+};
+
 pub(super) static REC_SPARQL11_QUERY_20130321: Document = Document {
     title:     "SPARQL 1.1 Query Language",
     version:   Some("1.1"),

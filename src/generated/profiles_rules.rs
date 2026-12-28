@@ -29,7 +29,17 @@ impl Profile {
     /// SPARQL 1.2 RL. Rules in a syntax like SPARQL, with recursion, stratified
     /// negation, assignment, grouping and aggregates. Not related to OWL 2 RL.
     #[cfg(feature = "drafts")]
-    pub const SPARQL12_RL: Self = Self::numbered(92);
+    pub const SPARQL12_RL: Self = Self::numbered(93);
+    /// SPARQL 1.2 RL, stratified. Well-formed rules that fit in layers: no rule
+    /// depends on its own result through a negation, an aggregate, a
+    /// calculation or a new term (section 4.4).
+    #[cfg(feature = "drafts")]
+    pub const SPARQL12_RL_STRATIFIED: Self = Self::numbered(95);
+    /// SPARQL 1.2 RL, well-formed. Rules in which each variable has a value
+    /// before it is used, and each blank node stays in one pattern (section
+    /// 4.2).
+    #[cfg(feature = "drafts")]
+    pub const SPARQL12_RL_WELL_FORMED: Self = Self::numbered(94);
 }
 
 pub(super) static RECORDS: &[Record] = &[
@@ -81,27 +91,83 @@ pub(super) static RECORDS: &[Record] = &[
     },
 ];
 #[cfg(feature = "drafts")]
-pub(super) static DRAFTS: &[Record] = &[Record {
-    token:         "sparql12-rl",
-    iri:           Iri::new(
-        "https://ekgf.org/conformance-profiles/sparql12-rl",
-    ),
-    label:         "SPARQL 1.2 RL",
-    description:   "Rules in a syntax like SPARQL, with recursion, stratified \
-                    negation, assignment, grouping and aggregates. Not \
-                    related to OWL 2 RL.",
-    group:         Group::Rules,
-    status:        Status::WorkingDraft,
-    stability:     Stability::Draft,
-    options:       &[],
-    specification: Some(Specification::new(
-        &WD_SPARQL12_RL_20261222,
-        Iri::new("https://www.w3.org/TR/2026/WD-sparql12-rl-20261222/"),
-    )),
-    compatibility: None,
-    is_profile_of: &[],
-    requires:      &[],
-    parts:         &[],
-    replaces:      &[],
-    close_to:      &[],
-}];
+pub(super) static DRAFTS: &[Record] = &[
+    Record {
+        token:         "sparql12-rl",
+        iri:           Iri::new(
+            "https://ekgf.org/conformance-profiles/sparql12-rl",
+        ),
+        label:         "SPARQL 1.2 RL",
+        description:   "Rules in a syntax like SPARQL, with recursion, \
+                        stratified negation, assignment, grouping and \
+                        aggregates. Not related to OWL 2 RL.",
+        group:         Group::Rules,
+        status:        Status::WorkingDraft,
+        stability:     Stability::Draft,
+        options:       &[],
+        specification: Some(Specification::new(
+            &WD_SPARQL12_RL_20261222,
+            Iri::new("https://www.w3.org/TR/2026/WD-sparql12-rl-20261222/"),
+        )),
+        compatibility: None,
+        is_profile_of: &[],
+        requires:      &[],
+        parts:         &[],
+        replaces:      &[],
+        close_to:      &[],
+    },
+    Record {
+        token:         "sparql12-rl-well-formed",
+        iri:           Iri::new(
+            "https://ekgf.org/conformance-profiles/sparql12-rl-well-formed",
+        ),
+        label:         "SPARQL 1.2 RL, well-formed",
+        description:   "Rules in which each variable has a value before it is \
+                        used, and each blank node stays in one pattern \
+                        (section 4.2).",
+        group:         Group::Rules,
+        status:        Status::WorkingDraft,
+        stability:     Stability::Draft,
+        options:       &[],
+        specification: Some(Specification::new(
+            &WD_SPARQL12_RL_20261222,
+            Iri::new("https://www.w3.org/TR/2026/WD-sparql12-rl-20261222/"),
+        )),
+        compatibility: None,
+        is_profile_of: &[
+            #[cfg(feature = "drafts")]
+            Profile::SPARQL12_RL,
+        ],
+        requires:      &[],
+        parts:         &[],
+        replaces:      &[],
+        close_to:      &[],
+    },
+    Record {
+        token:         "sparql12-rl-stratified",
+        iri:           Iri::new(
+            "https://ekgf.org/conformance-profiles/sparql12-rl-stratified",
+        ),
+        label:         "SPARQL 1.2 RL, stratified",
+        description:   "Well-formed rules that fit in layers: no rule depends \
+                        on its own result through a negation, an aggregate, a \
+                        calculation or a new term (section 4.4).",
+        group:         Group::Rules,
+        status:        Status::WorkingDraft,
+        stability:     Stability::Draft,
+        options:       &[],
+        specification: Some(Specification::new(
+            &WD_SPARQL12_RL_20261222,
+            Iri::new("https://www.w3.org/TR/2026/WD-sparql12-rl-20261222/"),
+        )),
+        compatibility: None,
+        is_profile_of: &[
+            #[cfg(feature = "drafts")]
+            Profile::SPARQL12_RL_WELL_FORMED,
+        ],
+        requires:      &[],
+        parts:         &[],
+        replaces:      &[],
+        close_to:      &[],
+    },
+];

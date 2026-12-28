@@ -83,7 +83,7 @@ The eleventh document of version 1.1 is an overview.
 
 | Version | Status and date | What changed |
 | --- | --- | --- |
-| SPARQL 1.0 | Standard, 15 January 2008 | Queries only |
+| SPARQL 1.0 ([`sparql10-query`](../profiles/sparql/sparql10-query.md)) | Standard, 15 January 2008 | Queries only |
 | SPARQL 1.1 | **The standard**, 21 March 2013 | Changes to data, counting and sums, paths of any length, questions inside questions, "not", and the other parts in the table |
 | SPARQL 1.2 | **Draft**. Query: Working Draft of 22 December 2026 | Facts about facts, direction of text, and a line that says the version |
 
@@ -104,6 +104,7 @@ Look at which parts were tested. The largest group is about Query. The parts tha
 
 ## The official texts
 
+- [SPARQL 1.0](https://www.w3.org/TR/2008/REC-rdf-sparql-query-20080115/)
 - [SPARQL 1.1 Overview](https://www.w3.org/TR/2013/REC-sparql11-overview-20130321/): all parts with a short explanation
 - [Query](https://www.w3.org/TR/2013/REC-sparql11-query-20130321/), [Update](https://www.w3.org/TR/2013/REC-sparql11-update-20130321/), [Protocol](https://www.w3.org/TR/2013/REC-sparql11-protocol-20130321/), [Entailment Regimes](https://www.w3.org/TR/2013/REC-sparql11-entailment-20130321/)
 - Drafts of 1.2: [Query](https://www.w3.org/TR/2026/WD-sparql12-query-20261222/), [Update](https://www.w3.org/TR/2026/WD-sparql12-update-20261222/), [What's New](https://www.w3.org/TR/2026/DNOTE-sparql12-new-20260714/) (still very short)

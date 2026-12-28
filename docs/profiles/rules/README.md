@@ -20,6 +20,8 @@ Rule languages of the W3C.
 | [RIF Core](rif-core.md) `rif-core` | [Recommendation](../../terms.md#recommendation) | [stable](../../terms.md#stable) | [W3C](../../terms.md#publisher-w3c) |
 | [RIF Core entailment in SPARQL](rif-core-entailment.md) `rif-core-entailment` | [Recommendation](../../terms.md#recommendation) | [stable](../../terms.md#stable) | [W3C](../../terms.md#publisher-w3c) |
 | [SPARQL 1.2 RL](sparql12-rl.md) `sparql12-rl` | [Working Draft](../../terms.md#working-draft) | [draft](../../terms.md#draft) | [W3C](../../terms.md#publisher-w3c) |
+| [SPARQL 1.2 RL, well-formed](sparql12-rl-well-formed.md) `sparql12-rl-well-formed` | [Working Draft](../../terms.md#working-draft) | [draft](../../terms.md#draft) | [W3C](../../terms.md#publisher-w3c) |
+| [SPARQL 1.2 RL, stratified](sparql12-rl-stratified.md) `sparql12-rl-stratified` | [Working Draft](../../terms.md#working-draft) | [draft](../../terms.md#draft) | [W3C](../../terms.md#publisher-w3c) |
 
 ## Datalog
 
