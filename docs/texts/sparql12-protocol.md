@@ -1,0 +1,1 @@
+The **draft** of the way to send queries and changes to a service over the Web. It does the same job as [`sparql11-protocol`](../profiles/sparql/sparql11-protocol.md), for the languages of version 1.2. Name the date of the draft in a claim. More on the page [SPARQL](../families/sparql.md).

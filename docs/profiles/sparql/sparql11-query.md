@@ -10,12 +10,17 @@ grapharch:
 
 # SPARQL 1.1 Query
 
-SELECT, ASK, CONSTRUCT and DESCRIBE.
+This is the language to ask questions of RDF data. You describe a pattern with gaps, and the product fills them in. The four forms are `SELECT` (a table), `ASK` (yes or no), `CONSTRUCT` (new RDF) and `DESCRIBE` (what the product thinks is useful).
+
+It is the part that people mostly mean by "SPARQL". Changing data is another profile, [`sparql11-update`](sparql11-update.md), and so is asking over the Web, [`sparql11-protocol`](sparql11-protocol.md).
+
+A claim should name the exceptions, for example functions that are missing. More on the page [SPARQL](../../families/sparql.md).
 
 ## Facts
 
 | Fact | Value |
 | --- | --- |
+| **In short** | SELECT, ASK, CONSTRUCT and DESCRIBE. |
 | **Token** | `sparql11-query` |
 | **Address** | `http://www.w3.org/ns/sparql-service-description#SPARQL11Query` (of the publisher of the specification) |
 | **Family** | [SPARQL](../../families/sparql.md) |

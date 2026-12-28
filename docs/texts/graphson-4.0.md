@@ -1,0 +1,1 @@
+The version of GraphSON, the JSON format of Apache TinkerPop, that goes with [`gremlin-4.0`](../profiles/property-graphs/gremlin-4.0.md). On 28 December 2026 that is a trial version, so the format can still change. For use today see [`graphson-3.0`](../profiles/property-graphs/graphson-3.0.md). More on the page [Property graphs](../families/property-graphs.md).

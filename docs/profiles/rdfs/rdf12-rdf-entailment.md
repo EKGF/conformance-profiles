@@ -10,12 +10,15 @@ grapharch:
 
 # RDF 1.2 RDF entailment
 
-Always recognizes xsd:string, rdf:langString and rdf:dirLangString.
+This is [`rdf-entailment`](rdf-entailment.md) as the **draft** of RDF 1.2 defines it. Every program for it knows three datatypes: plain text, text with a language, and text with a language and a direction.
+
+Name the date of the draft in a claim. More on the page [RDFS and what follows](../../families/rdfs.md).
 
 ## Facts
 
 | Fact | Value |
 | --- | --- |
+| **In short** | Always recognizes xsd:string, rdf:langString and rdf:dirLangString. |
 | **Token** | `rdf12-rdf-entailment` |
 | **Address** | `https://ekgf.org/conformance-profiles/rdf12-rdf-entailment` |
 | **Family** | [RDFS and what follows](../../families/rdfs.md) |

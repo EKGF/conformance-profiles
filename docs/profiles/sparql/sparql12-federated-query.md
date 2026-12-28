@@ -10,12 +10,13 @@ grapharch:
 
 # SPARQL 1.2 Federated Query
 
-SERVICE.
+The **draft** of the extension that lets a query ask another service, with the word `SERVICE`. It does the same job as [`sparql11-federated-query`](sparql11-federated-query.md), for [`sparql12-query`](sparql12-query.md). More on the page [SPARQL](../../families/sparql.md).
 
 ## Facts
 
 | Fact | Value |
 | --- | --- |
+| **In short** | SERVICE. |
 | **Token** | `sparql12-federated-query` |
 | **Address** | `https://ekgf.org/conformance-profiles/sparql12-federated-query` |
 | **Family** | [SPARQL](../../families/sparql.md) |

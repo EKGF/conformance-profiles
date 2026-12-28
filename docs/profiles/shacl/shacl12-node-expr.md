@@ -10,12 +10,17 @@ grapharch:
 
 # SHACL 1.2 Node Expressions
 
-Functions that compute nodes, and constraints that use them. Dynamic SHACL is optional.
+A **node expression** is a small calculation inside a shape: *all shops in this street*, or *the number of people who work here*. This **draft** says how to write them and what comes out.
+
+Shapes can use the result, for example to choose what to check or to fill in a value. An optional part, called Dynamic SHACL, lets nearly every number or value in a shape be calculated.
+
+The idea comes from [`shacl10-af`](shacl10-af.md). More on the page [SHACL](../../families/shacl.md).
 
 ## Facts
 
 | Fact | Value |
 | --- | --- |
+| **In short** | Functions that compute nodes, and constraints that use them. Dynamic SHACL is optional. |
 | **Token** | `shacl12-node-expr` |
 | **Address** | `http://www.w3.org/ns/shacl/profile/node-expr` (of the publisher of the specification) |
 | **Family** | [SHACL](../../families/shacl.md) |

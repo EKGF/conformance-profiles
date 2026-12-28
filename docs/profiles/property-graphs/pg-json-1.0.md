@@ -10,12 +10,13 @@ grapharch:
 
 # PG-JSON 1.0
 
-The same data model in one JSON document.
+A property graph as one JSON document, with a list of nodes and a list of edges. It has the same model as [`pg-format-1.0`](pg-format-1.0.md), and comes from the same specification. For very large graphs, [`pg-jsonl-1.0`](pg-jsonl-1.0.md) is easier, because a program can read it line by line. More on the page [Property graphs](../../families/property-graphs.md).
 
 ## Facts
 
 | Fact | Value |
 | --- | --- |
+| **In short** | The same data model in one JSON document. |
 | **Token** | `pg-json-1.0` |
 | **Address** | `https://ekgf.org/conformance-profiles/pg-json-1.0` |
 | **Family** | [Property graphs](../../families/property-graphs.md) |

@@ -10,12 +10,15 @@ grapharch:
 
 # OWL 2 RL/RDF rules with RDFS
 
-The rules together with all of RDFS. The specification allows this combination (MAY), but gives it no name.
+Many people expect that the rules of OWL 2 RL give everything that RDFS gives. They don't, not entirely. The specification allows a product to add the rest, but has no name for that combination. This profile is the name.
+
+Use it for a product that applies the rules of [`owl2-rl-rdf-rules`](owl2-rl-rdf-rules.md) and also finds everything under [`rdfs`](../rdfs/rdfs.md). More on the page [OWL 2](../../families/owl.md).
 
 ## Facts
 
 | Fact | Value |
 | --- | --- |
+| **In short** | The rules together with all of RDFS. The specification allows this combination (MAY), but gives it no name. |
 | **Token** | `owl2-rl-rdf-rules-rdfs` |
 | **Address** | `https://ekgf.org/conformance-profiles/owl2-rl-rdf-rules-rdfs` |
 | **Family** | [OWL 2](../../families/owl.md) |

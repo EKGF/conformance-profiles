@@ -10,12 +10,15 @@ grapharch:
 
 # pySHACL 0.40.2, inference owlrl
 
-Inference option "owlrl". pySHACL uses the class OWLRL\_Semantics of owlrl, and asks for owlrl 7.6.2 or a later 7.x.
+pySHACL is a Python library that checks RDF data with SHACL. It has a setting to derive facts before it checks. This profile is what version 0.40.2 does when that setting is `owlrl`, the rules of OWL 2 RL.
+
+Other settings have profiles of their own: [`compat-pyshacl-0.40.2`](compat-pyshacl-0.40.2.md), [`compat-pyshacl-0.40.2-rdfs`](compat-pyshacl-0.40.2-rdfs.md) and [`compat-pyshacl-0.40.2-both`](compat-pyshacl-0.40.2-both.md). See also [Copies of products](../../families/products.md).
 
 ## Facts
 
 | Fact | Value |
 | --- | --- |
+| **In short** | Inference option "owlrl". pySHACL uses the class OWLRL\_Semantics of owlrl, and asks for owlrl 7.6.2 or a later 7.x. |
 | **Token** | `compat-pyshacl-0.40.2-owlrl` |
 | **Address** | `https://ekgf.org/conformance-profiles/compat-pyshacl-0.40.2-owlrl` |
 | **Family** | [Copies of products](../../families/products.md) |

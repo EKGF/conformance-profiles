@@ -10,12 +10,20 @@ grapharch:
 
 # RDF 1.1 TriG
 
-TriG without triple terms.
+TriG is Turtle for several graphs in one file. Each graph has a name and stands between braces:
+
+```trig
+@prefix ex: <http://example.org/> .
+ex:staffList { ex:ada ex:worksFor ex:bakery . }
+```
+
+Use it to keep facts from different sources apart. The version with one line per fact is [`rdf11-n-quads`](rdf11-n-quads.md). More on the page [RDF and its formats](../../families/rdf.md).
 
 ## Facts
 
 | Fact | Value |
 | --- | --- |
+| **In short** | TriG without triple terms. |
 | **Token** | `rdf11-trig` |
 | **Address** | `https://ekgf.org/conformance-profiles/rdf11-trig` |
 | **Family** | [RDF and its formats](../../families/rdf.md) |

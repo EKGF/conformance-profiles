@@ -10,12 +10,17 @@ grapharch:
 
 # OWL 2 EL
 
-A part of OWL 2 DL for ontologies with very many classes and properties.
+This size of OWL 2 is made for very large vocabularies. Large lists of medical terms use this part of the language. A program can work out the whole order of the classes in a time that grows moderately with the size.
+
+You can say *a bakery is a shop that sells some bread*. You can't say "not", "or", or that one relation is the opposite direction of another.
+
+For what follows, add [`owl2-direct-semantics`](owl2-direct-semantics.md). The other small sizes are [`owl2-ql`](owl2-ql.md) and [`owl2-rl`](owl2-rl.md). More on the page [OWL 2](../../families/owl.md).
 
 ## Facts
 
 | Fact | Value |
 | --- | --- |
+| **In short** | A part of OWL 2 DL for ontologies with very many classes and properties. |
 | **Token** | `owl2-el` |
 | **Address** | `http://www.w3.org/ns/owl-profile/EL` (of the publisher of the specification) |
 | **Family** | [OWL 2](../../families/owl.md) |

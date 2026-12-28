@@ -1,0 +1,1 @@
+The **draft** of the XML format for the answers of `SELECT` and `ASK` queries. It adds two things to [`sparql11-results-xml`](../profiles/sparql/sparql11-results-xml.md): triple terms, which are facts used as a value, and the direction of a text. More on the page [SPARQL](../families/sparql.md).

@@ -10,12 +10,13 @@ grapharch:
 
 # RDF 1.2 TriG
 
-TriG with triple terms and base direction.
+The **draft** of the next version of TriG, the format for several graphs in one file. Like [`rdf12-turtle`](rdf12-turtle.md) it adds facts about facts and the direction of a text. Files of [`rdf11-trig`](rdf11-trig.md) stay valid. More on the page [RDF and its formats](../../families/rdf.md).
 
 ## Facts
 
 | Fact | Value |
 | --- | --- |
+| **In short** | TriG with triple terms and base direction. |
 | **Token** | `rdf12-trig` |
 | **Address** | `https://ekgf.org/conformance-profiles/rdf12-trig` |
 | **Family** | [RDF and its formats](../../families/rdf.md) |

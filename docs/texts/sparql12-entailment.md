@@ -1,0 +1,1 @@
+The **draft** that says how a query can use facts that follow from the data. It has the same ways of reasoning, called regimes, as [`sparql11-entailment`](../profiles/sparql/sparql11-entailment.md). A claim has to name the regime, and the date of the draft. More on the page [SPARQL](../families/sparql.md).

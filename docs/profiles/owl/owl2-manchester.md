@@ -10,12 +10,22 @@ grapharch:
 
 # OWL 2 Manchester Syntax
 
-A readable text form.
+A way to write ontologies that is close to ordinary words:
+
+```text
+Class: Bakery
+    SubClassOf: Shop and (sells some Bread)
+```
+
+It puts everything about one class together. Many people find it the easiest form to write and discuss.
+
+It is a **Note** of W3C, not a standard, unlike the other documents of OWL 2. More on the page [OWL 2](../../families/owl.md).
 
 ## Facts
 
 | Fact | Value |
 | --- | --- |
+| **In short** | A readable text form. |
 | **Token** | `owl2-manchester` |
 | **Address** | `https://ekgf.org/conformance-profiles/owl2-manchester` |
 | **Family** | [OWL 2](../../families/owl.md) |

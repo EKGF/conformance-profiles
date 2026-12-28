@@ -10,12 +10,15 @@ grapharch:
 
 # CSV for neo4j-admin import
 
-CSV files with headers such as :ID, :LABEL, :START\_ID, :END\_ID and :TYPE. The format has no version of its own.
+CSV files are simple tables. The database Neo4j can load a graph from them, with special words in the headers: `:ID` for the name of a node, `:LABEL` for its kind, and `:START_ID` and `:END_ID` for the two ends of a relationship.
+
+It is the format of one product, and it has no version of its own. So name the release of Neo4j in a claim. Amazon Neptune has a similar format: [`neptune-opencypher-csv`](neptune-opencypher-csv.md). More on the page [Property graphs](../../families/property-graphs.md).
 
 ## Facts
 
 | Fact | Value |
 | --- | --- |
+| **In short** | CSV files with headers such as :ID, :LABEL, :START\_ID, :END\_ID and :TYPE. The format has no version of its own. |
 | **Token** | `neo4j-import-csv` |
 | **Address** | `https://ekgf.org/conformance-profiles/neo4j-import-csv` |
 | **Family** | [Property graphs](../../families/property-graphs.md) |

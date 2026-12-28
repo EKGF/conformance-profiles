@@ -10,12 +10,17 @@ grapharch:
 
 # SPARQL 1.1 Graph Store HTTP Protocol
 
-Read and change whole graphs over HTTP. The W3C short name is sparql11-http-rdf-update.
+This protocol handles whole graphs over the Web: get one, replace one, add to one, delete one. It uses the ordinary commands of the Web and needs no query.
+
+It is simpler than [`sparql11-update`](sparql11-update.md), and it does less: you can't change one fact inside a graph.
+
+W3C's address for the document ends in `sparql11-http-rdf-update`, an older name. More on the page [SPARQL](../../families/sparql.md).
 
 ## Facts
 
 | Fact | Value |
 | --- | --- |
+| **In short** | Read and change whole graphs over HTTP. The W3C short name is sparql11-http-rdf-update. |
 | **Token** | `sparql11-graph-store-protocol` |
 | **Address** | `https://ekgf.org/conformance-profiles/sparql11-graph-store-protocol` |
 | **Family** | [SPARQL](../../families/sparql.md) |

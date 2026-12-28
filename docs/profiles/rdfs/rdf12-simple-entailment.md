@@ -10,12 +10,15 @@ grapharch:
 
 # RDF 1.2 simple entailment
 
-Simple entailment of RDF 1.2.
+This is [`simple-entailment`](simple-entailment.md) as the **draft** of RDF 1.2 defines it. New compared with 1.1 are triple terms, facts used as a value. They need rules for what follows when a thing without a name occurs inside them.
+
+Most of W3C's tests for the meaning of RDF 1.2 are about this step. Name the date of the draft in a claim. More on the page [RDFS and what follows](../../families/rdfs.md).
 
 ## Facts
 
 | Fact | Value |
 | --- | --- |
+| **In short** | Simple entailment of RDF 1.2. |
 | **Token** | `rdf12-simple-entailment` |
 | **Address** | `https://ekgf.org/conformance-profiles/rdf12-simple-entailment` |
 | **Family** | [RDFS and what follows](../../families/rdfs.md) |

@@ -10,12 +10,17 @@ grapharch:
 
 # Simple entailment (any version)
 
-Blank nodes mean "something", and nothing else follows. The other regimes extend it. The IRI has no version; the specification named here is the current Recommendation.
+**Entailment** means: what follows from the facts. This is the smallest form of it. Nothing follows except what the graph itself says, perhaps with less detail.
+
+From *Ada works for the bakery* follows *Ada works for something*. That's all. That Ada is a person does not follow, even if the data says that every baker is one. For that you need [`rdfs`](rdfs.md).
+
+This profile has no version. If you test, use [`rdf11-simple-entailment`](rdf11-simple-entailment.md) or [`rdf12-simple-entailment`](rdf12-simple-entailment.md). More on the page [RDFS and what follows](../../families/rdfs.md).
 
 ## Facts
 
 | Fact | Value |
 | --- | --- |
+| **In short** | Blank nodes mean "something", and nothing else follows. The other regimes extend it. The IRI has no version; the specification named here is the current Recommendation. |
 | **Token** | `simple-entailment` |
 | **Address** | `http://www.w3.org/ns/entailment/Simple` (of the publisher of the specification) |
 | **Family** | [RDFS and what follows](../../families/rdfs.md) |

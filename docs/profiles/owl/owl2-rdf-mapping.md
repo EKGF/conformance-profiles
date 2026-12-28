@@ -10,12 +10,17 @@ grapharch:
 
 # OWL 2 Mapping to RDF Graphs
 
-From an ontology to RDF and back. Needed to compare the syntaxes.
+An ontology can be seen as a set of statements or as RDF triples. This standard says exactly how to go from one to the other, and back.
+
+You need it if you read ontologies from RDF files, or if you compare two files in different formats. One statement can become several triples. If one of them is missing, the statement can't be read back.
+
+It is not a format. The formats are, for example, [`rdf11-xml`](../rdf/rdf11-xml.md), [`owl2-functional`](owl2-functional.md) and [`owl2-manchester`](owl2-manchester.md). More on the page [OWL 2](../../families/owl.md).
 
 ## Facts
 
 | Fact | Value |
 | --- | --- |
+| **In short** | From an ontology to RDF and back. Needed to compare the syntaxes. |
 | **Token** | `owl2-rdf-mapping` |
 | **Address** | `https://ekgf.org/conformance-profiles/owl2-rdf-mapping` |
 | **Family** | [OWL 2](../../families/owl.md) |

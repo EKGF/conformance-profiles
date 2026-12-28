@@ -10,12 +10,18 @@ grapharch:
 
 # RDF 1.2 Full
 
-Also triple terms and text with a base direction. W3C version label "1.2".
+RDF 1.2 is the draft of the next version of RDF. It adds two things to RDF 1.1:
+
+- **Triple terms**: a fact used as a value, so that you can say something about it. *The mayor said that Ada works for the bakery.*
+- **The direction of a text**: right to left for Arabic and Hebrew, for example.
+
+A product that can't handle triple terms can claim the smaller level, [`rdf12-basic`](rdf12-basic.md). As long as RDF 1.2 is a draft, name the date of the text that you used. More on the page [RDF and its formats](../../families/rdf.md).
 
 ## Facts
 
 | Fact | Value |
 | --- | --- |
+| **In short** | Also triple terms and text with a base direction. W3C version label "1.2". |
 | **Token** | `rdf12` |
 | **Address** | `https://ekgf.org/conformance-profiles/rdf12` |
 | **Family** | [RDF and its formats](../../families/rdf.md) |

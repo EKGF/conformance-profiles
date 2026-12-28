@@ -10,12 +10,15 @@ grapharch:
 
 # JSON-LD 1.1 API
 
-Also expand, compact, flatten, remote documents and HTML.
+The same facts can be written in many ways in JSON-LD. This standard describes operations that bring a file into the form that you need: **expand** (all names in full), **compact** (short names) and **flatten** (one list of things). It also covers files on other websites, and JSON-LD inside web pages.
+
+Turning JSON-LD into RDF and back is described here as well. For products that only do that, [`json-ld11`](json-ld11.md) is the better claim. More on the page [RDF and its formats](../../families/rdf.md).
 
 ## Facts
 
 | Fact | Value |
 | --- | --- |
+| **In short** | Also expand, compact, flatten, remote documents and HTML. |
 | **Token** | `json-ld11-api` |
 | **Address** | `https://ekgf.org/conformance-profiles/json-ld11-api` |
 | **Family** | [RDF and its formats](../../families/rdf.md) |

@@ -10,12 +10,13 @@ grapharch:
 
 # GraphSON 4.0 (beta)
 
-The version of TinkerPop 4. It can still change.
+The version of GraphSON, the JSON format of Apache TinkerPop, that goes with [`gremlin-4.0`](gremlin-4.0.md). On 28 December 2026 that is a trial version, so the format can still change. For use today see [`graphson-3.0`](graphson-3.0.md). More on the page [Property graphs](../../families/property-graphs.md).
 
 ## Facts
 
 | Fact | Value |
 | --- | --- |
+| **In short** | The version of TinkerPop 4. It can still change. |
 | **Token** | `graphson-4.0` |
 | **Address** | `https://ekgf.org/conformance-profiles/graphson-4.0` |
 | **Family** | [Property graphs](../../families/property-graphs.md) |

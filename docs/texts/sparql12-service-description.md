@@ -1,0 +1,1 @@
+The **draft** of the description that a SPARQL service gives of itself: which languages, formats and functions it has. It does the same job as [`sparql11-service-description`](../profiles/sparql/sparql11-service-description.md). A description is what the service says about itself, not a test result. More on the page [SPARQL](../families/sparql.md).

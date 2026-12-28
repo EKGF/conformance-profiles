@@ -1,0 +1,1 @@
+The second version of GraphSON, the JSON format of Apache TinkerPop. It writes the type next to a single value: *this is a whole number of 32 bits*. Lists and maps are still ordinary JSON without a type of their own. That is what [`graphson-3.0`](../profiles/property-graphs/graphson-3.0.md) adds. More on the page [Property graphs](../families/property-graphs.md).

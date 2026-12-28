@@ -10,12 +10,21 @@ grapharch:
 
 # Gremlin 3.8
 
-The traversal language of Apache TinkerPop, current stable line.
+Gremlin is a language for property graphs from the open-source project Apache TinkerPop. You describe a walk through the graph, step by step:
+
+```text
+g.V().has('name', 'Ada').out('WORKS_FOR').values('name')
+```
+
+This is the current line. The older one is [`gremlin-3.7`](gremlin-3.7.md), and [`gremlin-4.0`](gremlin-4.0.md) is being prepared.
+
+There is no specification apart from the project's documentation and tests. The project asks makers of databases to run those tests. Some only count if a database has a certain ability, such as several values for one property. A claim should name those abilities. More on the page [Property graphs](../../families/property-graphs.md).
 
 ## Facts
 
 | Fact | Value |
 | --- | --- |
+| **In short** | The traversal language of Apache TinkerPop, current stable line. |
 | **Token** | `gremlin-3.8` |
 | **Address** | `https://ekgf.org/conformance-profiles/gremlin-3.8` |
 | **Family** | [Property graphs](../../families/property-graphs.md) |

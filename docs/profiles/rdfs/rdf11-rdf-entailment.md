@@ -10,12 +10,15 @@ grapharch:
 
 # RDF 1.1 RDF entailment
 
-Always recognizes xsd:string and rdf:langString.
+This is [`rdf-entailment`](rdf-entailment.md) as RDF 1.1 defines it: simple conclusions, and the meaning of a few words of RDF itself.
+
+Every program for this profile knows two datatypes: plain text, and text with a language. All others are a choice, so name them in a claim or a test. More on the page [RDFS and what follows](../../families/rdfs.md).
 
 ## Facts
 
 | Fact | Value |
 | --- | --- |
+| **In short** | Always recognizes xsd:string and rdf:langString. |
 | **Token** | `rdf11-rdf-entailment` |
 | **Address** | `https://ekgf.org/conformance-profiles/rdf11-rdf-entailment` |
 | **Family** | [RDFS and what follows](../../families/rdfs.md) |

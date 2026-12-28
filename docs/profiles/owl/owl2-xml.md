@@ -10,12 +10,15 @@ grapharch:
 
 # OWL 2 XML Serialization (OWL/XML)
 
-OWL in XML. Not RDF/XML.
+A way to write ontologies in XML that follows the structure of OWL 2. Choose it if you want to handle ontologies with ordinary XML tools.
+
+Don't mix it up with RDF/XML ([`rdf11-xml`](../rdf/rdf11-xml.md)). Both are XML and both can hold an ontology, but the files look quite different. Tools for OWL have to know RDF/XML. This format is a choice. More on the page [OWL 2](../../families/owl.md).
 
 ## Facts
 
 | Fact | Value |
 | --- | --- |
+| **In short** | OWL in XML. Not RDF/XML. |
 | **Token** | `owl2-xml` |
 | **Address** | `https://ekgf.org/conformance-profiles/owl2-xml` |
 | **Family** | [OWL 2](../../families/owl.md) |

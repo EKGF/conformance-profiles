@@ -1,0 +1,1 @@
+The **draft** of the extension that lets a query ask another service, with the word `SERVICE`. It does the same job as [`sparql11-federated-query`](../profiles/sparql/sparql11-federated-query.md), for [`sparql12-query`](../profiles/sparql/sparql12-query.md). More on the page [SPARQL](../families/sparql.md).

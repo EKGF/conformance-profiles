@@ -10,12 +10,13 @@ grapharch:
 
 # SPARQL 1.2 Service Description
 
-What an endpoint says about itself.
+The **draft** of the description that a SPARQL service gives of itself: which languages, formats and functions it has. It does the same job as [`sparql11-service-description`](sparql11-service-description.md). A description is what the service says about itself, not a test result. More on the page [SPARQL](../../families/sparql.md).
 
 ## Facts
 
 | Fact | Value |
 | --- | --- |
+| **In short** | What an endpoint says about itself. |
 | **Token** | `sparql12-service-description` |
 | **Address** | `https://ekgf.org/conformance-profiles/sparql12-service-description` |
 | **Family** | [SPARQL](../../families/sparql.md) |

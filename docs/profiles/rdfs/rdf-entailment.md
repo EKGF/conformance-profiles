@@ -10,12 +10,17 @@ grapharch:
 
 # RDF entailment (any version)
 
-Simple entailment plus the RDF vocabulary and the datatypes that RDF requires. The IRI has no version; the specification named here is the current Recommendation.
+This is the second step of what follows from RDF data. It adds the meaning of a few words of RDF itself. For example, from *Ada works for the bakery* follows that "works for" is a property.
+
+Few people need this step by itself. It is the ground on which [`rdfs`](rdfs.md) is built.
+
+This profile has no version. For tests use [`rdf11-rdf-entailment`](rdf11-rdf-entailment.md) or [`rdf12-rdf-entailment`](rdf12-rdf-entailment.md). More on the page [RDFS and what follows](../../families/rdfs.md).
 
 ## Facts
 
 | Fact | Value |
 | --- | --- |
+| **In short** | Simple entailment plus the RDF vocabulary and the datatypes that RDF requires. The IRI has no version; the specification named here is the current Recommendation. |
 | **Token** | `rdf-entailment` |
 | **Address** | `http://www.w3.org/ns/entailment/RDF` (of the publisher of the specification) |
 | **Family** | [RDFS and what follows](../../families/rdfs.md) |

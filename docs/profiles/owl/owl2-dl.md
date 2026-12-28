@@ -10,12 +10,17 @@ grapharch:
 
 # OWL 2 DL
 
-Ontologies that follow the restrictions of section 3 of the structural specification.
+OWL 2 DL is the largest size of OWL 2 for which a reasoner can always reach an answer, at least in theory. To make that possible, an ontology has to follow some limits. For example, some combinations of a relation chain and counting are not allowed.
+
+"Can always reach an answer" doesn't mean "soon". For large ontologies look at the smaller sizes: [`owl2-el`](owl2-el.md), [`owl2-ql`](owl2-ql.md) and [`owl2-rl`](owl2-rl.md).
+
+DL says which ontologies are allowed. For what follows from them, add [`owl2-direct-semantics`](owl2-direct-semantics.md). More on the page [OWL 2](../../families/owl.md).
 
 ## Facts
 
 | Fact | Value |
 | --- | --- |
+| **In short** | Ontologies that follow the restrictions of section 3 of the structural specification. |
 | **Token** | `owl2-dl` |
 | **Address** | `http://www.w3.org/ns/owl-profile/DL` (of the publisher of the specification) |
 | **Family** | [OWL 2](../../families/owl.md) |

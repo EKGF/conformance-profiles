@@ -10,12 +10,15 @@ grapharch:
 
 # RIF Core entailment in SPARQL
 
-The regime that a query uses with a RIF document. Not the language itself.
+This profile connects two standards: a query in SPARQL that also uses facts that follow from rules in RIF. The data points to a file with rules, and the answers include the conclusions.
+
+It is one of the ways of reasoning in [`sparql11-entailment`](../sparql/sparql11-entailment.md). The language of the rules is [`rif-core`](rif-core.md). More on the page [Rules and Datalog](../../families/rules.md).
 
 ## Facts
 
 | Fact | Value |
 | --- | --- |
+| **In short** | The regime that a query uses with a RIF document. Not the language itself. |
 | **Token** | `rif-core-entailment` |
 | **Address** | `http://www.w3.org/ns/entailment/RIF` (of the publisher of the specification) |
 | **Family** | [Rules and Datalog](../../families/rules.md) |

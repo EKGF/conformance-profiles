@@ -10,12 +10,13 @@ grapharch:
 
 # SPARQL 1.2 results in XML
 
-Also triple terms and base direction.
+The **draft** of the XML format for the answers of `SELECT` and `ASK` queries. It adds two things to [`sparql11-results-xml`](sparql11-results-xml.md): triple terms, which are facts used as a value, and the direction of a text. More on the page [SPARQL](../../families/sparql.md).
 
 ## Facts
 
 | Fact | Value |
 | --- | --- |
+| **In short** | Also triple terms and base direction. |
 | **Token** | `sparql12-results-xml` |
 | **Address** | `https://ekgf.org/conformance-profiles/sparql12-results-xml` |
 | **Family** | [SPARQL](../../families/sparql.md) |

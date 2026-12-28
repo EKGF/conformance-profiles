@@ -10,12 +10,15 @@ grapharch:
 
 # RDF 1.1 RDF/XML
 
-RDF/XML without triple terms.
+RDF/XML is the oldest format for RDF. It puts the facts in XML.
+
+It's hard to read for people, and the same facts can be written in many ways. So don't handle it with ordinary XML tools that expect one fixed form. But it is still needed: many older files use it, and it is the format that every tool for [OWL 2](../../families/owl.md) has to know. More on the page [RDF and its formats](../../families/rdf.md).
 
 ## Facts
 
 | Fact | Value |
 | --- | --- |
+| **In short** | RDF/XML without triple terms. |
 | **Token** | `rdf11-xml` |
 | **Address** | `https://ekgf.org/conformance-profiles/rdf11-xml` |
 | **Family** | [RDF and its formats](../../families/rdf.md) |

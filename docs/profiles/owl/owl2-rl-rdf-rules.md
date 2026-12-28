@@ -10,12 +10,19 @@ grapharch:
 
 # OWL 2 RL/RDF rules
 
-The rules of section 4.3 (tables 4 to 9), on any RDF graph. The W3C calls them a partial axiomatization of the RDF-Based Semantics. They leave out the axiomatic triples of RDF and RDFS and some entailment rules of RDFS.
+The specification of OWL 2 RL has a list of ready-made rules on RDF triples. This is what a product mostly has if it "supports OWL RL".
+
+An example of such a rule: if *x is the same as y*, and *x works for z*, then *y works for z*.
+
+The rules work on any RDF graph. What they find is right under [`owl2-rdf-based-semantics`](owl2-rdf-based-semantics.md). For ontologies of size [`owl2-rl`](owl2-rl.md) they find all facts of certain simple forms. For other data they can miss conclusions.
+
+They don't give everything of RDFS. For that, see [`owl2-rl-rdf-rules-rdfs`](owl2-rl-rdf-rules-rdfs.md). More on the page [OWL 2](../../families/owl.md).
 
 ## Facts
 
 | Fact | Value |
 | --- | --- |
+| **In short** | The rules of section 4.3 (tables 4 to 9), on any RDF graph. The W3C calls them a partial axiomatization of the RDF-Based Semantics. They leave out the axiomatic triples of RDF and RDFS and some entailment rules of RDFS. |
 | **Token** | `owl2-rl-rdf-rules` |
 | **Address** | `https://ekgf.org/conformance-profiles/owl2-rl-rdf-rules` |
 | **Family** | [OWL 2](../../families/owl.md) |

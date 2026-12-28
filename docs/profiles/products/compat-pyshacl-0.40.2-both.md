@@ -10,12 +10,15 @@ grapharch:
 
 # pySHACL 0.40.2, inference both
 
-Inference option "both", also written "all" and "rdfsowlrl". pySHACL uses its own class CustomRDFSOWLRLSemantics here.
+pySHACL is a Python library that checks RDF data with SHACL. It has a setting to derive facts before it checks. This profile is what version 0.40.2 does when that setting is `both`: RDFS and the rules of OWL 2 RL.
+
+Other settings have profiles of their own: [`compat-pyshacl-0.40.2`](compat-pyshacl-0.40.2.md), [`compat-pyshacl-0.40.2-rdfs`](compat-pyshacl-0.40.2-rdfs.md) and [`compat-pyshacl-0.40.2-owlrl`](compat-pyshacl-0.40.2-owlrl.md). See also [Copies of products](../../families/products.md).
 
 ## Facts
 
 | Fact | Value |
 | --- | --- |
+| **In short** | Inference option "both", also written "all" and "rdfsowlrl". pySHACL uses its own class CustomRDFSOWLRLSemantics here. |
 | **Token** | `compat-pyshacl-0.40.2-both` |
 | **Address** | `https://ekgf.org/conformance-profiles/compat-pyshacl-0.40.2-both` |
 | **Family** | [Copies of products](../../families/products.md) |

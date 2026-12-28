@@ -10,12 +10,15 @@ grapharch:
 
 # SPARQL 1.1 results in CSV and TSV
 
-Results of SELECT in CSV and TSV.
+Two simple formats for the table that a `SELECT` query gives. **CSV** separates the columns with commas, and **TSV** with tabs. Spreadsheets read both.
+
+Take care with CSV: it keeps only the text of a value. You can no longer see if something was a name, a number or a text, or in which language. TSV does keep that. To pass answers on to a program, [`sparql11-results-json`](sparql11-results-json.md) is often the better choice. More on the page [SPARQL](../../families/sparql.md).
 
 ## Facts
 
 | Fact | Value |
 | --- | --- |
+| **In short** | Results of SELECT in CSV and TSV. |
 | **Token** | `sparql11-results-csv-tsv` |
 | **Address** | `https://ekgf.org/conformance-profiles/sparql11-results-csv-tsv` |
 | **Family** | [SPARQL](../../families/sparql.md) |

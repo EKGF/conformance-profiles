@@ -10,12 +10,22 @@ grapharch:
 
 # RDFS 1.1
 
-RDFS entailment of RDF 1.1, with the infinite list of container properties.
+This is [`rdfs`](rdfs.md) as the standard RDF 1.1 defines it: which facts follow from classes, subclasses, properties, domains and ranges.
+
+An example. Given are *every baker is a person* and *Ada is a baker*. Then *Ada is a person* follows.
+
+Two details for a claim:
+
+- **Datatypes.** Only two are required: plain text, and text with a language. Name the others that your product knows.
+- **The endless list.** RDFS has an endless number of facts about the words `rdf:_1`, `rdf:_2` and so on. No product lists them all. Say what yours does.
+
+More on the page [RDFS and what follows](../../families/rdfs.md).
 
 ## Facts
 
 | Fact | Value |
 | --- | --- |
+| **In short** | RDFS entailment of RDF 1.1, with the infinite list of container properties. |
 | **Token** | `rdfs11` |
 | **Address** | `https://ekgf.org/conformance-profiles/rdfs11` |
 | **Family** | [RDFS and what follows](../../families/rdfs.md) |

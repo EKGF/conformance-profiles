@@ -10,12 +10,13 @@ grapharch:
 
 # SPARQL 1.2 Entailment Regimes
 
-The same regimes and IRIs as in 1.1.
+The **draft** that says how a query can use facts that follow from the data. It has the same ways of reasoning, called regimes, as [`sparql11-entailment`](sparql11-entailment.md). A claim has to name the regime, and the date of the draft. More on the page [SPARQL](../../families/sparql.md).
 
 ## Facts
 
 | Fact | Value |
 | --- | --- |
+| **In short** | The same regimes and IRIs as in 1.1. |
 | **Token** | `sparql12-entailment` |
 | **Address** | `https://ekgf.org/conformance-profiles/sparql12-entailment` |
 | **Family** | [SPARQL](../../families/sparql.md) |

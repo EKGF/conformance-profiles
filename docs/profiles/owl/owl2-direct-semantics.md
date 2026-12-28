@@ -10,12 +10,15 @@ grapharch:
 
 # OWL 2 Direct Semantics
 
-Meaning of OWL 2 DL ontologies. Combine it with a language profile.
+OWL 2 has two definitions of what follows from an ontology. This one treats the ontology as a set of statements about classes, relations and things. It goes with [`owl2-dl`](owl2-dl.md) and the smaller sizes, and most classic reasoners use it.
+
+It is only half of a claim. The other half is the size: *[`owl2-el`](owl2-el.md) with `owl2-direct-semantics`*. The other definition is [`owl2-rdf-based-semantics`](owl2-rdf-based-semantics.md). More on the page [OWL 2](../../families/owl.md).
 
 ## Facts
 
 | Fact | Value |
 | --- | --- |
+| **In short** | Meaning of OWL 2 DL ontologies. Combine it with a language profile. |
 | **Token** | `owl2-direct-semantics` |
 | **Address** | `http://www.w3.org/ns/entailment/OWL-Direct` (of the publisher of the specification) |
 | **Family** | [OWL 2](../../families/owl.md) |

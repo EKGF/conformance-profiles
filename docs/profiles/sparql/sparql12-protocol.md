@@ -10,12 +10,13 @@ grapharch:
 
 # SPARQL 1.2 Protocol
 
-Queries and updates over HTTP.
+The **draft** of the way to send queries and changes to a service over the Web. It does the same job as [`sparql11-protocol`](sparql11-protocol.md), for the languages of version 1.2. Name the date of the draft in a claim. More on the page [SPARQL](../../families/sparql.md).
 
 ## Facts
 
 | Fact | Value |
 | --- | --- |
+| **In short** | Queries and updates over HTTP. |
 | **Token** | `sparql12-protocol` |
 | **Address** | `https://ekgf.org/conformance-profiles/sparql12-protocol` |
 | **Family** | [SPARQL](../../families/sparql.md) |

@@ -1,0 +1,1 @@
+The **draft** of the next version of N-Quads: one fact on each line, with the name of its graph. It adds facts about facts and the direction of a text. Like [`rdf12-n-triples`](../profiles/rdf/rdf12-n-triples.md) it describes a canonical form, exactly one way to write each fact. More on the page [RDF and its formats](../families/rdf.md).

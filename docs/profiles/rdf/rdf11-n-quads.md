@@ -10,12 +10,15 @@ grapharch:
 
 # RDF 1.1 N-Quads
 
-N-Quads without triple terms.
+N-Quads is [`rdf11-n-triples`](rdf11-n-triples.md) with a fourth part on the line: the name of the graph that the fact belongs to. So one file can hold a whole dataset.
+
+It's a good choice for a copy of a complete database. For people, [`rdf11-trig`](rdf11-trig.md) is easier to read. More on the page [RDF and its formats](../../families/rdf.md).
 
 ## Facts
 
 | Fact | Value |
 | --- | --- |
+| **In short** | N-Quads without triple terms. |
 | **Token** | `rdf11-n-quads` |
 | **Address** | `https://ekgf.org/conformance-profiles/rdf11-n-quads` |
 | **Family** | [RDF and its formats](../../families/rdf.md) |

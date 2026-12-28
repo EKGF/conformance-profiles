@@ -1,0 +1,3 @@
+pySHACL is a Python library that checks RDF data with SHACL. This profile is what version 0.40.2 does with its normal settings: it doesn't derive facts first, and the extras of [`shacl10-af`](../profiles/shacl/shacl10-af.md) and [`shacl10-js`](../profiles/shacl/shacl10-js.md) are off. A test that needs them has to say so.
+
+Use it if you replace this library and want the same reports as before. If you want to follow the standard, test against [`shacl10-core`](../profiles/shacl/shacl10-core.md) and [`shacl10-sparql`](../profiles/shacl/shacl10-sparql.md). See [Copies of products](../families/products.md).

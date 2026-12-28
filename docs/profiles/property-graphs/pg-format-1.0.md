@@ -10,12 +10,23 @@ grapharch:
 
 # PG Format 1.0
 
-Property graphs as text. The specification also defines the data model.
+A short text form for property graphs, one node or edge on a line:
+
+```text
+ada :Person name:Ada
+bakery :Shop name:"De Korenaar"
+ada -> bakery :WORKS_FOR since:2021
+```
+
+Its specification also describes a model of a property graph that is meant to be wide enough for the common databases. It has two sister formats in JSON: [`pg-json-1.0`](pg-json-1.0.md) and [`pg-jsonl-1.0`](pg-jsonl-1.0.md).
+
+It is the work of two authors, from September 2024, with an open set of tests. More on the page [Property graphs](../../families/property-graphs.md).
 
 ## Facts
 
 | Fact | Value |
 | --- | --- |
+| **In short** | Property graphs as text. The specification also defines the data model. |
 | **Token** | `pg-format-1.0` |
 | **Address** | `https://ekgf.org/conformance-profiles/pg-format-1.0` |
 | **Family** | [Property graphs](../../families/property-graphs.md) |

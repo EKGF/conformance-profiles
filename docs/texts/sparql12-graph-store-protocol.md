@@ -1,0 +1,1 @@
+The **draft** of the protocol for whole graphs over the Web: get, replace, add to, delete. It does the same job as [`sparql11-graph-store-protocol`](../profiles/sparql/sparql11-graph-store-protocol.md). More on the page [SPARQL](../families/sparql.md).

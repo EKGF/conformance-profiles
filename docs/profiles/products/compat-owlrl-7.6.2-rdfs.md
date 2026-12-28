@@ -10,12 +10,15 @@ grapharch:
 
 # owlrl 7.6.2, RDFS
 
-The closure class RDFS\_Semantics.
+owlrl is a Python library that adds facts that follow from RDF data. This profile is what its version 7.6.2 does with the setting for RDFS.
+
+Use it if you replace this library and want the same facts as before. If you want to follow the standard, test against [`rdfs11`](../rdfs/rdfs11.md). This page makes no statement about how close the two are. See [Copies of products](../../families/products.md).
 
 ## Facts
 
 | Fact | Value |
 | --- | --- |
+| **In short** | The closure class RDFS\_Semantics. |
 | **Token** | `compat-owlrl-7.6.2-rdfs` |
 | **Address** | `https://ekgf.org/conformance-profiles/compat-owlrl-7.6.2-rdfs` |
 | **Family** | [Copies of products](../../families/products.md) |

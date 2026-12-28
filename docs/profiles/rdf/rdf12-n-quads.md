@@ -10,12 +10,13 @@ grapharch:
 
 # RDF 1.2 N-Quads
 
-N-Quads with triple terms and base direction; also the canonical form.
+The **draft** of the next version of N-Quads: one fact on each line, with the name of its graph. It adds facts about facts and the direction of a text. Like [`rdf12-n-triples`](rdf12-n-triples.md) it describes a canonical form, exactly one way to write each fact. More on the page [RDF and its formats](../../families/rdf.md).
 
 ## Facts
 
 | Fact | Value |
 | --- | --- |
+| **In short** | N-Quads with triple terms and base direction; also the canonical form. |
 | **Token** | `rdf12-n-quads` |
 | **Address** | `https://ekgf.org/conformance-profiles/rdf12-n-quads` |
 | **Family** | [RDF and its formats](../../families/rdf.md) |

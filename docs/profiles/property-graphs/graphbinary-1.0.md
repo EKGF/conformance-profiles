@@ -10,12 +10,15 @@ grapharch:
 
 # GraphBinary 1.0
 
-Binary form of the values of TinkerPop 3, for messages.
+GraphBinary is a compact format for messages between a program and a graph database, from Apache TinkerPop. People can't read it. It's made for speed.
+
+Use it between programs, not to keep data for years. The text format of the same project is [`graphson-3.0`](graphson-3.0.md). More on the page [Property graphs](../../families/property-graphs.md).
 
 ## Facts
 
 | Fact | Value |
 | --- | --- |
+| **In short** | Binary form of the values of TinkerPop 3, for messages. |
 | **Token** | `graphbinary-1.0` |
 | **Address** | `https://ekgf.org/conformance-profiles/graphbinary-1.0` |
 | **Family** | [Property graphs](../../families/property-graphs.md) |

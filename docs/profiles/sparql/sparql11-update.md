@@ -10,12 +10,22 @@ grapharch:
 
 # SPARQL 1.1 Update
 
-Changes to a graph store.
+With this language you change RDF data: add facts, delete them, or replace them by a pattern. You can also load a file, or empty a whole graph.
+
+```sparql
+PREFIX ex: <http://example.org/>
+DELETE { ?p ex:worksFor ex:bakery }
+INSERT { ?p ex:worksFor ex:mill }
+WHERE  { ?p ex:worksFor ex:bakery }
+```
+
+It uses the patterns of [`sparql11-query`](sparql11-query.md), so a product needs both. A product that only reads can leave Update out. More on the page [SPARQL](../../families/sparql.md).
 
 ## Facts
 
 | Fact | Value |
 | --- | --- |
+| **In short** | Changes to a graph store. |
 | **Token** | `sparql11-update` |
 | **Address** | `http://www.w3.org/ns/sparql-service-description#SPARQL11Update` (of the publisher of the specification) |
 | **Family** | [SPARQL](../../families/sparql.md) |

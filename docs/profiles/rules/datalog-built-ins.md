@@ -10,12 +10,17 @@ grapharch:
 
 # Datalog built-ins
 
-Filters and calculated values. An extra that goes with any level above. Each case names its functions.
+Built-ins are filters and calculations inside rules: `X > 10`, or `Y = X + 1`. This is not a level but an extra that goes with any level.
+
+Two warnings. Each product has its own list, so a claim or test must name the functions. And with recursion a calculation can go on for ever: *every number has a next number*.
+
+See the page [Rules and Datalog](../../families/rules.md).
 
 ## Facts
 
 | Fact | Value |
 | --- | --- |
+| **In short** | Filters and calculated values. An extra that goes with any level above. Each case names its functions. |
 | **Token** | `datalog-built-ins` |
 | **Address** | `https://ekgf.org/conformance-profiles/datalog-built-ins` |
 | **Family** | [Rules and Datalog](../../families/rules.md) |

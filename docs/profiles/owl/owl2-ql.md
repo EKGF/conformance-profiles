@@ -10,12 +10,17 @@ grapharch:
 
 # OWL 2 QL
 
-A part of OWL 2 DL for queries over large amounts of data. A query can be rewritten to SQL.
+This size of OWL 2 is made for a small set of definitions on top of a great many facts. The facts can stay in an SQL database. A program rewrites your question, so that the database gives the answers that follow from the definitions too.
+
+The price: no chains of relations, and no statement that two names mean the same thing.
+
+QL stands for "query language", because questions become questions to a database. More on the page [OWL 2](../../families/owl.md).
 
 ## Facts
 
 | Fact | Value |
 | --- | --- |
+| **In short** | A part of OWL 2 DL for queries over large amounts of data. A query can be rewritten to SQL. |
 | **Token** | `owl2-ql` |
 | **Address** | `http://www.w3.org/ns/owl-profile/QL` (of the publisher of the specification) |
 | **Family** | [OWL 2](../../families/owl.md) |

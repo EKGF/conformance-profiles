@@ -10,12 +10,15 @@ grapharch:
 
 # GraphSON 3.0
 
-JSON with types, also for lists, sets and maps. From Apache TinkerPop.
+The third version of GraphSON, the JSON format of Apache TinkerPop. It writes types for single values and also for lists, sets and maps. So a program gets back exactly what another one sent.
+
+It goes with version 3 of TinkerPop, see [`gremlin-3.8`](gremlin-3.8.md). The next version is [`graphson-4.0`](graphson-4.0.md). More on the page [Property graphs](../../families/property-graphs.md).
 
 ## Facts
 
 | Fact | Value |
 | --- | --- |
+| **In short** | JSON with types, also for lists, sets and maps. From Apache TinkerPop. |
 | **Token** | `graphson-3.0` |
 | **Address** | `https://ekgf.org/conformance-profiles/graphson-3.0` |
 | **Family** | [Property graphs](../../families/property-graphs.md) |

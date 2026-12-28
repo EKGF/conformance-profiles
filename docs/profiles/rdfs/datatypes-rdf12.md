@@ -10,12 +10,15 @@ grapharch:
 
 # Datatypes that RDF 1.2 requires
 
-xsd:string, rdf:langString, rdf:dirLangString.
+This is the set of datatypes that every program for the **draft** of RDF 1.2 has to know as soon as it draws conclusions: plain text, text with a language, and text with a language and a direction.
+
+Use it to complete a claim: *[`rdfs12`](rdfs12.md) with `datatypes-rdf12`*. The set for version 1.1 is [`datatypes-rdf11`](datatypes-rdf11.md).
 
 ## Facts
 
 | Fact | Value |
 | --- | --- |
+| **In short** | xsd:string, rdf:langString, rdf:dirLangString. |
 | **Token** | `datatypes-rdf12` |
 | **Address** | `https://ekgf.org/conformance-profiles/datatypes-rdf12` |
 | **Family** | [RDFS and what follows](../../families/rdfs.md) |

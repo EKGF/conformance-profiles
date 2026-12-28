@@ -10,12 +10,13 @@ grapharch:
 
 # GraphSON 2.0
 
-JSON with types for single values. From Apache TinkerPop.
+The second version of GraphSON, the JSON format of Apache TinkerPop. It writes the type next to a single value: *this is a whole number of 32 bits*. Lists and maps are still ordinary JSON without a type of their own. That is what [`graphson-3.0`](graphson-3.0.md) adds. More on the page [Property graphs](../../families/property-graphs.md).
 
 ## Facts
 
 | Fact | Value |
 | --- | --- |
+| **In short** | JSON with types for single values. From Apache TinkerPop. |
 | **Token** | `graphson-2.0` |
 | **Address** | `https://ekgf.org/conformance-profiles/graphson-2.0` |
 | **Family** | [Property graphs](../../families/property-graphs.md) |

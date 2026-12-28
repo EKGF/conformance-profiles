@@ -10,12 +10,15 @@ grapharch:
 
 # SPARQL 1.1 results in XML
 
-Results of SELECT and ASK in XML.
+This profile says how to write the answer of a `SELECT` or `ASK` query in XML. Like the JSON format it keeps all details, such as the language and the datatype of a value.
+
+It is the oldest of the formats for answers. Choose it if your tools already work with XML. Otherwise see [`sparql11-results-json`](sparql11-results-json.md). More on the page [SPARQL](../../families/sparql.md).
 
 ## Facts
 
 | Fact | Value |
 | --- | --- |
+| **In short** | Results of SELECT and ASK in XML. |
 | **Token** | `sparql11-results-xml` |
 | **Address** | `https://ekgf.org/conformance-profiles/sparql11-results-xml` |
 | **Family** | [SPARQL](../../families/sparql.md) |

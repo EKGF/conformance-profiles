@@ -10,12 +10,15 @@ grapharch:
 
 # SHACL 1.2 Profiling
 
-How to package shapes and how to describe profiles of SHACL, with the Profiles Vocabulary.
+A standard is often too wide for one use. Then people agree on a smaller set of rules: a profile. This **draft** says how to describe a profile of SHACL itself, and how to use SHACL to describe a profile of other data. It also says how to put shapes in a package.
+
+The first draft is of 2 July 2026, and we found no tests yet. More on the page [SHACL](../../families/shacl.md).
 
 ## Facts
 
 | Fact | Value |
 | --- | --- |
+| **In short** | How to package shapes and how to describe profiles of SHACL, with the Profiles Vocabulary. |
 | **Token** | `shacl12-profiling` |
 | **Address** | `http://www.w3.org/ns/shacl/profile/profiling` (of the publisher of the specification) |
 | **Family** | [SHACL](../../families/shacl.md) |

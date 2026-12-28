@@ -10,12 +10,13 @@ grapharch:
 
 # SPARQL 1.2 Graph Store Protocol
 
-Whole graphs over HTTP.
+The **draft** of the protocol for whole graphs over the Web: get, replace, add to, delete. It does the same job as [`sparql11-graph-store-protocol`](sparql11-graph-store-protocol.md). More on the page [SPARQL](../../families/sparql.md).
 
 ## Facts
 
 | Fact | Value |
 | --- | --- |
+| **In short** | Whole graphs over HTTP. |
 | **Token** | `sparql12-graph-store-protocol` |
 | **Address** | `https://ekgf.org/conformance-profiles/sparql12-graph-store-protocol` |
 | **Family** | [SPARQL](../../families/sparql.md) |

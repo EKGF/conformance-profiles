@@ -10,12 +10,15 @@ grapharch:
 
 # PG-JSONL 1.0
 
-The same data model with one JSON object on each line.
+A property graph as a file with one JSON object on each line, a node or an edge. A program can read it line by line, and never needs the whole file in memory.
+
+It has the same model as [`pg-format-1.0`](pg-format-1.0.md) and [`pg-json-1.0`](pg-json-1.0.md), and comes from the same specification. More on the page [Property graphs](../../families/property-graphs.md).
 
 ## Facts
 
 | Fact | Value |
 | --- | --- |
+| **In short** | The same data model with one JSON object on each line. |
 | **Token** | `pg-jsonl-1.0` |
 | **Address** | `https://ekgf.org/conformance-profiles/pg-jsonl-1.0` |
 | **Family** | [Property graphs](../../families/property-graphs.md) |

@@ -10,12 +10,15 @@ grapharch:
 
 # openCypher CSV of Amazon Neptune
 
-CSV files with headers such as :ID and :START\_ID. The name is from Amazon; openCypher itself defines no CSV form.
+CSV files are simple tables. The database Amazon Neptune can load a graph from them, with special words in the headers, such as `:ID` and `:START_ID`.
+
+The name is from Amazon. The openCypher project itself defines no CSV format. The headers look like those of [`neo4j-import-csv`](neo4j-import-csv.md), but don't count on the files being the same. The same product has a second CSV format: [`neptune-gremlin-csv`](neptune-gremlin-csv.md). More on the page [Property graphs](../../families/property-graphs.md).
 
 ## Facts
 
 | Fact | Value |
 | --- | --- |
+| **In short** | CSV files with headers such as :ID and :START\_ID. The name is from Amazon; openCypher itself defines no CSV form. |
 | **Token** | `neptune-opencypher-csv` |
 | **Address** | `https://ekgf.org/conformance-profiles/neptune-opencypher-csv` |
 | **Family** | [Property graphs](../../families/property-graphs.md) |

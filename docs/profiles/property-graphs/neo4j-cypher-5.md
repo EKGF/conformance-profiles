@@ -10,12 +10,15 @@ grapharch:
 
 # Cypher 5 (Neo4j)
 
-The Cypher of Neo4j 5. Frozen: no new features since Neo4j 2025.06.
+The version of Cypher that belongs to the product Neo4j 5. It has been frozen since the release of June 2025 (2025.06): newer releases can still run it, but it gets no new features. Those go to [`neo4j-cypher-25`](neo4j-cypher-25.md).
+
+It is the language of one product, not a standard. The specification that others can use too is [`opencypher-9`](opencypher-9.md). Cypher is a trademark of Neo4j. More on the page [Property graphs](../../families/property-graphs.md).
 
 ## Facts
 
 | Fact | Value |
 | --- | --- |
+| **In short** | The Cypher of Neo4j 5. Frozen: no new features since Neo4j 2025.06. |
 | **Token** | `neo4j-cypher-5` |
 | **Address** | `https://ekgf.org/conformance-profiles/neo4j-cypher-5` |
 | **Family** | [Property graphs](../../families/property-graphs.md) |

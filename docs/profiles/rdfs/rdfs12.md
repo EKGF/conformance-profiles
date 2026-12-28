@@ -10,12 +10,15 @@ grapharch:
 
 # RDFS 1.2
 
-RDFS entailment of RDF 1.2, with the infinite list of container properties.
+This is [`rdfs`](rdfs.md) as the **draft** of RDF 1.2 defines it. It has the same words as [`rdfs11`](rdfs11.md): classes, subclasses, properties, domains and ranges. New are rules for triple terms, the facts about facts of RDF 1.2.
+
+It is a draft, so name the date of the text in a claim. On 28 December 2026 W3C has only two tests for it. More on the page [RDFS and what follows](../../families/rdfs.md).
 
 ## Facts
 
 | Fact | Value |
 | --- | --- |
+| **In short** | RDFS entailment of RDF 1.2, with the infinite list of container properties. |
 | **Token** | `rdfs12` |
 | **Address** | `https://ekgf.org/conformance-profiles/rdfs12` |
 | **Family** | [RDFS and what follows](../../families/rdfs.md) |

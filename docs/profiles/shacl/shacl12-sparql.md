@@ -10,12 +10,15 @@ grapharch:
 
 # SHACL 1.2 SPARQL-Related Features
 
-Three parts that a processor can have separately. The W3C test suite calls them SPARQLValidation, SPARQLNodeExpr and SPARQLCustomFunctions.
+The **draft** of the part of SHACL 1.2 that uses SPARQL. You can write a query for a check, for a calculated value, or for a function.
+
+These are three abilities, and a product can have one without the others. So name the ones that you mean. For version 1.0 see [`shacl10-sparql`](shacl10-sparql.md) and [`shacl10-af`](shacl10-af.md). More on the page [SHACL](../../families/shacl.md).
 
 ## Facts
 
 | Fact | Value |
 | --- | --- |
+| **In short** | Three parts that a processor can have separately. The W3C test suite calls them SPARQLValidation, SPARQLNodeExpr and SPARQLCustomFunctions. |
 | **Token** | `shacl12-sparql` |
 | **Address** | `http://www.w3.org/ns/shacl/profile/sparql` (of the publisher of the specification) |
 | **Family** | [SHACL](../../families/shacl.md) |

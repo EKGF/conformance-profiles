@@ -10,12 +10,17 @@ grapharch:
 
 # RDF 1.2 Basic
 
-RDF 1.2 without triple terms. W3C version label "1.2-basic".
+RDF 1.2 is a draft with two levels. This is the smaller one. It leaves out **triple terms**, the new way to say something about a fact, such as *the mayor said that Ada works for the bakery*.
+
+It is meant for products that are not ready for triple terms. They can still exchange data with products for 1.2.
+
+The other level is [`rdf12`](rdf12.md). All RDF 1.1 data ([`rdf11`](rdf11.md)) is valid here. More on the page [RDF and its formats](../../families/rdf.md).
 
 ## Facts
 
 | Fact | Value |
 | --- | --- |
+| **In short** | RDF 1.2 without triple terms. W3C version label "1.2-basic". |
 | **Token** | `rdf12-basic` |
 | **Address** | `https://ekgf.org/conformance-profiles/rdf12-basic` |
 | **Family** | [RDF and its formats](../../families/rdf.md) |

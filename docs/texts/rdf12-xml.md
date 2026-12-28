@@ -1,0 +1,1 @@
+The **draft** of the next version of RDF/XML. It adds facts about facts and the direction of a text. Files of [`rdf11-xml`](../profiles/rdf/rdf11-xml.md) stay valid. Name the date of the draft in a claim. More on the page [RDF and its formats](../families/rdf.md).

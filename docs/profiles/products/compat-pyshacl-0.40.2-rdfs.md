@@ -10,12 +10,15 @@ grapharch:
 
 # pySHACL 0.40.2, inference rdfs
 
-Inference option "rdfs". pySHACL uses its own class CustomRDFSSemantics here, not RDFS\_Semantics of owlrl.
+pySHACL is a Python library that checks RDF data with SHACL. It has a setting to derive facts before it checks. This profile is what version 0.40.2 does when that setting is [`rdfs`](../rdfs/rdfs.md).
+
+With derived facts the report can be different, because more things belong to a class. So a comparison is only fair with the same setting. Without it, see [`compat-pyshacl-0.40.2`](compat-pyshacl-0.40.2.md). See also [Copies of products](../../families/products.md).
 
 ## Facts
 
 | Fact | Value |
 | --- | --- |
+| **In short** | Inference option "rdfs". pySHACL uses its own class CustomRDFSSemantics here, not RDFS\_Semantics of owlrl. |
 | **Token** | `compat-pyshacl-0.40.2-rdfs` |
 | **Address** | `https://ekgf.org/conformance-profiles/compat-pyshacl-0.40.2-rdfs` |
 | **Family** | [Copies of products](../../families/products.md) |

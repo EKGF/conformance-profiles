@@ -10,12 +10,17 @@ grapharch:
 
 # SPARQL 1.1 Federated Query
 
-SERVICE.
+With the word `SERVICE` a query can ask another service on the Web, and combine its answer with your own data. *Take my shops, and get the opening hours from the city's service.*
+
+Think about safety and speed before you allow it. Your product sends requests to an address in the query, and has to wait for the answer.
+
+It is an extension of [`sparql11-query`](sparql11-query.md). More on the page [SPARQL](../../families/sparql.md).
 
 ## Facts
 
 | Fact | Value |
 | --- | --- |
+| **In short** | SERVICE. |
 | **Token** | `sparql11-federated-query` |
 | **Address** | `https://ekgf.org/conformance-profiles/sparql11-federated-query` |
 | **Family** | [SPARQL](../../families/sparql.md) |

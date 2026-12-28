@@ -10,12 +10,13 @@ grapharch:
 
 # RDF 1.2 RDF/XML
 
-RDF/XML with triple terms and base direction.
+The **draft** of the next version of RDF/XML. It adds facts about facts and the direction of a text. Files of [`rdf11-xml`](rdf11-xml.md) stay valid. Name the date of the draft in a claim. More on the page [RDF and its formats](../../families/rdf.md).
 
 ## Facts
 
 | Fact | Value |
 | --- | --- |
+| **In short** | RDF/XML with triple terms and base direction. |
 | **Token** | `rdf12-xml` |
 | **Address** | `https://ekgf.org/conformance-profiles/rdf12-xml` |
 | **Family** | [RDF and its formats](../../families/rdf.md) |

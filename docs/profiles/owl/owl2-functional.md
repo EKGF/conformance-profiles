@@ -10,12 +10,19 @@ grapharch:
 
 # OWL 2 Functional-Style Syntax
 
-The text form of the structural specification.
+A way to write ontologies that follows the structure of the specification exactly: one statement, one line.
+
+```text
+SubClassOf( :Baker :Person )
+```
+
+You'll meet it in the documents of OWL 2 and in tests. For exchange between tools the standard asks for RDF/XML, [`rdf11-xml`](../rdf/rdf11-xml.md). For people [`owl2-manchester`](owl2-manchester.md) is easier to read. More on the page [OWL 2](../../families/owl.md).
 
 ## Facts
 
 | Fact | Value |
 | --- | --- |
+| **In short** | The text form of the structural specification. |
 | **Token** | `owl2-functional` |
 | **Address** | `https://ekgf.org/conformance-profiles/owl2-functional` |
 | **Family** | [OWL 2](../../families/owl.md) |

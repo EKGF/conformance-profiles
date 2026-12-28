@@ -10,12 +10,15 @@ grapharch:
 
 # JSON Graph Format 2
 
-Any graph in JSON, with free metadata. It has no labels and properties as such. The schema calls itself 2.1.
+JSON Graph Format is a small, general way to write a graph in JSON: nodes, edges, and a free place for further data, called metadata.
+
+It isn't made for property graphs in particular. Labels and properties have no fixed place, so two programs can read the same file and still disagree about them. If that matters, see [`pg-json-1.0`](pg-json-1.0.md). More on the page [Property graphs](../../families/property-graphs.md).
 
 ## Facts
 
 | Fact | Value |
 | --- | --- |
+| **In short** | Any graph in JSON, with free metadata. It has no labels and properties as such. The schema calls itself 2.1. |
 | **Token** | `jgf-2` |
 | **Address** | `https://ekgf.org/conformance-profiles/jgf-2` |
 | **Family** | [Property graphs](../../families/property-graphs.md) |

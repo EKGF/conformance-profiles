@@ -10,12 +10,15 @@ grapharch:
 
 # SPARQL 1.2 Query, basic
 
-Without triple terms, and without triple patterns inside a triple pattern. Version label "1.2-basic".
+The **draft** of SPARQL 1.2 has a level without triple terms, the facts about facts of RDF 1.2. This is that level. It goes with data of [`rdf12-basic`](../rdf/rdf12-basic.md).
+
+It still has the other news of 1.2, such as the direction of a text. Every query of [`sparql11-query`](sparql11-query.md) belongs to it, and every query of this level belongs to [`sparql12-query`](sparql12-query.md). More on the page [SPARQL](../../families/sparql.md).
 
 ## Facts
 
 | Fact | Value |
 | --- | --- |
+| **In short** | Without triple terms, and without triple patterns inside a triple pattern. Version label "1.2-basic". |
 | **Token** | `sparql12-query-basic` |
 | **Address** | `https://ekgf.org/conformance-profiles/sparql12-query-basic` |
 | **Family** | [SPARQL](../../families/sparql.md) |

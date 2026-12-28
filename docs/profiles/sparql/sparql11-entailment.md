@@ -10,12 +10,15 @@ grapharch:
 
 # SPARQL 1.1 Entailment Regimes
 
-Queries whose answers use entailment: RDF, RDFS, D, OWL Direct, OWL RDF-Based and RIF Core. A test also names its regime.
+Normally SPARQL finds only the facts that are in the data. This profile says how a query can also use facts that *follow*, for example that Ada is a person because she is a baker.
+
+It describes several ways of reasoning, called **regimes**: RDF, RDFS, datatypes, OWL 2 with either of its two meanings, and rules in RIF. A claim or a test has to name the regime, for example *`sparql11-entailment` with [`rdfs`](../rdfs/rdfs.md)*. More on the page [SPARQL](../../families/sparql.md).
 
 ## Facts
 
 | Fact | Value |
 | --- | --- |
+| **In short** | Queries whose answers use entailment: RDF, RDFS, D, OWL Direct, OWL RDF-Based and RIF Core. A test also names its regime. |
 | **Token** | `sparql11-entailment` |
 | **Address** | `https://ekgf.org/conformance-profiles/sparql11-entailment` |
 | **Family** | [SPARQL](../../families/sparql.md) |
