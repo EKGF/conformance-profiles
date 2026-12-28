@@ -76,3 +76,15 @@ GitHub Pages cannot answer the same address with Turtle for programs. That is wh
 A release can only add tokens. Run `python3 scripts/release_tokens.py` before it: it adds the new stable tokens to
 `released-tokens.txt`, and a test fails when a token from that file is gone. Nothing can be released
 while `Cargo.toml` has `publish = false`. That is the gate.
+
+With an open gate every push to `main` that passes CI becomes the next patch release, without a stored key: crates.io trusts
+the workflow `release.yml` of this repository. It does that only for a crate that exists. So an owner does this once:
+
+1. Make the repository `EKGF/conformance-profiles`, push `main`, and set Pages to "GitHub Actions". Make the environments
+   `github-pages` and `crates-io`, both only for `main`. The rules of `main` must allow the release workflow to add its
+   signed commit with the version.
+2. On a branch: run `release_tokens.py`, set `version = "0.0.1"` and `publish = ["crates-io"]`, and commit. Then run
+   `cargo publish` with your own key of crates.io, and push the tag `v0.0.1`.
+3. On crates.io, in the settings of the crate, add a trusted publisher: owner `EKGF`, repository `conformance-profiles`,
+   workflow `release.yml`, environment `crates-io`. Remove your key, and add a second owner to the crate.
+4. Merge the branch. The workflow then releases 0.0.2, and shows that it works.
