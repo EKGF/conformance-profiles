@@ -134,6 +134,8 @@ First versions, also from the API: OWL 2 first edition 2009-10-27, RIF first edi
 | rules | Which rules run only once, and which dependencies are closed | Sections 4.1 and 4.3 of the same draft |
 | rules | A stratified set of rules is also well-formed | Our choice, not in the draft. We read the 21 tests for layers: in each, every variable has a value before it is used |
 | rules | Datalog | Title and date of Ceri, Gottlob, Tanca: <https://api.crossref.org/works/10.1109/69.43410>. Chapters of the book: <http://webdam.inria.fr/Alice/>. The levels are our own |
+| rules | What `owl:sameAs` means with equality | OWL 2 Profiles, section 4.3, the table about equality: <https://www.w3.org/TR/2012/REC-owl2-profiles-20121211/#Reasoning_in_OWL_2_RL_and_RDF_Graphs_using_Rules> |
+| rules | New blank nodes in SPARQL 1.2 RL | <https://www.w3.org/TR/2026/WD-sparql12-rl-20261222/#x6-5-evaluation-of-a-rule> |
 | rules | SWRL | Archive of <https://www.w3.org/submissions/SWRL/> |
 | n3 | Everything about the language, "not a W3C Standard" | <https://w3c-cg.github.io/N3/reports/20230703/> and `builtins.html` beside it; archive of the Team Submission |
 | pd-star | Title, author, date | <https://api.crossref.org/works/10.1016/j.websem.2005.06.001>; OWL 2 Profiles names it as an inspiration |
@@ -143,7 +145,7 @@ First versions, also from the API: OWL 2 first edition 2009-10-27, RIF first edi
 | use-the-list | Addresses of OWL profiles | Archive of <https://www.w3.org/ns/owl-profile/> |
 | products | Settings of pySHACL 0.40.2 | <https://raw.githubusercontent.com/RDFLib/pySHACL/v0.40.2/README.md> |
 | products | rdflib 7.6.0 | <https://raw.githubusercontent.com/RDFLib/rdflib/7.6.0/README.md> |
-| products | RDFox 7.7, only its public documentation | <https://docs.oxfordsemantic.tech/7.7/reasoning.html> |
+| products | RDFox 7.7, only its public documentation | <https://docs.oxfordsemantic.tech/7.7/reasoning.html>, <https://docs.oxfordsemantic.tech/7.7/tuple-tables.html> (new nodes) and <https://docs.oxfordsemantic.tech/7.7/data-stores.html> (equality is off at first) |
 | products | owlrl 7.6.2: the three settings | The program itself, <https://pypi.org/project/owlrl/7.6.2/> |
 
 ## Property graphs

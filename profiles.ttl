@@ -1821,6 +1821,51 @@ ent:RIF
     conf:status conf:no-standard ;
     conf:stability conf:draft .
 
+:datalog-named-graphs
+    a prof:Profile ;
+    prof:hasToken "datalog-named-graphs"^^xsd:token ;
+    rdfs:label "Datalog with named graphs"@en ;
+    dct:description "Rules that read or write facts in a named graph of RDF. An extra that goes with any level above."@en ;
+    conf:group conf:group-datalog ;
+    conf:status conf:no-standard ;
+    conf:stability conf:draft .
+
+:datalog-n-ary
+    a prof:Profile ;
+    prof:hasToken "datalog-n-ary"^^xsd:token ;
+    rdfs:label "Datalog with predicates of any arity"@en ;
+    dct:description "Facts with any number of terms, and not only the two or three that RDF needs. An extra that goes with any level above."@en ;
+    conf:group conf:group-datalog ;
+    conf:status conf:no-standard ;
+    conf:stability conf:draft .
+
+:datalog-skolem-terms
+    a prof:Profile ;
+    prof:hasToken "datalog-skolem-terms"^^xsd:token ;
+    rdfs:label "Datalog with Skolem terms"@en ;
+    dct:description "Rules that make a new thing from known things. The same known things always give the same new thing. An extra that goes with any level above."@en ;
+    conf:group conf:group-datalog ;
+    conf:status conf:no-standard ;
+    conf:stability conf:draft .
+
+:datalog-equality
+    a prof:Profile ;
+    prof:hasToken "datalog-equality"^^xsd:token ;
+    rdfs:label "Datalog with equality"@en ;
+    dct:description "owl:sameAs means that two names are for one thing, so each fact about one is also a fact about the other. An extra that a product turns on."@en ;
+    conf:group conf:group-datalog ;
+    conf:status conf:no-standard ;
+    conf:stability conf:draft .
+
+:datalog-classic-syntax
+    a prof:Profile ;
+    prof:hasToken "datalog-classic-syntax"^^xsd:token ;
+    rdfs:label "Classic syntax for Datalog"@en ;
+    dct:description "Rules as text in the style of Prolog, such as p(X) :- q(X, Y). A way to write rules, and not a level."@en ;
+    conf:group conf:group-datalog ;
+    conf:status conf:no-standard ;
+    conf:stability conf:draft .
+
 # ----------------------------------------------------------------------
 # Notation3
 
@@ -2681,7 +2726,7 @@ ent:RIF
     conf:product conf:product-rdfox ;
     conf:productVersion "7.7" ;
     conf:variant "datalog" ;
-    conf:closeTo :datalog-built-ins , :datalog-stratified-aggregates ;
+    conf:closeTo :datalog-built-ins , :datalog-n-ary , :datalog-named-graphs , :datalog-skolem-terms , :datalog-stratified-aggregates ;
     prof:hasResource
         [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
             prof:hasArtifact <https://docs.oxfordsemantic.tech/7.7/reasoning.html> ] .

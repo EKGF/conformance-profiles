@@ -25,46 +25,46 @@ use crate::{
 impl Profile {
     /// GraphBinary 1.0. Binary form of the values of TinkerPop 3, for messages.
     #[cfg(feature = "drafts")]
-    pub const GRAPHBINARY_1_0: Self = Self::numbered(115);
+    pub const GRAPHBINARY_1_0: Self = Self::numbered(120);
     /// GraphBinary 4.0 (beta). The version of TinkerPop 4. It can still change.
     #[cfg(feature = "drafts")]
-    pub const GRAPHBINARY_4_0: Self = Self::numbered(116);
+    pub const GRAPHBINARY_4_0: Self = Self::numbered(121);
     /// GraphML. Graphs in XML. Not only for property graphs: also nested graphs
     /// and hyperedges. The schema is normative.
     #[cfg(feature = "drafts")]
-    pub const GRAPHML_1_1: Self = Self::numbered(110);
+    pub const GRAPHML_1_1: Self = Self::numbered(115);
     /// GraphSON 1.0. JSON, with or without the Java class of each value. From
     /// Apache TinkerPop.
     #[cfg(feature = "drafts")]
-    pub const GRAPHSON_1_0: Self = Self::numbered(111);
+    pub const GRAPHSON_1_0: Self = Self::numbered(116);
     /// GraphSON 2.0. JSON with types for single values. From Apache TinkerPop.
     #[cfg(feature = "drafts")]
-    pub const GRAPHSON_2_0: Self = Self::numbered(112);
+    pub const GRAPHSON_2_0: Self = Self::numbered(117);
     /// GraphSON 3.0. JSON with types, also for lists, sets and maps. From
     /// Apache TinkerPop.
     #[cfg(feature = "drafts")]
-    pub const GRAPHSON_3_0: Self = Self::numbered(113);
+    pub const GRAPHSON_3_0: Self = Self::numbered(118);
     /// GraphSON 4.0 (beta). The version of TinkerPop 4. It can still change.
     #[cfg(feature = "drafts")]
-    pub const GRAPHSON_4_0: Self = Self::numbered(114);
+    pub const GRAPHSON_4_0: Self = Self::numbered(119);
     /// JSON Graph Format 2. Any graph in JSON, with free metadata. It has no
     /// labels and properties as such. The schema calls itself 2.1.
     #[cfg(feature = "drafts")]
-    pub const JGF_2: Self = Self::numbered(121);
+    pub const JGF_2: Self = Self::numbered(126);
     /// PG Format 1.0. Property graphs as text. The specification also defines
     /// the data model.
     #[cfg(feature = "drafts")]
-    pub const PG_FORMAT_1_0: Self = Self::numbered(117);
+    pub const PG_FORMAT_1_0: Self = Self::numbered(122);
     /// PG-JSONL 1.0. The same data model with one JSON object on each line.
     #[cfg(feature = "drafts")]
-    pub const PG_JSONL_1_0: Self = Self::numbered(119);
+    pub const PG_JSONL_1_0: Self = Self::numbered(124);
     /// PG-JSON 1.0. The same data model in one JSON document.
     #[cfg(feature = "drafts")]
-    pub const PG_JSON_1_0: Self = Self::numbered(118);
+    pub const PG_JSON_1_0: Self = Self::numbered(123);
     /// YARS-PG 5.0. Property graphs as text, defined by a grammar and an
     /// article.
     #[cfg(feature = "drafts")]
-    pub const YARS_PG_5_0: Self = Self::numbered(120);
+    pub const YARS_PG_5_0: Self = Self::numbered(125);
 }
 
 #[cfg(feature = "drafts")]

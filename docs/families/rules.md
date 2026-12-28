@@ -53,16 +53,26 @@ flowchart TD
   A["datalog-nonrecursive"] -->|+ recursion| B["datalog-positive"]
   B -->|+ not| C["datalog-stratified"]
   C -->|+ count, sum| D["datalog-stratified-aggregates"]
-  E["datalog-built-ins<br/>an extra for each level"]
+  E["extras for each level:<br/>datalog-built-ins, datalog-named-graphs,<br/>datalog-n-ary, datalog-skolem-terms,<br/>datalog-equality"]
 ```
 
-The four levels are [`datalog-nonrecursive`](../profiles/rules/datalog-nonrecursive.md), [`datalog-positive`](../profiles/rules/datalog-positive.md), [`datalog-stratified`](../profiles/rules/datalog-stratified.md) and [`datalog-stratified-aggregates`](../profiles/rules/datalog-stratified-aggregates.md). The extra is [`datalog-built-ins`](../profiles/rules/datalog-built-ins.md).
+The four levels are [`datalog-nonrecursive`](../profiles/rules/datalog-nonrecursive.md), [`datalog-positive`](../profiles/rules/datalog-positive.md), [`datalog-stratified`](../profiles/rules/datalog-stratified.md) and [`datalog-stratified-aggregates`](../profiles/rules/datalog-stratified-aggregates.md).
 
 **Why "stratified"?** Take the rule *a shop is safe if it does not depend on the mill*. A program can only use it when it knows *all* dependencies. So it works in layers, called strata: first everything about dependencies, then the shops that are safe. If a rule says *A is true if A is not true*, there are no such layers, and the program should refuse it.
 
 The same goes for counting: finish the list first, then count.
 
-**Built-ins** are filters and calculations, such as `Y = X + 1`. Take care: with recursion they can go on without an end.
+Besides a level, a product can have **extras**:
+
+| Extra | What it adds |
+| --- | --- |
+| [`datalog-built-ins`](../profiles/rules/datalog-built-ins.md) | Filters and calculations, such as `Y = X + 1`. Take care: with recursion they can go on without an end |
+| [`datalog-named-graphs`](../profiles/rules/datalog-named-graphs.md) | Rules that read or write a named graph of RDF |
+| [`datalog-n-ary`](../profiles/rules/datalog-n-ary.md) | Facts with any number of places, such as a trip with a lorry, a start, an end and a day |
+| [`datalog-skolem-terms`](../profiles/rules/datalog-skolem-terms.md) | New things that are made from known ones |
+| [`datalog-equality`](../profiles/rules/datalog-equality.md) | `owl:sameAs` says that two names are for one thing |
+
+How rules are written is another question. [`datalog-classic-syntax`](../profiles/rules/datalog-classic-syntax.md) is the style of the first example on this page.
 
 ## RIF
 
