@@ -219,6 +219,11 @@ Levels of Datalog, by what a rule can contain.
 | [Datalog with stratified negation](rules/datalog-stratified.md) `datalog-stratified` | [no standard](../terms.md#no-standard) | [draft](../terms.md#draft) |  |
 | [Datalog with stratified aggregates](rules/datalog-stratified-aggregates.md) `datalog-stratified-aggregates` | [no standard](../terms.md#no-standard) | [draft](../terms.md#draft) |  |
 | [Datalog built-ins](rules/datalog-built-ins.md) `datalog-built-ins` | [no standard](../terms.md#no-standard) | [draft](../terms.md#draft) |  |
+| [Datalog with named graphs](rules/datalog-named-graphs.md) `datalog-named-graphs` | [no standard](../terms.md#no-standard) | [draft](../terms.md#draft) |  |
+| [Datalog with predicates of any arity](rules/datalog-n-ary.md) `datalog-n-ary` | [no standard](../terms.md#no-standard) | [draft](../terms.md#draft) |  |
+| [Datalog with Skolem terms](rules/datalog-skolem-terms.md) `datalog-skolem-terms` | [no standard](../terms.md#no-standard) | [draft](../terms.md#draft) |  |
+| [Datalog with equality](rules/datalog-equality.md) `datalog-equality` | [no standard](../terms.md#no-standard) | [draft](../terms.md#draft) |  |
+| [Classic syntax for Datalog](rules/datalog-classic-syntax.md) `datalog-classic-syntax` | [no standard](../terms.md#no-standard) | [draft](../terms.md#draft) |  |
 
 ## Notation3 (N3)
 

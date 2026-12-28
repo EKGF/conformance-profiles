@@ -52,7 +52,7 @@ impl Profile {
     /// describes it: triples in the default graph and in named graphs, NOT,
     /// AGGREGATE, BIND, FILTER and SKOLEM, with the stratification of RDFox.
     #[cfg(feature = "drafts")]
-    pub const COMPAT_RDFOX_7_7_DATALOG: Self = Self::numbered(129);
+    pub const COMPAT_RDFOX_7_7_DATALOG: Self = Self::numbered(134);
 }
 
 pub(super) static RECORDS: &[Record] = &[
@@ -319,6 +319,12 @@ pub(super) static DRAFTS: &[Record] = &[Record {
     close_to:      &[
         #[cfg(feature = "drafts")]
         Profile::DATALOG_BUILT_INS,
+        #[cfg(feature = "drafts")]
+        Profile::DATALOG_N_ARY,
+        #[cfg(feature = "drafts")]
+        Profile::DATALOG_NAMED_GRAPHS,
+        #[cfg(feature = "drafts")]
+        Profile::DATALOG_SKOLEM_TERMS,
         #[cfg(feature = "drafts")]
         Profile::DATALOG_STRATIFIED_AGGREGATES,
     ],

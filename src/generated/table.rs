@@ -175,6 +175,16 @@ static ALL: &[Profile] = &[
     #[cfg(feature = "drafts")]
     Profile::DATALOG_BUILT_INS,
     #[cfg(feature = "drafts")]
+    Profile::DATALOG_NAMED_GRAPHS,
+    #[cfg(feature = "drafts")]
+    Profile::DATALOG_N_ARY,
+    #[cfg(feature = "drafts")]
+    Profile::DATALOG_SKOLEM_TERMS,
+    #[cfg(feature = "drafts")]
+    Profile::DATALOG_EQUALITY,
+    #[cfg(feature = "drafts")]
+    Profile::DATALOG_CLASSIC_SYNTAX,
+    #[cfg(feature = "drafts")]
     Profile::N3,
     #[cfg(feature = "drafts")]
     Profile::N3_BUILTINS,
