@@ -4,13 +4,14 @@ description = "Names for the parts and versions of graph standards that a produc
 version = "0.0.0"
 edition = "2024"
 rust-version = "1.99.1"
-license = "MIT"
+# Code and data are MIT (LICENSE), and the texts are CC BY-SA 4.0 (LICENSE-CC-BY-SA-4.0.txt). See README.md.
+license = "MIT AND CC-BY-SA-4.0"
 repository = "https://github.com/EKGF/conformance-profiles"
 homepage = "https://ekgf.org/conformance-profiles/"
 readme = "README.md"
 keywords = ["conformance", "rdf", "sparql", "shacl", "gql"]
 categories = ["development-tools::testing"]
-include = ["/src/**", "/profiles.ttl", "/Cargo.toml", "/LICENSE", "/README.md"]
+include = ["/src/**", "/profiles.ttl", "/Cargo.toml", "/LICENSE", "/LICENSE-CC-BY-SA-4.0.txt", "/README.md"]
 # The release gate. It is closed: nothing can be released or published.
 # `publish = ["crates-io"]` opens it. See CONTRIBUTING.md.
 publish = false
