@@ -2,6 +2,7 @@
 # writes it here. The rest is by hand.
 @prefix ga: <https://ekgf.org/ontology/grapharch#> .
 @prefix dct: <http://purl.org/dc/terms/> .
+@prefix artgov: <https://ekgf.org/ontology/artifact-governance#> .
 
 [] a ga:Project ;
     dct:title "Conformance profiles" ;
@@ -12,3 +13,7 @@
         "README.md" , "sources.md" ;
     # The page of the data file, with the file itself beside it.
     ga:filePermalink [ ga:sourcePath "profiles.ttl" ; ga:permalink "/list/" ] .
+
+# Family "Ontologies", described in https://github.com/EKGF/.github/blob/main/.grapharch/families.ttl
+<https://github.com/EKGF/conformance-profiles> a artgov:Repository ;
+    artgov:inFamily <urn:uuid:a6e4a9b9-ef39-49f6-bda4-f6bc52a34143> .
