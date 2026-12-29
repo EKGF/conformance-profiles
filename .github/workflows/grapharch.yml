@@ -29,7 +29,8 @@ jobs:
       - name: Build the website
         env:
           GRAPHARCH: ${{ steps.grapharch.outputs.binary-path }}
-        run: '"$GRAPHARCH" build --offline --strict . --output output/grapharch'
+          GITHUB_TOKEN: ${{ github.token }}
+        run: '"$GRAPHARCH" build --strict . --output output/grapharch'
       - name: Check that every address of ours has a page
         run: python3 -B scripts/check_site.py output/grapharch/site
       - uses: actions/upload-pages-artifact@v5
