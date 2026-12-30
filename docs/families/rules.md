@@ -3,7 +3,7 @@ title: Rules and Datalog
 parent: The families
 nav_order: 6
 permalink: /families/rules/
-description: "Rules: 'if this, then that'. Datalog, RIF and SPARQL 1.2 RL."
+description: "Rules: 'if this, then that'. Datalog, RIF, SPARQL 1.2 RL, SWRL, and the rule languages of well-known products."
 ---
 
 # Rules and Datalog
@@ -42,19 +42,16 @@ RULE { ?x ex:dependsOn ?z } WHERE { ?x ex:dependsOn ?y . ?y ex:dependsOn ?z }
 | **SPARQL 1.2 RL** | Rules that look like SPARQL, for RDF | **Draft**, Working Draft of 22 December 2026 |
 | **SHACL rules** | Rules that belong to a [shape](shacl.md) | Note in 1.0, draft in 1.2 |
 | **Notation3** | Rules and data in one text, see [its page](n3.md) | Report of a community |
-| **SWRL** | Rules for OWL, a proposal from 2004 | Sent to W3C by its members on 21 May 2004. Not a standard |
+| **Others** | SWRL, SPIN, and the rule languages of products | No standards, see [below](#other-rule-languages-that-you-may-meet) |
 
 ## The levels of Datalog
 
 Because Datalog has no standard, this list describes levels. Each one adds something, and has a clear answer that doesn't depend on the order of the rules.
 
-```mermaid
-flowchart TD
-  A["datalog-nonrecursive"] -->|+ recursion| B["datalog-positive"]
-  B -->|+ not| C["datalog-stratified"]
-  C -->|+ count, sum| D["datalog-stratified-aggregates"]
-  E["extras for each level:<br/>datalog-built-ins, datalog-named-graphs,<br/>datalog-n-ary, datalog-skolem-terms,<br/>datalog-equality"]
-```
+![Four levels of Datalog. Simple rules cannot use their own result. The second level adds recursion, the third adds not, the fourth adds count and sum. Five extras can be added to any level: calculations, named graphs, facts with more places, new things, and equality.](../diagrams/datalog-levels-wide-light.typ "grapharch:interactive-svg;only-light;wide")
+![Four levels of Datalog. Simple rules cannot use their own result. The second level adds recursion, the third adds not, the fourth adds count and sum. Five extras can be added to any level: calculations, named graphs, facts with more places, new things, and equality.](../diagrams/datalog-levels-wide-dark.typ "grapharch:interactive-svg;only-dark;wide")
+![Four levels of Datalog. Simple rules cannot use their own result. The second level adds recursion, the third adds not, the fourth adds count and sum. Five extras can be added to any level: calculations, named graphs, facts with more places, new things, and equality.](../diagrams/datalog-levels-narrow-light.typ "grapharch:interactive-svg;only-light;narrow")
+![Four levels of Datalog. Simple rules cannot use their own result. The second level adds recursion, the third adds not, the fourth adds count and sum. Five extras can be added to any level: calculations, named graphs, facts with more places, new things, and equality.](../diagrams/datalog-levels-narrow-dark.typ "grapharch:interactive-svg;only-dark;narrow")
 
 The four levels are [`datalog-nonrecursive`](../profiles/rules/datalog-nonrecursive.md), [`datalog-positive`](../profiles/rules/datalog-positive.md), [`datalog-stratified`](../profiles/rules/datalog-stratified.md) and [`datalog-stratified-aggregates`](../profiles/rules/datalog-stratified-aggregates.md).
 
@@ -88,6 +85,40 @@ The draft says what the results are only when the rules satisfy two conditions. 
 
 It has nothing to do with [`owl2-rl`](../profiles/owl/owl2-rl.md). There, RL is a size of OWL 2.
 
+## Other rule languages that you may meet
+
+People wrote rules for this field long before there was a draft of SPARQL 1.2 RL. You find these languages in older ontologies, in articles and in products. We explain them here so that you recognize them. That they are on this page doesn't mean that this list has a profile for them.
+
+### Proposals and formats
+
+| Language | What it is | Status and date | What to know today |
+| --- | --- | --- | --- |
+| **SWRL** (Semantic Web Rule Language) | Rules that use the classes and properties of an [OWL](owl.md) ontology | Sent to W3C by its members on 21 May 2004. Not a standard | Still in use: there is an [editor for Protégé](https://github.com/protegeproject/swrltab), and Stardog and RDFox can read it |
+| **SPIN** (SPARQL Inferencing Notation) | Rules and checks written in SPARQL, and stored as RDF | Sent to W3C by its members on 22 February 2011. Not a standard | For checks, use [SHACL](shacl.md). RDF4J stopped supporting SPIN in version 4.0 |
+| **SHACL rules** | Rules that belong to a [shape](shacl.md) | [`shacl10-af`](../profiles/shacl/shacl10-af.md) is a note, [`shacl12-inference-rules`](../profiles/shacl/shacl12-inference-rules.md) is a draft | The two are not the same. Always say which one you mean |
+| **RuleML** (Rule Markup Language) | A family of formats that write rules as XML | Made by a group of its own | The XML form of SWRL is based on it |
+
+> [!WARNING]
+> The authors of SWRL say it themselves: with rules added freely to OWL DL, no program can promise an answer to every question any more. So ask of each product which part of SWRL it supports.
+
+### Languages of products
+
+Well-known databases and toolkits for RDF have a way of their own to write rules. This is one small rule in several of them: *if a mill supplies a shop, the shop depends on the mill.*
+
+| Product | How it writes rules | The example |
+| --- | --- | --- |
+| [Stardog](https://docs.stardog.com/inference-engine/user-defined-rules) | `IF` and `THEN`, with patterns of SPARQL. It also reads SWRL | `IF { ?x ex:supplies ?y } THEN { ?y ex:dependsOn ?x }` |
+| [Graphwise GraphDB](https://graphdb.ontotext.com/documentation/12.0/reasoning.html) | A file with a set of rules. The conditions are above a line, the conclusions below it | `x <ex:supplies> y`<br>`------`<br>`y <ex:dependsOn> x` |
+| [AllegroGraph](https://franz.com/agraph/support/documentation/prolog-tutorial.html) | Prolog, a language for logic, written in the style of Lisp | `(<-- (depends-on ?y ?x) (q- ?x !ex:supplies ?y))` |
+| [Virtuoso](https://community.openlinksw.com/t/reasoning-with-owl-unionof-and-owl-intersectionof/3668) | SPARQL with the words of SPIN. Only in the commercial edition, says its maker | `CONSTRUCT { ?y ex:dependsOn ?x } WHERE { ?x ex:supplies ?y }` |
+| [RDFox](https://docs.oxfordsemantic.tech/7.7/reasoning.html) | Datalog, with triples between square brackets. It also reads SWRL. Profile: [`compat-rdfox-7.7-datalog`](../profiles/products/compat-rdfox-7.7-datalog.md) | `[?y, ex:dependsOn, ?x] :- [?x, ex:supplies, ?y] .` |
+| [Apache Jena](https://jena.apache.org/documentation/inference/), open source | Rules with an arrow | `[r1: (?x ex:supplies ?y) -> (?y ex:dependsOn ?x)]` |
+| [Eclipse RDF4J](https://rdf4j.org/documentation/programming/repository/), open source | A question in SPARQL that makes new facts, one rule at a time | `CONSTRUCT { ?y ex:dependsOn ?x } WHERE { ?x ex:supplies ?y }` |
+
+The idea is the same each time, and the text is not. If you change products, you will probably have to write your rules again. That is the problem that RIF wanted to solve, and that SPARQL 1.2 RL now tries to solve for RDF.
+
+Before you put much knowledge in rules, ask three things: *can another product read them, does "not" work, and are new facts stored or calculated for each question?*
+
 ## The official tests
 
 | Profile | Tests |
@@ -101,6 +132,6 @@ It has nothing to do with [`owl2-rl`](../profiles/owl/owl2-rl.md). There, RL is 
 - Datalog: S. Ceri, G. Gottlob and L. Tanca, [What you always wanted to know about Datalog (and never dared to ask)](https://doi.org/10.1109/69.43410), 1989. S. Abiteboul, R. Hull and V. Vianu, [Foundations of Databases](http://webdam.inria.fr/Alice/), chapters 12 to 15, free to read
 - [RIF Overview](https://www.w3.org/TR/2013/NOTE-rif-overview-20130205/), [RIF Core](https://www.w3.org/TR/2013/REC-rif-core-20130205/), [test cases](https://www.w3.org/TR/2013/NOTE-rif-test-20130205/)
 - [SPARQL 1.2 RL](https://www.w3.org/TR/2026/WD-sparql12-rl-20261222/), draft
-- [SWRL](https://www.w3.org/submissions/SWRL/)
+- [SWRL](https://www.w3.org/submissions/SWRL/), [SPIN](https://www.w3.org/submissions/spin-overview/)
 
 Next: [Notation3](n3.md), or [property graphs](property-graphs.md).

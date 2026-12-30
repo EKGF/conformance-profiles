@@ -48,7 +48,7 @@ The standards for such data form two worlds. Select a box to read about it.
 ![RDF is the base of four groups. For what words mean: RDFS, which is the base of OWL 2. To find and change facts: SPARQL. To check whether data is complete and correct: SHACL. For rules of your own: Notation3, from a community, and SPARQL 1.2 RL, a draft. RDFS, OWL 2, SPARQL and SHACL are standards.](diagrams/rdf-world-narrow-light.typ "grapharch:interactive-svg;only-light;narrow")
 ![RDF is the base of four groups. For what words mean: RDFS, which is the base of OWL 2. To find and change facts: SPARQL. To check whether data is complete and correct: SHACL. For rules of your own: Notation3, from a community, and SPARQL 1.2 RL, a draft. RDFS, OWL 2, SPARQL and SHACL are standards.](diagrams/rdf-world-narrow-dark.typ "grapharch:interactive-svg;only-dark;narrow")
 
-**Rules** (*if this, then that*) are used with RDF and outside it. The common idea behind them is called **Datalog**, and it is older than RDF. [Rules and Datalog](families/rules.md) says more.
+**Rules** (*if this, then that*) are used with RDF and outside it. The common idea behind them is called **Datalog**, and it is older than RDF. W3C also has **RIF**, a standard to exchange rules between programs. It is not built on RDF, but it can be used with it. [Rules and Datalog](families/rules.md) says more, also about SWRL and the rule languages of products.
 
 ## The world of property graphs
 
