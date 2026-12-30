@@ -47,6 +47,7 @@ description: The technical words on this site, each in a sentence or two.
 | **Stratified** | In layers: first finish one, then use it with "not" or a count |
 | **Test suite** | A set of examples with the right answers |
 | **Token** | The short name of a profile on this site |
+| **Transformation** | Making other facts from the ones you have, for example in the words of another program |
 | **Triple** | One fact in RDF: subject, predicate, object |
 | **Triple term** | In RDF 1.2: a triple used as a value, to say something about it |
 | **Turtle** | The format for RDF that people read most easily |
