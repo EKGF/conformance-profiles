@@ -26,6 +26,18 @@ jobs:
         uses: EKGF/grapharch/.github/actions/grapharch@latest
         with:
           mode: install
+      # The drawings in docs/diagrams use the Typst package Fletcher. GraphArch reads packages only
+      # from a folder: compiling one drawing puts them there.
+      - uses: typst-community/setup-typst@00ad6338f0b34724ea002136bfb701a6c18585b0 # v5
+        with:
+          typst-version: '0.15.1'
+      - name: Get the packages for the drawings
+        env:
+          PACKAGES: ${{ runner.temp }}/typst-packages
+        run: |
+          mkdir -p "$PACKAGES" || exit 1
+          typst compile --package-cache-path "$PACKAGES" docs/diagrams/rdf-world-wide-light.typ "$RUNNER_TEMP/drawing.svg" || exit 1
+          echo "GRAPHARCH_TYPST_PACKAGES=$PACKAGES" >> "$GITHUB_ENV"
       - name: Build the website
         env:
           GRAPHARCH: ${{ steps.grapharch.outputs.binary-path }}
