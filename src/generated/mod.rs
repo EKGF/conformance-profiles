@@ -26,6 +26,8 @@ mod documents_shacl12;
 mod documents_sparql11;
 #[cfg(feature = "drafts")]
 mod documents_sparql12;
+#[cfg(feature = "drafts")]
+mod documents_vocabularies;
 mod group;
 mod option_set;
 mod product;
@@ -54,6 +56,8 @@ mod profiles_shacl12;
 mod profiles_sparql11;
 #[cfg(feature = "drafts")]
 mod profiles_sparql12;
+#[cfg(feature = "drafts")]
+mod profiles_vocabularies;
 mod publisher;
 mod publisher_kind;
 mod stability;

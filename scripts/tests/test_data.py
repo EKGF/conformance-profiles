@@ -92,7 +92,7 @@ class Rules(unittest.TestCase):
             <https://example.org/standard/1> dct:title "A language"@en ; dct:issued "2024-04"^^xsd:gYearMonth ;
                 dct:publisher conf:publisher-example-body ; conf:access conf:paid .
             conf:group-graphs a skos:Concept ; skos:prefLabel "Graphs"@en ; skos:definition "Other graphs."@en ;
-                skos:inScheme conf:groups ; conf:position 20 ;
+                skos:inScheme conf:groups ; conf:position 21 ;
                 skos:broader conf:family-property-graphs .
             :language-2024 a prof:Profile ; prof:hasToken "language-2024"^^xsd:token ; rdfs:label "Language"@en ;
                 dct:description "A language."@en ; conf:group conf:group-graphs ;

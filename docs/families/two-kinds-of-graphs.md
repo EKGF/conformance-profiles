@@ -1,7 +1,7 @@
 ---
 title: Two kinds of graphs
 parent: The families
-nav_order: 9
+nav_order: 10
 permalink: /families/two-kinds-of-graphs/
 description: RDF and property graphs side by side, what each is good at, and why there is no standard bridge.
 ---

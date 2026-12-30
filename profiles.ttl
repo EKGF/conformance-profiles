@@ -8,7 +8,7 @@
 @prefix : <> .
 @prefix conf: <terms#> .
 #
-# Subjects that start with ent:, owlp:, sd: or shp: are IRIs of the W3C. We use one only if it means exactly
+# Subjects that start with ent:, owlp:, sd: or shp: are IRIs of the W3C, and so is the one of the ODRL Core Profile. We use one only if it means exactly
 # what we mean. What this file says about them is ours, and not a statement of the W3C.
 @prefix ent: <http://www.w3.org/ns/entailment/> .
 @prefix owlp: <http://www.w3.org/ns/owl-profile/> .
@@ -30,7 +30,7 @@
 <> a owl:Ontology ;
     dct:title "Conformance profiles"@en ;
     rdfs:label "Conformance profiles"@en ;
-    dct:description "Names for the parts and versions of standards and languages for graphs that a product can be tested against: RDF, OWL, SPARQL, SHACL, rules and property graphs."@en ;
+    dct:description "Names for the parts and versions of standards and languages for graphs that a product can be tested against: RDF, OWL, SPARQL, SHACL, rules, shared vocabularies and property graphs."@en ;
     dct:created "2026-12-28"^^xsd:date ;
     dct:license <https://opensource.org/license/mit> .
 
@@ -164,6 +164,18 @@ conf:editors-draft a skos:Concept ;
     skos:inScheme conf:statuses ;
     rdfs:isDefinedBy <> .
 
+conf:dcmi-recommendation a skos:Concept ;
+    skos:prefLabel "DCMI Recommendation"@en ;
+    skos:definition "A finished specification of the Dublin Core Metadata Initiative."@en ;
+    skos:inScheme conf:statuses ;
+    rdfs:isDefinedBy <> .
+
+conf:beta-specification a skos:Concept ;
+    skos:prefLabel "Beta specification"@en ;
+    skos:definition "A specification of the OMG that is adopted but not final. Its number can still change, and so can its text."@en ;
+    skos:inScheme conf:statuses ;
+    rdfs:isDefinedBy <> .
+
 conf:community-group-report a skos:Concept ;
     skos:prefLabel "Community Group report"@en ;
     skos:definition "A report of a W3C Community Group. It is not a standard and not on its way to become one."@en ;
@@ -276,6 +288,20 @@ conf:publisher-iso-iec a foaf:Agent ;
     rdfs:label "ISO and IEC"@en ;
     skos:definition "The International Organization for Standardization and the International Electrotechnical Commission. A joint committee makes GQL and SQL."@en ;
     foaf:homepage <https://www.iso.org/> ;
+    conf:publisherKind conf:standards-organization ;
+    rdfs:isDefinedBy <> .
+
+conf:publisher-omg a foaf:Agent ;
+    rdfs:label "OMG"@en ;
+    skos:definition "The Object Management Group. Its Enterprise Knowledge Graph Forum (EKGF) works on DPROD, and also makes this list."@en ;
+    foaf:homepage <https://www.omg.org/> ;
+    conf:publisherKind conf:standards-organization ;
+    rdfs:isDefinedBy <> .
+
+conf:publisher-dcmi a foaf:Agent ;
+    rdfs:label "DCMI"@en ;
+    skos:definition "The Dublin Core Metadata Initiative. It makes specifications for describing documents and data."@en ;
+    foaf:homepage <https://www.dublincore.org/> ;
     conf:publisherKind conf:standards-organization ;
     rdfs:isDefinedBy <> .
 
@@ -484,6 +510,12 @@ conf:family-n3 a skos:Concept ;
     skos:inScheme conf:families ;
     rdfs:isDefinedBy <> .
 
+conf:family-vocabularies a skos:Concept ;
+    skos:prefLabel "Shared vocabularies"@en ;
+    skos:definition "Ready-made words for subjects that everyone has: terms, datasets, origin, permission, test results."@en ;
+    skos:inScheme conf:families ;
+    rdfs:isDefinedBy <> .
+
 conf:family-property-graphs a skos:Concept ;
     skos:prefLabel "Property graphs"@en ;
     skos:definition "Things and connections, both with details."@en ;
@@ -651,6 +683,14 @@ conf:group-compatibility a skos:Concept ;
     skos:inScheme conf:groups ;
     skos:broader conf:family-products ;
     conf:position 19 ;
+    rdfs:isDefinedBy <> .
+
+conf:group-vocabularies a skos:Concept ;
+    skos:prefLabel "Vocabularies"@en ;
+    skos:definition "Vocabularies for RDF data that many organizations share. A claim is about data that uses the words, or about a product that makes, reads or checks such data."@en ;
+    skos:inScheme conf:groups ;
+    skos:broader conf:family-vocabularies ;
+    conf:position 20 ;
     rdfs:isDefinedBy <> .
 
 # ----------------------------------------------------------------------
@@ -2732,6 +2772,156 @@ ent:RIF
             prof:hasArtifact <https://docs.oxfordsemantic.tech/7.7/reasoning.html> ] .
 
 # ----------------------------------------------------------------------
+# Vocabularies
+
+# A vocabulary is no language: a claim is about data that uses its words, or about a product that makes, reads or checks
+# such data. The specifications differ in what they say about conformance, and the description of each profile follows them:
+# SKOS "does not define a formal notion of conformance" but says when data is inconsistent with it, DCAT has four conditions,
+# DPROD has SHACL shapes, EARL has its conditions in the Developer Guide, and DCMI Metadata Terms has none.
+# "Is a profile of" is only said where a specification supports it. DCAT 3 says what an existing DCAT 2 catalogue has to do, but
+# not that each one is a DCAT 3 catalogue. PROV-CONSTRAINTS is about the model of PROV, in any of its notations, so it does not require PROV-O.
+
+:skos
+    a prof:Profile ;
+    prof:hasToken "skos"^^xsd:token ;
+    rdfs:label "SKOS"@en ;
+    dct:description "Lists of terms, such as a thesaurus or a classification. Data must not contradict the data model of SKOS, with its integrity conditions."@en ;
+    conf:group conf:group-vocabularies ;
+    conf:status conf:recommendation ;
+    conf:stability conf:draft ;
+    prof:hasResource
+        [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
+            prof:hasArtifact <https://www.w3.org/TR/2009/REC-skos-reference-20090818/> ] .
+
+:dcmi-terms-2020
+    a prof:Profile ;
+    prof:hasToken "dcmi-terms-2020"^^xsd:token ;
+    rdfs:label "DCMI Metadata Terms"@en ;
+    dct:description "Title, creator, date, licence and other words to describe anything: the Dublin Core. The specification has no conditions for conformance."@en ;
+    conf:group conf:group-vocabularies ;
+    conf:status conf:dcmi-recommendation ;
+    conf:stability conf:draft ;
+    prof:hasResource
+        [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
+            prof:hasArtifact <https://www.dublincore.org/specifications/dublin-core/dcmi-terms/2020-01-20/> ] .
+
+:dcat2
+    a prof:Profile ;
+    prof:hasToken "dcat2"^^xsd:token ;
+    rdfs:label "DCAT 2"@en ;
+    dct:description "Catalogues of datasets and data services. W3C has marked it as superseded by DCAT 3."@en ;
+    conf:group conf:group-vocabularies ;
+    conf:status conf:recommendation ;
+    conf:stability conf:draft ;
+    prof:hasResource
+        [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
+            prof:hasArtifact <https://www.w3.org/TR/2020/REC-vocab-dcat-2-20200204/> ] .
+
+:dcat3
+    a prof:Profile ;
+    prof:hasToken "dcat3"^^xsd:token ;
+    rdfs:label "DCAT 3"@en ;
+    dct:description "Catalogues of datasets and data services, with versions and series of datasets. The specification has four conditions for a catalogue."@en ;
+    conf:group conf:group-vocabularies ;
+    conf:status conf:recommendation ;
+    conf:stability conf:draft ;
+    dct:replaces :dcat2 ;
+    prof:hasResource
+        [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
+            prof:hasArtifact <https://www.w3.org/TR/2024/REC-vocab-dcat-3-20240822/> ] .
+
+:dprod10
+    a prof:Profile ;
+    prof:hasToken "dprod10"^^xsd:token ;
+    rdfs:label "DPROD 1.0"@en ;
+    dct:description "Data products: their owner, purpose, status, and the data that goes in and out. A data product conforms if it satisfies the SHACL shapes of the specification."@en ;
+    conf:group conf:group-vocabularies ;
+    conf:status conf:beta-specification ;
+    conf:stability conf:draft ;
+    prof:hasResource
+        [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
+            prof:hasArtifact <https://www.omg.org/spec/DPROD/1.0/Beta2/> ] ,
+        [ a prof:ResourceDescriptor ; prof:hasRole role:validation ;
+            prof:hasArtifact <https://www.omg.org/spec/DPROD/20260601/dprod-shapes.ttl> ;
+            rdfs:comment "the SHACL shapes that define conformance, not a list of test cases"@en ] .
+
+:prov-o
+    a prof:Profile ;
+    prof:hasToken "prov-o"^^xsd:token ;
+    rdfs:label "PROV-O"@en ;
+    dct:description "Where something came from: who made it, when, with what, and from what."@en ;
+    conf:group conf:group-vocabularies ;
+    conf:status conf:recommendation ;
+    conf:stability conf:draft ;
+    prof:hasResource
+        [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
+            prof:hasArtifact <https://www.w3.org/TR/2013/REC-prov-o-20130430/> ] .
+
+:prov-constraints
+    a prof:Profile ;
+    prof:hasToken "prov-constraints"^^xsd:token ;
+    rdfs:label "PROV-CONSTRAINTS"@en ;
+    dct:description "Which descriptions of an origin are valid. For example, nothing is used before it exists."@en ;
+    conf:group conf:group-vocabularies ;
+    conf:status conf:recommendation ;
+    conf:stability conf:draft ;
+    prof:hasResource
+        [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
+            prof:hasArtifact <https://www.w3.org/TR/2013/REC-prov-constraints-20130430/> ] ,
+        [ a prof:ResourceDescriptor ; prof:hasRole role:validation ;
+            prof:hasArtifact <https://dvcs.w3.org/hg/prov/raw-file/default/testcases/process.html> ;
+            rdfs:comment "238 cases on 30 December 2026: valid 176, not valid 62"@en ] .
+
+<http://www.w3.org/ns/odrl/2/core>
+    a prof:Profile ;
+    prof:hasToken "odrl22-core"^^xsd:token ;
+    rdfs:label "ODRL 2.2 Core"@en ;
+    dct:description "What may, must not and must be done with something, with only the core words of ODRL."@en ;
+    conf:group conf:group-vocabularies ;
+    conf:status conf:recommendation ;
+    conf:stability conf:draft ;
+    prof:isProfileOf :odrl22 ;
+    prof:hasResource
+        [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
+            prof:hasArtifact <https://www.w3.org/TR/2018/REC-odrl-model-20180215/> ] .
+
+:odrl22
+    a prof:Profile ;
+    prof:hasToken "odrl22"^^xsd:token ;
+    rdfs:label "ODRL 2.2"@en ;
+    dct:description "Policies with the core words of ODRL and also its common words, such as kinds of actions and limits in time."@en ;
+    conf:group conf:group-vocabularies ;
+    conf:status conf:recommendation ;
+    conf:stability conf:draft ;
+    prof:hasResource
+        [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
+            prof:hasArtifact <https://www.w3.org/TR/2018/REC-odrl-vocab-20180215/> ] .
+
+:prof
+    a prof:Profile ;
+    prof:hasToken "prof"^^xsd:token ;
+    rdfs:label "PROF"@en ;
+    dct:description "Profiles of standards, how they relate, and which files belong to them. This list is written with it."@en ;
+    conf:group conf:group-vocabularies ;
+    conf:status conf:note ;
+    conf:stability conf:draft ;
+    prof:hasResource
+        [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
+            prof:hasArtifact <https://www.w3.org/TR/2019/NOTE-dx-prof-20191218/> ] .
+
+:earl10
+    a prof:Profile ;
+    prof:hasToken "earl10"^^xsd:token ;
+    rdfs:label "EARL 1.0"@en ;
+    dct:description "Results of tests: who tested what, against what, and the outcome. The conditions for a report are in the Developer Guide."@en ;
+    conf:group conf:group-vocabularies ;
+    conf:status conf:note ;
+    conf:stability conf:draft ;
+    prof:hasResource
+        [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
+            prof:hasArtifact <https://www.w3.org/TR/2017/NOTE-EARL10-Schema-20170202/> ] .
+
+# ----------------------------------------------------------------------
 # Specifications. A profile names one of these as its document.
 
 <https://docs.oxfordsemantic.tech/7.7/reasoning.html>
@@ -3316,3 +3506,70 @@ ent:RIF
     dct:publisher conf:publisher-rdf-dev-community-group ;
     conf:access conf:free ;
     dct:issued "2021-12-17"^^xsd:date .
+
+<https://www.w3.org/TR/2009/REC-skos-reference-20090818/>
+    dct:title "SKOS Simple Knowledge Organization System Reference"@en ;
+    dct:publisher conf:publisher-w3c ;
+    conf:access conf:free ;
+    dct:issued "2009-08-18"^^xsd:date .
+
+<https://www.dublincore.org/specifications/dublin-core/dcmi-terms/2020-01-20/>
+    dct:title "DCMI Metadata Terms"@en ;
+    dct:publisher conf:publisher-dcmi ;
+    conf:access conf:free ;
+    dct:issued "2020-01-20"^^xsd:date .
+
+<https://www.w3.org/TR/2020/REC-vocab-dcat-2-20200204/>
+    dct:title "Data Catalog Vocabulary (DCAT) - Version 2"@en ;
+    dct:publisher conf:publisher-w3c ;
+    conf:access conf:free ;
+    dct:issued "2020-02-04"^^xsd:date .
+
+<https://www.w3.org/TR/2024/REC-vocab-dcat-3-20240822/>
+    dct:title "Data Catalog Vocabulary (DCAT) - Version 3"@en ;
+    dct:publisher conf:publisher-w3c ;
+    conf:access conf:free ;
+    dct:issued "2024-08-22"^^xsd:date .
+
+<https://www.omg.org/spec/DPROD/1.0/Beta2/>
+    dct:title "Data Product Ontology (DPROD)"@en ;
+    dct:publisher conf:publisher-omg ;
+    conf:access conf:free ;
+    owl:versionInfo "1.0 beta 2" ;
+    dct:issued "2026-09"^^xsd:gYearMonth .
+
+<https://www.w3.org/TR/2013/REC-prov-o-20130430/>
+    dct:title "PROV-O: The PROV Ontology"@en ;
+    dct:publisher conf:publisher-w3c ;
+    conf:access conf:free ;
+    dct:issued "2013-04-30"^^xsd:date .
+
+<https://www.w3.org/TR/2013/REC-prov-constraints-20130430/>
+    dct:title "Constraints of the PROV Data Model"@en ;
+    dct:publisher conf:publisher-w3c ;
+    conf:access conf:free ;
+    dct:issued "2013-04-30"^^xsd:date .
+
+<https://www.w3.org/TR/2018/REC-odrl-model-20180215/>
+    dct:title "ODRL Information Model 2.2"@en ;
+    dct:publisher conf:publisher-w3c ;
+    conf:access conf:free ;
+    dct:issued "2018-02-15"^^xsd:date .
+
+<https://www.w3.org/TR/2018/REC-odrl-vocab-20180215/>
+    dct:title "ODRL Vocabulary & Expression 2.2"@en ;
+    dct:publisher conf:publisher-w3c ;
+    conf:access conf:free ;
+    dct:issued "2018-02-15"^^xsd:date .
+
+<https://www.w3.org/TR/2019/NOTE-dx-prof-20191218/>
+    dct:title "The Profiles Vocabulary"@en ;
+    dct:publisher conf:publisher-w3c ;
+    conf:access conf:free ;
+    dct:issued "2019-12-18"^^xsd:date .
+
+<https://www.w3.org/TR/2017/NOTE-EARL10-Schema-20170202/>
+    dct:title "Evaluation and Report Language (EARL) 1.0 Schema"@en ;
+    dct:publisher conf:publisher-w3c ;
+    conf:access conf:free ;
+    dct:issued "2017-02-02"^^xsd:date .

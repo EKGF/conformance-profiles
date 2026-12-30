@@ -1,7 +1,7 @@
 ---
 title: Property graphs
 parent: The families
-nav_order: 8
+nav_order: 9
 permalink: /families/property-graphs/
 description: "Property graphs: things and connections, both with details. GQL, SQL/PGQ, openCypher, Gremlin and others."
 ---

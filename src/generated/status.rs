@@ -26,6 +26,12 @@ pub enum Status {
     /// Editor's Draft: a text of the editors of a W3C Working Group. The group
     /// has not published it as its own.
     EditorsDraft,
+    /// DCMI Recommendation: a finished specification of the Dublin Core
+    /// Metadata Initiative.
+    DcmiRecommendation,
+    /// Beta specification: a specification of the OMG that is adopted but not
+    /// final. Its number can still change, and so can its text.
+    BetaSpecification,
     /// Community Group report: a report of a W3C Community Group. It is not a
     /// standard and not on its way to become one.
     CommunityGroupReport,
@@ -56,6 +62,8 @@ impl Status {
             Self::WorkingDraft,
             Self::Note,
             Self::EditorsDraft,
+            Self::DcmiRecommendation,
+            Self::BetaSpecification,
             Self::CommunityGroupReport,
             Self::CommunitySpecification,
             Self::NoStandard,
@@ -78,6 +86,8 @@ impl Status {
             Self::WorkingDraft => "working-draft",
             Self::Note => "note",
             Self::EditorsDraft => "editors-draft",
+            Self::DcmiRecommendation => "dcmi-recommendation",
+            Self::BetaSpecification => "beta-specification",
             Self::CommunityGroupReport => "community-group-report",
             Self::CommunitySpecification => "community-specification",
             Self::NoStandard => "no-standard",
@@ -100,6 +110,8 @@ impl Status {
             Self::WorkingDraft => "Working Draft",
             Self::Note => "Note",
             Self::EditorsDraft => "Editor's Draft",
+            Self::DcmiRecommendation => "DCMI Recommendation",
+            Self::BetaSpecification => "Beta specification",
             Self::CommunityGroupReport => "Community Group report",
             Self::CommunitySpecification => "Community specification",
             Self::NoStandard => "no standard",
@@ -135,6 +147,14 @@ impl Status {
                 "A text of the editors of a W3C Working Group. The group has \
                  not published it as its own."
             },
+            Self::DcmiRecommendation => {
+                "A finished specification of the Dublin Core Metadata \
+                 Initiative."
+            },
+            Self::BetaSpecification => {
+                "A specification of the OMG that is adopted but not final. Its \
+                 number can still change, and so can its text."
+            },
             Self::CommunityGroupReport => {
                 "A report of a W3C Community Group. It is not a standard and \
                  not on its way to become one."
@@ -159,7 +179,7 @@ impl Status {
     /// The address of the term.
     #[must_use]
     pub const fn iri(self) -> Iri {
-        match self { Self::InternationalStandard => Iri::new("https://ekgf.org/conformance-profiles/terms#international-standard"),Self::Recommendation => Iri::new("https://ekgf.org/conformance-profiles/terms#recommendation"),Self::CandidateRecommendation => Iri::new("https://ekgf.org/conformance-profiles/terms#candidate-recommendation"),Self::CandidateRecommendationDraft => Iri::new("https://ekgf.org/conformance-profiles/terms#candidate-recommendation-draft"),Self::WorkingDraft => Iri::new("https://ekgf.org/conformance-profiles/terms#working-draft"),Self::Note => Iri::new("https://ekgf.org/conformance-profiles/terms#note"),Self::EditorsDraft => Iri::new("https://ekgf.org/conformance-profiles/terms#editors-draft"),Self::CommunityGroupReport => Iri::new("https://ekgf.org/conformance-profiles/terms#community-group-report"),Self::CommunitySpecification => Iri::new("https://ekgf.org/conformance-profiles/terms#community-specification"),Self::NoStandard => Iri::new("https://ekgf.org/conformance-profiles/terms#no-standard"),Self::ProductLanguage => Iri::new("https://ekgf.org/conformance-profiles/terms#product-language"),Self::ProductFormat => Iri::new("https://ekgf.org/conformance-profiles/terms#product-format"),Self::ProductBehaviour => Iri::new("https://ekgf.org/conformance-profiles/terms#product-behaviour"), }
+        match self { Self::InternationalStandard => Iri::new("https://ekgf.org/conformance-profiles/terms#international-standard"),Self::Recommendation => Iri::new("https://ekgf.org/conformance-profiles/terms#recommendation"),Self::CandidateRecommendation => Iri::new("https://ekgf.org/conformance-profiles/terms#candidate-recommendation"),Self::CandidateRecommendationDraft => Iri::new("https://ekgf.org/conformance-profiles/terms#candidate-recommendation-draft"),Self::WorkingDraft => Iri::new("https://ekgf.org/conformance-profiles/terms#working-draft"),Self::Note => Iri::new("https://ekgf.org/conformance-profiles/terms#note"),Self::EditorsDraft => Iri::new("https://ekgf.org/conformance-profiles/terms#editors-draft"),Self::DcmiRecommendation => Iri::new("https://ekgf.org/conformance-profiles/terms#dcmi-recommendation"),Self::BetaSpecification => Iri::new("https://ekgf.org/conformance-profiles/terms#beta-specification"),Self::CommunityGroupReport => Iri::new("https://ekgf.org/conformance-profiles/terms#community-group-report"),Self::CommunitySpecification => Iri::new("https://ekgf.org/conformance-profiles/terms#community-specification"),Self::NoStandard => Iri::new("https://ekgf.org/conformance-profiles/terms#no-standard"),Self::ProductLanguage => Iri::new("https://ekgf.org/conformance-profiles/terms#product-language"),Self::ProductFormat => Iri::new("https://ekgf.org/conformance-profiles/terms#product-format"),Self::ProductBehaviour => Iri::new("https://ekgf.org/conformance-profiles/terms#product-behaviour"), }
     }
 }
 

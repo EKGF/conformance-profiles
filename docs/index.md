@@ -52,6 +52,8 @@ What makes this world special is **machine-readable meaning**. Many organization
 
 **Rules** (*if this, then that*) are used with RDF and outside it. The common idea behind them is called **Datalog**, and it is older than RDF. W3C also has **RIF**, a standard to exchange rules between programs. It is not built on RDF, but it can be used with it. [Rules and Datalog](families/rules.md) says more, also about SWRL and the rule languages of products.
 
+**Shared vocabularies** are ready-made words for RDF data. SKOS is for lists of terms, DCAT for catalogues, DPROD for data products, PROV for where something came from, and ODRL for what you may do with it. [See what each is for](families/vocabularies.md).
+
 ## The world of property graphs
 
 In a **property graph** a connection can have details of its own, such as *since 2021*. The standards GQL and SQL/PGQ come from ISO, the International Organization for Standardization, and IEC. Next to them there are several other languages, some of them older.
@@ -74,6 +76,7 @@ No standard connects the two worlds. [Two kinds of graphs](families/two-kinds-of
 | [SHACL](families/shacl.md) | Is my data complete and correct? | 1.0 is the standard, 1.2 is a draft |
 | [Rules and Datalog](families/rules.md) | How do I say "if this, then that"? | RIF is a standard, SPARQL 1.2 RL is a draft, Datalog has no standard |
 | [Notation3](families/n3.md) | How do I write rules and data in the same text? | Report of a community, no standard |
+| [Shared vocabularies](families/vocabularies.md) | Which words can I share with others, for datasets, origin, permission and more? | SKOS, Dublin Core, DCAT, PROV and ODRL are standards, DPROD is a beta version, PROF and EARL are Notes |
 | [Property graphs](families/property-graphs.md) | How do I store and search connections that have details of their own? | GQL and SQL/PGQ are standards. The other languages are not |
 | [Copies of products](families/products.md) | Does a new program do the same as the one that I have? | Not standards at all |
 

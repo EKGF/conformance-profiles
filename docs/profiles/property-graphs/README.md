@@ -1,6 +1,6 @@
 ---
 title: "Property graphs: profiles"
-nav_order: 8
+nav_order: 9
 permalink: /profiles/property-graphs/
 description: "The profiles of the family \"Property graphs\"."
 ---
