@@ -43,6 +43,8 @@ The standards for such data form two worlds. Select a box to read about it.
 
 **RDF** and most of what is built on it come from W3C, the organization that makes the standards of the Web. An arrow means "is the base of".
 
+What makes this world special is **machine-readable meaning**. Many organizations write down what their words mean, but as text for people. Here you can also write it as logic, so that a program can draw conclusions from it and find contradictions. [An example shows the difference](families/two-kinds-of-graphs.md#meaning-that-a-program-can-use).
+
 ![RDF is the base of four groups. For what words mean: RDFS, which is the base of OWL 2. To find and change facts: SPARQL. To check whether data is complete and correct: SHACL. For rules of your own: SPARQL 1.2 RL, a draft, and Notation3, from a community. RDFS, OWL 2, SPARQL and SHACL are standards.](diagrams/rdf-world-wide-light.typ "grapharch:interactive-svg;only-light;wide")
 ![RDF is the base of four groups. For what words mean: RDFS, which is the base of OWL 2. To find and change facts: SPARQL. To check whether data is complete and correct: SHACL. For rules of your own: SPARQL 1.2 RL, a draft, and Notation3, from a community. RDFS, OWL 2, SPARQL and SHACL are standards.](diagrams/rdf-world-wide-dark.typ "grapharch:interactive-svg;only-dark;wide")
 ![RDF is the base of four groups. For what words mean: RDFS, which is the base of OWL 2. To find and change facts: SPARQL. To check whether data is complete and correct: SHACL. For rules of your own: SPARQL 1.2 RL, a draft, and Notation3, from a community. RDFS, OWL 2, SPARQL and SHACL are standards.](diagrams/rdf-world-narrow-light.typ "grapharch:interactive-svg;only-light;narrow")

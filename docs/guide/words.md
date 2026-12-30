@@ -28,6 +28,7 @@ description: The technical words on this site, each in a sentence or two.
 | **JSON** | A common text format for data, used by most programs on the Web |
 | **Label** | In a property graph: the word for the kind of a node or edge |
 | **Literal** | A value in RDF: a text, a number, a date |
+| **Machine-readable meaning** | What words mean, written as logic that a program can use, and not only as text |
 | **Node** | A thing in a graph |
 | **Ontology** | A set of definitions of words and their relations, for a computer |
 | **OWL** | The Web Ontology Language, for precise definitions |
@@ -35,7 +36,7 @@ description: The technical words on this site, each in a sentence or two.
 | **Property** | In RDF: a relation, such as "works for". In a property graph: a detail of a node or edge, such as a name |
 | **Query** | A question to a database, in a formal language |
 | **RDF** | The Resource Description Framework, for facts in three parts |
-| **Reasoner** | A program that finds out what follows |
+| **Reasoner** | A program that finds out what follows from facts and definitions |
 | **Recommendation** | W3C's word for a finished standard |
 | **Recursion** | A rule that uses its own result |
 | **Reification** | Making a fact into a thing, so that you can say something about it |
