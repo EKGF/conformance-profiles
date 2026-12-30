@@ -44,10 +44,13 @@ the page of its family. If you count tests again, change the note in `profiles.t
 
 ## Change a drawing
 
-The drawings of the start page and of the page about rules are in `docs/diagrams`, made with [Fletcher](https://typst.app/universe/package/fletcher/) in
-[Typst](https://typst.app/). `style.typ` has the colours and the cards. `rdf-world.typ`, `property-graph-world.typ`,
-`small-graph.typ` and `datalog-levels.typ` say what is in each drawing. The files that end in `-light` or `-dark` choose the colours and the
-layout: `wide` for a computer, `narrow` for a phone. A new drawing needs all four.
+All drawings are in `docs/diagrams`, made with [Fletcher](https://typst.app/universe/package/fletcher/) in
+[Typst](https://typst.app/). `style.typ` has the colours and the cards, and `network.typ` puts cards and arrows in their
+places. Each drawing has a file that says what is in it, such as `owl-sizes.typ`. The files that end in `-light` or `-dark`
+choose the colours and the layout: `wide` for a computer, `narrow` for a phone. A new drawing needs all four.
+
+If an arrow means a relation between profiles, use their tokens as the names of the cards. A test then compares the arrows with
+`profiles.ttl`: add the drawing to the list in `scripts/tests/test_guide.py`.
 
 Every box is a link. Write the address on the website, such as `/families/owl/`, and not the name of the file. If a box says
 something else, change the text beside the picture in the Markdown page too: that is what a screen reader reads.

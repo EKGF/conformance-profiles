@@ -18,10 +18,10 @@ And a connection often has details of its own: *since when* does Ada work there,
 
 ## An example
 
-```mermaid
-flowchart LR
-  A["Person<br/>name: Ada"] -->|WORKS_FOR<br/>since: 2021, hours: 32| B["Shop<br/>name: De Korenaar"]
-```
+![A person with the name Ada, connected to a shop with the name De Korenaar. The connection is WORKS_FOR, with the details since 2021 and hours 32.](../diagrams/works-for-hours-wide-light.typ "grapharch:interactive-svg;only-light;wide")
+![A person with the name Ada, connected to a shop with the name De Korenaar. The connection is WORKS_FOR, with the details since 2021 and hours 32.](../diagrams/works-for-hours-wide-dark.typ "grapharch:interactive-svg;only-dark;wide")
+![A person with the name Ada, connected to a shop with the name De Korenaar. The connection is WORKS_FOR, with the details since 2021 and hours 32.](../diagrams/works-for-hours-narrow-light.typ "grapharch:interactive-svg;only-light;narrow")
+![A person with the name Ada, connected to a shop with the name De Korenaar. The connection is WORKS_FOR, with the details since 2021 and hours 32.](../diagrams/works-for-hours-narrow-dark.typ "grapharch:interactive-svg;only-dark;narrow")
 
 *Person* and *Shop* are **labels**: they say what kind of thing a node is. In openCypher you ask for it with a pattern that looks like the drawing:
 

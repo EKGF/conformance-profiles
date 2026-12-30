@@ -24,13 +24,9 @@ Each page has the same parts: the problem, a small example, the versions, the pr
 
 ## Which pages belong together
 
-```mermaid
-flowchart LR
-  WRITE["Write facts<br/>RDF"] --> MEAN["Say what words mean<br/>RDFS, OWL 2"]
-  MEAN --> DERIVE["Derive facts<br/>RDFS, OWL 2, rules, N3"]
-  WRITE --> CHECK["Check facts<br/>SHACL"]
-  WRITE --> ASK["Ask questions<br/>SPARQL"]
-  DERIVE --> ASK
-```
+![Write facts with RDF. Then say what words mean with RDFS or OWL 2, derive facts with RDFS, OWL 2, rules or N3, and ask questions with SPARQL. From written facts you can also go straight to questions, or to checks with SHACL.](../diagrams/data-route-wide-light.typ "grapharch:interactive-svg;only-light;wide")
+![Write facts with RDF. Then say what words mean with RDFS or OWL 2, derive facts with RDFS, OWL 2, rules or N3, and ask questions with SPARQL. From written facts you can also go straight to questions, or to checks with SHACL.](../diagrams/data-route-wide-dark.typ "grapharch:interactive-svg;only-dark;wide")
+![Write facts with RDF. Then say what words mean with RDFS or OWL 2, derive facts with RDFS, OWL 2, rules or N3, and ask questions with SPARQL. From written facts you can also go straight to questions, or to checks with SHACL.](../diagrams/data-route-narrow-light.typ "grapharch:interactive-svg;only-light;narrow")
+![Write facts with RDF. Then say what words mean with RDFS or OWL 2, derive facts with RDFS, OWL 2, rules or N3, and ask questions with SPARQL. From written facts you can also go straight to questions, or to checks with SHACL.](../diagrams/data-route-narrow-dark.typ "grapharch:interactive-svg;only-dark;narrow")
 
 This is the way that data often goes in the RDF world. No standard asks for this order, and you can leave out steps.

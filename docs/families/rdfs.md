@@ -41,12 +41,10 @@ ex:bakery a ex:Shop .
 
 W3C has defined several levels. Each is called an **entailment regime**: a set of rules that says what follows.
 
-```mermaid
-flowchart BT
-  R["rdf-entailment<br/>and the meaning of a few words of RDF"] --> S["simple-entailment<br/>what the graph says, no more"]
-  F["rdfs<br/>and classes, properties, domain and range"] --> R
-  D["d-entailment<br/>and the values of datatypes"] --> S
-```
+![RDFS adds to RDF entailment, and that adds to simple entailment. D-entailment, with the values of datatypes, also adds to simple entailment.](../diagrams/steps-of-meaning-wide-light.typ "grapharch:interactive-svg;only-light;wide")
+![RDFS adds to RDF entailment, and that adds to simple entailment. D-entailment, with the values of datatypes, also adds to simple entailment.](../diagrams/steps-of-meaning-wide-dark.typ "grapharch:interactive-svg;only-dark;wide")
+![RDFS adds to RDF entailment, and that adds to simple entailment. D-entailment, with the values of datatypes, also adds to simple entailment.](../diagrams/steps-of-meaning-narrow-light.typ "grapharch:interactive-svg;only-light;narrow")
+![RDFS adds to RDF entailment, and that adds to simple entailment. D-entailment, with the values of datatypes, also adds to simple entailment.](../diagrams/steps-of-meaning-narrow-dark.typ "grapharch:interactive-svg;only-dark;narrow")
 
 An arrow means "adds to". So [`rdfs`](../profiles/rdfs/rdfs.md) has everything of [`rdf-entailment`](../profiles/rdfs/rdf-entailment.md), and that has everything of [`simple-entailment`](../profiles/rdfs/simple-entailment.md).
 

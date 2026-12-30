@@ -52,14 +52,10 @@ INSERT DATA { ex:ben ex:worksFor ex:bakery }
 
 SPARQL is not one document. Each part has a job and a profile of its own. A product can have some and not others.
 
-```mermaid
-flowchart LR
-  CLIENT["Your program"] -->|protocol| ENDPOINT["A service<br/>for SPARQL"]
-  ENDPOINT --> QUERY["query"]
-  ENDPOINT --> UPDATE["update"]
-  QUERY -->|federated query| OTHER["Another service"]
-  QUERY -->|results in JSON, XML, CSV, TSV| CLIENT
-```
+![Your program talks to a service with the protocol. The service offers query and update. A federated query goes on to another service. The results come back to your program in JSON, XML, CSV or TSV.](../diagrams/sparql-parts-wide-light.typ "grapharch:interactive-svg;only-light;wide")
+![Your program talks to a service with the protocol. The service offers query and update. A federated query goes on to another service. The results come back to your program in JSON, XML, CSV or TSV.](../diagrams/sparql-parts-wide-dark.typ "grapharch:interactive-svg;only-dark;wide")
+![Your program talks to a service with the protocol. The service offers query and update. A federated query goes on to another service. The results come back to your program in JSON, XML, CSV or TSV.](../diagrams/sparql-parts-narrow-light.typ "grapharch:interactive-svg;only-light;narrow")
+![Your program talks to a service with the protocol. The service offers query and update. A federated query goes on to another service. The results come back to your program in JSON, XML, CSV or TSV.](../diagrams/sparql-parts-narrow-dark.typ "grapharch:interactive-svg;only-dark;narrow")
 
 | Part | What it is for | Profiles: 1.1, and the draft 1.2 |
 | --- | --- | --- |

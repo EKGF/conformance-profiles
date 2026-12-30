@@ -55,10 +55,10 @@ The profiles in this list have relations. The most useful one is **is a profile 
 
 ### For a language: smaller is inside larger
 
-```mermaid
-flowchart LR
-  EL["Documents of<br/>owl2-el"] -->|are also documents of| DL["owl2-dl"]
-```
+![Documents of OWL 2 EL are also documents of OWL 2 DL.](../diagrams/smaller-inside-larger-wide-light.typ "grapharch:interactive-svg;only-light;wide")
+![Documents of OWL 2 EL are also documents of OWL 2 DL.](../diagrams/smaller-inside-larger-wide-dark.typ "grapharch:interactive-svg;only-dark;wide")
+![Documents of OWL 2 EL are also documents of OWL 2 DL.](../diagrams/smaller-inside-larger-narrow-light.typ "grapharch:interactive-svg;only-light;narrow")
+![Documents of OWL 2 EL are also documents of OWL 2 DL.](../diagrams/smaller-inside-larger-narrow-dark.typ "grapharch:interactive-svg;only-dark;narrow")
 
 Every document of the smaller one is also one of the larger one. So:
 
@@ -67,10 +67,10 @@ Every document of the smaller one is also one of the larger one. So:
 
 ### For reasoning: more follows
 
-```mermaid
-flowchart LR
-  S["What follows under<br/>rdf11-simple-entailment"] -->|also follows under| R["rdfs11"]
-```
+![What follows under simple entailment of RDF 1.1 also follows under RDFS 1.1.](../diagrams/more-follows-wide-light.typ "grapharch:interactive-svg;only-light;wide")
+![What follows under simple entailment of RDF 1.1 also follows under RDFS 1.1.](../diagrams/more-follows-wide-dark.typ "grapharch:interactive-svg;only-dark;wide")
+![What follows under simple entailment of RDF 1.1 also follows under RDFS 1.1.](../diagrams/more-follows-narrow-light.typ "grapharch:interactive-svg;only-light;narrow")
+![What follows under simple entailment of RDF 1.1 also follows under RDFS 1.1.](../diagrams/more-follows-narrow-dark.typ "grapharch:interactive-svg;only-dark;narrow")
 
 Everything that follows under the simple one also follows under the richer one. So:
 
