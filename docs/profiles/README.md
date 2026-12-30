@@ -1,6 +1,6 @@
 ---
 title: "All profiles"
-nav_order: 4
+nav_order: 5
 permalink: /profiles/
 description: "Names for the parts and versions of standards and languages for graphs that a product can be tested against: RDF, OWL, SPARQL, SHACL, rules, shared vocabularies and property graphs."
 ---

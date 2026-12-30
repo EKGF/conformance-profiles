@@ -120,7 +120,7 @@ class Pages:
         return f'The same facts for programs: [profiles.ttl]({self.data.data_file}) (Turtle).'
 
     def overview(self) -> str:
-        parts = [self.front('All profiles', 'profiles', 4, self.data.description),
+        parts = [self.front('All profiles', 'profiles', 5, self.data.description),
                  plain(self.data.description), '',
                  'A program uses the token. The tables say whose specification it is, how far that '
                  'has come, and whether the token can still change (draft) or not (stable). The page '
@@ -163,7 +163,7 @@ class Pages:
         return parts
 
     def terms(self) -> str:
-        parts = [self.front('Terms', 'terms', 5, 'The words of our own that describe the profiles.'),
+        parts = [self.front('Terms', 'terms', 6, 'The words of our own that describe the profiles.'),
                  'These are the words of our own in the data. The other words come from the '
                  '[Profiles Vocabulary](https://www.w3.org/TR/dx-prof/), Dublin Core, SKOS and '
                  'RDF Schema.', '']

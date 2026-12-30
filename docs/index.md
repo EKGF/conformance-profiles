@@ -14,9 +14,9 @@ The graph world has many names, and most of them have versions and parts. This s
 
 <div class="grid cards" markdown>
 
--   :material-compass-outline: **I want to know what the names mean**
+-   :material-book-open-variant: **I am new here**
 
-    Read this page. It takes a few minutes. Look up any word in the [word list](guide/words.md).
+    [Start here](start/README.md): six short pages with one story, about a mill, a bakery and bad flour. You don't have to be a programmer. For a single word there is the [word list](guide/words.md).
 
 -   :material-sign-direction: **I have to choose**
 
