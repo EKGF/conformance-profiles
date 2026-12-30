@@ -26,12 +26,15 @@
   body
 }
 
-// The text of a card. The whole card is a link to its page.
-#let card(theme, to, name, words, width: 190pt, height: auto, state: none) = link(to, block(
+// The text of a card. The whole card is a link to its page. If `to` is none, the text has links of its own.
+#let card(theme, to, name, words, width: 190pt, height: auto, state: none) = {
+  show link: it => if to == none { text(weight: "bold", fill: theme.accent, it) } else { it }
+  let whole = if to == none { body => body } else { body => link(to, body) }
+  whole(block(
   width: width, height: height, inset: (x: 13pt, y: 11pt),
   {
     set align(left + horizon)
-    text(size: 16pt, weight: "bold", fill: theme.accent, name)
+    text(size: 16pt, weight: "bold", fill: if to == none { theme.ink } else { theme.accent }, name)
     parbreak()
     text(fill: theme.ink, words)
     if state != none {
@@ -42,7 +45,8 @@
       text(size: 12pt, fill: colour, states.at(state))
     }
   },
-))
+  ))
+}
 
 // The text of the box that all others are built on.
 #let base(theme, to, name, words, width, height) = link(to, block(

@@ -66,14 +66,10 @@ A **Note** of W3C is a published text that is not a standard. So "supports SHACL
 
 SHACL 1.2 is a **draft**. The work is now divided into documents that a product can support one by one.
 
-```mermaid
-flowchart BT
-  SPARQL["shacl12-sparql"] --> CORE["shacl12-core"]
-  NODE["shacl12-node-expr"] --> CORE
-  RULES["shacl12-inference-rules"] --> CORE
-  PROF["shacl12-profiling"] --> CORE
-  UI["shacl12-ui"]
-```
+![The parts SPARQL, Expressions, Rules and Profiling of SHACL 1.2 each require Core. The part UI, for forms and pages, stands beside them.](../diagrams/shacl-parts-wide-light.typ "grapharch:interactive-svg;only-light;wide")
+![The parts SPARQL, Expressions, Rules and Profiling of SHACL 1.2 each require Core. The part UI, for forms and pages, stands beside them.](../diagrams/shacl-parts-wide-dark.typ "grapharch:interactive-svg;only-dark;wide")
+![The parts SPARQL, Expressions, Rules and Profiling of SHACL 1.2 each require Core. The part UI, for forms and pages, stands beside them.](../diagrams/shacl-parts-narrow-light.typ "grapharch:interactive-svg;only-light;narrow")
+![The parts SPARQL, Expressions, Rules and Profiling of SHACL 1.2 each require Core. The part UI, for forms and pages, stands beside them.](../diagrams/shacl-parts-narrow-dark.typ "grapharch:interactive-svg;only-dark;narrow")
 
 An arrow means "requires".
 

@@ -16,10 +16,10 @@ RDF and property graphs both store things and connections. They come from differ
 
 As a property graph, `since` is a detail of the connection:
 
-```mermaid
-flowchart LR
-  A["Person<br/>name: Ada"] -->|WORKS_FOR<br/>since: 2021| B["Shop<br/>name: De Korenaar"]
-```
+![A person with the name Ada, connected to a shop with the name De Korenaar. The connection is WORKS_FOR, with the detail since 2021.](../diagrams/works-for-wide-light.typ "grapharch:interactive-svg;only-light;wide")
+![A person with the name Ada, connected to a shop with the name De Korenaar. The connection is WORKS_FOR, with the detail since 2021.](../diagrams/works-for-wide-dark.typ "grapharch:interactive-svg;only-dark;wide")
+![A person with the name Ada, connected to a shop with the name De Korenaar. The connection is WORKS_FOR, with the detail since 2021.](../diagrams/works-for-narrow-light.typ "grapharch:interactive-svg;only-light;narrow")
+![A person with the name Ada, connected to a shop with the name De Korenaar. The connection is WORKS_FOR, with the detail since 2021.](../diagrams/works-for-narrow-dark.typ "grapharch:interactive-svg;only-dark;narrow")
 
 In RDF every fact is a triple, and a triple has no room for a detail. There are two ways out. In RDF 1.1 you make the job a thing of its own:
 

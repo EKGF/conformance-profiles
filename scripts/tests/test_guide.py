@@ -172,20 +172,39 @@ class Guide(unittest.TestCase):
             self.assertEqual(found, {str(self.count_of(tokens))}, f'{page}: {sentence}')
 
     def test_drawings_have_the_relations_of_the_data(self):
-        for page, relation, least in [('rdf', 'is_profile_of', 2), ('rdfs', 'is_profile_of', 3),
-                                      ('owl', 'is_profile_of', 4), ('shacl', 'requires', 4)]:
-            checked = 0
-            for drawing in re.findall(r'(?s)```mermaid\n(.*?)```', text_of(f'families/{page}.md')):
-                nodes = {}
-                for name, label in re.findall(r'(\w+)\["([^"<]+)', drawing):
-                    nodes[name] = self.by_token.get(label)
-                bare = re.sub(r'\["[^"]*"\]', '', drawing)
-                for first, second in re.findall(r'(?=\b(\w+) -->(?:\|[^|]*\|)? (\w+))', bare):
-                    if nodes.get(first) and nodes.get(second):
-                        self.assertIn(nodes[second].iri, getattr(nodes[first], relation),
-                                      f'{page}: {first} --> {second}')
-                        checked += 1
-            self.assertGreaterEqual(checked, least, page)
+        for name, relation, count in [('rdf-versions', 'is_profile_of', 2), ('steps-of-meaning', 'is_profile_of', 3),
+                                      ('owl-sizes', 'is_profile_of', 4), ('smaller-inside-larger', 'is_profile_of', 1),
+                                      ('shacl-parts', 'requires', 4)]:
+            drawing = (DOCS / 'diagrams' / f'{name}.typ').read_text(encoding='utf-8')
+            arrows = re.findall(r'\bfrom: "([^"]+)", to: "([^"]+)"', drawing)
+            self.assertEqual(len(arrows), count, name)
+            for first, second in arrows:
+                self.assertIn(self.by_token[second].iri, getattr(self.by_token[first], relation),
+                              f'{name}: {first} --> {second}')
+            for token, target in re.findall(r'(?m)^ +"([^"]+)": \(.* to: "/([^"]+)/"\),$', drawing):
+                self.assertEqual(token, target, name)
+
+    def test_every_drawing_has_its_four_versions(self):
+        folder = DOCS / 'diagrams'
+        versions = {f'{width}-{colours}' for width in ('wide', 'narrow') for colours in ('light', 'dark')}
+        found: dict[str, set[str]] = {}
+        for path in folder.glob('*-*-*.typ'):
+            name, width, colours = path.stem.rsplit('-', 2)
+            if f'{width}-{colours}' in versions:
+                found.setdefault(name, set()).add(f'{width}-{colours}')
+        self.assertEqual({name for name, has in found.items() if has != versions}, set())
+        self.assertEqual({path.stem for path in folder.glob('*.typ')} - {'style', 'network'}
+                         - {f'{name}-{version}' for name in found for version in versions}, set(found))
+        used = [match for page in self.pages for match in
+                re.findall(r'\((?:\.\./)*diagrams/([a-z-]+)\.typ "grapharch:interactive-svg;only-(\w+);(\w+)"\)',
+                           (DOCS / page).read_text(encoding='utf-8'))]
+        self.assertEqual({file for file, _, _ in used}, {f'{name}-{version}' for name in found for version in versions})
+        for file, colours, width in used:
+            self.assertTrue(file.endswith(f'-{width}-{colours}'), file)
+
+    def test_no_page_has_another_kind_of_drawing(self):
+        self.assertEqual([page for page in self.pages
+                          if '```mermaid' in (DOCS / page).read_text(encoding='utf-8')], [])
 
 
 class TokenLinks(unittest.TestCase):

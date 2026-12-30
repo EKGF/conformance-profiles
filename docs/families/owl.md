@@ -32,13 +32,10 @@ A reasoner concludes that `ex:bakery ex:employs ex:ada`. If somebody adds `ex:ad
 
 More expressive definitions cost more computing. So OWL 2 has several sizes. W3C calls the three smaller ones *profiles*, and that is where the word on this site comes from.
 
-```mermaid
-flowchart BT
-  EL["owl2-el<br/>very large vocabularies"] --> DL["owl2-dl<br/>with limits, so that<br/>a reasoner can always finish"]
-  QL["owl2-ql<br/>questions over much data"] --> DL
-  RL["owl2-rl<br/>rules on facts"] --> DL
-  DL --> FULL["owl2-full<br/>no limits"]
-```
+![The sizes EL for very large vocabularies, QL for questions over much data and RL for rules on facts are each a part of DL. DL has limits, so that a reasoner can always finish. It is a part of Full, which has no limits.](../diagrams/owl-sizes-wide-light.typ "grapharch:interactive-svg;only-light;wide")
+![The sizes EL for very large vocabularies, QL for questions over much data and RL for rules on facts are each a part of DL. DL has limits, so that a reasoner can always finish. It is a part of Full, which has no limits.](../diagrams/owl-sizes-wide-dark.typ "grapharch:interactive-svg;only-dark;wide")
+![The sizes EL for very large vocabularies, QL for questions over much data and RL for rules on facts are each a part of DL. DL has limits, so that a reasoner can always finish. It is a part of Full, which has no limits.](../diagrams/owl-sizes-narrow-light.typ "grapharch:interactive-svg;only-light;narrow")
+![The sizes EL for very large vocabularies, QL for questions over much data and RL for rules on facts are each a part of DL. DL has limits, so that a reasoner can always finish. It is a part of Full, which has no limits.](../diagrams/owl-sizes-narrow-dark.typ "grapharch:interactive-svg;only-dark;narrow")
 
 The arrow means "is a part of". The three smaller ones overlap, but none is a part of another.
 

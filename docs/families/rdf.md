@@ -56,12 +56,10 @@ Other text, same fact. That is the point of RDF: the *facts* are the standard, a
 
 Four of them are close relatives. An arrow means "is extended by": the second one adds something to the first.
 
-```mermaid
-flowchart LR
-  NT["N-Triples"] --> TTL["Turtle"]
-  NT --> NQ["N-Quads"]
-  TTL --> TRIG["TriG"]
-```
+![N-Triples is extended by Turtle and by N-Quads. Turtle is extended by TriG.](../diagrams/rdf-formats-wide-light.typ "grapharch:interactive-svg;only-light;wide")
+![N-Triples is extended by Turtle and by N-Quads. Turtle is extended by TriG.](../diagrams/rdf-formats-wide-dark.typ "grapharch:interactive-svg;only-dark;wide")
+![N-Triples is extended by Turtle and by N-Quads. Turtle is extended by TriG.](../diagrams/rdf-formats-narrow-light.typ "grapharch:interactive-svg;only-light;narrow")
+![N-Triples is extended by Turtle and by N-Quads. Turtle is extended by TriG.](../diagrams/rdf-formats-narrow-dark.typ "grapharch:interactive-svg;only-dark;narrow")
 
 **RDFa** puts RDF in web pages. The list has no profile for it yet.
 
@@ -91,10 +89,10 @@ Arabic and Hebrew run from right to left. In RDF 1.2 a text can say so: `"שלו
 
 A product can support **Full** ([`rdf12`](../profiles/rdf/rdf12.md)), or **Basic** ([`rdf12-basic`](../profiles/rdf/rdf12-basic.md)), which leaves out triple terms. All RDF 1.1 data is also valid as Basic, and all Basic data is valid as Full.
 
-```mermaid
-flowchart LR
-  A["rdf11"] -->|is a profile of| B["rdf12-basic"] -->|is a profile of| C["rdf12"]
-```
+![RDF 1.1 is a profile of RDF 1.2 Basic, and that is a profile of RDF 1.2 Full.](../diagrams/rdf-versions-wide-light.typ "grapharch:interactive-svg;only-light;wide")
+![RDF 1.1 is a profile of RDF 1.2 Basic, and that is a profile of RDF 1.2 Full.](../diagrams/rdf-versions-wide-dark.typ "grapharch:interactive-svg;only-dark;wide")
+![RDF 1.1 is a profile of RDF 1.2 Basic, and that is a profile of RDF 1.2 Full.](../diagrams/rdf-versions-narrow-light.typ "grapharch:interactive-svg;only-light;narrow")
+![RDF 1.1 is a profile of RDF 1.2 Basic, and that is a profile of RDF 1.2 Full.](../diagrams/rdf-versions-narrow-dark.typ "grapharch:interactive-svg;only-dark;narrow")
 
 ## How to pick a profile
 
