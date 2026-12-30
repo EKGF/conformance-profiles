@@ -42,6 +42,25 @@ If the publisher's own texts disagree, take no side: leave the relation out and 
 Tests compare the pages with `profiles.ttl` and `sources.md`: dates, numbers of tests, drawings, and whether every profile is on
 the page of its family. If you count tests again, change the note in `profiles.ttl` and the test says which pages to change.
 
+## Change a drawing
+
+The drawings of the start page are in `docs/diagrams`, made with [Fletcher](https://typst.app/universe/package/fletcher/) in
+[Typst](https://typst.app/). `style.typ` has the colours and the cards. `rdf-world.typ`, `property-graph-world.typ` and
+`small-graph.typ` say what is in each drawing. The files that end in `-light` or `-dark` choose the colours and the
+layout: `wide` for a computer, `narrow` for a phone. A new drawing needs all four.
+
+Every box is a link. Write the address on the website, such as `/families/owl/`, and not the name of the file. If a box says
+something else, change the text beside the picture in the Markdown page too: that is what a screen reader reads.
+
+To look at a drawing: `typst watch docs/diagrams/rdf-world-wide-light.typ output/drawing.pdf`. To build the website, GraphArch
+needs the Typst packages in a folder:
+
+```sh
+export GRAPHARCH_TYPST_PACKAGES="$PWD/output/typst-packages"
+mkdir -p "$GRAPHARCH_TYPST_PACKAGES"
+typst compile --package-cache-path "$GRAPHARCH_TYPST_PACKAGES" docs/diagrams/rdf-world-wide-light.typ output/drawing.svg
+```
+
 ## Change the address
 
 The first `@base` line in `profiles.ttl` has it, and nothing else decides it. The generator puts it in the code, the pages and

@@ -30,32 +30,36 @@ The graph world has many names, and most of them have versions and parts. This s
 
 ## The map
 
-A **graph** here is not a chart. It is data made of things and the connections between them: *Ada works for the bakery, the bakery buys flour from the mill.* The standards for such data form two worlds.
+A **graph** here is not a chart. It is data made of things and the connections between them: *Ada works for the bakery, the bakery buys flour from the mill.*
 
-The first world starts with RDF. An arrow means "is the base of".
+![Ada, a person, works for the bakery, a shop. The bakery buys flour from the mill, a company.](diagrams/small-graph-wide-light.typ "grapharch:interactive-svg;only-light;wide")
+![Ada, a person, works for the bakery, a shop. The bakery buys flour from the mill, a company.](diagrams/small-graph-wide-dark.typ "grapharch:interactive-svg;only-dark;wide")
+![Ada, a person, works for the bakery, a shop. The bakery buys flour from the mill, a company.](diagrams/small-graph-narrow-light.typ "grapharch:interactive-svg;only-light;narrow")
+![Ada, a person, works for the bakery, a shop. The bakery buys flour from the mill, a company.](diagrams/small-graph-narrow-dark.typ "grapharch:interactive-svg;only-dark;narrow")
 
-```mermaid
-flowchart LR
-  RDF["RDF<br/>facts and file formats"] --> RDFS["RDFS<br/>simple vocabularies"]
-  RDFS --> OWL["OWL 2<br/>precise vocabularies"]
-  RDF --> SPARQL["SPARQL<br/>questions and changes"]
-  RDF --> SHACL["SHACL<br/>checks"]
-  RDF --> N3["Notation3<br/>rules in the data"]
-  RDF --> RL["SPARQL 1.2 RL<br/>rules on the data"]
-```
+The standards for such data form two worlds. Select a box to read about it.
 
-The second world starts with property graphs.
+## The world of RDF
 
-```mermaid
-flowchart LR
-  PG["Property graphs<br/>details on connections"] --> GQL["GQL<br/>the ISO standard"]
-  PG --> PGQ["SQL/PGQ<br/>graphs in SQL tables"]
-  PG --> OC["openCypher, Gremlin<br/>and other languages"]
-```
+**RDF** and most of what is built on it come from W3C, the organization that makes the standards of the Web. An arrow means "is the base of".
 
-**RDF** and most of what is built on it come from W3C, the organization that makes the standards of the Web. For **property graphs** the standards GQL and SQL/PGQ come from ISO, the International Organization for Standardization. Next to them there are several other languages, some of them older. No standard connects the two worlds. [Two kinds of graphs](families/two-kinds-of-graphs.md) compares them.
+![RDF is the base of four groups. For what words mean: RDFS, which is the base of OWL 2. To find and change facts: SPARQL. To check whether data is complete and correct: SHACL. For rules of your own: Notation3, from a community, and SPARQL 1.2 RL, a draft. RDFS, OWL 2, SPARQL and SHACL are standards.](diagrams/rdf-world-wide-light.typ "grapharch:interactive-svg;only-light;wide")
+![RDF is the base of four groups. For what words mean: RDFS, which is the base of OWL 2. To find and change facts: SPARQL. To check whether data is complete and correct: SHACL. For rules of your own: Notation3, from a community, and SPARQL 1.2 RL, a draft. RDFS, OWL 2, SPARQL and SHACL are standards.](diagrams/rdf-world-wide-dark.typ "grapharch:interactive-svg;only-dark;wide")
+![RDF is the base of four groups. For what words mean: RDFS, which is the base of OWL 2. To find and change facts: SPARQL. To check whether data is complete and correct: SHACL. For rules of your own: Notation3, from a community, and SPARQL 1.2 RL, a draft. RDFS, OWL 2, SPARQL and SHACL are standards.](diagrams/rdf-world-narrow-light.typ "grapharch:interactive-svg;only-light;narrow")
+![RDF is the base of four groups. For what words mean: RDFS, which is the base of OWL 2. To find and change facts: SPARQL. To check whether data is complete and correct: SHACL. For rules of your own: Notation3, from a community, and SPARQL 1.2 RL, a draft. RDFS, OWL 2, SPARQL and SHACL are standards.](diagrams/rdf-world-narrow-dark.typ "grapharch:interactive-svg;only-dark;narrow")
 
-**Rules** (*if this, then that*) are used with RDF and outside it. The common idea behind them is called **Datalog**, and it is older than RDF.
+**Rules** (*if this, then that*) are used with RDF and outside it. The common idea behind them is called **Datalog**, and it is older than RDF. [Rules and Datalog](families/rules.md) says more.
+
+## The world of property graphs
+
+In a **property graph** a connection can have details of its own, such as *since 2021*. The standards GQL and SQL/PGQ come from ISO, the International Organization for Standardization, and IEC. Next to them there are several other languages, some of them older.
+
+![Property graphs are the base of three groups. Standards of ISO and IEC: GQL and SQL/PGQ. Open to everyone, but no standard: openCypher and Gremlin. Languages of products: Cypher of Neo4j, PGQL of Oracle and GSQL of TigerGraph.](diagrams/property-graph-world-wide-light.typ "grapharch:interactive-svg;only-light;wide")
+![Property graphs are the base of three groups. Standards of ISO and IEC: GQL and SQL/PGQ. Open to everyone, but no standard: openCypher and Gremlin. Languages of products: Cypher of Neo4j, PGQL of Oracle and GSQL of TigerGraph.](diagrams/property-graph-world-wide-dark.typ "grapharch:interactive-svg;only-dark;wide")
+![Property graphs are the base of three groups. Standards of ISO and IEC: GQL and SQL/PGQ. Open to everyone, but no standard: openCypher and Gremlin. Languages of products: Cypher of Neo4j, PGQL of Oracle and GSQL of TigerGraph.](diagrams/property-graph-world-narrow-light.typ "grapharch:interactive-svg;only-light;narrow")
+![Property graphs are the base of three groups. Standards of ISO and IEC: GQL and SQL/PGQ. Open to everyone, but no standard: openCypher and Gremlin. Languages of products: Cypher of Neo4j, PGQL of Oracle and GSQL of TigerGraph.](diagrams/property-graph-world-narrow-dark.typ "grapharch:interactive-svg;only-dark;narrow")
+
+No standard connects the two worlds. [Two kinds of graphs](families/two-kinds-of-graphs.md) compares them.
 
 ## The families
 
