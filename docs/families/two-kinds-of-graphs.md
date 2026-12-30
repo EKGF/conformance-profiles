@@ -44,7 +44,7 @@ ex:ada ex:worksFor ex:bakery {| ex:since 2021 |} .
 | Smallest piece | One fact, a triple | A node or an edge, with its properties |
 | Details on a connection | With an extra thing, or with RDF 1.2 (draft) | Built in |
 | Same connection twice | No. A fact is there or it isn't | Yes, as two edges |
-| Meaning of the words | Can be defined, with [RDFS](rdfs.md) and [OWL](owl.md) | Agreed between people, or in the application |
+| Meaning of the words | Can be part of the data, in logic that any reasoner can use: [RDFS](rdfs.md) and [OWL](owl.md) | In documents for people, or in the code of the application |
 | Checking data | [SHACL](shacl.md) | Limited in the first edition of GQL, say the authors of the proposal [PG-Schema](https://arxiv.org/abs/2211.10962) |
 | Language for queries | [SPARQL](sparql.md) | [GQL, openCypher, Gremlin and others](property-graphs.md) |
 | Standard format for files | Several | None |
@@ -52,11 +52,34 @@ ex:ada ex:worksFor ex:bakery {| ex:since 2021 |} .
 
 ## What each is good at
 
-**RDF** is at its best when data comes from many places and has to fit together, when the meaning of words must be written down, or when others should be able to use the data without asking you.
+**RDF** is at its best when data comes from many places and has to fit together, when [programs must be able to work with the meaning of the words](#meaning-that-a-program-can-use), or when others should be able to use the data without asking you.
 
 **Property graphs** are at their best when one application stores a network, when connections have many details, or when most questions are about paths.
 
 These are tendencies, not limits. Both can do a good part of the other's work, and many organizations have both.
+
+## Meaning that a program can use
+
+Almost every organization writes down what its words mean: in a glossary, a data dictionary, or a comment in a database. That is text. A person can understand it, and an AI model can interpret it. For other programs it is only a row of letters.
+
+In the world of RDF you can also write the meaning as **logic**. This is called **machine-readable meaning**. As text you write: *a bakery is a shop, and a shop is never a person.* As logic you write:
+
+```turtle
+ex:Bakery rdfs:subClassOf   ex:Shop .
+ex:Shop   owl:disjointWith  ex:Person .
+```
+
+| | Meaning as text | Meaning as logic |
+| --- | --- | --- |
+| Who can use it | People, and AI models that interpret the text | Also any program that knows the standard |
+| What happens with *De Korenaar is a bakery* | Somebody has to know that it is a shop, or has to program it | The program concludes that it is a shop |
+| What happens if someone also writes *De Korenaar is a person* | Nothing, until somebody notices | The program reports a contradiction |
+
+The program does not have to know anything about bakeries. It only knows the logic of the standard, so the same program works for shops, medicines or banks. Such a program is called a **reasoner** or a **rule engine**. You don't have to build one. Examples are [HermiT](http://www.hermit-reasoner.com/) for OWL 2, [RDFox](https://docs.oxfordsemantic.tech/7.7/reasoning.html), and the open-source [inference-engine](https://github.com/legra-ai/inference-engine) for RDFS, OWL 2 RL and rules.
+
+Logic does not replace the text. It says only what you put in it: the two lines of the example don't say what bread is. So good vocabularies have both, a definition for people and logic for programs.
+
+With property graphs you can build something like this too. But we know of no standard for writing the meaning, so it works only with the product or the application that you made it for.
 
 ## There is no standard bridge
 
