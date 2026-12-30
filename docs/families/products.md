@@ -1,7 +1,7 @@
 ---
 title: Copies of products
 parent: The families
-nav_order: 10
+nav_order: 11
 permalink: /families/products/
 description: Compatibility profiles, for programs that must do the same as an existing one.
 ---

@@ -1,0 +1,32 @@
+---
+title: "Shared vocabularies: profiles"
+nav_order: 8
+permalink: /profiles/vocabularies/
+description: "The profiles of the family \"Shared vocabularies\"."
+---
+
+<!-- Made from profiles.ttl by scripts/generate.py. Do not change this file. -->
+
+# Shared vocabularies: profiles
+
+Ready-made words for subjects that everyone has: terms, datasets, origin, permission, test results. More on the page [Shared vocabularies](../../families/vocabularies.md).
+
+## Vocabularies
+
+Vocabularies for RDF data that many organizations share. A claim is about data that uses the words, or about a product that makes, reads or checks such data.
+
+| Profile and token | Status | Token is | Publisher |
+| --- | --- | --- | --- |
+| [SKOS](skos.md) `skos` | [Recommendation](../../terms.md#recommendation) | [draft](../../terms.md#draft) | [W3C](../../terms.md#publisher-w3c) |
+| [DCMI Metadata Terms](dcmi-terms-2020.md) `dcmi-terms-2020` | [DCMI Recommendation](../../terms.md#dcmi-recommendation) | [draft](../../terms.md#draft) | [DCMI](../../terms.md#publisher-dcmi) |
+| [DCAT 2](dcat2.md) `dcat2` | [Recommendation](../../terms.md#recommendation) | [draft](../../terms.md#draft) | [W3C](../../terms.md#publisher-w3c) |
+| [DCAT 3](dcat3.md) `dcat3` | [Recommendation](../../terms.md#recommendation) | [draft](../../terms.md#draft) | [W3C](../../terms.md#publisher-w3c) |
+| [DPROD 1.0](dprod10.md) `dprod10` | [Beta specification](../../terms.md#beta-specification) | [draft](../../terms.md#draft) | [OMG](../../terms.md#publisher-omg) |
+| [PROV-O](prov-o.md) `prov-o` | [Recommendation](../../terms.md#recommendation) | [draft](../../terms.md#draft) | [W3C](../../terms.md#publisher-w3c) |
+| [PROV-CONSTRAINTS](prov-constraints.md) `prov-constraints` | [Recommendation](../../terms.md#recommendation) | [draft](../../terms.md#draft) | [W3C](../../terms.md#publisher-w3c) |
+| [ODRL 2.2 Core](odrl22-core.md) `odrl22-core` | [Recommendation](../../terms.md#recommendation) | [draft](../../terms.md#draft) | [W3C](../../terms.md#publisher-w3c) |
+| [ODRL 2.2](odrl22.md) `odrl22` | [Recommendation](../../terms.md#recommendation) | [draft](../../terms.md#draft) | [W3C](../../terms.md#publisher-w3c) |
+| [PROF](prof.md) `prof` | [Note](../../terms.md#note) | [draft](../../terms.md#draft) | [W3C](../../terms.md#publisher-w3c) |
+| [EARL 1.0](earl10.md) `earl10` | [Note](../../terms.md#note) | [draft](../../terms.md#draft) | [W3C](../../terms.md#publisher-w3c) |
+
+The same facts for programs: [profiles.ttl](https://ekgf.org/conformance-profiles/list/profiles.ttl) (Turtle).

@@ -1,6 +1,6 @@
 ---
 title: "Copies of products: profiles"
-nav_order: 9
+nav_order: 10
 permalink: /profiles/products/
 description: "The profiles of the family \"Copies of products\"."
 ---

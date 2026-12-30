@@ -1,7 +1,7 @@
 # conformance-profiles
 
 Names for the parts and versions of standards and languages for graphs that a product can be tested against. For RDF
-they cover RDF Schema, OWL 2, SPARQL, SHACL, N3, RIF and Datalog. For property graphs they cover GQL, SQL/PGQ, openCypher,
+they cover RDF Schema, OWL 2, SPARQL, SHACL, N3, RIF and Datalog, and vocabularies such as SKOS, DCAT, DPROD, PROV and ODRL. For property graphs they cover GQL, SQL/PGQ, openCypher,
 Gremlin, exchange formats, and languages that a company defines for its product.
 
 "Supports OWL" says little: OWL has five languages and two ways to say what follows. A test, a report and a product
@@ -86,6 +86,7 @@ If a publisher already has an address for exactly the same thing, we use that on
 - `http://www.w3.org/ns/owl-profile/`: the languages of OWL 2
 - `http://www.w3.org/ns/sparql-service-description#`: SPARQL 1.1 Query, Update and Federated Query
 - `http://www.w3.org/ns/shacl/profile/`: the parts of SHACL 1.2
+- `http://www.w3.org/ns/odrl/2/core`: the ODRL Core Profile
 
 Addresses that start with `https://ekgf.org/conformance-profiles/` are ours. What the list says about any profile is
 our reading of the specification, and not a statement of the W3C, ISO or another publisher.

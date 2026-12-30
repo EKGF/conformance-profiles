@@ -2,14 +2,14 @@
 title: "All profiles"
 nav_order: 4
 permalink: /profiles/
-description: "Names for the parts and versions of standards and languages for graphs that a product can be tested against: RDF, OWL, SPARQL, SHACL, rules and property graphs."
+description: "Names for the parts and versions of standards and languages for graphs that a product can be tested against: RDF, OWL, SPARQL, SHACL, rules, shared vocabularies and property graphs."
 ---
 
 <!-- Made from profiles.ttl by scripts/generate.py. Do not change this file. -->
 
 # All profiles
 
-Names for the parts and versions of standards and languages for graphs that a product can be tested against: RDF, OWL, SPARQL, SHACL, rules and property graphs.
+Names for the parts and versions of standards and languages for graphs that a product can be tested against: RDF, OWL, SPARQL, SHACL, rules, shared vocabularies and property graphs.
 
 A program uses the token. The tables say whose specification it is, how far that has come, and whether the token can still change (draft) or not (stable). The page of a profile has its address and all other facts.
 
@@ -237,6 +237,28 @@ The rule language Notation3 and its built-in functions.
 | --- | --- | --- | --- |
 | [Notation3](n3/n3.md) `n3` | [Community Group report](../terms.md#community-group-report) | [draft](../terms.md#draft) | [W3C N3 Community Group](../terms.md#publisher-n3-community-group) |
 | [Notation3 built-in functions](n3/n3-builtins.md) `n3-builtins` | [Community Group report](../terms.md#community-group-report) | [draft](../terms.md#draft) | [W3C N3 Community Group](../terms.md#publisher-n3-community-group) |
+
+## Shared vocabularies
+
+Ready-made words for subjects that everyone has: terms, datasets, origin, permission, test results. More on the page [Shared vocabularies](../families/vocabularies.md).
+
+### Vocabularies
+
+Vocabularies for RDF data that many organizations share. A claim is about data that uses the words, or about a product that makes, reads or checks such data.
+
+| Profile and token | Status | Token is | Publisher |
+| --- | --- | --- | --- |
+| [SKOS](vocabularies/skos.md) `skos` | [Recommendation](../terms.md#recommendation) | [draft](../terms.md#draft) | [W3C](../terms.md#publisher-w3c) |
+| [DCMI Metadata Terms](vocabularies/dcmi-terms-2020.md) `dcmi-terms-2020` | [DCMI Recommendation](../terms.md#dcmi-recommendation) | [draft](../terms.md#draft) | [DCMI](../terms.md#publisher-dcmi) |
+| [DCAT 2](vocabularies/dcat2.md) `dcat2` | [Recommendation](../terms.md#recommendation) | [draft](../terms.md#draft) | [W3C](../terms.md#publisher-w3c) |
+| [DCAT 3](vocabularies/dcat3.md) `dcat3` | [Recommendation](../terms.md#recommendation) | [draft](../terms.md#draft) | [W3C](../terms.md#publisher-w3c) |
+| [DPROD 1.0](vocabularies/dprod10.md) `dprod10` | [Beta specification](../terms.md#beta-specification) | [draft](../terms.md#draft) | [OMG](../terms.md#publisher-omg) |
+| [PROV-O](vocabularies/prov-o.md) `prov-o` | [Recommendation](../terms.md#recommendation) | [draft](../terms.md#draft) | [W3C](../terms.md#publisher-w3c) |
+| [PROV-CONSTRAINTS](vocabularies/prov-constraints.md) `prov-constraints` | [Recommendation](../terms.md#recommendation) | [draft](../terms.md#draft) | [W3C](../terms.md#publisher-w3c) |
+| [ODRL 2.2 Core](vocabularies/odrl22-core.md) `odrl22-core` | [Recommendation](../terms.md#recommendation) | [draft](../terms.md#draft) | [W3C](../terms.md#publisher-w3c) |
+| [ODRL 2.2](vocabularies/odrl22.md) `odrl22` | [Recommendation](../terms.md#recommendation) | [draft](../terms.md#draft) | [W3C](../terms.md#publisher-w3c) |
+| [PROF](vocabularies/prof.md) `prof` | [Note](../terms.md#note) | [draft](../terms.md#draft) | [W3C](../terms.md#publisher-w3c) |
+| [EARL 1.0](vocabularies/earl10.md) `earl10` | [Note](../terms.md#note) | [draft](../terms.md#draft) | [W3C](../terms.md#publisher-w3c) |
 
 ## Property graphs
 

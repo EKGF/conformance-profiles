@@ -102,6 +102,16 @@ What the pages say, and where it was checked. Everything was read on **28 Decemb
 | `rif-test` | RIF Test Cases (Second Edition) | 2013-02-05 | Note | <https://www.w3.org/TR/2013/NOTE-rif-test-20130205/> |
 | `dx-prof` | The Profiles Vocabulary | 2019-12-18 | Note | <https://www.w3.org/TR/2019/NOTE-dx-prof-20191218/> |
 | `EARL10-Schema` | Evaluation and Report Language (EARL) 1.0 Schema | 2017-02-02 | Note | <https://www.w3.org/TR/2017/NOTE-EARL10-Schema-20170202/> |
+| `EARL10-Guide` | Developer Guide for Evaluation and Report Language (EARL) 1.0 | 2017-02-02 | Note | <https://www.w3.org/TR/2017/NOTE-EARL10-Guide-20170202/> |
+| `skos-reference` | SKOS Simple Knowledge Organization System Reference | 2009-08-18 | Recommendation | <https://www.w3.org/TR/2009/REC-skos-reference-20090818/> |
+| `vocab-dcat-2` | Data Catalog Vocabulary (DCAT) - Version 2 | 2020-02-04 | Recommendation, superseded on 2024-08-22 | <https://www.w3.org/TR/2020/REC-vocab-dcat-2-20200204/> |
+| `vocab-dcat-3` | Data Catalog Vocabulary (DCAT) - Version 3 | 2024-08-22 | Recommendation | <https://www.w3.org/TR/2024/REC-vocab-dcat-3-20240822/> |
+| `prov-o` | PROV-O: The PROV Ontology | 2013-04-30 | Recommendation | <https://www.w3.org/TR/2013/REC-prov-o-20130430/> |
+| `prov-constraints` | Constraints of the PROV Data Model | 2013-04-30 | Recommendation | <https://www.w3.org/TR/2013/REC-prov-constraints-20130430/> |
+| `odrl-model` | ODRL Information Model 2.2 | 2018-02-15 | Recommendation | <https://www.w3.org/TR/2018/REC-odrl-model-20180215/> |
+| `odrl-vocab` | ODRL Vocabulary & Expression 2.2 | 2018-02-15 | Recommendation | <https://www.w3.org/TR/2018/REC-odrl-vocab-20180215/> |
+
+The vocabularies were read on 2026-12-30, from the pages themselves. Two more are not from W3C: DCMI Metadata Terms, 2020-01-20, <https://www.dublincore.org/specifications/dublin-core/dcmi-terms/2020-01-20/>, and DPROD 1.0 beta 2, <https://www.omg.org/spec/DPROD/1.0/Beta2/>. For DPROD the page of OMG says September 2026 (2026-09), and the cover of the PDF says May 2026. We use the page.
 
 First versions, also from the API: OWL 2 first edition 2009-10-27, RIF first edition 2010-06-22, RDF Schema 1.0 2004-02-10, SHACL 1.2 Inference Rules 2026-09-17, Profiling 2026-07-02, User Interfaces 2026-05-26, SPARQL 1.2 RL 2025-12-09 (also reached with the older short name `shacl12-rules`). No entry in the API for `shacl12-overview`, `shacl12-cs` and `sparql12-concepts`.
 
@@ -141,6 +151,10 @@ First versions, also from the API: OWL 2 first edition 2009-10-27, RIF first edi
 | rules | RDF4J: no SPIN since 4.0, and one rule in SPARQL | <https://rdf4j.org/release-notes/4.0.0/>, <https://rdf4j.org/documentation/programming/repository/>, "Custom Inferencing". Read on 2026-12-30 |
 | rules | RIF is not built on RDF, and can be used with it | <https://www.w3.org/TR/2013/REC-rif-rdf-owl-20130205/>, read on 2026-12-30 |
 | rules | How Stardog, GraphDB, AllegroGraph, RDFox and Jena write rules; SWRL in Stardog and RDFox; the tab for SWRL in Protégé | The pages that the table links to, read on 2026-12-30. The examples are our own, compared with that documentation by eye. We did not run them |
+| vocabularies | What each text says about conformance | SKOS Reference 1.8 and its integrity conditions S9, S13, S14, S27, S37 and S46; DCAT 3 and DCAT 2, section 4, and the status section of DCAT 3; DPROD, section 2; PROV-O 1.1; PROV-CONSTRAINTS, section 3; ODRL Information Model 1.2, 1.3, 3.2 and 3.4; PROF, sections 1, 2 and 11; EARL Developer Guide, section 4. DCMI Metadata Terms has no such section |
+| vocabularies | 238 test cases of PROV-CONSTRAINTS for RDF: 176 PASS and 62 FAIL in the names | The list <https://dvcs.w3.org/hg/prov/raw-file/default/testcases/rdf-tests.txt>, counted on 2026-12-30 |
+| vocabularies | The example conforms to DPROD | Validated with <https://www.omg.org/spec/DPROD/20260601/dprod-shapes.ttl> on 2026-12-30 |
+| vocabularies | DCAT-AP 3.0.0 | <https://semiceu.github.io/DCAT-AP/releases/3.0.0/> |
 | two-kinds-of-graphs | HermiT, RDFox and inference-engine as examples of reasoners and rule engines | <http://www.hermit-reasoner.com/>, <https://docs.oxfordsemantic.tech/7.7/reasoning.html> and <https://github.com/legra-ai/inference-engine>, read on 2026-12-30. The conclusion and the contradiction in the example were calculated with inference-engine. |
 | rules | Virtuoso: rules with SPIN, only in the commercial edition | Answers of its maker OpenLink in its forum, <https://community.openlinksw.com/t/reasoning-with-owl-unionof-and-owl-intersectionof/3668>, and the comparison of editions on <https://www.openlinksw.com/virtuoso/>. Read on 2026-12-30 |
 | rules | RuleML | Only what SWRL says about it. On 2026-12-30 `ruleml.org` had articles about other things and seemed to be in other hands, so we don't link to it |

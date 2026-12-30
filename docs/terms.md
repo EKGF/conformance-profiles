@@ -179,6 +179,22 @@ These are the words of our own in the data. The other words come from the [Profi
 
 `https://ekgf.org/conformance-profiles/terms#editors-draft`
 
+<a id="dcmi-recommendation"></a>
+
+## conf:dcmi-recommendation
+
+**DCMI Recommendation** (Concept). A finished specification of the Dublin Core Metadata Initiative.
+
+`https://ekgf.org/conformance-profiles/terms#dcmi-recommendation`
+
+<a id="beta-specification"></a>
+
+## conf:beta-specification
+
+**Beta specification** (Concept). A specification of the OMG that is adopted but not final. Its number can still change, and so can its text.
+
+`https://ekgf.org/conformance-profiles/terms#beta-specification`
+
 <a id="community-group-report"></a>
 
 ## conf:community-group-report
@@ -330,6 +346,22 @@ These are the words of our own in the data. The other words come from the [Profi
 **ISO and IEC** (Agent). The International Organization for Standardization and the International Electrotechnical Commission. A joint committee makes GQL and SQL.
 
 `https://ekgf.org/conformance-profiles/terms#publisher-iso-iec`
+
+<a id="publisher-omg"></a>
+
+## conf:publisher-omg
+
+**OMG** (Agent). The Object Management Group. Its Enterprise Knowledge Graph Forum (EKGF) works on DPROD, and also makes this list.
+
+`https://ekgf.org/conformance-profiles/terms#publisher-omg`
+
+<a id="publisher-dcmi"></a>
+
+## conf:publisher-dcmi
+
+**DCMI** (Agent). The Dublin Core Metadata Initiative. It makes specifications for describing documents and data.
+
+`https://ekgf.org/conformance-profiles/terms#publisher-dcmi`
 
 <a id="publisher-rdf-dev-community-group"></a>
 
@@ -579,6 +611,14 @@ These are the words of our own in the data. The other words come from the [Profi
 
 `https://ekgf.org/conformance-profiles/terms#family-n3`
 
+<a id="family-vocabularies"></a>
+
+## conf:family-vocabularies
+
+**Shared vocabularies** (Concept). Ready-made words for subjects that everyone has: terms, datasets, origin, permission, test results.
+
+`https://ekgf.org/conformance-profiles/terms#family-vocabularies`
+
 <a id="family-property-graphs"></a>
 
 ## conf:family-property-graphs
@@ -754,5 +794,13 @@ These are the words of our own in the data. The other words come from the [Profi
 **Compatibility profiles** (Concept). What one version of a product does.
 
 `https://ekgf.org/conformance-profiles/terms#group-compatibility`
+
+<a id="group-vocabularies"></a>
+
+## conf:group-vocabularies
+
+**Vocabularies** (Concept). Vocabularies for RDF data that many organizations share. A claim is about data that uses the words, or about a product that makes, reads or checks such data.
+
+`https://ekgf.org/conformance-profiles/terms#group-vocabularies`
 
 The same facts for programs: [profiles.ttl](https://ekgf.org/conformance-profiles/list/profiles.ttl) (Turtle).

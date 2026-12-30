@@ -1,0 +1,11 @@
+DCAT is for catalogues: which datasets are there, what are they about, and where can you get them? If everyone describes data in the same way, one search can go through the catalogues of many organizations.
+
+```turtle
+ex:sales-2026 a dcat:Dataset ;
+    dct:title "Sales of 2026"@en ;
+    dcat:distribution ex:sales-as-csv .
+```
+
+A **dataset** is the data itself, and a **distribution** is one form in which you can get it, such as a file. Version 3 added versions and series of datasets.
+
+The text has four conditions for a catalogue. In short: it is organized in datasets, distributions, services and series; it is there in RDF; everything it knows about them is in that RDF, with the words of DCAT where they exist; and those words are used with their own meaning. Few fields are required. If you need more, make a *DCAT profile* with your own rules. More on the page [Shared vocabularies](../families/vocabularies.md).

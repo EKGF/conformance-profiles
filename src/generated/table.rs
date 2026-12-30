@@ -52,6 +52,8 @@ static LISTS: &[&[Record]] = &[
     super::profiles_lpg_products::DRAFTS,
     #[cfg(feature = "drafts")]
     super::profiles_compatibility::DRAFTS,
+    #[cfg(feature = "drafts")]
+    super::profiles_vocabularies::DRAFTS,
 ];
 
 /// Every profile, in the order of `profiles.ttl`.
@@ -267,6 +269,28 @@ static ALL: &[Profile] = &[
     Profile::COMPAT_RDFLIB_7_6_0,
     #[cfg(feature = "drafts")]
     Profile::COMPAT_RDFOX_7_7_DATALOG,
+    #[cfg(feature = "drafts")]
+    Profile::SKOS,
+    #[cfg(feature = "drafts")]
+    Profile::DCMI_TERMS_2020,
+    #[cfg(feature = "drafts")]
+    Profile::DCAT2,
+    #[cfg(feature = "drafts")]
+    Profile::DCAT3,
+    #[cfg(feature = "drafts")]
+    Profile::DPROD10,
+    #[cfg(feature = "drafts")]
+    Profile::PROV_O,
+    #[cfg(feature = "drafts")]
+    Profile::PROV_CONSTRAINTS,
+    #[cfg(feature = "drafts")]
+    Profile::ODRL22_CORE,
+    #[cfg(feature = "drafts")]
+    Profile::ODRL22,
+    #[cfg(feature = "drafts")]
+    Profile::PROF,
+    #[cfg(feature = "drafts")]
+    Profile::EARL10,
 ];
 
 impl Profile {

@@ -5,17 +5,18 @@
   ink: rgb("#333338"), muted: rgb("#62626d"), accent: rgb("#4051b5"),
   card: rgb("#ffffff"), line: rgb("#c9cbdc"), group: rgb("#f0f1fa"),
   base: rgb("#4051b5"), on-base: rgb("#ffffff"), on-base-muted: rgb("#dfe3ff"),
-  standard: rgb("#2f855a"), draft: rgb("#c05300"), community: rgb("#8054b0"), product: rgb("#71717a"),
+  standard: rgb("#2f855a"), draft: rgb("#c05300"), community: rgb("#8054b0"), note: rgb("#62626d"), product: rgb("#71717a"),
 )
 #let dark = (
   ink: rgb("#e4e4e7"), muted: rgb("#b4b4bf"), accent: rgb("#a8b2ff"),
   card: rgb("#141419"), line: rgb("#565a7c"), group: rgb("#242738"),
   base: rgb("#343b76"), on-base: rgb("#ffffff"), on-base-muted: rgb("#cfd5ff"),
-  standard: rgb("#8bdfb0"), draft: rgb("#ffad66"), community: rgb("#d1b1ff"), product: rgb("#b4b4bf"),
+  standard: rgb("#8bdfb0"), draft: rgb("#ffad66"), community: rgb("#d1b1ff"), note: rgb("#b4b4bf"), product: rgb("#b4b4bf"),
 )
 
 #let states = (
   standard: "Standard", draft: "Draft", community: "Community", product: "One company",
+  note: "Note, no standard",
 )
 
 // One page as large as the drawing, without a background.

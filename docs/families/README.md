@@ -18,6 +18,7 @@ Each page has the same parts: the problem, a small example, the versions, the pr
 | [SHACL](shacl.md) | Shapes that data must have |
 | [Rules and Datalog](rules.md) | "If this, then that", from simple rules to calculations |
 | [Notation3 (N3)](n3.md) | Data and rules in one text |
+| [Shared vocabularies](vocabularies.md) | Ready-made words for subjects that everyone has: terms, datasets, origin, permission, test results |
 | [Property graphs](property-graphs.md) | Things and connections, both with details |
 | [Two kinds of graphs](two-kinds-of-graphs.md) | RDF and property graphs side by side |
 | [Copies of products](products.md) | The behaviour of one version of one program |
