@@ -22,7 +22,7 @@ TOKEN = re.compile(r'[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*')
 VERSION = re.compile(r'[0-9]+(?:\.[0-9]+)*')
 # Folders and pages of the website that are not profiles.
 RESERVED = {'choose', 'code', 'data', 'documentation', 'families', 'guide', 'iri', 'list', 'pdf',
-            'profiles', 'repository', 'spec', 'spec-versions', 'terms', 'texts', 'uc'}
+            'profiles', 'repository', 'spec', 'spec-versions', 'start', 'terms', 'texts', 'uc'}
 
 
 class DataError(Exception):

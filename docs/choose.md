@@ -1,6 +1,6 @@
 ---
 title: Which standard do I need?
-nav_order: 1
+nav_order: 2
 permalink: /choose/
 description: From what you want to do to the standard that is made for it.
 ---

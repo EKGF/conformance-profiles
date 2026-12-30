@@ -3,7 +3,7 @@
 
 // `boxes`: a name for each card, and `at`, its place as (column, row). `arrows`: `from` and `to` are names
 // of cards. An arrow is straight, or bends at each place in `via`. `end` is the place where it arrives,
-// for a card of more than one column (`span`). With `label-turned`, its text goes along a line that is upright.
+// for a card of more than one column (`span`). `derived` makes it a dashed line. With `label-turned`, its text goes along a line that is upright.
 #let network(theme, boxes, arrows, width: 180pt, height: auto, spacing: (46pt, 26pt)) = diagram(
   spacing: spacing,
   node-inset: 0pt,
@@ -24,6 +24,7 @@
     ..it.at("via", default: ()),
     it.at("end", default: boxes.at(it.to).at),
     "-|>",
+    ..if it.at("derived", default: false) { (dash: "dashed") },
     ..if "label" in it {
       (
         text(size: 13pt, fill: theme.ink, if "link" in it { link(it.link, it.label) } else { it.label }),
