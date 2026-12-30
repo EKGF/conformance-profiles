@@ -136,7 +136,13 @@ First versions, also from the API: OWL 2 first edition 2009-10-27, RIF first edi
 | rules | Datalog | Title and date of Ceri, Gottlob, Tanca: <https://api.crossref.org/works/10.1109/69.43410>. Chapters of the book: <http://webdam.inria.fr/Alice/>. The levels are our own |
 | rules | What `owl:sameAs` means with equality | OWL 2 Profiles, section 4.3, the table about equality: <https://www.w3.org/TR/2012/REC-owl2-profiles-20121211/#Reasoning_in_OWL_2_RL_and_RDF_Graphs_using_Rules> |
 | rules | New blank nodes in SPARQL 1.2 RL | <https://www.w3.org/TR/2026/WD-sparql12-rl-20261222/#x6-5-evaluation-of-a-rule> |
-| rules | SWRL | Archive of <https://www.w3.org/submissions/SWRL/> |
+| rules | SWRL: based on OWL and RuleML, and OWL DL with it is undecidable | Archive of <https://www.w3.org/submissions/SWRL/>; the page itself on 2026-12-30 |
+| rules | SPIN: status, and what it is | <https://www.w3.org/submissions/spin-overview/>, read on 2026-12-30 |
+| rules | RDF4J: no SPIN since 4.0, and one rule in SPARQL | <https://rdf4j.org/release-notes/4.0.0/>, <https://rdf4j.org/documentation/programming/repository/>, "Custom Inferencing". Read on 2026-12-30 |
+| rules | RIF is not built on RDF, and can be used with it | <https://www.w3.org/TR/2013/REC-rif-rdf-owl-20130205/>, read on 2026-12-30 |
+| rules | How Stardog, GraphDB, AllegroGraph, RDFox and Jena write rules; SWRL in Stardog and RDFox; the tab for SWRL in Protégé | The pages that the table links to, read on 2026-12-30. The examples are our own, compared with that documentation by eye. We did not run them |
+| rules | Virtuoso: rules with SPIN, only in the commercial edition | Answers of its maker OpenLink in its forum, <https://community.openlinksw.com/t/reasoning-with-owl-unionof-and-owl-intersectionof/3668>, and the comparison of editions on <https://www.openlinksw.com/virtuoso/>. Read on 2026-12-30 |
+| rules | RuleML | Only what SWRL says about it. On 2026-12-30 `ruleml.org` had articles about other things and seemed to be in other hands, so we don't link to it |
 | n3 | Everything about the language, "not a W3C Standard" | <https://w3c-cg.github.io/N3/reports/20230703/> and `builtins.html` beside it; archive of the Team Submission |
 | pd-star | Title, author, date | <https://api.crossref.org/works/10.1016/j.websem.2005.06.001>; OWL 2 Profiles names it as an inspiration |
 | read-a-claim | Meaning of the statuses | Archive of the W3C Process |
@@ -184,6 +190,7 @@ Dates of specifications are in `profiles.ttl` and, for W3C, in the first table. 
 | --- | --- | --- |
 | Notation3, Team Submission, first and last version | 2008-01-14, 2011-03-28 | The addresses in the archive copy of the Team Submission |
 | SWRL, Member Submission | 2004-05-21 | The archive copy of <https://www.w3.org/submissions/SWRL/> |
+| SPIN, Member Submission | 2011-02-22 | <https://www.w3.org/submissions/spin-overview/> |
 | GQL, Technical Corrigendum 1 | 2026-07-31 | See above |
 | SQL/PGQ, Technical Corrigendum 1 | 2026-08-03 | See above |
 | PG-Schema, first and last version | 2022-11-20, 2023-07-08 | arXiv |

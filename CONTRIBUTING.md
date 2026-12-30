@@ -44,9 +44,9 @@ the page of its family. If you count tests again, change the note in `profiles.t
 
 ## Change a drawing
 
-The drawings of the start page are in `docs/diagrams`, made with [Fletcher](https://typst.app/universe/package/fletcher/) in
-[Typst](https://typst.app/). `style.typ` has the colours and the cards. `rdf-world.typ`, `property-graph-world.typ` and
-`small-graph.typ` say what is in each drawing. The files that end in `-light` or `-dark` choose the colours and the
+The drawings of the start page and of the page about rules are in `docs/diagrams`, made with [Fletcher](https://typst.app/universe/package/fletcher/) in
+[Typst](https://typst.app/). `style.typ` has the colours and the cards. `rdf-world.typ`, `property-graph-world.typ`,
+`small-graph.typ` and `datalog-levels.typ` say what is in each drawing. The files that end in `-light` or `-dark` choose the colours and the
 layout: `wide` for a computer, `narrow` for a phone. A new drawing needs all four.
 
 Every box is a link. Write the address on the website, such as `/families/owl/`, and not the name of the file. If a box says

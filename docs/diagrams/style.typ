@@ -57,34 +57,36 @@
 
 #let gap = 10pt
 
-// A row of the map: a question or a kind, and the cards that belong to it. `arrow` says that
-// the first card is the base of the second.
-#let group-body(theme, group, vertical) = {
-  let total = if vertical { 284pt } else { 420pt }
-  let across = if vertical { 1 } else { group.cards.len() }
-  let between = if group.at("arrow", default: false) { 34pt } else { gap }
+// Cards beside each other, or below each other. `arrows` puts an arrow between them.
+#let cards(theme, items, total, height: auto, arrows: false, vertical: false) = {
+  let across = if vertical { 1 } else { items.len() }
+  let between = if arrows and vertical { 26pt } else if arrows { 34pt } else { gap }
   let width = (total - between * (across - 1)) / across
-  let cards = diagram(
-    spacing: if vertical { (0pt, if between == gap { gap } else { 26pt }) } else { (between, 0pt) },
+  let at(i) = if vertical { (0, i) } else { (i, 0) }
+  diagram(
+    spacing: if vertical { (0pt, between) } else { (between, 0pt) },
     node-inset: 0pt,
     node-outset: 0pt,
     node-corner-radius: 7pt,
     node-stroke: 0.9pt + theme.line,
     node-fill: theme.card,
     edge-stroke: 1.5pt + theme.accent,
-    ..group.cards.enumerate().map(((i, it)) => node(
-      if vertical { (0, i) } else { (i, 0) },
-      card(theme, it.to, it.name, it.words, state: it.state, width: width,
-        height: if vertical { auto } else { 86pt }),
-      name: label("card" + str(i)),
-    )),
-    ..if between != gap { (edge(<card0>, <card1>, "-|>"),) },
+    ..items.enumerate().map(((i, it)) => node(at(i), card(theme, it.to, it.name, it.words,
+      state: it.at("state", default: none), width: width, height: height))),
+    ..if arrows { range(items.len() - 1).map(i => edge(at(i), at(i + 1), "-|>")) },
   )
+}
+
+// A row of the map: a question or a kind, and the cards that belong to it. `arrow` says that
+// the first card is the base of the second.
+#let group-body(theme, group, vertical) = {
+  let row = cards(theme, group.cards, if vertical { 284pt } else { 420pt },
+    height: if vertical { auto } else { 86pt }, arrows: group.at("arrow", default: false), vertical: vertical)
   let title = text(size: 15pt, weight: "bold", group.title)
   if vertical {
-    block(inset: 12pt, stack(spacing: 10pt, title, cards))
+    block(inset: 12pt, stack(spacing: 10pt, title, row))
   } else {
-    block(inset: 12pt, grid(columns: (142pt, auto), align: left + horizon, title, cards))
+    block(inset: 12pt, grid(columns: (142pt, auto), align: left + horizon, title, row))
   }
 }
 
