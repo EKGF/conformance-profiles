@@ -18,7 +18,8 @@ Most projects need two or three standards together, not one. Start with what you
 | Define words precisely, and find contradictions | [OWL 2](families/owl.md) | One of the three smaller sizes: [`owl2-el`](profiles/owl/owl2-el.md), [`owl2-ql`](profiles/owl/owl2-ql.md), [`owl2-rl`](profiles/owl/owl2-rl.md) |
 | Ask questions of RDF data | [SPARQL](families/sparql.md) | [`sparql11-query`](profiles/sparql/sparql11-query.md) |
 | Reach a database for RDF over the Web | [SPARQL](families/sparql.md) | [`sparql11-protocol`](profiles/sparql/sparql11-protocol.md) |
-| Check whether data is complete and well formed | [SHACL](families/shacl.md) | [`shacl10-core`](profiles/shacl/shacl10-core.md) |
+| Validate data: is it complete and well formed? | [SHACL](families/shacl.md) | [`shacl10-core`](profiles/shacl/shacl10-core.md) |
+| Transform data, for example into the words of another program | [SPARQL](families/sparql.md) | A `CONSTRUCT` query of [`sparql11-query`](profiles/sparql/sparql11-query.md) |
 | Derive new facts with rules of my own | [Rules](families/rules.md) | Datalog is the common idea. For rules on RDF, [`sparql12-rl`](profiles/rules/sparql12-rl.md) is a draft |
 | Search paths and patterns in a network with details on the connections | [Property graphs](families/property-graphs.md) | [`gql-2024`](profiles/property-graphs/gql-2024.md) or [`opencypher-9`](profiles/property-graphs/opencypher-9.md) |
 | Search a graph that is stored in SQL tables | [Property graphs](families/property-graphs.md) | [`sql-pgq-2023`](profiles/property-graphs/sql-pgq-2023.md) |
@@ -33,7 +34,7 @@ Suppose that every bakery must have an address, and the data has a bakery withou
 - **SHACL** says: *there is an error, the address is missing.*
 - **OWL** says: *there is an address, and we don't know it yet.*
 
-Use SHACL to check data. Use OWL to define what words mean and to derive facts. Many projects use both.
+Use SHACL to validate data. Use OWL to define what words mean and to derive facts. Many projects use both.
 
 ## A standard, or something else?
 
