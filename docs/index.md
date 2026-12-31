@@ -16,7 +16,7 @@ The graph world has many names, and most of them have versions and parts. This s
 
 -   :material-book-open-variant: **I am new here**
 
-    [Start here](start/README.md): six short pages with one story, about a mill, a bakery and bad flour. You don't have to be a programmer. For a single word there is the [word list](guide/words.md).
+    [Start here](start/README.md): six short pages with one story, about a bank and a group of companies that can't pay. You don't have to be a programmer. For a single word there is the [word list](guide/words.md).
 
 -   :material-sign-direction: **I have to choose**
 

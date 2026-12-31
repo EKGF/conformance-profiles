@@ -3,28 +3,32 @@ title: "Share it, and choose"
 parent: Start here
 nav_order: 6
 permalink: /start/share/
-description: "Step 6: words that others already know, and which standards you need yourself."
+description: "Step 6: where the number came from, words that others already know, and which standards you need yourself."
 ---
 
 # Share it, and choose
 
 *Step 6 of 6. The standards: SKOS, DCAT, PROV and others.*
 
-The mill was lucky: everyone used the word *supplies* in the same way. With ten organizations that doesn't happen by itself.
+The committee has its answer. Then somebody asks: *where does this number come from?* And next week, the supervisor asks the same.
+
+So it is not enough to have the facts. You also have to say where they came from, who is responsible for them, and who may use them.
 
 ## Don't invent every word yourself
 
-For many subjects there are ready-made words, with a meaning that is written down. They are called **shared vocabularies**.
+For questions that everyone has, there are ready-made words, with a meaning that is written down. They are called **shared vocabularies**.
 
 | You want to say | Vocabulary |
 | --- | --- |
-| Which kinds of flour there are, and which is a kind of which | **SKOS** |
+| This total was made on Monday, from these three sources, by this program | **PROV** |
 | Which datasets we have, and where you can get them | **DCAT** |
 | Who is responsible for this data product, and what it is for | **DPROD** |
-| Where this list came from, and who made it | **PROV** |
-| What others may do with it | **ODRL** |
+| Who may use it, and for what | **ODRL** |
+| Which kinds of property there are, and which is a kind of which | **SKOS** |
 
-You use them next to words of your own. [Shared vocabularies](../families/vocabularies.md) shows them together in one example.
+You use them next to words of your own, or next to those of an ontology for your industry, such as FIBO. [Shared vocabularies](../families/vocabularies.md) shows them together in one example.
+
+For banks this is more than good manners. The Basel Committee has [principles for risk data](https://www.bis.org/publ/bcbs239.htm), known as BCBS 239, which ask large banks to bring their risk data together correctly and in time, also in a crisis. The standards here don't make a bank comply. But they help with exactly these things.
 
 ## Which ones do I need?
 

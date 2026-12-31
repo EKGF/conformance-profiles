@@ -3,58 +3,64 @@ title: "What the words mean"
 parent: Start here
 nav_order: 2
 permalink: /start/meaning/
-description: "Step 2: why a program does not know that a bakery is a shop, and how to tell it."
+description: "Step 2: two departments use the same words for different things. How to write down the meaning so that programs can use it."
 ---
 
 # What the words mean
 
 *Step 2 of 6. The standards: RDFS and OWL.*
 
-We want to warn all *shops*. The kiosk is in the data as a shop. The bakery is in the data as a bakery.
+Two things in our data look clear to one department, and wrong to another.
 
-You know that a bakery is a shop. The program does not. It would warn the kiosk and forget the bakery.
+**"How many loans do they have?"** The mortgage department says two. *Business loans? Those aren't ours.* The risk committee wants to hear four.
 
-## Text is not enough
+**"Quayside House"** is a building. It is also a company, Quayside House Ltd, which was set up to own that one building. That is normal in property finance, and it is easy to mix them up. A mortgage is on the building. If somebody enters the company there, the bank looks for its security in the wrong place.
 
-Most organizations write down what their words mean: *"Bakery: a shop that bakes and sells bread."* That helps people. But for an ordinary program it is just a row of letters.
+## A glossary is not enough
+
+Most banks write down what their words mean: *"Mortgage: a loan that is secured by real estate."* That helps people. But for an ordinary program it is just a row of letters.
 
 In the RDF world you can also write the meaning as **logic**:
 
-- *Every bakery is a shop.*
-- *Nothing is both a shop and a person.*
+- *Every mortgage is a loan. Every business loan is a loan.*
+- *What a mortgage is on, is a building.*
+- *A company is never a building.*
 
-These are facts too, with the same three parts, in the same graph. The difference is that the words *"is a kind of"* and *"nothing is both"* have a fixed meaning, which is written in the standard. So every program that knows the standard can work with them. This is called **machine-readable meaning**.
+These are facts too, with three parts, in the same graph. The difference is that words such as *"every … is a …"* and *"is never"* have a fixed meaning, which is written in the standard. So every program that knows the standard can work with them. This is called **machine-readable meaning**.
 
 ## What it gives you
 
-| You have | The program can now say |
+| In the data | What the program can now say |
 | --- | --- |
-| *De Korenaar is a bakery* | So it is a shop. It gets the warning |
-| Somebody types that *Ada is a shop*, and she is also in the data as a person | That can't be right: a contradiction |
+| M-20417 is a mortgage, and C-0093 is a business loan | Both are loans. Whoever asks for loans gets both, and neither department has to change its words |
+| Somebody enters a mortgage on *Quayside House Ltd* | That can't be right. It would be a building, but it is a company |
 
-The program knows nothing about bread. It only knows the logic. That is why the same program also works for medicines, aircraft parts or bank accounts.
+The program knows nothing about banking. It only knows the logic. That is why the same program also works for medicines or aircraft parts.
 
 ## Two standards, simple and precise
 
-- **RDFS** is for simple statements, such as *every bakery is a shop*.
-- **OWL** is for precise ones, such as *nothing is both a shop and a person*, or *a shop has exactly one owner*.
+- **RDFS** is for simple statements, such as *every mortgage is a loan*.
+- **OWL** is for more precise ones, such as *a company is never a building*, or *a loan has exactly one currency*.
 
-A set of such definitions is called an **ontology**. A program that works out what follows from it is a **reasoner**.
+A set of such definitions is called an **ontology**. A program that works out what follows from it is a **reasoner**. The financial industry has a large ontology of its own: **[FIBO](https://spec.edmcouncil.org/fibo/)**, with definitions for loans, companies, ownership and much more. So you don't have to start from nothing.
 
 ## What you know now
 
 - Meaning can be text for people, or logic that programs can use. Good projects have both.
-- With the logic, a program finds facts that nobody typed in, and contradictions that nobody noticed.
+- Departments can keep their own words, if you write down how those words relate.
+- With the logic, a program finds facts that nobody entered, and mistakes that nobody noticed.
 
 ## For the curious
 
 ```turtle
-@prefix ex:   <http://example.org/> .
+@prefix ex:   <https://id.example.org/def/> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix owl:  <http://www.w3.org/2002/07/owl#> .
 
-ex:Bakery rdfs:subClassOf  ex:Shop .     # every bakery is a shop
-ex:Shop   owl:disjointWith ex:Person .   # nothing is both
+ex:Mortgage     rdfs:subClassOf  ex:Loan .       # every mortgage is a loan
+ex:BusinessLoan rdfs:subClassOf  ex:Loan .
+ex:mortgageOn   rdfs:range       ex:Building .   # what a mortgage is on, is a building
+ex:Company      owl:disjointWith ex:Building .   # a company is never a building
 ```
 
 More on the pages [RDFS](../families/rdfs.md) and [OWL 2](../families/owl.md).

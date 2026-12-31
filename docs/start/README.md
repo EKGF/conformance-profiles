@@ -2,16 +2,18 @@
 title: "Start here"
 nav_order: 1
 permalink: /start/
-description: "Six short pages that explain graph standards with one story. You do not have to be a programmer."
+description: "Six short pages that explain graph standards with one story about a bank. You do not have to be a programmer."
 ---
 
 # Start here
 
-*The mill finds out that yesterday's flour was bad. Which shops have to know?*
+*Monday morning. A property group asks the bank to postpone its payments. How much have we lent them?*
 
-The mill knows only its own customers. One of them is a wholesaler, who sells the flour on. The wholesaler knows the bakery, but not what the mill found out. Nobody has the whole picture, and the answer is needed today.
+It sounds like a simple question. But the group is not one customer. It is a set of companies that own each other, and not all of them have the name of the group. Some have a mortgage, others have a business loan. Those are in two systems, from two banks that merged years ago. Who owns whom is in neither of them.
 
-These six pages solve that, one step at a time. Each step needs one kind of standard, and at the end you know what the most important names mean. It takes about fifteen minutes. You don't have to be a programmer.
+The risk committee meets at two o'clock.
+
+These six pages answer the question, one step at a time. Each step needs one kind of standard, and at the end you know what the most important names mean. It takes about fifteen minutes. You need to know a little about business, and nothing about programming.
 
 ## The six steps
 
@@ -28,5 +30,11 @@ These six pages solve that, one step at a time. Each step needs one kind of stan
 6. [Share it, and choose](share.md)
 
 Every page ends with **For the curious**: how the step looks in the real language. You can skip that part and still follow the story.
+
+## Can't you do this in a spreadsheet?
+
+This one, yes. We use five companies and four loans, so that it fits on a page. A good analyst has the answer before lunch.
+
+But a bank has thousands of such groups. Companies are bought and sold every week, so the answer of last month is wrong today. And the next question is a different one: *what if the value of offices falls by a fifth?* or *which of these companies also guarantee a loan of somebody else?* With spreadsheets, somebody starts again each time. The steps on these pages stay the same for five companies and for five million, and for the next question too.
 
 Next: [Facts that travel](facts.md).
