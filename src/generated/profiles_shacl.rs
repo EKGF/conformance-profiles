@@ -1,35 +1,51 @@
 // Made from profiles.ttl by scripts/generate.py. Do not change this file.
 
-#[cfg(feature = "drafts")]
-use super::documents_shacl12::W3C_GITHUB_IO_DATA_SHAPES_SHACL12_CS;
-#[cfg(feature = "drafts")]
-use super::documents_shacl12::WD_SHACL12_CORE_20261217;
-#[cfg(feature = "drafts")]
-use super::documents_shacl12::WD_SHACL12_INFERENCE_RULES_20261218;
-#[cfg(feature = "drafts")]
-use super::documents_shacl12::WD_SHACL12_NODE_EXPR_20261116;
-#[cfg(feature = "drafts")]
-use super::documents_shacl12::WD_SHACL12_PROFILING_20261215;
-#[cfg(feature = "drafts")]
-use super::documents_shacl12::WD_SHACL12_SPARQL_20261119;
-#[cfg(feature = "drafts")]
-use super::documents_shacl12::WD_SHACL12_UI_20261223;
-use crate::{
-    Group,
-    Iri,
-    Profile,
-    Stability,
-    Status,
-    record::Record,
-    specification::Specification,
+use {
+    super::documents_shacl::{
+        NOTE_SHACL_AF_20170608,
+        NOTE_SHACL_JS_20170608,
+        REC_SHACL_20170720,
+    },
+    crate::{
+        Group,
+        Iri,
+        Profile,
+        Stability,
+        Status,
+        record::Record,
+        specification::Specification,
+    },
 };
 
+#[cfg(feature = "drafts")]
+use super::documents_shacl::W3C_GITHUB_IO_SHACL_SHACL_COMPACT_SYNTAX;
+#[cfg(feature = "drafts")]
+use super::documents_shacl::WD_SHACL12_CORE_20261217;
+#[cfg(feature = "drafts")]
+use super::documents_shacl::WD_SHACL12_INFERENCE_RULES_20261218;
+#[cfg(feature = "drafts")]
+use super::documents_shacl::WD_SHACL12_NODE_EXPR_20261116;
+#[cfg(feature = "drafts")]
+use super::documents_shacl::WD_SHACL12_SPARQL_20261119;
+
 impl Profile {
-    /// SHACL 1.2 Compact Syntax. A short text form for a part of SHACL Core. An
-    /// abandoned draft for SHACL 1.2, with the same grammar as the version for
-    /// 1.0.
+    /// SHACL Advanced Features. Custom targets, annotation properties,
+    /// functions, node expressions, expression constraints and rules.
+    pub const SHACL10_AF: Self = Self::numbered(30);
+    /// SHACL Compact Syntax. A short text form for a part of SHACL Core.
+    /// Started by the W3C working group and continued by the SHACL Community
+    /// Group. The working group lists a version for SHACL 1.2 as abandoned.
     #[cfg(feature = "drafts")]
-    pub const SHACL12_COMPACT_SYNTAX: Self = Self::numbered(91);
+    pub const SHACL10_COMPACT_SYNTAX: Self = Self::numbered(81);
+    /// SHACL 1.0 Core. Part 1 of the specification: targets, shapes,
+    /// constraints, paths and the validation report.
+    pub const SHACL10_CORE: Self = Self::numbered(28);
+    /// SHACL JavaScript Extensions. Constraints, functions, rules and targets
+    /// in JavaScript.
+    pub const SHACL10_JS: Self = Self::numbered(31);
+    /// SHACL 1.0 SPARQL. Part 2 of the specification: all of SHACL Core plus
+    /// constraints and constraint components in SPARQL.
+    pub const SHACL10_SPARQL: Self = Self::numbered(29);
     /// SHACL 1.2 Core. Shapes, constraints, paths, simple node expressions,
     /// report.
     #[cfg(feature = "drafts")]
@@ -42,10 +58,6 @@ impl Profile {
     /// constraints that use them. Dynamic SHACL is optional.
     #[cfg(feature = "drafts")]
     pub const SHACL12_NODE_EXPR: Self = Self::numbered(87);
-    /// SHACL 1.2 Profiling. How to package shapes and how to describe profiles
-    /// of SHACL, with the Profiles Vocabulary.
-    #[cfg(feature = "drafts")]
-    pub const SHACL12_PROFILING: Self = Self::numbered(89);
     /// SHACL 1.2 SPARQL-Related Features. Three parts that a processor can have
     /// separately. The W3C test suite calls them SPARQLValidation,
     /// SPARQLNodeExpr and SPARQLCustomFunctions.
@@ -66,22 +78,96 @@ impl Profile {
     /// validation processor.
     #[cfg(feature = "drafts")]
     pub const SHACL12_SPARQL_VALIDATION: Self = Self::numbered(84);
-    /// SHACL 1.2 User Interfaces. Forms and views from shapes.
-    #[cfg(feature = "drafts")]
-    pub const SHACL12_UI: Self = Self::numbered(90);
-    /// SHACL 1.2, all parts. The six parts of SHACL 1.2 together. There is no
-    /// single specification document. SPARQL 1.2 RL is not one of the parts.
-    #[cfg(feature = "drafts")]
-    pub const SHACL12_UNION: Self = Self::numbered(92);
 }
 
+pub(super) static RECORDS: &[Record] = &[Record {
+    token: "shacl10-core",
+    iri: Iri::new("https://ekgf.org/conformance-profiles/shacl10-core"),
+    label: "SHACL 1.0 Core",
+    description: "Part 1 of the specification: targets, shapes, constraints, paths and the validation report.",
+    group: Group::Shacl,
+    status: Status::Recommendation,
+    stability: Stability::Stable,
+    options: &[],
+    specification: Some(Specification::new(&REC_SHACL_20170720, Iri::new("https://www.w3.org/TR/2017/REC-shacl-20170720/#core-components"))),
+    compatibility: None,
+    is_profile_of: &[],
+    requires: &[],
+    parts: &[],
+    replaces: &[],
+    close_to: &[],
+},Record {
+    token: "shacl10-sparql",
+    iri: Iri::new("https://ekgf.org/conformance-profiles/shacl10-sparql"),
+    label: "SHACL 1.0 SPARQL",
+    description: "Part 2 of the specification: all of SHACL Core plus constraints and constraint components in SPARQL.",
+    group: Group::Shacl,
+    status: Status::Recommendation,
+    stability: Stability::Stable,
+    options: &[],
+    specification: Some(Specification::new(&REC_SHACL_20170720, Iri::new("https://www.w3.org/TR/2017/REC-shacl-20170720/#sparql-constraints"))),
+    compatibility: None,
+    is_profile_of: &[],
+    requires: &[Profile::SHACL10_CORE],
+    parts: &[],
+    replaces: &[],
+    close_to: &[],
+},Record {
+    token: "shacl10-af",
+    iri: Iri::new("https://ekgf.org/conformance-profiles/shacl10-af"),
+    label: "SHACL Advanced Features",
+    description: "Custom targets, annotation properties, functions, node expressions, expression constraints and rules.",
+    group: Group::Shacl,
+    status: Status::Note,
+    stability: Stability::Stable,
+    options: &[],
+    specification: Some(Specification::new(&NOTE_SHACL_AF_20170608, Iri::new("https://www.w3.org/TR/2017/NOTE-shacl-af-20170608/"))),
+    compatibility: None,
+    is_profile_of: &[],
+    requires: &[Profile::SHACL10_SPARQL],
+    parts: &[],
+    replaces: &[],
+    close_to: &[],
+},Record {
+    token: "shacl10-js",
+    iri: Iri::new("https://ekgf.org/conformance-profiles/shacl10-js"),
+    label: "SHACL JavaScript Extensions",
+    description: "Constraints, functions, rules and targets in JavaScript.",
+    group: Group::Shacl,
+    status: Status::Note,
+    stability: Stability::Stable,
+    options: &[],
+    specification: Some(Specification::new(&NOTE_SHACL_JS_20170608, Iri::new("https://www.w3.org/TR/2017/NOTE-shacl-js-20170608/"))),
+    compatibility: None,
+    is_profile_of: &[],
+    requires: &[Profile::SHACL10_CORE],
+    parts: &[],
+    replaces: &[],
+    close_to: &[],
+}];
 #[cfg(feature = "drafts")]
 pub(super) static DRAFTS: &[Record] = &[Record {
+    token: "shacl10-compact-syntax",
+    iri: Iri::new("https://ekgf.org/conformance-profiles/shacl10-compact-syntax"),
+    label: "SHACL Compact Syntax",
+    description: "A short text form for a part of SHACL Core. Started by the W3C working group and continued by the SHACL Community Group. The working group lists a version for SHACL 1.2 as abandoned.",
+    group: Group::Shacl,
+    status: Status::CommunityGroupReport,
+    stability: Stability::Draft,
+    options: &[],
+    specification: Some(Specification::new(&W3C_GITHUB_IO_SHACL_SHACL_COMPACT_SYNTAX, Iri::new("https://w3c.github.io/shacl/shacl-compact-syntax/"))),
+    compatibility: None,
+    is_profile_of: &[],
+    requires: &[],
+    parts: &[],
+    replaces: &[],
+    close_to: &[],
+},Record {
     token: "shacl12-core",
     iri: Iri::new("http://www.w3.org/ns/shacl/profile/core"),
     label: "SHACL 1.2 Core",
     description: "Shapes, constraints, paths, simple node expressions, report.",
-    group: Group::Shacl12,
+    group: Group::Shacl,
     status: Status::WorkingDraft,
     stability: Stability::Draft,
     options: &[],
@@ -97,7 +183,7 @@ pub(super) static DRAFTS: &[Record] = &[Record {
     iri: Iri::new("http://www.w3.org/ns/shacl/profile/sparql"),
     label: "SHACL 1.2 SPARQL-Related Features",
     description: "Three parts that a processor can have separately. The W3C test suite calls them SPARQLValidation, SPARQLNodeExpr and SPARQLCustomFunctions.",
-    group: Group::Shacl12,
+    group: Group::Shacl,
     status: Status::WorkingDraft,
     stability: Stability::Draft,
     options: &[],
@@ -113,7 +199,7 @@ pub(super) static DRAFTS: &[Record] = &[Record {
     iri: Iri::new("https://ekgf.org/conformance-profiles/shacl12-sparql-validation"),
     label: "SHACL 1.2 SPARQL, validation",
     description: "Constraints and constraint components written in SPARQL. The specification calls such a product a SHACL-SPARQL validation processor.",
-    group: Group::Shacl12,
+    group: Group::Shacl,
     status: Status::WorkingDraft,
     stability: Stability::Draft,
     options: &[],
@@ -129,7 +215,7 @@ pub(super) static DRAFTS: &[Record] = &[Record {
     iri: Iri::new("https://ekgf.org/conformance-profiles/shacl12-sparql-node-expr"),
     label: "SHACL 1.2 SPARQL, node expressions",
     description: "Node expressions written as a SPARQL query or expression. The specification calls such a product a SPARQL node expression processor.",
-    group: Group::Shacl12,
+    group: Group::Shacl,
     status: Status::WorkingDraft,
     stability: Stability::Draft,
     options: &[],
@@ -145,7 +231,7 @@ pub(super) static DRAFTS: &[Record] = &[Record {
     iri: Iri::new("https://ekgf.org/conformance-profiles/shacl12-sparql-functions"),
     label: "SHACL 1.2 SPARQL, custom functions",
     description: "Functions of your own, written in SPARQL. The specification calls such a product a SPARQL custom function processor.",
-    group: Group::Shacl12,
+    group: Group::Shacl,
     status: Status::WorkingDraft,
     stability: Stability::Draft,
     options: &[],
@@ -161,7 +247,7 @@ pub(super) static DRAFTS: &[Record] = &[Record {
     iri: Iri::new("http://www.w3.org/ns/shacl/profile/node-expr"),
     label: "SHACL 1.2 Node Expressions",
     description: "Functions that compute nodes, and constraints that use them. Dynamic SHACL is optional.",
-    group: Group::Shacl12,
+    group: Group::Shacl,
     status: Status::WorkingDraft,
     stability: Stability::Draft,
     options: &[],
@@ -177,7 +263,7 @@ pub(super) static DRAFTS: &[Record] = &[Record {
     iri: Iri::new("http://www.w3.org/ns/shacl/profile/rules"),
     label: "SHACL 1.2 Inference Rules",
     description: "Triple rules, SPARQL rules, conditions, layers and order, and rule templates.",
-    group: Group::Shacl12,
+    group: Group::Shacl,
     status: Status::WorkingDraft,
     stability: Stability::Draft,
     options: &[],
@@ -186,70 +272,6 @@ pub(super) static DRAFTS: &[Record] = &[Record {
     is_profile_of: &[],
     requires: &[#[cfg(feature = "drafts")] Profile::SHACL12_CORE],
     parts: &[],
-    replaces: &[],
-    close_to: &[],
-},Record {
-    token: "shacl12-profiling",
-    iri: Iri::new("http://www.w3.org/ns/shacl/profile/profiling"),
-    label: "SHACL 1.2 Profiling",
-    description: "How to package shapes and how to describe profiles of SHACL, with the Profiles Vocabulary.",
-    group: Group::Shacl12,
-    status: Status::WorkingDraft,
-    stability: Stability::Draft,
-    options: &[],
-    specification: Some(Specification::new(&WD_SHACL12_PROFILING_20261215, Iri::new("https://www.w3.org/TR/2026/WD-shacl12-profiling-20261215/"))),
-    compatibility: None,
-    is_profile_of: &[],
-    requires: &[#[cfg(feature = "drafts")] Profile::SHACL12_CORE],
-    parts: &[],
-    replaces: &[],
-    close_to: &[],
-},Record {
-    token: "shacl12-ui",
-    iri: Iri::new("http://www.w3.org/ns/shacl/profile/ui"),
-    label: "SHACL 1.2 User Interfaces",
-    description: "Forms and views from shapes.",
-    group: Group::Shacl12,
-    status: Status::WorkingDraft,
-    stability: Stability::Draft,
-    options: &[],
-    specification: Some(Specification::new(&WD_SHACL12_UI_20261223, Iri::new("https://www.w3.org/TR/2026/WD-shacl12-ui-20261223/"))),
-    compatibility: None,
-    is_profile_of: &[],
-    requires: &[],
-    parts: &[],
-    replaces: &[],
-    close_to: &[],
-},Record {
-    token: "shacl12-compact-syntax",
-    iri: Iri::new("https://ekgf.org/conformance-profiles/shacl12-compact-syntax"),
-    label: "SHACL 1.2 Compact Syntax",
-    description: "A short text form for a part of SHACL Core. An abandoned draft for SHACL 1.2, with the same grammar as the version for 1.0.",
-    group: Group::Shacl12,
-    status: Status::EditorsDraft,
-    stability: Stability::Draft,
-    options: &[],
-    specification: Some(Specification::new(&W3C_GITHUB_IO_DATA_SHAPES_SHACL12_CS, Iri::new("https://w3c.github.io/data-shapes/shacl12-cs/"))),
-    compatibility: None,
-    is_profile_of: &[],
-    requires: &[],
-    parts: &[],
-    replaces: &[],
-    close_to: &[#[cfg(feature = "drafts")] Profile::SHACL10_COMPACT_SYNTAX],
-},Record {
-    token: "shacl12-union",
-    iri: Iri::new("http://www.w3.org/ns/shacl/profile/union"),
-    label: "SHACL 1.2, all parts",
-    description: "The six parts of SHACL 1.2 together. There is no single specification document. SPARQL 1.2 RL is not one of the parts.",
-    group: Group::Shacl12,
-    status: Status::WorkingDraft,
-    stability: Stability::Draft,
-    options: &[],
-    specification: None,
-    compatibility: None,
-    is_profile_of: &[],
-    requires: &[],
-    parts: &[#[cfg(feature = "drafts")] Profile::SHACL12_CORE, #[cfg(feature = "drafts")] Profile::SHACL12_SPARQL, #[cfg(feature = "drafts")] Profile::SHACL12_NODE_EXPR, #[cfg(feature = "drafts")] Profile::SHACL12_INFERENCE_RULES, #[cfg(feature = "drafts")] Profile::SHACL12_PROFILING, #[cfg(feature = "drafts")] Profile::SHACL12_UI],
     replaces: &[],
     close_to: &[],
 }];

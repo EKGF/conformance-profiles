@@ -24,7 +24,8 @@ A claim should say *which* of the extras a product has. More on the page [SHACL]
 | **Token** | `shacl10-af` |
 | **Address** | `https://ekgf.org/conformance-profiles/shacl10-af` |
 | **Family** | [SHACL](../../families/shacl.md) |
-| **Group** | [SHACL 1.0](../terms.md#group-shacl10) |
+| **Group** | [SHACL](../terms.md#group-shacl) |
+| **Registered family** | [SHACL](https://github.com/EKGF/ekg-ontologies/blob/main/dataset/well-known-families.ttl) |
 | **Status** | [Note](../terms.md#note) |
 | **Token is** | [stable](../terms.md#stable) |
 | **Specification** | [SHACL Advanced Features](https://www.w3.org/TR/2017/NOTE-shacl-af-20170608/) (2017-06-08) |

@@ -28,7 +28,7 @@ Graphs and datasets: which kinds of statements can be in the data.
 | [RDF 1.2 Full](rdf/rdf12.md) `rdf12` | [Candidate Recommendation Draft](terms.md#candidate-recommendation-draft) | [draft](terms.md#draft) | [W3C](terms.md#publisher-w3c) |
 | [RDF-star and SPARQL-star](rdf/rdf-star-2021.md) `rdf-star-2021` | [Community Group report](terms.md#community-group-report) | [draft](terms.md#draft) | [W3C RDF-DEV Community Group](terms.md#publisher-rdf-dev-community-group) |
 
-### RDF syntaxes
+### RDF serialization formats
 
 Text formats for RDF graphs and datasets.
 
@@ -51,9 +51,9 @@ Text formats for RDF graphs and datasets.
 
 Simple vocabularies, and new facts that follow from them. More on the page [RDFS and what follows](../families/rdfs.md).
 
-### RDF and RDFS entailment
+### RDFS and entailment
 
-What follows from an RDF graph, with and without the RDF Schema vocabulary.
+What follows from an RDF graph, with and without the RDF Schema vocabulary, and which datatypes a reasoner recognizes.
 
 | Profile and token | Status | Token is | Publisher |
 | --- | --- | --- | --- |
@@ -68,13 +68,6 @@ What follows from an RDF graph, with and without the RDF Schema vocabulary.
 | [RDF 1.2 RDF entailment](rdfs/rdf12-rdf-entailment.md) `rdf12-rdf-entailment` | [Candidate Recommendation Draft](terms.md#candidate-recommendation-draft) | [draft](terms.md#draft) | [W3C](terms.md#publisher-w3c) |
 | [RDFS 1.2](rdfs/rdfs12.md) `rdfs12` | [Candidate Recommendation Draft](terms.md#candidate-recommendation-draft) | [draft](terms.md#draft) | [W3C](terms.md#publisher-w3c) |
 | [RDFS-Plus](rdfs/rdfs-plus.md) `rdfs-plus` | [no standard](terms.md#no-standard) | [draft](terms.md#draft) |  |
-
-### Sets of recognized datatypes
-
-Which datatypes a reasoner recognizes.
-
-| Profile and token | Status | Token is | Publisher |
-| --- | --- | --- | --- |
 | [Datatypes that RDF 1.1 requires](rdfs/datatypes-rdf11.md) `datatypes-rdf11` | [Recommendation](terms.md#recommendation) | [stable](terms.md#stable) | [W3C](terms.md#publisher-w3c) |
 | [Datatypes that RDF 1.2 requires](rdfs/datatypes-rdf12.md) `datatypes-rdf12` | [Candidate Recommendation Draft](terms.md#candidate-recommendation-draft) | [draft](terms.md#draft) | [W3C](terms.md#publisher-w3c) |
 | [Datatypes of OWL 2 RL](rdfs/datatypes-owl2-rl.md) `datatypes-owl2-rl` | [Recommendation](terms.md#recommendation) | [stable](terms.md#stable) | [W3C](terms.md#publisher-w3c) |
@@ -95,7 +88,7 @@ Which OWL 2 ontologies are allowed.
 | [OWL 2 QL](owl/owl2-ql.md) `owl2-ql` | [Recommendation](terms.md#recommendation) | [stable](terms.md#stable) | [W3C](terms.md#publisher-w3c) |
 | [OWL 2 RL](owl/owl2-rl.md) `owl2-rl` | [Recommendation](terms.md#recommendation) | [stable](terms.md#stable) | [W3C](terms.md#publisher-w3c) |
 
-### OWL semantics and rules
+### OWL 2 semantics
 
 What follows from an OWL ontology.
 
@@ -107,7 +100,7 @@ What follows from an OWL ontology.
 | [OWL 2 RL/RDF rules with RDFS](owl/owl2-rl-rdf-rules-rdfs.md) `owl2-rl-rdf-rules-rdfs` | [no standard](terms.md#no-standard) | [draft](terms.md#draft) | [W3C](terms.md#publisher-w3c) |
 | [pD\* (ter Horst)](owl/pd-star.md) `pd-star` | [no standard](terms.md#no-standard) | [draft](terms.md#draft) | [Elsevier](terms.md#publisher-elsevier) |
 
-### OWL syntaxes
+### OWL 2 syntaxes
 
 Text formats for OWL 2 ontologies.
 
@@ -122,49 +115,54 @@ Text formats for OWL 2 ontologies.
 
 Questions, changes, and the way to send them over the Web. More on the page [SPARQL](../families/sparql.md).
 
-### SPARQL 1.0 and 1.1
+### SPARQL query and update
 
-Queries of SPARQL 1.0, and queries, updates, protocols and result formats of SPARQL 1.1.
+Questions to RDF data and changes to it, also across several services and with entailment.
 
 | Profile and token | Status | Token is | Publisher |
 | --- | --- | --- | --- |
 | [SPARQL 1.0 Query](sparql/sparql10-query.md) `sparql10-query` | [Recommendation](terms.md#recommendation) | [draft](terms.md#draft) | [W3C](terms.md#publisher-w3c) |
 | [SPARQL 1.1 Query](sparql/sparql11-query.md) `sparql11-query` | [Recommendation](terms.md#recommendation) | [stable](terms.md#stable) | [W3C](terms.md#publisher-w3c) |
 | [SPARQL 1.1 Update](sparql/sparql11-update.md) `sparql11-update` | [Recommendation](terms.md#recommendation) | [stable](terms.md#stable) | [W3C](terms.md#publisher-w3c) |
-| [SPARQL 1.1 results in JSON](sparql/sparql11-results-json.md) `sparql11-results-json` | [Recommendation](terms.md#recommendation) | [stable](terms.md#stable) | [W3C](terms.md#publisher-w3c) |
-| [SPARQL 1.1 results in CSV and TSV](sparql/sparql11-results-csv-tsv.md) `sparql11-results-csv-tsv` | [Recommendation](terms.md#recommendation) | [stable](terms.md#stable) | [W3C](terms.md#publisher-w3c) |
-| [SPARQL 1.1 results in XML](sparql/sparql11-results-xml.md) `sparql11-results-xml` | [Recommendation](terms.md#recommendation) | [stable](terms.md#stable) | [W3C](terms.md#publisher-w3c) |
-| [SPARQL 1.1 Protocol](sparql/sparql11-protocol.md) `sparql11-protocol` | [Recommendation](terms.md#recommendation) | [stable](terms.md#stable) | [W3C](terms.md#publisher-w3c) |
-| [SPARQL 1.1 Service Description](sparql/sparql11-service-description.md) `sparql11-service-description` | [Recommendation](terms.md#recommendation) | [stable](terms.md#stable) | [W3C](terms.md#publisher-w3c) |
 | [SPARQL 1.1 Federated Query](sparql/sparql11-federated-query.md) `sparql11-federated-query` | [Recommendation](terms.md#recommendation) | [stable](terms.md#stable) | [W3C](terms.md#publisher-w3c) |
-| [SPARQL 1.1 Graph Store HTTP Protocol](sparql/sparql11-graph-store-protocol.md) `sparql11-graph-store-protocol` | [Recommendation](terms.md#recommendation) | [stable](terms.md#stable) | [W3C](terms.md#publisher-w3c) |
 | [SPARQL 1.1 Entailment Regimes](sparql/sparql11-entailment.md) `sparql11-entailment` | [Recommendation](terms.md#recommendation) | [stable](terms.md#stable) | [W3C](terms.md#publisher-w3c) |
-
-### SPARQL 1.2
-
-Queries, updates, rules, protocols and result formats of SPARQL 1.2.
-
-| Profile and token | Status | Token is | Publisher |
-| --- | --- | --- | --- |
 | [SPARQL 1.2 Query](sparql/sparql12-query.md) `sparql12-query` | [Working Draft](terms.md#working-draft) | [draft](terms.md#draft) | [W3C](terms.md#publisher-w3c) |
 | [SPARQL 1.2 Query, basic](sparql/sparql12-query-basic.md) `sparql12-query-basic` | [Working Draft](terms.md#working-draft) | [draft](terms.md#draft) | [W3C](terms.md#publisher-w3c) |
 | [SPARQL 1.2 Update](sparql/sparql12-update.md) `sparql12-update` | [Working Draft](terms.md#working-draft) | [draft](terms.md#draft) | [W3C](terms.md#publisher-w3c) |
+| [SPARQL 1.2 Federated Query](sparql/sparql12-federated-query.md) `sparql12-federated-query` | [Working Draft](terms.md#working-draft) | [draft](terms.md#draft) | [W3C](terms.md#publisher-w3c) |
+| [SPARQL 1.2 Entailment Regimes](sparql/sparql12-entailment.md) `sparql12-entailment` | [Working Draft](terms.md#working-draft) | [draft](terms.md#draft) | [W3C](terms.md#publisher-w3c) |
+
+### SPARQL result formats
+
+Text formats for the answers to queries.
+
+| Profile and token | Status | Token is | Publisher |
+| --- | --- | --- | --- |
+| [SPARQL 1.1 results in JSON](sparql/sparql11-results-json.md) `sparql11-results-json` | [Recommendation](terms.md#recommendation) | [stable](terms.md#stable) | [W3C](terms.md#publisher-w3c) |
+| [SPARQL 1.1 results in CSV and TSV](sparql/sparql11-results-csv-tsv.md) `sparql11-results-csv-tsv` | [Recommendation](terms.md#recommendation) | [stable](terms.md#stable) | [W3C](terms.md#publisher-w3c) |
+| [SPARQL 1.1 results in XML](sparql/sparql11-results-xml.md) `sparql11-results-xml` | [Recommendation](terms.md#recommendation) | [stable](terms.md#stable) | [W3C](terms.md#publisher-w3c) |
 | [SPARQL 1.2 results in JSON](sparql/sparql12-results-json.md) `sparql12-results-json` | [Working Draft](terms.md#working-draft) | [draft](terms.md#draft) | [W3C](terms.md#publisher-w3c) |
 | [SPARQL 1.2 results in CSV and TSV](sparql/sparql12-results-csv-tsv.md) `sparql12-results-csv-tsv` | [Working Draft](terms.md#working-draft) | [draft](terms.md#draft) | [W3C](terms.md#publisher-w3c) |
 | [SPARQL 1.2 results in XML](sparql/sparql12-results-xml.md) `sparql12-results-xml` | [Working Draft](terms.md#working-draft) | [draft](terms.md#draft) | [W3C](terms.md#publisher-w3c) |
+
+### SPARQL protocols and services
+
+How to send queries, updates and whole graphs over the Web, and how a service describes itself.
+
+| Profile and token | Status | Token is | Publisher |
+| --- | --- | --- | --- |
+| [SPARQL 1.1 Protocol](sparql/sparql11-protocol.md) `sparql11-protocol` | [Recommendation](terms.md#recommendation) | [stable](terms.md#stable) | [W3C](terms.md#publisher-w3c) |
+| [SPARQL 1.1 Service Description](sparql/sparql11-service-description.md) `sparql11-service-description` | [Recommendation](terms.md#recommendation) | [stable](terms.md#stable) | [W3C](terms.md#publisher-w3c) |
+| [SPARQL 1.1 Graph Store HTTP Protocol](sparql/sparql11-graph-store-protocol.md) `sparql11-graph-store-protocol` | [Recommendation](terms.md#recommendation) | [stable](terms.md#stable) | [W3C](terms.md#publisher-w3c) |
 | [SPARQL 1.2 Protocol](sparql/sparql12-protocol.md) `sparql12-protocol` | [Working Draft](terms.md#working-draft) | [draft](terms.md#draft) | [W3C](terms.md#publisher-w3c) |
 | [SPARQL 1.2 Service Description](sparql/sparql12-service-description.md) `sparql12-service-description` | [Working Draft](terms.md#working-draft) | [draft](terms.md#draft) | [W3C](terms.md#publisher-w3c) |
-| [SPARQL 1.2 Federated Query](sparql/sparql12-federated-query.md) `sparql12-federated-query` | [Working Draft](terms.md#working-draft) | [draft](terms.md#draft) | [W3C](terms.md#publisher-w3c) |
 | [SPARQL 1.2 Graph Store Protocol](sparql/sparql12-graph-store-protocol.md) `sparql12-graph-store-protocol` | [Working Draft](terms.md#working-draft) | [draft](terms.md#draft) | [W3C](terms.md#publisher-w3c) |
-| [SPARQL 1.2 Entailment Regimes](sparql/sparql12-entailment.md) `sparql12-entailment` | [Working Draft](terms.md#working-draft) | [draft](terms.md#draft) | [W3C](terms.md#publisher-w3c) |
 
 ## SHACL
 
 Shapes that data must have. More on the page [SHACL](../families/shacl.md).
 
-### SHACL 1.0
-
-Validation with SHACL of 2017 and its extensions.
+Validation with SHACL 1.0 of 2017 and its extensions, and the parts of SHACL 1.2.
 
 | Profile and token | Status | Token is | Publisher |
 | --- | --- | --- | --- |
@@ -173,13 +171,6 @@ Validation with SHACL of 2017 and its extensions.
 | [SHACL Advanced Features](shacl/shacl10-af.md) `shacl10-af` | [Note](terms.md#note) | [stable](terms.md#stable) | [W3C](terms.md#publisher-w3c) |
 | [SHACL JavaScript Extensions](shacl/shacl10-js.md) `shacl10-js` | [Note](terms.md#note) | [stable](terms.md#stable) | [W3C](terms.md#publisher-w3c) |
 | [SHACL Compact Syntax](shacl/shacl10-compact-syntax.md) `shacl10-compact-syntax` | [Community Group report](terms.md#community-group-report) | [draft](terms.md#draft) | [W3C SHACL Community Group](terms.md#publisher-shacl-community-group) |
-
-### SHACL 1.2
-
-The parts of SHACL 1.2.
-
-| Profile and token | Status | Token is | Publisher |
-| --- | --- | --- | --- |
 | [SHACL 1.2 Core](shacl/shacl12-core.md) `shacl12-core` | [Working Draft](terms.md#working-draft) | [draft](terms.md#draft) | [W3C](terms.md#publisher-w3c) |
 | [SHACL 1.2 SPARQL-Related Features](shacl/shacl12-sparql.md) `shacl12-sparql` | [Working Draft](terms.md#working-draft) | [draft](terms.md#draft) | [W3C](terms.md#publisher-w3c) |
 | [SHACL 1.2 SPARQL, validation](shacl/shacl12-sparql-validation.md) `shacl12-sparql-validation` | [Working Draft](terms.md#working-draft) | [draft](terms.md#draft) | [W3C](terms.md#publisher-w3c) |
@@ -196,9 +187,9 @@ The parts of SHACL 1.2.
 
 "If this, then that", from simple rules to calculations. More on the page [Rules and Datalog](../families/rules.md).
 
-### RIF and SPARQL 1.2 RL
+### W3C rule languages
 
-Rule languages of the W3C.
+RIF and SPARQL 1.2 RL.
 
 | Profile and token | Status | Token is | Publisher |
 | --- | --- | --- | --- |
@@ -242,23 +233,72 @@ The rule language Notation3 and its built-in functions.
 
 Ready-made words to share with others: terms, datasets, origin, permission, test results, finance. More on the page [Shared vocabularies](../families/vocabularies.md).
 
-### Vocabularies
+### SKOS
 
-Vocabularies for RDF data that many organizations share. A claim is about data that uses the words, or about a product that makes, reads or checks such data.
+Lists of terms, such as a thesaurus or a classification.
 
 | Profile and token | Status | Token is | Publisher |
 | --- | --- | --- | --- |
 | [SKOS](vocabularies/skos.md) `skos` | [Recommendation](terms.md#recommendation) | [draft](terms.md#draft) | [W3C](terms.md#publisher-w3c) |
+
+### DCMI Metadata Terms
+
+Words to describe anything: the Dublin Core.
+
+| Profile and token | Status | Token is | Publisher |
+| --- | --- | --- | --- |
 | [DCMI Metadata Terms](vocabularies/dcmi-terms-2020.md) `dcmi-terms-2020` | [DCMI Recommendation](terms.md#dcmi-recommendation) | [draft](terms.md#draft) | [DCMI](terms.md#publisher-dcmi) |
+
+### Datasets and profiles
+
+Catalogues of datasets, and profiles of standards.
+
+| Profile and token | Status | Token is | Publisher |
+| --- | --- | --- | --- |
 | [DCAT 2](vocabularies/dcat2.md) `dcat2` | [Recommendation](terms.md#recommendation) | [draft](terms.md#draft) | [W3C](terms.md#publisher-w3c) |
 | [DCAT 3](vocabularies/dcat3.md) `dcat3` | [Recommendation](terms.md#recommendation) | [draft](terms.md#draft) | [W3C](terms.md#publisher-w3c) |
+| [PROF](vocabularies/prof.md) `prof` | [Note](terms.md#note) | [draft](terms.md#draft) | [W3C](terms.md#publisher-w3c) |
+
+### OMG Data Product Ontology (DPROD)
+
+Data products: their owner, purpose, status and data.
+
+| Profile and token | Status | Token is | Publisher |
+| --- | --- | --- | --- |
 | [DPROD 1.0](vocabularies/dprod10.md) `dprod10` | [Beta specification](terms.md#beta-specification) | [draft](terms.md#draft) | [OMG](terms.md#publisher-omg) |
+
+### Provenance
+
+Where something came from: who made it, when and how.
+
+| Profile and token | Status | Token is | Publisher |
+| --- | --- | --- | --- |
 | [PROV-O](vocabularies/prov-o.md) `prov-o` | [Recommendation](terms.md#recommendation) | [draft](terms.md#draft) | [W3C](terms.md#publisher-w3c) |
 | [PROV-CONSTRAINTS](vocabularies/prov-constraints.md) `prov-constraints` | [Recommendation](terms.md#recommendation) | [draft](terms.md#draft) | [W3C](terms.md#publisher-w3c) |
+
+### Policies
+
+What may, must not and must be done with something.
+
+| Profile and token | Status | Token is | Publisher |
+| --- | --- | --- | --- |
 | [ODRL 2.2 Core](vocabularies/odrl22-core.md) `odrl22-core` | [Recommendation](terms.md#recommendation) | [draft](terms.md#draft) | [W3C](terms.md#publisher-w3c) |
 | [ODRL 2.2](vocabularies/odrl22.md) `odrl22` | [Recommendation](terms.md#recommendation) | [draft](terms.md#draft) | [W3C](terms.md#publisher-w3c) |
-| [PROF](vocabularies/prof.md) `prof` | [Note](terms.md#note) | [draft](terms.md#draft) | [W3C](terms.md#publisher-w3c) |
+
+### Test results
+
+Who tested what, and the outcome.
+
+| Profile and token | Status | Token is | Publisher |
+| --- | --- | --- | --- |
 | [EARL 1.0](vocabularies/earl10.md) `earl10` | [Note](terms.md#note) | [draft](terms.md#draft) | [W3C](terms.md#publisher-w3c) |
+
+### Financial Industry Business Ontology (FIBO)
+
+Words for finance: companies, contracts, products and markets.
+
+| Profile and token | Status | Token is | Publisher |
+| --- | --- | --- | --- |
 | [FIBO Foundations 1.2](vocabularies/fibo-fnd12.md) `fibo-fnd12` | [Formal specification](terms.md#formal-specification) | [draft](terms.md#draft) | [OMG](terms.md#publisher-omg) |
 | [FIBO Business Entities 1.1](vocabularies/fibo-be11.md) `fibo-be11` | [Formal specification](terms.md#formal-specification) | [draft](terms.md#draft) | [OMG](terms.md#publisher-omg) |
 | [FIBO Financial Business and Commerce 1.0](vocabularies/fibo-fbc10.md) `fibo-fbc10` | [Formal specification](terms.md#formal-specification) | [draft](terms.md#draft) | [OMG](terms.md#publisher-omg) |

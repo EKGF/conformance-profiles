@@ -28,7 +28,8 @@ The second condition is [`sparql12-rl-stratified`](sparql12-rl-stratified.md). T
 | **Token** | `sparql12-rl-well-formed` |
 | **Address** | `https://ekgf.org/conformance-profiles/sparql12-rl-well-formed` |
 | **Family** | [Rules and Datalog](../../families/rules.md) |
-| **Group** | [RIF and SPARQL 1.2 RL](../terms.md#group-rules) |
+| **Group** | [W3C rule languages](../terms.md#group-rules) |
+| **Registered family** | [W3C rule languages](https://github.com/EKGF/ekg-ontologies/blob/main/dataset/well-known-families.ttl) |
 | **Status** | [Working Draft](../terms.md#working-draft) |
 | **Token is** | [draft](../terms.md#draft) |
 | **Specification** | [SPARQL 1.2 RL](https://www.w3.org/TR/2026/WD-sparql12-rl-20261222/) (version 1.2, 2026-12-22) |

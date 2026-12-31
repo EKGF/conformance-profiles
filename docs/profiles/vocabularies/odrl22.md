@@ -1,6 +1,6 @@
 ---
 title: "ODRL 2.2"
-nav_order: 9
+nav_order: 10
 permalink: /odrl22/
 grapharch:
   subject: "https://ekgf.org/conformance-profiles/odrl22"
@@ -39,7 +39,8 @@ More on the page [Shared vocabularies](../../families/vocabularies.md).
 | **Token** | `odrl22` |
 | **Address** | `https://ekgf.org/conformance-profiles/odrl22` |
 | **Family** | [Shared vocabularies](../../families/vocabularies.md) |
-| **Group** | [Vocabularies](../terms.md#group-vocabularies) |
+| **Group** | [Policies](../terms.md#group-policies) |
+| **Registered family** | [Policies](https://github.com/EKGF/ekg-ontologies/blob/main/dataset/well-known-families.ttl) |
 | **Status** | [Recommendation](../terms.md#recommendation) |
 | **Token is** | [draft](../terms.md#draft) |
 | **Specification** | [ODRL Vocabulary & Expression 2.2](https://www.w3.org/TR/2018/REC-odrl-vocab-20180215/) (2018-02-15) |

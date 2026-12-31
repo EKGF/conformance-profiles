@@ -17,6 +17,8 @@ RDFS = 'http://www.w3.org/2000/01/rdf-schema#'
 SKOS = 'http://www.w3.org/2004/02/skos/core#'
 OWL = 'http://www.w3.org/2002/07/owl#'
 FOAF = 'http://xmlns.com/foaf/0.1/'
+ARTGOV = 'https://ekgf.org/ontology/artifact-governance#'
+REGISTRY = 'https://github.com/EKGF/ekg-ontologies/blob/main/dataset/well-known-families.ttl'
 
 TOKEN = re.compile(r'[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*')
 VERSION = re.compile(r'[0-9]+(?:\.[0-9]+)*')
@@ -80,6 +82,7 @@ class Profile:
     product: str = ''
     product_version: str = ''
     variant: str = ''
+    registered: str = ''
 
     @property
     def is_draft(self) -> bool:
@@ -102,6 +105,9 @@ class Data:
             raise DataError('the terms are not under the base')
         self.title = self._text(Iri(self.base), DCT + 'title')
         self.description = self._text(Iri(self.base), DCT + 'description')
+        # The families of the EKGF registry. The families below are the chapters of the guide.
+        self.registered = {s.value: self._text(s, RDFS + 'label') for s, f in self._facts.items()
+                           if Iri(ARTGOV + 'Family') in f.get(RDF + 'type', ())}
         self.families = self._terms('families', 'family-')
         self.groups = self._terms('groups', 'group-')
         self.statuses = self._terms('statuses')
@@ -117,6 +123,7 @@ class Data:
                          if Iri(PROF + 'Profile') in f.get(RDF + 'type', ())]
         self._known_subjects()
         self._check_profiles()
+        self._check_registered()
 
     @classmethod
     def load(cls, path: Path = SOURCE) -> 'Data':
@@ -232,7 +239,7 @@ class Data:
     def _profile(self, subject: Iri) -> Profile:
         allowed = {RDF + 'type', PROF + 'hasToken', RDFS + 'label', DCT + 'description',
                    PROF + 'isProfileOf', PROF + 'hasResource', DCT + 'requires', DCT + 'hasPart',
-                   DCT + 'replaces', DCT + 'format'} | {self.conf + n for n in (
+                   DCT + 'replaces', DCT + 'format', ARTGOV + 'inFamily'} | {self.conf + n for n in (
                        'group', 'status', 'stability', 'options', 'closeTo', 'product', 'productVersion',
                        'variant')}
         for predicate in self._facts[subject]:
@@ -253,7 +260,8 @@ class Data:
             self._links(subject, DCT + 'format'),
             product=self._link(subject, self.conf + 'product', True),
             product_version=self._text(subject, self.conf + 'productVersion', True),
-            variant=self._text(subject, self.conf + 'variant', True))
+            variant=self._text(subject, self.conf + 'variant', True),
+            registered=self._link(subject, ARTGOV + 'inFamily', True))
         for node in self._facts[subject].get(PROF + 'hasResource', []):
             self._resource(profile, node)
         return profile
@@ -291,7 +299,7 @@ class Data:
             raise DataError(f'{document.address} does not agree with the date {document.date}')
 
     def _known_subjects(self):
-        known = {self.base} | set(self.documents) | {p.iri for p in self.profiles}
+        known = {self.base} | set(self.documents) | set(self.registered) | {p.iri for p in self.profiles}
         for subject in self._facts:
             if isinstance(subject, Iri) and subject.value not in known \
                     and not subject.value.startswith(self.conf):
@@ -344,6 +352,26 @@ class Data:
             self._check_circles(relation, profiles)
         for p in self.profiles:
             self._check_without_drafts(p, profiles)
+
+    def _check_registered(self):
+        """A family of the registry is one group with the same name, and has every profile of the W3C."""
+        groups: dict[str, str] = {}
+        for p in self.profiles:
+            publisher = self.documents[p.document].publisher if p.document else ''
+            of_w3c = publisher == self.conf + 'publisher-w3c' or p.iri.startswith('http://www.w3.org/')
+            if not p.registered:
+                if of_w3c:
+                    raise DataError(f'{p.token} is of the W3C and has no artgov:inFamily')
+                continue
+            self._member(p.registered, self.registered, p.token)
+            if groups.setdefault(p.registered, p.group) != p.group:
+                raise DataError(f'{p.token}: its family has profiles in two groups')
+        for family, name in self.registered.items():
+            self._member(family, groups, 'a family without a profile')
+            if self.groups[groups[family]].label != name:
+                raise DataError(f'the group of the family {name!r} has another name')
+        if len(set(groups.values())) != len(groups):
+            raise DataError('a group has profiles of two families')
 
     @staticmethod
     def _check_without_drafts(p: Profile, profiles):

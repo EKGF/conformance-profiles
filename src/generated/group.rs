@@ -11,34 +11,33 @@ pub enum Group {
     /// RDF data model: Graphs and datasets: which kinds of statements can be in
     /// the data.
     Rdf,
-    /// RDF and RDFS entailment: What follows from an RDF graph, with and
-    /// without the RDF Schema vocabulary.
+    /// RDFS and entailment: What follows from an RDF graph, with and without
+    /// the RDF Schema vocabulary, and which datatypes a reasoner recognizes.
     Entailment,
-    /// Sets of recognized datatypes: Which datatypes a reasoner recognizes.
-    Datatypes,
     /// OWL 2 language: Which OWL 2 ontologies are allowed.
     OwlLanguage,
-    /// OWL semantics and rules: What follows from an OWL ontology.
+    /// OWL 2 semantics: What follows from an OWL ontology.
     OwlSemantics,
-    /// SPARQL 1.0 and 1.1: Queries of SPARQL 1.0, and queries, updates,
-    /// protocols and result formats of SPARQL 1.1.
-    Sparql11,
-    /// SPARQL 1.2: Queries, updates, rules, protocols and result formats of
-    /// SPARQL 1.2.
-    Sparql12,
-    /// SHACL 1.0: Validation with SHACL of 2017 and its extensions.
-    Shacl10,
-    /// SHACL 1.2: the parts of SHACL 1.2.
-    Shacl12,
-    /// RIF and SPARQL 1.2 RL: Rule languages of the W3C.
+    /// SPARQL query and update: Questions to RDF data and changes to it, also
+    /// across several services and with entailment.
+    SparqlQuery,
+    /// SPARQL result formats: Text formats for the answers to queries.
+    SparqlResults,
+    /// SPARQL protocols and services: How to send queries, updates and whole
+    /// graphs over the Web, and how a service describes itself.
+    SparqlProtocols,
+    /// SHACL: Validation with SHACL 1.0 of 2017 and its extensions, and the
+    /// parts of SHACL 1.2.
+    Shacl,
+    /// W3C rule languages: RIF and SPARQL 1.2 RL.
     Rules,
     /// Datalog: Levels of Datalog, by what a rule can contain.
     Datalog,
     /// Notation3: the rule language Notation3 and its built-in functions.
     N3,
-    /// RDF syntaxes: Text formats for RDF graphs and datasets.
+    /// RDF serialization formats: Text formats for RDF graphs and datasets.
     RdfSyntax,
-    /// OWL syntaxes: Text formats for OWL 2 ontologies.
+    /// OWL 2 syntaxes: Text formats for OWL 2 ontologies.
     OwlSyntax,
     /// Property graphs: standards: Query languages for property graphs that ISO
     /// and IEC publish.
@@ -55,10 +54,25 @@ pub enum Group {
     LpgProducts,
     /// Compatibility profiles: What one version of a product does.
     Compatibility,
-    /// Vocabularies: Vocabularies for RDF data that many organizations share. A
-    /// claim is about data that uses the words, or about a product that makes,
-    /// reads or checks such data.
-    Vocabularies,
+    /// SKOS: Lists of terms, such as a thesaurus or a classification.
+    Skos,
+    /// DCMI Metadata Terms: Words to describe anything: the Dublin Core.
+    Dcmi,
+    /// Datasets and profiles: Catalogues of datasets, and profiles of
+    /// standards.
+    DatasetsAndProfiles,
+    /// OMG Data Product Ontology (DPROD): Data products: their owner, purpose,
+    /// status and data.
+    Dprod,
+    /// Provenance: Where something came from: who made it, when and how.
+    Provenance,
+    /// Policies: What may, must not and must be done with something.
+    Policies,
+    /// Test results: Who tested what, and the outcome.
+    TestResults,
+    /// Financial Industry Business Ontology (FIBO): Words for finance:
+    /// companies, contracts, products and markets.
+    Fibo,
 }
 
 impl Group {
@@ -68,13 +82,12 @@ impl Group {
         &[
             Self::Rdf,
             Self::Entailment,
-            Self::Datatypes,
             Self::OwlLanguage,
             Self::OwlSemantics,
-            Self::Sparql11,
-            Self::Sparql12,
-            Self::Shacl10,
-            Self::Shacl12,
+            Self::SparqlQuery,
+            Self::SparqlResults,
+            Self::SparqlProtocols,
+            Self::Shacl,
             Self::Rules,
             Self::Datalog,
             Self::N3,
@@ -85,7 +98,14 @@ impl Group {
             Self::LpgFormats,
             Self::LpgProducts,
             Self::Compatibility,
-            Self::Vocabularies,
+            Self::Skos,
+            Self::Dcmi,
+            Self::DatasetsAndProfiles,
+            Self::Dprod,
+            Self::Provenance,
+            Self::Policies,
+            Self::TestResults,
+            Self::Fibo,
         ]
     }
 
@@ -95,13 +115,12 @@ impl Group {
         match self {
             Self::Rdf => "rdf",
             Self::Entailment => "entailment",
-            Self::Datatypes => "datatypes",
             Self::OwlLanguage => "owl-language",
             Self::OwlSemantics => "owl-semantics",
-            Self::Sparql11 => "sparql11",
-            Self::Sparql12 => "sparql12",
-            Self::Shacl10 => "shacl10",
-            Self::Shacl12 => "shacl12",
+            Self::SparqlQuery => "sparql-query",
+            Self::SparqlResults => "sparql-results",
+            Self::SparqlProtocols => "sparql-protocols",
+            Self::Shacl => "shacl",
             Self::Rules => "rules",
             Self::Datalog => "datalog",
             Self::N3 => "n3",
@@ -112,7 +131,14 @@ impl Group {
             Self::LpgFormats => "lpg-formats",
             Self::LpgProducts => "lpg-products",
             Self::Compatibility => "compatibility",
-            Self::Vocabularies => "vocabularies",
+            Self::Skos => "skos",
+            Self::Dcmi => "dcmi",
+            Self::DatasetsAndProfiles => "datasets-and-profiles",
+            Self::Dprod => "dprod",
+            Self::Provenance => "provenance",
+            Self::Policies => "policies",
+            Self::TestResults => "test-results",
+            Self::Fibo => "fibo",
         }
     }
 
@@ -121,19 +147,18 @@ impl Group {
     pub const fn label(self) -> &'static str {
         match self {
             Self::Rdf => "RDF data model",
-            Self::Entailment => "RDF and RDFS entailment",
-            Self::Datatypes => "Sets of recognized datatypes",
+            Self::Entailment => "RDFS and entailment",
             Self::OwlLanguage => "OWL 2 language",
-            Self::OwlSemantics => "OWL semantics and rules",
-            Self::Sparql11 => "SPARQL 1.0 and 1.1",
-            Self::Sparql12 => "SPARQL 1.2",
-            Self::Shacl10 => "SHACL 1.0",
-            Self::Shacl12 => "SHACL 1.2",
-            Self::Rules => "RIF and SPARQL 1.2 RL",
+            Self::OwlSemantics => "OWL 2 semantics",
+            Self::SparqlQuery => "SPARQL query and update",
+            Self::SparqlResults => "SPARQL result formats",
+            Self::SparqlProtocols => "SPARQL protocols and services",
+            Self::Shacl => "SHACL",
+            Self::Rules => "W3C rule languages",
             Self::Datalog => "Datalog",
             Self::N3 => "Notation3",
-            Self::RdfSyntax => "RDF syntaxes",
-            Self::OwlSyntax => "OWL syntaxes",
+            Self::RdfSyntax => "RDF serialization formats",
+            Self::OwlSyntax => "OWL 2 syntaxes",
             Self::LpgStandards => "Property graphs: standards",
             Self::LpgCommunity => "Property graphs: languages of a community",
             Self::LpgFormats => "Property graphs: formats of a community",
@@ -141,7 +166,14 @@ impl Group {
                 "Property graphs: languages and formats of a product"
             },
             Self::Compatibility => "Compatibility profiles",
-            Self::Vocabularies => "Vocabularies",
+            Self::Skos => "SKOS",
+            Self::Dcmi => "DCMI Metadata Terms",
+            Self::DatasetsAndProfiles => "Datasets and profiles",
+            Self::Dprod => "OMG Data Product Ontology (DPROD)",
+            Self::Provenance => "Provenance",
+            Self::Policies => "Policies",
+            Self::TestResults => "Test results",
+            Self::Fibo => "Financial Industry Business Ontology (FIBO)",
         }
     }
 
@@ -155,24 +187,24 @@ impl Group {
             },
             Self::Entailment => {
                 "What follows from an RDF graph, with and without the RDF \
-                 Schema vocabulary."
+                 Schema vocabulary, and which datatypes a reasoner recognizes."
             },
-            Self::Datatypes => "Which datatypes a reasoner recognizes.",
             Self::OwlLanguage => "Which OWL 2 ontologies are allowed.",
             Self::OwlSemantics => "What follows from an OWL ontology.",
-            Self::Sparql11 => {
-                "Queries of SPARQL 1.0, and queries, updates, protocols and \
-                 result formats of SPARQL 1.1."
+            Self::SparqlQuery => {
+                "Questions to RDF data and changes to it, also across several \
+                 services and with entailment."
             },
-            Self::Sparql12 => {
-                "Queries, updates, rules, protocols and result formats of \
-                 SPARQL 1.2."
+            Self::SparqlResults => "Text formats for the answers to queries.",
+            Self::SparqlProtocols => {
+                "How to send queries, updates and whole graphs over the Web, \
+                 and how a service describes itself."
             },
-            Self::Shacl10 => {
-                "Validation with SHACL of 2017 and its extensions."
+            Self::Shacl => {
+                "Validation with SHACL 1.0 of 2017 and its extensions, and the \
+                 parts of SHACL 1.2."
             },
-            Self::Shacl12 => "The parts of SHACL 1.2.",
-            Self::Rules => "Rule languages of the W3C.",
+            Self::Rules => "RIF and SPARQL 1.2 RL.",
             Self::Datalog => "Levels of Datalog, by what a rule can contain.",
             Self::N3 => {
                 "The rule language Notation3 and its built-in functions."
@@ -195,10 +227,25 @@ impl Group {
                  as such. They are not standards."
             },
             Self::Compatibility => "What one version of a product does.",
-            Self::Vocabularies => {
-                "Vocabularies for RDF data that many organizations share. A \
-                 claim is about data that uses the words, or about a product \
-                 that makes, reads or checks such data."
+            Self::Skos => {
+                "Lists of terms, such as a thesaurus or a classification."
+            },
+            Self::Dcmi => "Words to describe anything: the Dublin Core.",
+            Self::DatasetsAndProfiles => {
+                "Catalogues of datasets, and profiles of standards."
+            },
+            Self::Dprod => {
+                "Data products: their owner, purpose, status and data."
+            },
+            Self::Provenance => {
+                "Where something came from: who made it, when and how."
+            },
+            Self::Policies => {
+                "What may, must not and must be done with something."
+            },
+            Self::TestResults => "Who tested what, and the outcome.",
+            Self::Fibo => {
+                "Words for finance: companies, contracts, products and markets."
             },
         }
     }
@@ -206,7 +253,7 @@ impl Group {
     /// The address of the term.
     #[must_use]
     pub const fn iri(self) -> Iri {
-        match self { Self::Rdf => Iri::new("https://ekgf.org/conformance-profiles/terms#group-rdf"),Self::Entailment => Iri::new("https://ekgf.org/conformance-profiles/terms#group-entailment"),Self::Datatypes => Iri::new("https://ekgf.org/conformance-profiles/terms#group-datatypes"),Self::OwlLanguage => Iri::new("https://ekgf.org/conformance-profiles/terms#group-owl-language"),Self::OwlSemantics => Iri::new("https://ekgf.org/conformance-profiles/terms#group-owl-semantics"),Self::Sparql11 => Iri::new("https://ekgf.org/conformance-profiles/terms#group-sparql11"),Self::Sparql12 => Iri::new("https://ekgf.org/conformance-profiles/terms#group-sparql12"),Self::Shacl10 => Iri::new("https://ekgf.org/conformance-profiles/terms#group-shacl10"),Self::Shacl12 => Iri::new("https://ekgf.org/conformance-profiles/terms#group-shacl12"),Self::Rules => Iri::new("https://ekgf.org/conformance-profiles/terms#group-rules"),Self::Datalog => Iri::new("https://ekgf.org/conformance-profiles/terms#group-datalog"),Self::N3 => Iri::new("https://ekgf.org/conformance-profiles/terms#group-n3"),Self::RdfSyntax => Iri::new("https://ekgf.org/conformance-profiles/terms#group-rdf-syntax"),Self::OwlSyntax => Iri::new("https://ekgf.org/conformance-profiles/terms#group-owl-syntax"),Self::LpgStandards => Iri::new("https://ekgf.org/conformance-profiles/terms#group-lpg-standards"),Self::LpgCommunity => Iri::new("https://ekgf.org/conformance-profiles/terms#group-lpg-community"),Self::LpgFormats => Iri::new("https://ekgf.org/conformance-profiles/terms#group-lpg-formats"),Self::LpgProducts => Iri::new("https://ekgf.org/conformance-profiles/terms#group-lpg-products"),Self::Compatibility => Iri::new("https://ekgf.org/conformance-profiles/terms#group-compatibility"),Self::Vocabularies => Iri::new("https://ekgf.org/conformance-profiles/terms#group-vocabularies"), }
+        match self { Self::Rdf => Iri::new("https://ekgf.org/conformance-profiles/terms#group-rdf"),Self::Entailment => Iri::new("https://ekgf.org/conformance-profiles/terms#group-entailment"),Self::OwlLanguage => Iri::new("https://ekgf.org/conformance-profiles/terms#group-owl-language"),Self::OwlSemantics => Iri::new("https://ekgf.org/conformance-profiles/terms#group-owl-semantics"),Self::SparqlQuery => Iri::new("https://ekgf.org/conformance-profiles/terms#group-sparql-query"),Self::SparqlResults => Iri::new("https://ekgf.org/conformance-profiles/terms#group-sparql-results"),Self::SparqlProtocols => Iri::new("https://ekgf.org/conformance-profiles/terms#group-sparql-protocols"),Self::Shacl => Iri::new("https://ekgf.org/conformance-profiles/terms#group-shacl"),Self::Rules => Iri::new("https://ekgf.org/conformance-profiles/terms#group-rules"),Self::Datalog => Iri::new("https://ekgf.org/conformance-profiles/terms#group-datalog"),Self::N3 => Iri::new("https://ekgf.org/conformance-profiles/terms#group-n3"),Self::RdfSyntax => Iri::new("https://ekgf.org/conformance-profiles/terms#group-rdf-syntax"),Self::OwlSyntax => Iri::new("https://ekgf.org/conformance-profiles/terms#group-owl-syntax"),Self::LpgStandards => Iri::new("https://ekgf.org/conformance-profiles/terms#group-lpg-standards"),Self::LpgCommunity => Iri::new("https://ekgf.org/conformance-profiles/terms#group-lpg-community"),Self::LpgFormats => Iri::new("https://ekgf.org/conformance-profiles/terms#group-lpg-formats"),Self::LpgProducts => Iri::new("https://ekgf.org/conformance-profiles/terms#group-lpg-products"),Self::Compatibility => Iri::new("https://ekgf.org/conformance-profiles/terms#group-compatibility"),Self::Skos => Iri::new("https://ekgf.org/conformance-profiles/terms#group-skos"),Self::Dcmi => Iri::new("https://ekgf.org/conformance-profiles/terms#group-dcmi"),Self::DatasetsAndProfiles => Iri::new("https://ekgf.org/conformance-profiles/terms#group-datasets-and-profiles"),Self::Dprod => Iri::new("https://ekgf.org/conformance-profiles/terms#group-dprod"),Self::Provenance => Iri::new("https://ekgf.org/conformance-profiles/terms#group-provenance"),Self::Policies => Iri::new("https://ekgf.org/conformance-profiles/terms#group-policies"),Self::TestResults => Iri::new("https://ekgf.org/conformance-profiles/terms#group-test-results"),Self::Fibo => Iri::new("https://ekgf.org/conformance-profiles/terms#group-fibo"), }
     }
 }
 

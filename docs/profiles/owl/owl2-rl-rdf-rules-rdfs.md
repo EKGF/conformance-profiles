@@ -22,7 +22,8 @@ Use it for a product that applies the rules of [`owl2-rl-rdf-rules`](owl2-rl-rdf
 | **Token** | `owl2-rl-rdf-rules-rdfs` |
 | **Address** | `https://ekgf.org/conformance-profiles/owl2-rl-rdf-rules-rdfs` |
 | **Family** | [OWL 2](../../families/owl.md) |
-| **Group** | [OWL semantics and rules](../terms.md#group-owl-semantics) |
+| **Group** | [OWL 2 semantics](../terms.md#group-owl-semantics) |
+| **Registered family** | [OWL 2 semantics](https://github.com/EKGF/ekg-ontologies/blob/main/dataset/well-known-families.ttl) |
 | **Status** | [no standard](../terms.md#no-standard) |
 | **Token is** | [draft](../terms.md#draft) |
 | **Specification** | [OWL 2 Web Ontology Language Profiles](https://www.w3.org/TR/2012/REC-owl2-profiles-20121211/#Reasoning_in_OWL_2_RL_and_RDF_Graphs_using_Rules) (version 2 (second edition), 2012-12-11) |

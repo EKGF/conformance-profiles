@@ -24,7 +24,8 @@ Many products use a set of rules that finds a part of these conclusions: [`owl2-
 | **Token** | `owl2-rdf-based-semantics` |
 | **Address** | `http://www.w3.org/ns/entailment/OWL-RDF-Based` (of the publisher of the specification) |
 | **Family** | [OWL 2](../../families/owl.md) |
-| **Group** | [OWL semantics and rules](../terms.md#group-owl-semantics) |
+| **Group** | [OWL 2 semantics](../terms.md#group-owl-semantics) |
+| **Registered family** | [OWL 2 semantics](https://github.com/EKGF/ekg-ontologies/blob/main/dataset/well-known-families.ttl) |
 | **Status** | [Recommendation](../terms.md#recommendation) |
 | **Token is** | [stable](../terms.md#stable) |
 | **Specification** | [OWL 2 Web Ontology Language RDF-Based Semantics](https://www.w3.org/TR/2012/REC-owl2-rdf-based-semantics-20121211/) (version 2 (second edition), 2012-12-11) |

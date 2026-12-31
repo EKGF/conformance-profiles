@@ -1,6 +1,6 @@
 ---
 title: "PROV-CONSTRAINTS"
-nav_order: 7
+nav_order: 8
 permalink: /prov-constraints/
 grapharch:
   subject: "https://ekgf.org/conformance-profiles/prov-constraints"
@@ -26,7 +26,8 @@ More on the page [Shared vocabularies](../../families/vocabularies.md).
 | **Token** | `prov-constraints` |
 | **Address** | `https://ekgf.org/conformance-profiles/prov-constraints` |
 | **Family** | [Shared vocabularies](../../families/vocabularies.md) |
-| **Group** | [Vocabularies](../terms.md#group-vocabularies) |
+| **Group** | [Provenance](../terms.md#group-provenance) |
+| **Registered family** | [Provenance](https://github.com/EKGF/ekg-ontologies/blob/main/dataset/well-known-families.ttl) |
 | **Status** | [Recommendation](../terms.md#recommendation) |
 | **Token is** | [draft](../terms.md#draft) |
 | **Specification** | [Constraints of the PROV Data Model](https://www.w3.org/TR/2013/REC-prov-constraints-20130430/) (2013-04-30) |

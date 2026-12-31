@@ -25,6 +25,7 @@ For its meaning, combine it with [`owl2-rdf-based-semantics`](owl2-rdf-based-sem
 | **Address** | `http://www.w3.org/ns/owl-profile/Full` (of the publisher of the specification) |
 | **Family** | [OWL 2](../../families/owl.md) |
 | **Group** | [OWL 2 language](../terms.md#group-owl-language) |
+| **Registered family** | [OWL 2 language](https://github.com/EKGF/ekg-ontologies/blob/main/dataset/well-known-families.ttl) |
 | **Status** | [Recommendation](../terms.md#recommendation) |
 | **Token is** | [stable](../terms.md#stable) |
 | **Specification** | [OWL 2 Web Ontology Language Conformance](https://www.w3.org/TR/2012/REC-owl2-conformance-20121211/) (version 2 (second edition), 2012-12-11) |

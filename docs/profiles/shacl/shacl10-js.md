@@ -22,7 +22,8 @@ It is a **Note** of W3C, not a standard. Think about safety: the shapes contain 
 | **Token** | `shacl10-js` |
 | **Address** | `https://ekgf.org/conformance-profiles/shacl10-js` |
 | **Family** | [SHACL](../../families/shacl.md) |
-| **Group** | [SHACL 1.0](../terms.md#group-shacl10) |
+| **Group** | [SHACL](../terms.md#group-shacl) |
+| **Registered family** | [SHACL](https://github.com/EKGF/ekg-ontologies/blob/main/dataset/well-known-families.ttl) |
 | **Status** | [Note](../terms.md#note) |
 | **Token is** | [stable](../terms.md#stable) |
 | **Specification** | [SHACL JavaScript Extensions](https://www.w3.org/TR/2017/NOTE-shacl-js-20170608/) (2017-06-08) |

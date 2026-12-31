@@ -20,7 +20,8 @@ The **draft** of the next version of TriG, the format for several graphs in one 
 | **Token** | `rdf12-trig` |
 | **Address** | `https://ekgf.org/conformance-profiles/rdf12-trig` |
 | **Family** | [RDF and its formats](../../families/rdf.md) |
-| **Group** | [RDF syntaxes](../terms.md#group-rdf-syntax) |
+| **Group** | [RDF serialization formats](../terms.md#group-rdf-syntax) |
+| **Registered family** | [RDF serialization formats](https://github.com/EKGF/ekg-ontologies/blob/main/dataset/well-known-families.ttl) |
 | **Status** | [Working Draft](../terms.md#working-draft) |
 | **Token is** | [draft](../terms.md#draft) |
 | **Specification** | [RDF 1.2 TriG](https://www.w3.org/TR/2026/WD-rdf12-trig-20261126/) (version 1.2, 2026-11-26) |

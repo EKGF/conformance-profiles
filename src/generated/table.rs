@@ -9,11 +9,13 @@ pub(crate) const BASE: &str = "https://ekgf.org/conformance-profiles/";
 static LISTS: &[&[Record]] = &[
     super::profiles_rdf::RECORDS,
     super::profiles_entailment::RECORDS,
-    super::profiles_datatypes::RECORDS,
+    super::profiles_entailment_2::RECORDS,
     super::profiles_owl_language::RECORDS,
     super::profiles_owl_semantics::RECORDS,
-    super::profiles_sparql11::RECORDS,
-    super::profiles_shacl10::RECORDS,
+    super::profiles_sparql_query::RECORDS,
+    super::profiles_sparql_results::RECORDS,
+    super::profiles_sparql_protocols::RECORDS,
+    super::profiles_shacl::RECORDS,
     super::profiles_rules::RECORDS,
     super::profiles_rdf_syntax::RECORDS,
     super::profiles_owl_syntax::RECORDS,
@@ -25,17 +27,19 @@ static LISTS: &[&[Record]] = &[
     #[cfg(feature = "drafts")]
     super::profiles_entailment::DRAFTS,
     #[cfg(feature = "drafts")]
-    super::profiles_datatypes::DRAFTS,
+    super::profiles_entailment_2::DRAFTS,
     #[cfg(feature = "drafts")]
     super::profiles_owl_semantics::DRAFTS,
     #[cfg(feature = "drafts")]
-    super::profiles_sparql11::DRAFTS,
+    super::profiles_sparql_query::DRAFTS,
     #[cfg(feature = "drafts")]
-    super::profiles_sparql12::DRAFTS,
+    super::profiles_sparql_results::DRAFTS,
     #[cfg(feature = "drafts")]
-    super::profiles_shacl10::DRAFTS,
+    super::profiles_sparql_protocols::DRAFTS,
     #[cfg(feature = "drafts")]
-    super::profiles_shacl12::DRAFTS,
+    super::profiles_shacl::DRAFTS,
+    #[cfg(feature = "drafts")]
+    super::profiles_shacl_2::DRAFTS,
     #[cfg(feature = "drafts")]
     super::profiles_rules::DRAFTS,
     #[cfg(feature = "drafts")]
@@ -53,7 +57,21 @@ static LISTS: &[&[Record]] = &[
     #[cfg(feature = "drafts")]
     super::profiles_compatibility::DRAFTS,
     #[cfg(feature = "drafts")]
-    super::profiles_vocabularies::DRAFTS,
+    super::profiles_skos::DRAFTS,
+    #[cfg(feature = "drafts")]
+    super::profiles_dcmi::DRAFTS,
+    #[cfg(feature = "drafts")]
+    super::profiles_datasets_and_profiles::DRAFTS,
+    #[cfg(feature = "drafts")]
+    super::profiles_dprod::DRAFTS,
+    #[cfg(feature = "drafts")]
+    super::profiles_provenance::DRAFTS,
+    #[cfg(feature = "drafts")]
+    super::profiles_policies::DRAFTS,
+    #[cfg(feature = "drafts")]
+    super::profiles_test_results::DRAFTS,
+    #[cfg(feature = "drafts")]
+    super::profiles_fibo::DRAFTS,
 ];
 
 /// Every profile, in the order of `profiles.ttl`.
@@ -100,13 +118,7 @@ static ALL: &[Profile] = &[
     Profile::SPARQL10_QUERY,
     Profile::SPARQL11_QUERY,
     Profile::SPARQL11_UPDATE,
-    Profile::SPARQL11_RESULTS_JSON,
-    Profile::SPARQL11_RESULTS_CSV_TSV,
-    Profile::SPARQL11_RESULTS_XML,
-    Profile::SPARQL11_PROTOCOL,
-    Profile::SPARQL11_SERVICE_DESCRIPTION,
     Profile::SPARQL11_FEDERATED_QUERY,
-    Profile::SPARQL11_GRAPH_STORE_PROTOCOL,
     Profile::SPARQL11_ENTAILMENT,
     #[cfg(feature = "drafts")]
     Profile::SPARQL12_QUERY,
@@ -115,21 +127,27 @@ static ALL: &[Profile] = &[
     #[cfg(feature = "drafts")]
     Profile::SPARQL12_UPDATE,
     #[cfg(feature = "drafts")]
+    Profile::SPARQL12_FEDERATED_QUERY,
+    #[cfg(feature = "drafts")]
+    Profile::SPARQL12_ENTAILMENT,
+    Profile::SPARQL11_RESULTS_JSON,
+    Profile::SPARQL11_RESULTS_CSV_TSV,
+    Profile::SPARQL11_RESULTS_XML,
+    #[cfg(feature = "drafts")]
     Profile::SPARQL12_RESULTS_JSON,
     #[cfg(feature = "drafts")]
     Profile::SPARQL12_RESULTS_CSV_TSV,
     #[cfg(feature = "drafts")]
     Profile::SPARQL12_RESULTS_XML,
+    Profile::SPARQL11_PROTOCOL,
+    Profile::SPARQL11_SERVICE_DESCRIPTION,
+    Profile::SPARQL11_GRAPH_STORE_PROTOCOL,
     #[cfg(feature = "drafts")]
     Profile::SPARQL12_PROTOCOL,
     #[cfg(feature = "drafts")]
     Profile::SPARQL12_SERVICE_DESCRIPTION,
     #[cfg(feature = "drafts")]
-    Profile::SPARQL12_FEDERATED_QUERY,
-    #[cfg(feature = "drafts")]
     Profile::SPARQL12_GRAPH_STORE_PROTOCOL,
-    #[cfg(feature = "drafts")]
-    Profile::SPARQL12_ENTAILMENT,
     Profile::SHACL10_CORE,
     Profile::SHACL10_SPARQL,
     Profile::SHACL10_AF,
@@ -278,6 +296,8 @@ static ALL: &[Profile] = &[
     #[cfg(feature = "drafts")]
     Profile::DCAT3,
     #[cfg(feature = "drafts")]
+    Profile::PROF,
+    #[cfg(feature = "drafts")]
     Profile::DPROD10,
     #[cfg(feature = "drafts")]
     Profile::PROV_O,
@@ -287,8 +307,6 @@ static ALL: &[Profile] = &[
     Profile::ODRL22_CORE,
     #[cfg(feature = "drafts")]
     Profile::ODRL22,
-    #[cfg(feature = "drafts")]
-    Profile::PROF,
     #[cfg(feature = "drafts")]
     Profile::EARL10,
     #[cfg(feature = "drafts")]

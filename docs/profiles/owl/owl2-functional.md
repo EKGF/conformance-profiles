@@ -26,7 +26,8 @@ You'll meet it in the documents of OWL 2 and in tests. For exchange between tool
 | **Token** | `owl2-functional` |
 | **Address** | `https://ekgf.org/conformance-profiles/owl2-functional` |
 | **Family** | [OWL 2](../../families/owl.md) |
-| **Group** | [OWL syntaxes](../terms.md#group-owl-syntax) |
+| **Group** | [OWL 2 syntaxes](../terms.md#group-owl-syntax) |
+| **Registered family** | [OWL 2 syntaxes](https://github.com/EKGF/ekg-ontologies/blob/main/dataset/well-known-families.ttl) |
 | **Status** | [Recommendation](../terms.md#recommendation) |
 | **Token is** | [stable](../terms.md#stable) |
 | **Specification** | [OWL 2 Web Ontology Language Structural Specification and Functional-Style Syntax](https://www.w3.org/TR/2012/REC-owl2-syntax-20121211/) (version 2 (second edition), 2012-12-11) |

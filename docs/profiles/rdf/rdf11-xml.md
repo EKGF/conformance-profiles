@@ -22,7 +22,8 @@ It's hard to read for people, and the same facts can be written in many ways. So
 | **Token** | `rdf11-xml` |
 | **Address** | `https://ekgf.org/conformance-profiles/rdf11-xml` |
 | **Family** | [RDF and its formats](../../families/rdf.md) |
-| **Group** | [RDF syntaxes](../terms.md#group-rdf-syntax) |
+| **Group** | [RDF serialization formats](../terms.md#group-rdf-syntax) |
+| **Registered family** | [RDF serialization formats](https://github.com/EKGF/ekg-ontologies/blob/main/dataset/well-known-families.ttl) |
 | **Status** | [Recommendation](../terms.md#recommendation) |
 | **Token is** | [stable](../terms.md#stable) |
 | **Specification** | [RDF 1.1 XML Syntax](https://www.w3.org/TR/2014/REC-rdf-syntax-grammar-20140225/) (version 1.1, 2014-02-25) |

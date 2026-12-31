@@ -26,6 +26,7 @@ A product that can't handle triple terms can claim the smaller level, [`rdf12-ba
 | **Address** | `https://ekgf.org/conformance-profiles/rdf12` |
 | **Family** | [RDF and its formats](../../families/rdf.md) |
 | **Group** | [RDF data model](../terms.md#group-rdf) |
+| **Registered family** | [RDF data model](https://github.com/EKGF/ekg-ontologies/blob/main/dataset/well-known-families.ttl) |
 | **Status** | [Candidate Recommendation Draft](../terms.md#candidate-recommendation-draft) |
 | **Token is** | [draft](../terms.md#draft) |
 | **Specification** | [RDF 1.2 Concepts and Abstract Data Model](https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/) (version 1.2, 2026-11-16) |

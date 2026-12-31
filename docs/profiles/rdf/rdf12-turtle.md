@@ -26,7 +26,8 @@ Every file of [`rdf11-turtle`](rdf11-turtle.md) stays valid. A program for 1.1 c
 | **Token** | `rdf12-turtle` |
 | **Address** | `https://ekgf.org/conformance-profiles/rdf12-turtle` |
 | **Family** | [RDF and its formats](../../families/rdf.md) |
-| **Group** | [RDF syntaxes](../terms.md#group-rdf-syntax) |
+| **Group** | [RDF serialization formats](../terms.md#group-rdf-syntax) |
+| **Registered family** | [RDF serialization formats](https://github.com/EKGF/ekg-ontologies/blob/main/dataset/well-known-families.ttl) |
 | **Status** | [Working Draft](../terms.md#working-draft) |
 | **Token is** | [draft](../terms.md#draft) |
 | **Specification** | [RDF 1.2 Turtle](https://www.w3.org/TR/2026/WD-rdf12-turtle-20261218/) (version 1.2, 2026-12-18) |

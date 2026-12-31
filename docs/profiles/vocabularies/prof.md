@@ -1,6 +1,6 @@
 ---
 title: "PROF"
-nav_order: 10
+nav_order: 5
 permalink: /prof/
 grapharch:
   subject: "https://ekgf.org/conformance-profiles/prof"
@@ -32,7 +32,8 @@ More on the page [Shared vocabularies](../../families/vocabularies.md).
 | **Token** | `prof` |
 | **Address** | `https://ekgf.org/conformance-profiles/prof` |
 | **Family** | [Shared vocabularies](../../families/vocabularies.md) |
-| **Group** | [Vocabularies](../terms.md#group-vocabularies) |
+| **Group** | [Datasets and profiles](../terms.md#group-datasets-and-profiles) |
+| **Registered family** | [Datasets and profiles](https://github.com/EKGF/ekg-ontologies/blob/main/dataset/well-known-families.ttl) |
 | **Status** | [Note](../terms.md#note) |
 | **Token is** | [draft](../terms.md#draft) |
 | **Specification** | [The Profiles Vocabulary](https://www.w3.org/TR/2019/NOTE-dx-prof-20191218/) (2019-12-18) |

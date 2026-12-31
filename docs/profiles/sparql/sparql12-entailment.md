@@ -1,6 +1,6 @@
 ---
 title: "SPARQL 1.2 Entailment Regimes"
-nav_order: 22
+nav_order: 10
 permalink: /sparql12-entailment/
 grapharch:
   subject: "https://ekgf.org/conformance-profiles/sparql12-entailment"
@@ -20,7 +20,8 @@ The **draft** that says how a query can use facts that follow from the data. It 
 | **Token** | `sparql12-entailment` |
 | **Address** | `https://ekgf.org/conformance-profiles/sparql12-entailment` |
 | **Family** | [SPARQL](../../families/sparql.md) |
-| **Group** | [SPARQL 1.2](../terms.md#group-sparql12) |
+| **Group** | [SPARQL query and update](../terms.md#group-sparql-query) |
+| **Registered family** | [SPARQL query and update](https://github.com/EKGF/ekg-ontologies/blob/main/dataset/well-known-families.ttl) |
 | **Status** | [Working Draft](../terms.md#working-draft) |
 | **Token is** | [draft](../terms.md#draft) |
 | **Specification** | [SPARQL 1.2 Entailment Regimes](https://www.w3.org/TR/2026/WD-sparql12-entailment-20261217/) (version 1.2, 2026-12-17) |

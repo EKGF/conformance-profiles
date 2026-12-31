@@ -11,9 +11,9 @@ description: "The profiles of the family \"RDFS and what follows\"."
 
 Simple vocabularies, and new facts that follow from them. More on the page [RDFS and what follows](../../families/rdfs.md).
 
-## RDF and RDFS entailment
+## RDFS and entailment
 
-What follows from an RDF graph, with and without the RDF Schema vocabulary.
+What follows from an RDF graph, with and without the RDF Schema vocabulary, and which datatypes a reasoner recognizes.
 
 | Profile and token | Status | Token is | Publisher |
 | --- | --- | --- | --- |
@@ -28,13 +28,6 @@ What follows from an RDF graph, with and without the RDF Schema vocabulary.
 | [RDF 1.2 RDF entailment](rdf12-rdf-entailment.md) `rdf12-rdf-entailment` | [Candidate Recommendation Draft](../terms.md#candidate-recommendation-draft) | [draft](../terms.md#draft) | [W3C](../terms.md#publisher-w3c) |
 | [RDFS 1.2](rdfs12.md) `rdfs12` | [Candidate Recommendation Draft](../terms.md#candidate-recommendation-draft) | [draft](../terms.md#draft) | [W3C](../terms.md#publisher-w3c) |
 | [RDFS-Plus](rdfs-plus.md) `rdfs-plus` | [no standard](../terms.md#no-standard) | [draft](../terms.md#draft) |  |
-
-## Sets of recognized datatypes
-
-Which datatypes a reasoner recognizes.
-
-| Profile and token | Status | Token is | Publisher |
-| --- | --- | --- | --- |
 | [Datatypes that RDF 1.1 requires](datatypes-rdf11.md) `datatypes-rdf11` | [Recommendation](../terms.md#recommendation) | [stable](../terms.md#stable) | [W3C](../terms.md#publisher-w3c) |
 | [Datatypes that RDF 1.2 requires](datatypes-rdf12.md) `datatypes-rdf12` | [Candidate Recommendation Draft](../terms.md#candidate-recommendation-draft) | [draft](../terms.md#draft) | [W3C](../terms.md#publisher-w3c) |
 | [Datatypes of OWL 2 RL](datatypes-owl2-rl.md) `datatypes-owl2-rl` | [Recommendation](../terms.md#recommendation) | [stable](../terms.md#stable) | [W3C](../terms.md#publisher-w3c) |

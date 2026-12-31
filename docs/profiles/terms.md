@@ -672,17 +672,9 @@ These are the words of our own in the data. The other words come from the [Profi
 
 ## conf:group-entailment
 
-**RDF and RDFS entailment** (Concept). What follows from an RDF graph, with and without the RDF Schema vocabulary.
+**RDFS and entailment** (Concept). What follows from an RDF graph, with and without the RDF Schema vocabulary, and which datatypes a reasoner recognizes.
 
 `https://ekgf.org/conformance-profiles/terms#group-entailment`
-
-<a id="group-datatypes"></a>
-
-## conf:group-datatypes
-
-**Sets of recognized datatypes** (Concept). Which datatypes a reasoner recognizes.
-
-`https://ekgf.org/conformance-profiles/terms#group-datatypes`
 
 <a id="group-owl-language"></a>
 
@@ -696,47 +688,47 @@ These are the words of our own in the data. The other words come from the [Profi
 
 ## conf:group-owl-semantics
 
-**OWL semantics and rules** (Concept). What follows from an OWL ontology.
+**OWL 2 semantics** (Concept). What follows from an OWL ontology.
 
 `https://ekgf.org/conformance-profiles/terms#group-owl-semantics`
 
-<a id="group-sparql11"></a>
+<a id="group-sparql-query"></a>
 
-## conf:group-sparql11
+## conf:group-sparql-query
 
-**SPARQL 1.0 and 1.1** (Concept). Queries of SPARQL 1.0, and queries, updates, protocols and result formats of SPARQL 1.1.
+**SPARQL query and update** (Concept). Questions to RDF data and changes to it, also across several services and with entailment.
 
-`https://ekgf.org/conformance-profiles/terms#group-sparql11`
+`https://ekgf.org/conformance-profiles/terms#group-sparql-query`
 
-<a id="group-sparql12"></a>
+<a id="group-sparql-results"></a>
 
-## conf:group-sparql12
+## conf:group-sparql-results
 
-**SPARQL 1.2** (Concept). Queries, updates, rules, protocols and result formats of SPARQL 1.2.
+**SPARQL result formats** (Concept). Text formats for the answers to queries.
 
-`https://ekgf.org/conformance-profiles/terms#group-sparql12`
+`https://ekgf.org/conformance-profiles/terms#group-sparql-results`
 
-<a id="group-shacl10"></a>
+<a id="group-sparql-protocols"></a>
 
-## conf:group-shacl10
+## conf:group-sparql-protocols
 
-**SHACL 1.0** (Concept). Validation with SHACL of 2017 and its extensions.
+**SPARQL protocols and services** (Concept). How to send queries, updates and whole graphs over the Web, and how a service describes itself.
 
-`https://ekgf.org/conformance-profiles/terms#group-shacl10`
+`https://ekgf.org/conformance-profiles/terms#group-sparql-protocols`
 
-<a id="group-shacl12"></a>
+<a id="group-shacl"></a>
 
-## conf:group-shacl12
+## conf:group-shacl
 
-**SHACL 1.2** (Concept). The parts of SHACL 1.2.
+**SHACL** (Concept). Validation with SHACL 1.0 of 2017 and its extensions, and the parts of SHACL 1.2.
 
-`https://ekgf.org/conformance-profiles/terms#group-shacl12`
+`https://ekgf.org/conformance-profiles/terms#group-shacl`
 
 <a id="group-rules"></a>
 
 ## conf:group-rules
 
-**RIF and SPARQL 1.2 RL** (Concept). Rule languages of the W3C.
+**W3C rule languages** (Concept). RIF and SPARQL 1.2 RL.
 
 `https://ekgf.org/conformance-profiles/terms#group-rules`
 
@@ -760,7 +752,7 @@ These are the words of our own in the data. The other words come from the [Profi
 
 ## conf:group-rdf-syntax
 
-**RDF syntaxes** (Concept). Text formats for RDF graphs and datasets.
+**RDF serialization formats** (Concept). Text formats for RDF graphs and datasets.
 
 `https://ekgf.org/conformance-profiles/terms#group-rdf-syntax`
 
@@ -768,7 +760,7 @@ These are the words of our own in the data. The other words come from the [Profi
 
 ## conf:group-owl-syntax
 
-**OWL syntaxes** (Concept). Text formats for OWL 2 ontologies.
+**OWL 2 syntaxes** (Concept). Text formats for OWL 2 ontologies.
 
 `https://ekgf.org/conformance-profiles/terms#group-owl-syntax`
 
@@ -812,12 +804,68 @@ These are the words of our own in the data. The other words come from the [Profi
 
 `https://ekgf.org/conformance-profiles/terms#group-compatibility`
 
-<a id="group-vocabularies"></a>
+<a id="group-skos"></a>
 
-## conf:group-vocabularies
+## conf:group-skos
 
-**Vocabularies** (Concept). Vocabularies for RDF data that many organizations share. A claim is about data that uses the words, or about a product that makes, reads or checks such data.
+**SKOS** (Concept). Lists of terms, such as a thesaurus or a classification.
 
-`https://ekgf.org/conformance-profiles/terms#group-vocabularies`
+`https://ekgf.org/conformance-profiles/terms#group-skos`
+
+<a id="group-dcmi"></a>
+
+## conf:group-dcmi
+
+**DCMI Metadata Terms** (Concept). Words to describe anything: the Dublin Core.
+
+`https://ekgf.org/conformance-profiles/terms#group-dcmi`
+
+<a id="group-datasets-and-profiles"></a>
+
+## conf:group-datasets-and-profiles
+
+**Datasets and profiles** (Concept). Catalogues of datasets, and profiles of standards.
+
+`https://ekgf.org/conformance-profiles/terms#group-datasets-and-profiles`
+
+<a id="group-dprod"></a>
+
+## conf:group-dprod
+
+**OMG Data Product Ontology (DPROD)** (Concept). Data products: their owner, purpose, status and data.
+
+`https://ekgf.org/conformance-profiles/terms#group-dprod`
+
+<a id="group-provenance"></a>
+
+## conf:group-provenance
+
+**Provenance** (Concept). Where something came from: who made it, when and how.
+
+`https://ekgf.org/conformance-profiles/terms#group-provenance`
+
+<a id="group-policies"></a>
+
+## conf:group-policies
+
+**Policies** (Concept). What may, must not and must be done with something.
+
+`https://ekgf.org/conformance-profiles/terms#group-policies`
+
+<a id="group-test-results"></a>
+
+## conf:group-test-results
+
+**Test results** (Concept). Who tested what, and the outcome.
+
+`https://ekgf.org/conformance-profiles/terms#group-test-results`
+
+<a id="group-fibo"></a>
+
+## conf:group-fibo
+
+**Financial Industry Business Ontology (FIBO)** (Concept). Words for finance: companies, contracts, products and markets.
+
+`https://ekgf.org/conformance-profiles/terms#group-fibo`
 
 The same facts for programs: [profiles.ttl](https://ekgf.org/conformance-profiles/list/profiles.ttl) (Turtle).

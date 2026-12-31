@@ -22,7 +22,8 @@ Use it to complete a claim: *[`rdfs12`](rdfs12.md) with `datatypes-rdf12`*. The 
 | **Token** | `datatypes-rdf12` |
 | **Address** | `https://ekgf.org/conformance-profiles/datatypes-rdf12` |
 | **Family** | [RDFS and what follows](../../families/rdfs.md) |
-| **Group** | [Sets of recognized datatypes](../terms.md#group-datatypes) |
+| **Group** | [RDFS and entailment](../terms.md#group-entailment) |
+| **Registered family** | [RDFS and entailment](https://github.com/EKGF/ekg-ontologies/blob/main/dataset/well-known-families.ttl) |
 | **Status** | [Candidate Recommendation Draft](../terms.md#candidate-recommendation-draft) |
 | **Token is** | [draft](../terms.md#draft) |
 | **Specification** | [RDF 1.2 Semantics](https://www.w3.org/TR/2026/CRD-rdf12-semantics-20261217/) (version 1.2, 2026-12-17) |

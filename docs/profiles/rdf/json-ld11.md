@@ -32,7 +32,8 @@ This profile is about the format. For the operations on it, see [`json-ld11-api`
 | **Token** | `json-ld11` |
 | **Address** | `https://ekgf.org/conformance-profiles/json-ld11` |
 | **Family** | [RDF and its formats](../../families/rdf.md) |
-| **Group** | [RDF syntaxes](../terms.md#group-rdf-syntax) |
+| **Group** | [RDF serialization formats](../terms.md#group-rdf-syntax) |
+| **Registered family** | [RDF serialization formats](https://github.com/EKGF/ekg-ontologies/blob/main/dataset/well-known-families.ttl) |
 | **Status** | [Recommendation](../terms.md#recommendation) |
 | **Token is** | [stable](../terms.md#stable) |
 | **Specification** | [JSON-LD 1.1](https://www.w3.org/TR/2020/REC-json-ld11-20200716/) (version 1.1, 2020-07-16) |

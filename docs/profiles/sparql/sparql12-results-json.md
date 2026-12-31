@@ -1,6 +1,6 @@
 ---
 title: "SPARQL 1.2 results in JSON"
-nav_order: 15
+nav_order: 14
 permalink: /sparql12-results-json/
 grapharch:
   subject: "https://ekgf.org/conformance-profiles/sparql12-results-json"
@@ -22,7 +22,8 @@ A program that only knows version 1.1 may not understand those two. Answers with
 | **Token** | `sparql12-results-json` |
 | **Address** | `https://ekgf.org/conformance-profiles/sparql12-results-json` |
 | **Family** | [SPARQL](../../families/sparql.md) |
-| **Group** | [SPARQL 1.2](../terms.md#group-sparql12) |
+| **Group** | [SPARQL result formats](../terms.md#group-sparql-results) |
+| **Registered family** | [SPARQL result formats](https://github.com/EKGF/ekg-ontologies/blob/main/dataset/well-known-families.ttl) |
 | **Status** | [Working Draft](../terms.md#working-draft) |
 | **Token is** | [draft](../terms.md#draft) |
 | **Specification** | [SPARQL 1.2 Query Results JSON Format](https://www.w3.org/TR/2026/WD-sparql12-results-json-20261217/) (version 1.2, 2026-12-17) |

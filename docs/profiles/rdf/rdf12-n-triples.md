@@ -24,7 +24,8 @@ On 28 December 2026 it is a Candidate Recommendation, a **draft** that W3C asks 
 | **Token** | `rdf12-n-triples` |
 | **Address** | `https://ekgf.org/conformance-profiles/rdf12-n-triples` |
 | **Family** | [RDF and its formats](../../families/rdf.md) |
-| **Group** | [RDF syntaxes](../terms.md#group-rdf-syntax) |
+| **Group** | [RDF serialization formats](../terms.md#group-rdf-syntax) |
+| **Registered family** | [RDF serialization formats](https://github.com/EKGF/ekg-ontologies/blob/main/dataset/well-known-families.ttl) |
 | **Status** | [Candidate Recommendation](../terms.md#candidate-recommendation) |
 | **Token is** | [draft](../terms.md#draft) |
 | **Specification** | [RDF 1.2 N-Triples](https://www.w3.org/TR/2026/CR-rdf12-n-triples-20261222/) (version 1.2, 2026-12-22) |

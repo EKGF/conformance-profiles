@@ -29,6 +29,18 @@ mistake and says why.
 
 If the publisher's own texts disagree, take no side: leave the relation out and say so in a comment.
 
+## Families of the registry
+
+The EKGF registers families of ontologies and specifications in
+[EKGF/ekg-ontologies](https://github.com/EKGF/ekg-ontologies/blob/main/dataset/well-known-families.ttl). The groups here follow them:
+
+- Every profile of the W3C has `artgov:inFamily` with a family of that registry. Profiles of others have it if there is a family.
+- A family is one group here, with the same name. A family has all versions of a standard.
+- Reports of W3C community groups are not standards of the W3C, so they have no family of the W3C.
+
+To add, rename or remove a family, change both repositories, the registry first. The workflow `registry.yml` compares them on
+every pull request and every day. The chapters of the guide (`conf:family-...`) are larger, and are not in the registry.
+
 ## Change the guide
 
 - `docs/index.md` is the start page. The guide is in `docs/choose.md`, `docs/families` and `docs/guide`.
@@ -77,6 +89,7 @@ cargo test --all-features
 cargo test
 python3 -B -m unittest discover -s scripts/tests
 uv run scripts/compare_with_rdflib.py
+uv run scripts/compare_with_registry.py
 grapharch build --offline --strict . --output output/grapharch
 python3 -B scripts/check_site.py output/grapharch/site
 ```

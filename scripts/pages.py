@@ -4,7 +4,7 @@ from __future__ import annotations
 import re
 
 from links import Links
-from profile_data import Data, DataError, Profile, Term
+from profile_data import REGISTRY, Data, DataError, Profile, Term
 
 MADE = '<!-- Made from profiles.ttl by scripts/generate.py. Do not change this file. -->\n'
 
@@ -74,7 +74,10 @@ class Pages:
                 ('Address', f'`{p.iri}`' + ('' if self.data.is_ours(p.iri) else
                                             ' (of the publisher of the specification)')),
                 ('Family', link(family.label, f'../../families/{family.token}.md')),
-                ('Group', self.term(p.group)), ('Status', self.term(p.status)),
+                ('Group', self.term(p.group)),
+                *([('Registered family', link(self.data.registered[p.registered], REGISTRY))]
+                  if p.registered else []),
+                ('Status', self.term(p.status)),
                 ('Token is', self.term(p.stability))]
         if p.product:
             rows += [('Product', self.term(p.product)), ('Product version', p.product_version)]

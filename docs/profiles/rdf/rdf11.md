@@ -25,6 +25,7 @@ All RDF 1.1 data is also valid in the draft of version 1.2. The page [RDF and it
 | **Address** | `https://ekgf.org/conformance-profiles/rdf11` |
 | **Family** | [RDF and its formats](../../families/rdf.md) |
 | **Group** | [RDF data model](../terms.md#group-rdf) |
+| **Registered family** | [RDF data model](https://github.com/EKGF/ekg-ontologies/blob/main/dataset/well-known-families.ttl) |
 | **Status** | [Recommendation](../terms.md#recommendation) |
 | **Token is** | [stable](../terms.md#stable) |
 | **Specification** | [RDF 1.1 Concepts and Abstract Syntax](https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/) (version 1.1, 2014-02-25) |
