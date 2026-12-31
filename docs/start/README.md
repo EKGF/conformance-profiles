@@ -7,13 +7,13 @@ description: "Six short pages that explain graph standards with one story about 
 
 # Start here
 
-*Monday morning. A property group asks the bank to postpone its payments. How much have we lent them?*
+*Monday morning. A property group asks the bank to postpone its payments. How much have we lent them? And what is our total financial risk exposure?*
 
-It sounds like a simple question. But the group is not one customer. It is a set of companies that own each other, and not all of them have the name of the group. Some have a mortgage, others have a business loan. Those are in two systems, from two banks that merged years ago. Who owns whom is in neither of them.
+They sound like simple questions. But the group is not one customer. It is a set of companies that own each other, and not all of them have the name of the group. Some have a mortgage, others have a business loan. Those are in two systems, from two banks that merged years ago. Who owns whom is in neither of them.
 
 The risk committee meets at two o'clock.
 
-These six pages answer the question, one step at a time. Each step needs one kind of standard, and at the end you know what the most important names mean. It takes about fifteen minutes. You need to know a little about business, and nothing about programming.
+These six pages work towards the answer, one step at a time. Each step needs one kind of standard, and at the end you know what the most important names mean. It takes about fifteen minutes. You need to know a little about business, and nothing about programming.
 
 ## The six steps
 
