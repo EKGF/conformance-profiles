@@ -15,6 +15,7 @@
 @prefix sd: <http://www.w3.org/ns/sparql-service-description#> .
 @prefix shp: <http://www.w3.org/ns/shacl/profile/> .
 @prefix fmt: <http://www.w3.org/ns/formats/> .
+@prefix artgov: <https://ekgf.org/ontology/artifact-governance#> .
 @prefix prof: <http://www.w3.org/ns/dx/prof/> .
 @prefix role: <http://www.w3.org/ns/dx/prof/role/> .
 @prefix dct: <http://purl.org/dc/terms/> .
@@ -555,19 +556,11 @@ conf:group-rdf a skos:Concept ;
     rdfs:isDefinedBy <> .
 
 conf:group-entailment a skos:Concept ;
-    skos:prefLabel "RDF and RDFS entailment"@en ;
-    skos:definition "What follows from an RDF graph, with and without the RDF Schema vocabulary."@en ;
+    skos:prefLabel "RDFS and entailment"@en ;
+    skos:definition "What follows from an RDF graph, with and without the RDF Schema vocabulary, and which datatypes a reasoner recognizes."@en ;
     skos:inScheme conf:groups ;
     skos:broader conf:family-rdfs ;
     conf:position 2 ;
-    rdfs:isDefinedBy <> .
-
-conf:group-datatypes a skos:Concept ;
-    skos:prefLabel "Sets of recognized datatypes"@en ;
-    skos:definition "Which datatypes a reasoner recognizes."@en ;
-    skos:inScheme conf:groups ;
-    skos:broader conf:family-rdfs ;
-    conf:position 3 ;
     rdfs:isDefinedBy <> .
 
 conf:group-owl-language a skos:Concept ;
@@ -575,55 +568,55 @@ conf:group-owl-language a skos:Concept ;
     skos:definition "Which OWL 2 ontologies are allowed."@en ;
     skos:inScheme conf:groups ;
     skos:broader conf:family-owl ;
-    conf:position 4 ;
+    conf:position 3 ;
     rdfs:isDefinedBy <> .
 
 conf:group-owl-semantics a skos:Concept ;
-    skos:prefLabel "OWL semantics and rules"@en ;
+    skos:prefLabel "OWL 2 semantics"@en ;
     skos:definition "What follows from an OWL ontology."@en ;
     skos:inScheme conf:groups ;
     skos:broader conf:family-owl ;
+    conf:position 4 ;
+    rdfs:isDefinedBy <> .
+
+conf:group-sparql-query a skos:Concept ;
+    skos:prefLabel "SPARQL query and update"@en ;
+    skos:definition "Questions to RDF data and changes to it, also across several services and with entailment."@en ;
+    skos:inScheme conf:groups ;
+    skos:broader conf:family-sparql ;
     conf:position 5 ;
     rdfs:isDefinedBy <> .
 
-conf:group-sparql11 a skos:Concept ;
-    skos:prefLabel "SPARQL 1.0 and 1.1"@en ;
-    skos:definition "Queries of SPARQL 1.0, and queries, updates, protocols and result formats of SPARQL 1.1."@en ;
+conf:group-sparql-results a skos:Concept ;
+    skos:prefLabel "SPARQL result formats"@en ;
+    skos:definition "Text formats for the answers to queries."@en ;
     skos:inScheme conf:groups ;
     skos:broader conf:family-sparql ;
     conf:position 6 ;
     rdfs:isDefinedBy <> .
 
-conf:group-sparql12 a skos:Concept ;
-    skos:prefLabel "SPARQL 1.2"@en ;
-    skos:definition "Queries, updates, rules, protocols and result formats of SPARQL 1.2."@en ;
+conf:group-sparql-protocols a skos:Concept ;
+    skos:prefLabel "SPARQL protocols and services"@en ;
+    skos:definition "How to send queries, updates and whole graphs over the Web, and how a service describes itself."@en ;
     skos:inScheme conf:groups ;
     skos:broader conf:family-sparql ;
     conf:position 7 ;
     rdfs:isDefinedBy <> .
 
-conf:group-shacl10 a skos:Concept ;
-    skos:prefLabel "SHACL 1.0"@en ;
-    skos:definition "Validation with SHACL of 2017 and its extensions."@en ;
+conf:group-shacl a skos:Concept ;
+    skos:prefLabel "SHACL"@en ;
+    skos:definition "Validation with SHACL 1.0 of 2017 and its extensions, and the parts of SHACL 1.2."@en ;
     skos:inScheme conf:groups ;
     skos:broader conf:family-shacl ;
     conf:position 8 ;
     rdfs:isDefinedBy <> .
 
-conf:group-shacl12 a skos:Concept ;
-    skos:prefLabel "SHACL 1.2"@en ;
-    skos:definition "The parts of SHACL 1.2."@en ;
-    skos:inScheme conf:groups ;
-    skos:broader conf:family-shacl ;
-    conf:position 9 ;
-    rdfs:isDefinedBy <> .
-
 conf:group-rules a skos:Concept ;
-    skos:prefLabel "RIF and SPARQL 1.2 RL"@en ;
-    skos:definition "Rule languages of the W3C."@en ;
+    skos:prefLabel "W3C rule languages"@en ;
+    skos:definition "RIF and SPARQL 1.2 RL."@en ;
     skos:inScheme conf:groups ;
     skos:broader conf:family-rules ;
-    conf:position 10 ;
+    conf:position 9 ;
     rdfs:isDefinedBy <> .
 
 conf:group-datalog a skos:Concept ;
@@ -631,7 +624,7 @@ conf:group-datalog a skos:Concept ;
     skos:definition "Levels of Datalog, by what a rule can contain."@en ;
     skos:inScheme conf:groups ;
     skos:broader conf:family-rules ;
-    conf:position 11 ;
+    conf:position 10 ;
     rdfs:isDefinedBy <> .
 
 conf:group-n3 a skos:Concept ;
@@ -639,23 +632,23 @@ conf:group-n3 a skos:Concept ;
     skos:definition "The rule language Notation3 and its built-in functions."@en ;
     skos:inScheme conf:groups ;
     skos:broader conf:family-n3 ;
-    conf:position 12 ;
+    conf:position 11 ;
     rdfs:isDefinedBy <> .
 
 conf:group-rdf-syntax a skos:Concept ;
-    skos:prefLabel "RDF syntaxes"@en ;
+    skos:prefLabel "RDF serialization formats"@en ;
     skos:definition "Text formats for RDF graphs and datasets."@en ;
     skos:inScheme conf:groups ;
     skos:broader conf:family-rdf ;
-    conf:position 13 ;
+    conf:position 12 ;
     rdfs:isDefinedBy <> .
 
 conf:group-owl-syntax a skos:Concept ;
-    skos:prefLabel "OWL syntaxes"@en ;
+    skos:prefLabel "OWL 2 syntaxes"@en ;
     skos:definition "Text formats for OWL 2 ontologies."@en ;
     skos:inScheme conf:groups ;
     skos:broader conf:family-owl ;
-    conf:position 14 ;
+    conf:position 13 ;
     rdfs:isDefinedBy <> .
 
 conf:group-lpg-standards a skos:Concept ;
@@ -663,7 +656,7 @@ conf:group-lpg-standards a skos:Concept ;
     skos:definition "Query languages for property graphs that ISO and IEC publish."@en ;
     skos:inScheme conf:groups ;
     skos:broader conf:family-property-graphs ;
-    conf:position 15 ;
+    conf:position 14 ;
     rdfs:isDefinedBy <> .
 
 conf:group-lpg-community a skos:Concept ;
@@ -671,7 +664,7 @@ conf:group-lpg-community a skos:Concept ;
     skos:definition "Query languages for property graphs that a community publishes. They are not standards."@en ;
     skos:inScheme conf:groups ;
     skos:broader conf:family-property-graphs ;
-    conf:position 16 ;
+    conf:position 15 ;
     rdfs:isDefinedBy <> .
 
 conf:group-lpg-formats a skos:Concept ;
@@ -679,7 +672,7 @@ conf:group-lpg-formats a skos:Concept ;
     skos:definition "Text and binary formats for graphs that a community publishes. They are not standards."@en ;
     skos:inScheme conf:groups ;
     skos:broader conf:family-property-graphs ;
-    conf:position 17 ;
+    conf:position 16 ;
     rdfs:isDefinedBy <> .
 
 conf:group-lpg-products a skos:Concept ;
@@ -687,7 +680,7 @@ conf:group-lpg-products a skos:Concept ;
     skos:definition "What one company defines for its own product, and documents as such. They are not standards."@en ;
     skos:inScheme conf:groups ;
     skos:broader conf:family-property-graphs ;
-    conf:position 18 ;
+    conf:position 17 ;
     rdfs:isDefinedBy <> .
 
 conf:group-compatibility a skos:Concept ;
@@ -695,16 +688,134 @@ conf:group-compatibility a skos:Concept ;
     skos:definition "What one version of a product does."@en ;
     skos:inScheme conf:groups ;
     skos:broader conf:family-products ;
+    conf:position 18 ;
+    rdfs:isDefinedBy <> .
+
+conf:group-skos a skos:Concept ;
+    skos:prefLabel "SKOS"@en ;
+    skos:definition "Lists of terms, such as a thesaurus or a classification."@en ;
+    skos:inScheme conf:groups ;
+    skos:broader conf:family-vocabularies ;
     conf:position 19 ;
     rdfs:isDefinedBy <> .
 
-conf:group-vocabularies a skos:Concept ;
-    skos:prefLabel "Vocabularies"@en ;
-    skos:definition "Vocabularies for RDF data that many organizations share. A claim is about data that uses the words, or about a product that makes, reads or checks such data."@en ;
+conf:group-dcmi a skos:Concept ;
+    skos:prefLabel "DCMI Metadata Terms"@en ;
+    skos:definition "Words to describe anything: the Dublin Core."@en ;
     skos:inScheme conf:groups ;
     skos:broader conf:family-vocabularies ;
     conf:position 20 ;
     rdfs:isDefinedBy <> .
+
+conf:group-datasets-and-profiles a skos:Concept ;
+    skos:prefLabel "Datasets and profiles"@en ;
+    skos:definition "Catalogues of datasets, and profiles of standards."@en ;
+    skos:inScheme conf:groups ;
+    skos:broader conf:family-vocabularies ;
+    conf:position 21 ;
+    rdfs:isDefinedBy <> .
+
+conf:group-dprod a skos:Concept ;
+    skos:prefLabel "OMG Data Product Ontology (DPROD)"@en ;
+    skos:definition "Data products: their owner, purpose, status and data."@en ;
+    skos:inScheme conf:groups ;
+    skos:broader conf:family-vocabularies ;
+    conf:position 22 ;
+    rdfs:isDefinedBy <> .
+
+conf:group-provenance a skos:Concept ;
+    skos:prefLabel "Provenance"@en ;
+    skos:definition "Where something came from: who made it, when and how."@en ;
+    skos:inScheme conf:groups ;
+    skos:broader conf:family-vocabularies ;
+    conf:position 23 ;
+    rdfs:isDefinedBy <> .
+
+conf:group-policies a skos:Concept ;
+    skos:prefLabel "Policies"@en ;
+    skos:definition "What may, must not and must be done with something."@en ;
+    skos:inScheme conf:groups ;
+    skos:broader conf:family-vocabularies ;
+    conf:position 24 ;
+    rdfs:isDefinedBy <> .
+
+conf:group-test-results a skos:Concept ;
+    skos:prefLabel "Test results"@en ;
+    skos:definition "Who tested what, and the outcome."@en ;
+    skos:inScheme conf:groups ;
+    skos:broader conf:family-vocabularies ;
+    conf:position 25 ;
+    rdfs:isDefinedBy <> .
+
+conf:group-fibo a skos:Concept ;
+    skos:prefLabel "Financial Industry Business Ontology (FIBO)"@en ;
+    skos:definition "Words for finance: companies, contracts, products and markets."@en ;
+    skos:inScheme conf:groups ;
+    skos:broader conf:family-vocabularies ;
+    conf:position 26 ;
+    rdfs:isDefinedBy <> .
+
+# ----------------------------------------------------------------------
+# Families of the EKGF registry
+
+# The registry is dataset/well-known-families.ttl of EKGF/ekg-ontologies. The names here are copies, and
+# scripts/compare_with_registry.py checks them. Change a family in both repositories, or in neither.
+# A family has one group in this file, with the same name. Every profile of the W3C says in which family it is.
+# Reports of W3C community groups are not standards of the W3C, so their profiles have no family.
+
+<urn:uuid:1f5b7c60-8846-4de2-a94b-6df3062c05a7> a artgov:Family ;
+    rdfs:label "RDF data model"@en .
+
+<urn:uuid:26a49551-fed7-4fcd-92b8-1073f73daaec> a artgov:Family ;
+    rdfs:label "RDFS and entailment"@en .
+
+<urn:uuid:972d1f9f-5f5f-4548-b0c3-9f6e6e679ba9> a artgov:Family ;
+    rdfs:label "OWL 2 language"@en .
+
+<urn:uuid:41a2c490-3e5d-48e0-a315-8e11f96c45ab> a artgov:Family ;
+    rdfs:label "OWL 2 semantics"@en .
+
+<urn:uuid:52776f92-454f-4e0c-a457-72f280f93b62> a artgov:Family ;
+    rdfs:label "SPARQL query and update"@en .
+
+<urn:uuid:4eeaacd6-004e-44f3-b13c-2b76cf4149c8> a artgov:Family ;
+    rdfs:label "SPARQL result formats"@en .
+
+<urn:uuid:da20fc17-e455-4f80-be04-231c1cf4b8f7> a artgov:Family ;
+    rdfs:label "SPARQL protocols and services"@en .
+
+<urn:uuid:e5876932-65ea-47cf-8ded-7f1b57184191> a artgov:Family ;
+    rdfs:label "SHACL"@en .
+
+<urn:uuid:8ed8db03-2a34-4b74-a0d3-a7cfff9d472a> a artgov:Family ;
+    rdfs:label "W3C rule languages"@en .
+
+<urn:uuid:b23d1ccd-fcd0-49d4-8e04-92bd15857031> a artgov:Family ;
+    rdfs:label "RDF serialization formats"@en .
+
+<urn:uuid:5baa5159-edc5-4688-9c7e-266da4b1f476> a artgov:Family ;
+    rdfs:label "OWL 2 syntaxes"@en .
+
+<urn:uuid:762a8dc6-47eb-41d2-9567-130adf66e200> a artgov:Family ;
+    rdfs:label "SKOS"@en .
+
+<urn:uuid:a92f4359-0cbc-4ce2-8945-16f541c48484> a artgov:Family ;
+    rdfs:label "Datasets and profiles"@en .
+
+<urn:uuid:36165ab5-6c9a-4b70-831c-7eddb55bdfa1> a artgov:Family ;
+    rdfs:label "OMG Data Product Ontology (DPROD)"@en .
+
+<urn:uuid:e1b8e1d2-49db-480f-a985-c1df23b57a71> a artgov:Family ;
+    rdfs:label "Provenance"@en .
+
+<urn:uuid:3626d899-40ba-46fd-9f1a-9172b346ed84> a artgov:Family ;
+    rdfs:label "Policies"@en .
+
+<urn:uuid:d2c174e1-4bfa-41b3-8e7c-942a27bd5aa2> a artgov:Family ;
+    rdfs:label "Test results"@en .
+
+<urn:uuid:a883a9e0-bc2d-4bff-a541-b31f87117e00> a artgov:Family ;
+    rdfs:label "Financial Industry Business Ontology (FIBO)"@en .
 
 # ----------------------------------------------------------------------
 # RDF data model
@@ -718,6 +829,7 @@ conf:group-vocabularies a skos:Concept ;
     rdfs:label "RDF 1.1"@en ;
     dct:description "Graphs and datasets without triple terms. W3C version label \"1.1\"."@en ;
     conf:group conf:group-rdf ;
+    artgov:inFamily <urn:uuid:1f5b7c60-8846-4de2-a94b-6df3062c05a7> ;
     conf:status conf:recommendation ;
     conf:stability conf:stable ;
     prof:isProfileOf :rdf12-basic ;
@@ -734,6 +846,7 @@ conf:group-vocabularies a skos:Concept ;
     rdfs:label "RDF 1.2 Basic"@en ;
     dct:description "RDF 1.2 without triple terms. W3C version label \"1.2-basic\"."@en ;
     conf:group conf:group-rdf ;
+    artgov:inFamily <urn:uuid:1f5b7c60-8846-4de2-a94b-6df3062c05a7> ;
     conf:status conf:candidate-recommendation-draft ;
     conf:stability conf:draft ;
     prof:isProfileOf :rdf12 ;
@@ -750,6 +863,7 @@ conf:group-vocabularies a skos:Concept ;
     rdfs:label "RDF 1.2 Full"@en ;
     dct:description "Also triple terms and text with a base direction. W3C version label \"1.2\"."@en ;
     conf:group conf:group-rdf ;
+    artgov:inFamily <urn:uuid:1f5b7c60-8846-4de2-a94b-6df3062c05a7> ;
     conf:status conf:candidate-recommendation-draft ;
     conf:stability conf:draft ;
     prof:hasResource
@@ -775,7 +889,7 @@ conf:group-vocabularies a skos:Concept ;
             rdfs:comment "222 cases: N-Triples 17, Turtle 47, TriG 34, SPARQL 97, semantics 27; W3C 3-clause BSD"@en ] .
 
 # ----------------------------------------------------------------------
-# RDF and RDFS entailment
+# RDFS and entailment
 
 # Here "profile of" means: everything that follows under the general one also follows under the special one.
 # The four IRIs of the W3C have no version. RDFS of RDF 1.1 and RDFS of RDF 1.2 share one IRI, so each version
@@ -787,6 +901,7 @@ ent:Simple
     rdfs:label "Simple entailment (any version)"@en ;
     dct:description "Blank nodes mean \"something\", and nothing else follows. The other regimes extend it. The IRI has no version; the specification named here is the current Recommendation."@en ;
     conf:group conf:group-entailment ;
+    artgov:inFamily <urn:uuid:26a49551-fed7-4fcd-92b8-1073f73daaec> ;
     conf:status conf:recommendation ;
     conf:stability conf:stable ;
     prof:hasResource
@@ -799,6 +914,7 @@ ent:RDF
     rdfs:label "RDF entailment (any version)"@en ;
     dct:description "Simple entailment plus the RDF vocabulary and the datatypes that RDF requires. The IRI has no version; the specification named here is the current Recommendation."@en ;
     conf:group conf:group-entailment ;
+    artgov:inFamily <urn:uuid:26a49551-fed7-4fcd-92b8-1073f73daaec> ;
     conf:status conf:recommendation ;
     conf:stability conf:stable ;
     prof:isProfileOf ent:Simple ;
@@ -812,6 +928,7 @@ ent:RDFS
     rdfs:label "RDFS entailment (any version)"@en ;
     dct:description "RDF entailment plus classes, properties, domains and ranges, with the axiomatic triples. The IRI has no version; the specification named here is the current Recommendation."@en ;
     conf:group conf:group-entailment ;
+    artgov:inFamily <urn:uuid:26a49551-fed7-4fcd-92b8-1073f73daaec> ;
     conf:status conf:recommendation ;
     conf:stability conf:stable ;
     prof:isProfileOf ent:RDF ;
@@ -825,6 +942,7 @@ ent:D
     rdfs:label "Datatype entailment (any version)"@en ;
     dct:description "Entailment with a set D of recognized datatypes. D is a parameter, so a test has to name it. The IRI has no version; the specification named here is the current Recommendation."@en ;
     conf:group conf:group-entailment ;
+    artgov:inFamily <urn:uuid:26a49551-fed7-4fcd-92b8-1073f73daaec> ;
     conf:status conf:recommendation ;
     conf:stability conf:stable ;
     conf:options conf:options-recognized-datatypes ;
@@ -839,6 +957,7 @@ ent:D
     rdfs:label "RDF 1.1 simple entailment"@en ;
     dct:description "Simple entailment of RDF 1.1."@en ;
     conf:group conf:group-entailment ;
+    artgov:inFamily <urn:uuid:26a49551-fed7-4fcd-92b8-1073f73daaec> ;
     conf:status conf:recommendation ;
     conf:stability conf:stable ;
     prof:isProfileOf ent:Simple ;
@@ -855,6 +974,7 @@ ent:D
     rdfs:label "RDF 1.1 RDF entailment"@en ;
     dct:description "Always recognizes xsd:string and rdf:langString."@en ;
     conf:group conf:group-entailment ;
+    artgov:inFamily <urn:uuid:26a49551-fed7-4fcd-92b8-1073f73daaec> ;
     conf:status conf:recommendation ;
     conf:stability conf:stable ;
     prof:isProfileOf :rdf11-simple-entailment , ent:RDF ;
@@ -871,6 +991,7 @@ ent:D
     rdfs:label "RDFS 1.1"@en ;
     dct:description "RDFS entailment of RDF 1.1, with the infinite list of container properties."@en ;
     conf:group conf:group-entailment ;
+    artgov:inFamily <urn:uuid:26a49551-fed7-4fcd-92b8-1073f73daaec> ;
     conf:status conf:recommendation ;
     conf:stability conf:stable ;
     prof:isProfileOf :rdf11-rdf-entailment , ent:RDFS ;
@@ -887,6 +1008,7 @@ ent:D
     rdfs:label "RDF 1.2 simple entailment"@en ;
     dct:description "Simple entailment of RDF 1.2."@en ;
     conf:group conf:group-entailment ;
+    artgov:inFamily <urn:uuid:26a49551-fed7-4fcd-92b8-1073f73daaec> ;
     conf:status conf:candidate-recommendation-draft ;
     conf:stability conf:draft ;
     prof:isProfileOf ent:Simple ;
@@ -903,6 +1025,7 @@ ent:D
     rdfs:label "RDF 1.2 RDF entailment"@en ;
     dct:description "Always recognizes xsd:string, rdf:langString and rdf:dirLangString."@en ;
     conf:group conf:group-entailment ;
+    artgov:inFamily <urn:uuid:26a49551-fed7-4fcd-92b8-1073f73daaec> ;
     conf:status conf:candidate-recommendation-draft ;
     conf:stability conf:draft ;
     prof:isProfileOf :rdf12-simple-entailment , ent:RDF ;
@@ -919,6 +1042,7 @@ ent:D
     rdfs:label "RDFS 1.2"@en ;
     dct:description "RDFS entailment of RDF 1.2, with the infinite list of container properties."@en ;
     conf:group conf:group-entailment ;
+    artgov:inFamily <urn:uuid:26a49551-fed7-4fcd-92b8-1073f73daaec> ;
     conf:status conf:candidate-recommendation-draft ;
     conf:stability conf:draft ;
     prof:isProfileOf :rdf12-rdf-entailment , ent:RDFS ;
@@ -942,9 +1066,6 @@ ent:D
             prof:hasArtifact <https://github.com/w3c/rdf-tests/tree/main/rdf/rdf12/rdf-semantics> ;
             rdfs:comment "1 case, opaque-iri, which is in the file but not in its list on 28 December 2026"@en ] .
 
-# ----------------------------------------------------------------------
-# Sets of recognized datatypes
-
 # Recognized datatypes are a parameter next to an entailment profile. These are three common sets.
 
 :datatypes-rdf11
@@ -952,7 +1073,8 @@ ent:D
     prof:hasToken "datatypes-rdf11"^^xsd:token ;
     rdfs:label "Datatypes that RDF 1.1 requires"@en ;
     dct:description "xsd:string, rdf:langString."@en ;
-    conf:group conf:group-datatypes ;
+    conf:group conf:group-entailment ;
+    artgov:inFamily <urn:uuid:26a49551-fed7-4fcd-92b8-1073f73daaec> ;
     conf:status conf:recommendation ;
     conf:stability conf:stable ;
     prof:hasResource
@@ -964,7 +1086,8 @@ ent:D
     prof:hasToken "datatypes-rdf12"^^xsd:token ;
     rdfs:label "Datatypes that RDF 1.2 requires"@en ;
     dct:description "xsd:string, rdf:langString, rdf:dirLangString."@en ;
-    conf:group conf:group-datatypes ;
+    conf:group conf:group-entailment ;
+    artgov:inFamily <urn:uuid:26a49551-fed7-4fcd-92b8-1073f73daaec> ;
     conf:status conf:candidate-recommendation-draft ;
     conf:stability conf:draft ;
     prof:hasResource
@@ -976,7 +1099,8 @@ ent:D
     prof:hasToken "datatypes-owl2-rl"^^xsd:token ;
     rdfs:label "Datatypes of OWL 2 RL"@en ;
     dct:description "The 32 names in the list of the OWL 2 RL profile. Not owl:real and owl:rational."@en ;
-    conf:group conf:group-datatypes ;
+    conf:group conf:group-entailment ;
+    artgov:inFamily <urn:uuid:26a49551-fed7-4fcd-92b8-1073f73daaec> ;
     conf:status conf:recommendation ;
     conf:stability conf:stable ;
     prof:hasResource
@@ -995,6 +1119,7 @@ owlp:Full
     rdfs:label "OWL 2 Full"@en ;
     dct:description "No restrictions. The specification of the OWL 2 profiles does not call this a profile, but the W3C gave it an IRI."@en ;
     conf:group conf:group-owl-language ;
+    artgov:inFamily <urn:uuid:972d1f9f-5f5f-4548-b0c3-9f6e6e679ba9> ;
     conf:status conf:recommendation ;
     conf:stability conf:stable ;
     prof:hasResource
@@ -1010,6 +1135,7 @@ owlp:DL
     rdfs:label "OWL 2 DL"@en ;
     dct:description "Ontologies that follow the restrictions of section 3 of the structural specification."@en ;
     conf:group conf:group-owl-language ;
+    artgov:inFamily <urn:uuid:972d1f9f-5f5f-4548-b0c3-9f6e6e679ba9> ;
     conf:status conf:recommendation ;
     conf:stability conf:stable ;
     prof:isProfileOf owlp:Full ;
@@ -1026,6 +1152,7 @@ owlp:EL
     rdfs:label "OWL 2 EL"@en ;
     dct:description "A part of OWL 2 DL for ontologies with very many classes and properties."@en ;
     conf:group conf:group-owl-language ;
+    artgov:inFamily <urn:uuid:972d1f9f-5f5f-4548-b0c3-9f6e6e679ba9> ;
     conf:status conf:recommendation ;
     conf:stability conf:stable ;
     prof:isProfileOf owlp:DL ;
@@ -1042,6 +1169,7 @@ owlp:QL
     rdfs:label "OWL 2 QL"@en ;
     dct:description "A part of OWL 2 DL for queries over large amounts of data. A query can be rewritten to SQL."@en ;
     conf:group conf:group-owl-language ;
+    artgov:inFamily <urn:uuid:972d1f9f-5f5f-4548-b0c3-9f6e6e679ba9> ;
     conf:status conf:recommendation ;
     conf:stability conf:stable ;
     prof:isProfileOf owlp:DL ;
@@ -1058,6 +1186,7 @@ owlp:RL
     rdfs:label "OWL 2 RL"@en ;
     dct:description "A part of OWL 2 DL that rules can process. It says which ontologies are allowed, not what follows from them: see owl2-rl-rdf-rules for that."@en ;
     conf:group conf:group-owl-language ;
+    artgov:inFamily <urn:uuid:972d1f9f-5f5f-4548-b0c3-9f6e6e679ba9> ;
     conf:status conf:recommendation ;
     conf:stability conf:stable ;
     prof:isProfileOf owlp:DL ;
@@ -1069,7 +1198,7 @@ owlp:RL
             rdfs:comment "70 approved cases"@en ] .
 
 # ----------------------------------------------------------------------
-# OWL semantics and rules
+# OWL 2 semantics
 
 # "This section presents a partial axiomatization of the OWL 2 RDF-Based Semantics" (OWL 2 Profiles, section 4.3).
 # So what the rules give also follows under the RDF-Based Semantics, and that one is a profile of the rules, not
@@ -1081,6 +1210,7 @@ ent:OWL-Direct
     rdfs:label "OWL 2 Direct Semantics"@en ;
     dct:description "Meaning of OWL 2 DL ontologies. Combine it with a language profile."@en ;
     conf:group conf:group-owl-semantics ;
+    artgov:inFamily <urn:uuid:41a2c490-3e5d-48e0-a315-8e11f96c45ab> ;
     conf:status conf:recommendation ;
     conf:stability conf:stable ;
     prof:hasResource
@@ -1096,6 +1226,7 @@ ent:OWL-RDF-Based
     rdfs:label "OWL 2 RDF-Based Semantics"@en ;
     dct:description "Meaning of any RDF graph with OWL terms. Includes the meaning of RDFS with datatypes."@en ;
     conf:group conf:group-owl-semantics ;
+    artgov:inFamily <urn:uuid:41a2c490-3e5d-48e0-a315-8e11f96c45ab> ;
     conf:status conf:recommendation ;
     conf:stability conf:stable ;
     prof:isProfileOf :owl2-rl-rdf-rules , ent:RDFS ;
@@ -1112,6 +1243,7 @@ ent:OWL-RDF-Based
     rdfs:label "OWL 2 RL/RDF rules"@en ;
     dct:description "The rules of section 4.3 (tables 4 to 9), on any RDF graph. The W3C calls them a partial axiomatization of the RDF-Based Semantics. They leave out the axiomatic triples of RDF and RDFS and some entailment rules of RDFS."@en ;
     conf:group conf:group-owl-semantics ;
+    artgov:inFamily <urn:uuid:41a2c490-3e5d-48e0-a315-8e11f96c45ab> ;
     conf:status conf:recommendation ;
     conf:stability conf:stable ;
     dct:requires :datatypes-owl2-rl ;
@@ -1127,6 +1259,7 @@ ent:OWL-RDF-Based
     rdfs:label "OWL 2 RL/RDF rules with RDFS"@en ;
     dct:description "The rules together with all of RDFS. The specification allows this combination (MAY), but gives it no name."@en ;
     conf:group conf:group-owl-semantics ;
+    artgov:inFamily <urn:uuid:41a2c490-3e5d-48e0-a315-8e11f96c45ab> ;
     conf:status conf:no-standard ;
     conf:stability conf:draft ;
     prof:isProfileOf :owl2-rl-rdf-rules , ent:RDFS ;
@@ -1148,7 +1281,11 @@ ent:OWL-RDF-Based
             prof:hasArtifact <https://doi.org/10.1016/j.websem.2005.06.001> ] .
 
 # ----------------------------------------------------------------------
-# SPARQL 1.0 and 1.1
+# SPARQL query and update
+
+# "If a query conforms to version 1.1, it also conforms to version 1.2-basic, and if a query conforms to version
+# 1.2-basic, it also conforms to version 1.2" (SPARQL 1.2 Query, section 4.4.1). That sentence is about queries, so
+# we state no such relation for updates, protocols and result formats.
 
 # The status of the text of 2008 says that 1.1 "adds features to this 2008 version". The W3C changed the tests later, to fit RDF 1.1.
 sd:SPARQL10Query
@@ -1156,7 +1293,8 @@ sd:SPARQL10Query
     prof:hasToken "sparql10-query"^^xsd:token ;
     rdfs:label "SPARQL 1.0 Query"@en ;
     dct:description "The first version: queries only, without counting, subqueries and paths. Its tests are over RDF 1.1."@en ;
-    conf:group conf:group-sparql11 ;
+    conf:group conf:group-sparql-query ;
+    artgov:inFamily <urn:uuid:52776f92-454f-4e0c-a457-72f280f93b62> ;
     conf:status conf:recommendation ;
     conf:stability conf:draft ;
     prof:isProfileOf sd:SPARQL11Query ;
@@ -1172,7 +1310,8 @@ sd:SPARQL11Query
     prof:hasToken "sparql11-query"^^xsd:token ;
     rdfs:label "SPARQL 1.1 Query"@en ;
     dct:description "SELECT, ASK, CONSTRUCT and DESCRIBE."@en ;
-    conf:group conf:group-sparql11 ;
+    conf:group conf:group-sparql-query ;
+    artgov:inFamily <urn:uuid:52776f92-454f-4e0c-a457-72f280f93b62> ;
     conf:status conf:recommendation ;
     conf:stability conf:stable ;
     prof:isProfileOf :sparql12-query-basic ;
@@ -1187,7 +1326,8 @@ sd:SPARQL11Update
     prof:hasToken "sparql11-update"^^xsd:token ;
     rdfs:label "SPARQL 1.1 Update"@en ;
     dct:description "Changes to a graph store."@en ;
-    conf:group conf:group-sparql11 ;
+    conf:group conf:group-sparql-query ;
+    artgov:inFamily <urn:uuid:52776f92-454f-4e0c-a457-72f280f93b62> ;
     conf:status conf:recommendation ;
     conf:stability conf:stable ;
     dct:requires sd:SPARQL11Query ;
@@ -1198,88 +1338,13 @@ sd:SPARQL11Update
             prof:hasArtifact <https://github.com/w3c/rdf-tests/tree/main/sparql/sparql11> ;
             rdfs:comment "basic-update, delete*, add, move, copy, clear, drop, syntax-update-*"@en ] .
 
-:sparql11-results-json
-    a prof:Profile ;
-    prof:hasToken "sparql11-results-json"^^xsd:token ;
-    rdfs:label "SPARQL 1.1 results in JSON"@en ;
-    dct:description "Results of SELECT and ASK in JSON."@en ;
-    conf:group conf:group-sparql11 ;
-    conf:status conf:recommendation ;
-    conf:stability conf:stable ;
-    dct:format fmt:SPARQL_Results_JSON ;
-    prof:hasResource
-        [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
-            prof:hasArtifact <https://www.w3.org/TR/2013/REC-sparql11-results-json-20130321/> ] ,
-        [ a prof:ResourceDescriptor ; prof:hasRole role:validation ;
-            prof:hasArtifact <https://github.com/w3c/rdf-tests/tree/main/sparql/sparql11> ;
-            rdfs:comment "folder json-res"@en ] .
-
-:sparql11-results-csv-tsv
-    a prof:Profile ;
-    prof:hasToken "sparql11-results-csv-tsv"^^xsd:token ;
-    rdfs:label "SPARQL 1.1 results in CSV and TSV"@en ;
-    dct:description "Results of SELECT in CSV and TSV."@en ;
-    conf:group conf:group-sparql11 ;
-    conf:status conf:recommendation ;
-    conf:stability conf:stable ;
-    dct:format fmt:SPARQL_Results_CSV , fmt:SPARQL_Results_TSV ;
-    prof:hasResource
-        [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
-            prof:hasArtifact <https://www.w3.org/TR/2013/REC-sparql11-results-csv-tsv-20130321/> ] ,
-        [ a prof:ResourceDescriptor ; prof:hasRole role:validation ;
-            prof:hasArtifact <https://github.com/w3c/rdf-tests/tree/main/sparql/sparql11> ;
-            rdfs:comment "folder csv-tsv-res"@en ] .
-
-:sparql11-results-xml
-    a prof:Profile ;
-    prof:hasToken "sparql11-results-xml"^^xsd:token ;
-    rdfs:label "SPARQL 1.1 results in XML"@en ;
-    dct:description "Results of SELECT and ASK in XML."@en ;
-    conf:group conf:group-sparql11 ;
-    conf:status conf:recommendation ;
-    conf:stability conf:stable ;
-    dct:format fmt:SPARQL_Results_XML ;
-    prof:hasResource
-        [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
-            prof:hasArtifact <https://www.w3.org/TR/2013/REC-rdf-sparql-XMLres-20130321/> ] ,
-        [ a prof:ResourceDescriptor ; prof:hasRole role:validation ;
-            prof:hasArtifact <https://github.com/w3c/rdf-tests/tree/main/sparql/sparql11> ;
-            rdfs:comment "no folder of its own; query cases use it for their results"@en ] .
-
-:sparql11-protocol
-    a prof:Profile ;
-    prof:hasToken "sparql11-protocol"^^xsd:token ;
-    rdfs:label "SPARQL 1.1 Protocol"@en ;
-    dct:description "Queries and updates over HTTP."@en ;
-    conf:group conf:group-sparql11 ;
-    conf:status conf:recommendation ;
-    conf:stability conf:stable ;
-    prof:hasResource
-        [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
-            prof:hasArtifact <https://www.w3.org/TR/2013/REC-sparql11-protocol-20130321/> ] ,
-        [ a prof:ResourceDescriptor ; prof:hasRole role:validation ;
-            prof:hasArtifact <https://github.com/w3c/rdf-tests/tree/main/sparql/sparql11/protocol> ] .
-
-:sparql11-service-description
-    a prof:Profile ;
-    prof:hasToken "sparql11-service-description"^^xsd:token ;
-    rdfs:label "SPARQL 1.1 Service Description"@en ;
-    dct:description "What an endpoint says about itself, in RDF."@en ;
-    conf:group conf:group-sparql11 ;
-    conf:status conf:recommendation ;
-    conf:stability conf:stable ;
-    prof:hasResource
-        [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
-            prof:hasArtifact <https://www.w3.org/TR/2013/REC-sparql11-service-description-20130321/> ] ,
-        [ a prof:ResourceDescriptor ; prof:hasRole role:validation ;
-            prof:hasArtifact <https://github.com/w3c/rdf-tests/tree/main/sparql/sparql11/service-description> ] .
-
 :sparql11-federated-query
     a prof:Profile ;
     prof:hasToken "sparql11-federated-query"^^xsd:token ;
     rdfs:label "SPARQL 1.1 Federated Query"@en ;
     dct:description "SERVICE."@en ;
-    conf:group conf:group-sparql11 ;
+    conf:group conf:group-sparql-query ;
+    artgov:inFamily <urn:uuid:52776f92-454f-4e0c-a457-72f280f93b62> ;
     conf:status conf:recommendation ;
     conf:stability conf:stable ;
     dct:requires sd:SPARQL11Query ;
@@ -1290,27 +1355,13 @@ sd:SPARQL11Update
             prof:hasArtifact <https://github.com/w3c/rdf-tests/tree/main/sparql/sparql11> ;
             rdfs:comment "folders service and syntax-fed"@en ] .
 
-:sparql11-graph-store-protocol
-    a prof:Profile ;
-    prof:hasToken "sparql11-graph-store-protocol"^^xsd:token ;
-    rdfs:label "SPARQL 1.1 Graph Store HTTP Protocol"@en ;
-    dct:description "Read and change whole graphs over HTTP. The W3C short name is sparql11-http-rdf-update."@en ;
-    conf:group conf:group-sparql11 ;
-    conf:status conf:recommendation ;
-    conf:stability conf:stable ;
-    prof:hasResource
-        [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
-            prof:hasArtifact <https://www.w3.org/TR/2013/REC-sparql11-http-rdf-update-20130321/> ] ,
-        [ a prof:ResourceDescriptor ; prof:hasRole role:validation ;
-            prof:hasArtifact <https://github.com/w3c/rdf-tests/tree/main/sparql/sparql11> ;
-            rdfs:comment "folders graph-store-protocol and http-rdf-update"@en ] .
-
 :sparql11-entailment
     a prof:Profile ;
     prof:hasToken "sparql11-entailment"^^xsd:token ;
     rdfs:label "SPARQL 1.1 Entailment Regimes"@en ;
     dct:description "Queries whose answers use entailment: RDF, RDFS, D, OWL Direct, OWL RDF-Based and RIF Core. A test also names its regime."@en ;
-    conf:group conf:group-sparql11 ;
+    conf:group conf:group-sparql-query ;
+    artgov:inFamily <urn:uuid:52776f92-454f-4e0c-a457-72f280f93b62> ;
     conf:status conf:recommendation ;
     conf:stability conf:stable ;
     dct:requires sd:SPARQL11Query ;
@@ -1320,19 +1371,13 @@ sd:SPARQL11Update
         [ a prof:ResourceDescriptor ; prof:hasRole role:validation ;
             prof:hasArtifact <https://github.com/w3c/rdf-tests/tree/main/sparql/sparql11/entailment> ] .
 
-# ----------------------------------------------------------------------
-# SPARQL 1.2
-
-# "If a query conforms to version 1.1, it also conforms to version 1.2-basic, and if a query conforms to version
-# 1.2-basic, it also conforms to version 1.2" (SPARQL 1.2 Query, section 4.4.1). That sentence is about queries, so
-# we state no such relation for updates, protocols and result formats.
-
 :sparql12-query
     a prof:Profile ;
     prof:hasToken "sparql12-query"^^xsd:token ;
     rdfs:label "SPARQL 1.2 Query"@en ;
     dct:description "SPARQL 1.1 Query plus triple terms, base direction and more. Version label \"1.2\"."@en ;
-    conf:group conf:group-sparql12 ;
+    conf:group conf:group-sparql-query ;
+    artgov:inFamily <urn:uuid:52776f92-454f-4e0c-a457-72f280f93b62> ;
     conf:status conf:working-draft ;
     conf:stability conf:draft ;
     prof:hasResource
@@ -1347,7 +1392,8 @@ sd:SPARQL11Update
     prof:hasToken "sparql12-query-basic"^^xsd:token ;
     rdfs:label "SPARQL 1.2 Query, basic"@en ;
     dct:description "Without triple terms, and without triple patterns inside a triple pattern. Version label \"1.2-basic\"."@en ;
-    conf:group conf:group-sparql12 ;
+    conf:group conf:group-sparql-query ;
+    artgov:inFamily <urn:uuid:52776f92-454f-4e0c-a457-72f280f93b62> ;
     conf:status conf:working-draft ;
     conf:stability conf:draft ;
     prof:isProfileOf :sparql12-query ;
@@ -1363,7 +1409,8 @@ sd:SPARQL11Update
     prof:hasToken "sparql12-update"^^xsd:token ;
     rdfs:label "SPARQL 1.2 Update"@en ;
     dct:description "Changes to a graph store."@en ;
-    conf:group conf:group-sparql12 ;
+    conf:group conf:group-sparql-query ;
+    artgov:inFamily <urn:uuid:52776f92-454f-4e0c-a457-72f280f93b62> ;
     conf:status conf:working-draft ;
     conf:stability conf:draft ;
     dct:requires :sparql12-query ;
@@ -1374,12 +1421,95 @@ sd:SPARQL11Update
             prof:hasArtifact <https://github.com/w3c/rdf-tests/tree/main/sparql/sparql12> ;
             rdfs:comment "23 cases about Update on 28 December 2026, among those of the query language: correct syntax 18, wrong syntax 2, results 3"@en ] .
 
+:sparql12-federated-query
+    a prof:Profile ;
+    prof:hasToken "sparql12-federated-query"^^xsd:token ;
+    rdfs:label "SPARQL 1.2 Federated Query"@en ;
+    dct:description "SERVICE."@en ;
+    conf:group conf:group-sparql-query ;
+    artgov:inFamily <urn:uuid:52776f92-454f-4e0c-a457-72f280f93b62> ;
+    conf:status conf:working-draft ;
+    conf:stability conf:draft ;
+    dct:requires :sparql12-query ;
+    prof:hasResource
+        [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
+            prof:hasArtifact <https://www.w3.org/TR/2026/WD-sparql12-federated-query-20260423/> ] .
+
+:sparql12-entailment
+    a prof:Profile ;
+    prof:hasToken "sparql12-entailment"^^xsd:token ;
+    rdfs:label "SPARQL 1.2 Entailment Regimes"@en ;
+    dct:description "The same regimes and IRIs as in 1.1."@en ;
+    conf:group conf:group-sparql-query ;
+    artgov:inFamily <urn:uuid:52776f92-454f-4e0c-a457-72f280f93b62> ;
+    conf:status conf:working-draft ;
+    conf:stability conf:draft ;
+    dct:requires :sparql12-query ;
+    prof:hasResource
+        [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
+            prof:hasArtifact <https://www.w3.org/TR/2026/WD-sparql12-entailment-20261217/> ] .
+
+# ----------------------------------------------------------------------
+# SPARQL result formats
+
+:sparql11-results-json
+    a prof:Profile ;
+    prof:hasToken "sparql11-results-json"^^xsd:token ;
+    rdfs:label "SPARQL 1.1 results in JSON"@en ;
+    dct:description "Results of SELECT and ASK in JSON."@en ;
+    conf:group conf:group-sparql-results ;
+    artgov:inFamily <urn:uuid:4eeaacd6-004e-44f3-b13c-2b76cf4149c8> ;
+    conf:status conf:recommendation ;
+    conf:stability conf:stable ;
+    dct:format fmt:SPARQL_Results_JSON ;
+    prof:hasResource
+        [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
+            prof:hasArtifact <https://www.w3.org/TR/2013/REC-sparql11-results-json-20130321/> ] ,
+        [ a prof:ResourceDescriptor ; prof:hasRole role:validation ;
+            prof:hasArtifact <https://github.com/w3c/rdf-tests/tree/main/sparql/sparql11> ;
+            rdfs:comment "folder json-res"@en ] .
+
+:sparql11-results-csv-tsv
+    a prof:Profile ;
+    prof:hasToken "sparql11-results-csv-tsv"^^xsd:token ;
+    rdfs:label "SPARQL 1.1 results in CSV and TSV"@en ;
+    dct:description "Results of SELECT in CSV and TSV."@en ;
+    conf:group conf:group-sparql-results ;
+    artgov:inFamily <urn:uuid:4eeaacd6-004e-44f3-b13c-2b76cf4149c8> ;
+    conf:status conf:recommendation ;
+    conf:stability conf:stable ;
+    dct:format fmt:SPARQL_Results_CSV , fmt:SPARQL_Results_TSV ;
+    prof:hasResource
+        [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
+            prof:hasArtifact <https://www.w3.org/TR/2013/REC-sparql11-results-csv-tsv-20130321/> ] ,
+        [ a prof:ResourceDescriptor ; prof:hasRole role:validation ;
+            prof:hasArtifact <https://github.com/w3c/rdf-tests/tree/main/sparql/sparql11> ;
+            rdfs:comment "folder csv-tsv-res"@en ] .
+
+:sparql11-results-xml
+    a prof:Profile ;
+    prof:hasToken "sparql11-results-xml"^^xsd:token ;
+    rdfs:label "SPARQL 1.1 results in XML"@en ;
+    dct:description "Results of SELECT and ASK in XML."@en ;
+    conf:group conf:group-sparql-results ;
+    artgov:inFamily <urn:uuid:4eeaacd6-004e-44f3-b13c-2b76cf4149c8> ;
+    conf:status conf:recommendation ;
+    conf:stability conf:stable ;
+    dct:format fmt:SPARQL_Results_XML ;
+    prof:hasResource
+        [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
+            prof:hasArtifact <https://www.w3.org/TR/2013/REC-rdf-sparql-XMLres-20130321/> ] ,
+        [ a prof:ResourceDescriptor ; prof:hasRole role:validation ;
+            prof:hasArtifact <https://github.com/w3c/rdf-tests/tree/main/sparql/sparql11> ;
+            rdfs:comment "no folder of its own; query cases use it for their results"@en ] .
+
 :sparql12-results-json
     a prof:Profile ;
     prof:hasToken "sparql12-results-json"^^xsd:token ;
     rdfs:label "SPARQL 1.2 results in JSON"@en ;
     dct:description "Also triple terms and base direction."@en ;
-    conf:group conf:group-sparql12 ;
+    conf:group conf:group-sparql-results ;
+    artgov:inFamily <urn:uuid:4eeaacd6-004e-44f3-b13c-2b76cf4149c8> ;
     conf:status conf:working-draft ;
     conf:stability conf:draft ;
     dct:format fmt:SPARQL_Results_JSON ;
@@ -1392,7 +1522,8 @@ sd:SPARQL11Update
     prof:hasToken "sparql12-results-csv-tsv"^^xsd:token ;
     rdfs:label "SPARQL 1.2 results in CSV and TSV"@en ;
     dct:description "Results of SELECT."@en ;
-    conf:group conf:group-sparql12 ;
+    conf:group conf:group-sparql-results ;
+    artgov:inFamily <urn:uuid:4eeaacd6-004e-44f3-b13c-2b76cf4149c8> ;
     conf:status conf:working-draft ;
     conf:stability conf:draft ;
     dct:format fmt:SPARQL_Results_CSV , fmt:SPARQL_Results_TSV ;
@@ -1405,7 +1536,8 @@ sd:SPARQL11Update
     prof:hasToken "sparql12-results-xml"^^xsd:token ;
     rdfs:label "SPARQL 1.2 results in XML"@en ;
     dct:description "Also triple terms and base direction."@en ;
-    conf:group conf:group-sparql12 ;
+    conf:group conf:group-sparql-results ;
+    artgov:inFamily <urn:uuid:4eeaacd6-004e-44f3-b13c-2b76cf4149c8> ;
     conf:status conf:working-draft ;
     conf:stability conf:draft ;
     dct:format fmt:SPARQL_Results_XML ;
@@ -1413,12 +1545,62 @@ sd:SPARQL11Update
         [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
             prof:hasArtifact <https://www.w3.org/TR/2026/WD-sparql12-results-xml-20261210/> ] .
 
+# ----------------------------------------------------------------------
+# SPARQL protocols and services
+
+:sparql11-protocol
+    a prof:Profile ;
+    prof:hasToken "sparql11-protocol"^^xsd:token ;
+    rdfs:label "SPARQL 1.1 Protocol"@en ;
+    dct:description "Queries and updates over HTTP."@en ;
+    conf:group conf:group-sparql-protocols ;
+    artgov:inFamily <urn:uuid:da20fc17-e455-4f80-be04-231c1cf4b8f7> ;
+    conf:status conf:recommendation ;
+    conf:stability conf:stable ;
+    prof:hasResource
+        [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
+            prof:hasArtifact <https://www.w3.org/TR/2013/REC-sparql11-protocol-20130321/> ] ,
+        [ a prof:ResourceDescriptor ; prof:hasRole role:validation ;
+            prof:hasArtifact <https://github.com/w3c/rdf-tests/tree/main/sparql/sparql11/protocol> ] .
+
+:sparql11-service-description
+    a prof:Profile ;
+    prof:hasToken "sparql11-service-description"^^xsd:token ;
+    rdfs:label "SPARQL 1.1 Service Description"@en ;
+    dct:description "What an endpoint says about itself, in RDF."@en ;
+    conf:group conf:group-sparql-protocols ;
+    artgov:inFamily <urn:uuid:da20fc17-e455-4f80-be04-231c1cf4b8f7> ;
+    conf:status conf:recommendation ;
+    conf:stability conf:stable ;
+    prof:hasResource
+        [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
+            prof:hasArtifact <https://www.w3.org/TR/2013/REC-sparql11-service-description-20130321/> ] ,
+        [ a prof:ResourceDescriptor ; prof:hasRole role:validation ;
+            prof:hasArtifact <https://github.com/w3c/rdf-tests/tree/main/sparql/sparql11/service-description> ] .
+
+:sparql11-graph-store-protocol
+    a prof:Profile ;
+    prof:hasToken "sparql11-graph-store-protocol"^^xsd:token ;
+    rdfs:label "SPARQL 1.1 Graph Store HTTP Protocol"@en ;
+    dct:description "Read and change whole graphs over HTTP. The W3C short name is sparql11-http-rdf-update."@en ;
+    conf:group conf:group-sparql-protocols ;
+    artgov:inFamily <urn:uuid:da20fc17-e455-4f80-be04-231c1cf4b8f7> ;
+    conf:status conf:recommendation ;
+    conf:stability conf:stable ;
+    prof:hasResource
+        [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
+            prof:hasArtifact <https://www.w3.org/TR/2013/REC-sparql11-http-rdf-update-20130321/> ] ,
+        [ a prof:ResourceDescriptor ; prof:hasRole role:validation ;
+            prof:hasArtifact <https://github.com/w3c/rdf-tests/tree/main/sparql/sparql11> ;
+            rdfs:comment "folders graph-store-protocol and http-rdf-update"@en ] .
+
 :sparql12-protocol
     a prof:Profile ;
     prof:hasToken "sparql12-protocol"^^xsd:token ;
     rdfs:label "SPARQL 1.2 Protocol"@en ;
     dct:description "Queries and updates over HTTP."@en ;
-    conf:group conf:group-sparql12 ;
+    conf:group conf:group-sparql-protocols ;
+    artgov:inFamily <urn:uuid:da20fc17-e455-4f80-be04-231c1cf4b8f7> ;
     conf:status conf:working-draft ;
     conf:stability conf:draft ;
     prof:hasResource
@@ -1430,60 +1612,37 @@ sd:SPARQL11Update
     prof:hasToken "sparql12-service-description"^^xsd:token ;
     rdfs:label "SPARQL 1.2 Service Description"@en ;
     dct:description "What an endpoint says about itself."@en ;
-    conf:group conf:group-sparql12 ;
+    conf:group conf:group-sparql-protocols ;
+    artgov:inFamily <urn:uuid:da20fc17-e455-4f80-be04-231c1cf4b8f7> ;
     conf:status conf:working-draft ;
     conf:stability conf:draft ;
     prof:hasResource
         [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
             prof:hasArtifact <https://www.w3.org/TR/2026/WD-sparql12-service-description-20261202/> ] .
 
-:sparql12-federated-query
-    a prof:Profile ;
-    prof:hasToken "sparql12-federated-query"^^xsd:token ;
-    rdfs:label "SPARQL 1.2 Federated Query"@en ;
-    dct:description "SERVICE."@en ;
-    conf:group conf:group-sparql12 ;
-    conf:status conf:working-draft ;
-    conf:stability conf:draft ;
-    dct:requires :sparql12-query ;
-    prof:hasResource
-        [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
-            prof:hasArtifact <https://www.w3.org/TR/2026/WD-sparql12-federated-query-20260423/> ] .
-
 :sparql12-graph-store-protocol
     a prof:Profile ;
     prof:hasToken "sparql12-graph-store-protocol"^^xsd:token ;
     rdfs:label "SPARQL 1.2 Graph Store Protocol"@en ;
     dct:description "Whole graphs over HTTP."@en ;
-    conf:group conf:group-sparql12 ;
+    conf:group conf:group-sparql-protocols ;
+    artgov:inFamily <urn:uuid:da20fc17-e455-4f80-be04-231c1cf4b8f7> ;
     conf:status conf:working-draft ;
     conf:stability conf:draft ;
     prof:hasResource
         [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
             prof:hasArtifact <https://www.w3.org/TR/2026/WD-sparql12-graph-store-protocol-20261119/> ] .
 
-:sparql12-entailment
-    a prof:Profile ;
-    prof:hasToken "sparql12-entailment"^^xsd:token ;
-    rdfs:label "SPARQL 1.2 Entailment Regimes"@en ;
-    dct:description "The same regimes and IRIs as in 1.1."@en ;
-    conf:group conf:group-sparql12 ;
-    conf:status conf:working-draft ;
-    conf:stability conf:draft ;
-    dct:requires :sparql12-query ;
-    prof:hasResource
-        [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
-            prof:hasArtifact <https://www.w3.org/TR/2026/WD-sparql12-entailment-20261217/> ] .
-
 # ----------------------------------------------------------------------
-# SHACL 1.0
+# SHACL
 
 :shacl10-core
     a prof:Profile ;
     prof:hasToken "shacl10-core"^^xsd:token ;
     rdfs:label "SHACL 1.0 Core"@en ;
     dct:description "Part 1 of the specification: targets, shapes, constraints, paths and the validation report."@en ;
-    conf:group conf:group-shacl10 ;
+    conf:group conf:group-shacl ;
+    artgov:inFamily <urn:uuid:e5876932-65ea-47cf-8ded-7f1b57184191> ;
     conf:status conf:recommendation ;
     conf:stability conf:stable ;
     prof:hasResource
@@ -1498,7 +1657,8 @@ sd:SPARQL11Update
     prof:hasToken "shacl10-sparql"^^xsd:token ;
     rdfs:label "SHACL 1.0 SPARQL"@en ;
     dct:description "Part 2 of the specification: all of SHACL Core plus constraints and constraint components in SPARQL."@en ;
-    conf:group conf:group-shacl10 ;
+    conf:group conf:group-shacl ;
+    artgov:inFamily <urn:uuid:e5876932-65ea-47cf-8ded-7f1b57184191> ;
     conf:status conf:recommendation ;
     conf:stability conf:stable ;
     dct:requires :shacl10-core ;
@@ -1514,7 +1674,8 @@ sd:SPARQL11Update
     prof:hasToken "shacl10-af"^^xsd:token ;
     rdfs:label "SHACL Advanced Features"@en ;
     dct:description "Custom targets, annotation properties, functions, node expressions, expression constraints and rules."@en ;
-    conf:group conf:group-shacl10 ;
+    conf:group conf:group-shacl ;
+    artgov:inFamily <urn:uuid:e5876932-65ea-47cf-8ded-7f1b57184191> ;
     conf:status conf:note ;
     conf:stability conf:stable ;
     dct:requires :shacl10-sparql ;
@@ -1527,7 +1688,8 @@ sd:SPARQL11Update
     prof:hasToken "shacl10-js"^^xsd:token ;
     rdfs:label "SHACL JavaScript Extensions"@en ;
     dct:description "Constraints, functions, rules and targets in JavaScript."@en ;
-    conf:group conf:group-shacl10 ;
+    conf:group conf:group-shacl ;
+    artgov:inFamily <urn:uuid:e5876932-65ea-47cf-8ded-7f1b57184191> ;
     conf:status conf:note ;
     conf:stability conf:stable ;
     dct:requires :shacl10-core ;
@@ -1540,7 +1702,7 @@ sd:SPARQL11Update
     prof:hasToken "shacl10-compact-syntax"^^xsd:token ;
     rdfs:label "SHACL Compact Syntax"@en ;
     dct:description "A short text form for a part of SHACL Core. Started by the W3C working group and continued by the SHACL Community Group. The working group lists a version for SHACL 1.2 as abandoned."@en ;
-    conf:group conf:group-shacl10 ;
+    conf:group conf:group-shacl ;
     conf:status conf:community-group-report ;
     conf:stability conf:draft ;
     prof:hasResource
@@ -1549,14 +1711,11 @@ sd:SPARQL11Update
         [ a prof:ResourceDescriptor ; prof:hasRole role:validation ;
             prof:hasArtifact <https://github.com/w3c/data-shapes/tree/gh-pages/shacl-compact-syntax/tests> ] .
 
-# ----------------------------------------------------------------------
-# SHACL 1.2
-
 # The W3C's own files disagree about how these profiles relate (read on 28 December 2026):
 #   - the published file http://www.w3.org/ns/shacl/profile/union says that `union` is a profile of the six parts;
 #   - the published file of `core` states no relation;
 #   - the SHACL 1.2 Profiling draft of 15 December 2026, section 3.1, says that `core` is a profile of `union`.
-# We take no side: there is no prof:isProfileOf in this group. What both agree on is that `union` is made of the six
+# We take no side: there is no prof:isProfileOf between them. What both agree on is that `union` is made of the six
 # parts, and dct:hasPart says that.
 #
 # The files also disagree about `rules`. The published file names TR/shacl12-rules as its specification. The draft
@@ -1570,7 +1729,8 @@ shp:core
     prof:hasToken "shacl12-core"^^xsd:token ;
     rdfs:label "SHACL 1.2 Core"@en ;
     dct:description "Shapes, constraints, paths, simple node expressions, report."@en ;
-    conf:group conf:group-shacl12 ;
+    conf:group conf:group-shacl ;
+    artgov:inFamily <urn:uuid:e5876932-65ea-47cf-8ded-7f1b57184191> ;
     conf:status conf:working-draft ;
     conf:stability conf:draft ;
     prof:hasResource
@@ -1585,7 +1745,8 @@ shp:sparql
     prof:hasToken "shacl12-sparql"^^xsd:token ;
     rdfs:label "SHACL 1.2 SPARQL-Related Features"@en ;
     dct:description "Three parts that a processor can have separately. The W3C test suite calls them SPARQLValidation, SPARQLNodeExpr and SPARQLCustomFunctions."@en ;
-    conf:group conf:group-shacl12 ;
+    conf:group conf:group-shacl ;
+    artgov:inFamily <urn:uuid:e5876932-65ea-47cf-8ded-7f1b57184191> ;
     conf:status conf:working-draft ;
     conf:stability conf:draft ;
     dct:requires shp:core ;
@@ -1605,7 +1766,8 @@ shp:sparql
     prof:hasToken "shacl12-sparql-validation"^^xsd:token ;
     rdfs:label "SHACL 1.2 SPARQL, validation"@en ;
     dct:description "Constraints and constraint components written in SPARQL. The specification calls such a product a SHACL-SPARQL validation processor."@en ;
-    conf:group conf:group-shacl12 ;
+    conf:group conf:group-shacl ;
+    artgov:inFamily <urn:uuid:e5876932-65ea-47cf-8ded-7f1b57184191> ;
     conf:status conf:working-draft ;
     conf:stability conf:draft ;
     dct:requires shp:core ;
@@ -1621,7 +1783,8 @@ shp:sparql
     prof:hasToken "shacl12-sparql-node-expr"^^xsd:token ;
     rdfs:label "SHACL 1.2 SPARQL, node expressions"@en ;
     dct:description "Node expressions written as a SPARQL query or expression. The specification calls such a product a SPARQL node expression processor."@en ;
-    conf:group conf:group-shacl12 ;
+    conf:group conf:group-shacl ;
+    artgov:inFamily <urn:uuid:e5876932-65ea-47cf-8ded-7f1b57184191> ;
     conf:status conf:working-draft ;
     conf:stability conf:draft ;
     dct:requires shp:core ;
@@ -1637,7 +1800,8 @@ shp:sparql
     prof:hasToken "shacl12-sparql-functions"^^xsd:token ;
     rdfs:label "SHACL 1.2 SPARQL, custom functions"@en ;
     dct:description "Functions of your own, written in SPARQL. The specification calls such a product a SPARQL custom function processor."@en ;
-    conf:group conf:group-shacl12 ;
+    conf:group conf:group-shacl ;
+    artgov:inFamily <urn:uuid:e5876932-65ea-47cf-8ded-7f1b57184191> ;
     conf:status conf:working-draft ;
     conf:stability conf:draft ;
     dct:requires shp:core ;
@@ -1653,7 +1817,8 @@ shp:node-expr
     prof:hasToken "shacl12-node-expr"^^xsd:token ;
     rdfs:label "SHACL 1.2 Node Expressions"@en ;
     dct:description "Functions that compute nodes, and constraints that use them. Dynamic SHACL is optional."@en ;
-    conf:group conf:group-shacl12 ;
+    conf:group conf:group-shacl ;
+    artgov:inFamily <urn:uuid:e5876932-65ea-47cf-8ded-7f1b57184191> ;
     conf:status conf:working-draft ;
     conf:stability conf:draft ;
     dct:requires shp:core ;
@@ -1669,7 +1834,8 @@ shp:rules
     prof:hasToken "shacl12-inference-rules"^^xsd:token ;
     rdfs:label "SHACL 1.2 Inference Rules"@en ;
     dct:description "Triple rules, SPARQL rules, conditions, layers and order, and rule templates."@en ;
-    conf:group conf:group-shacl12 ;
+    conf:group conf:group-shacl ;
+    artgov:inFamily <urn:uuid:e5876932-65ea-47cf-8ded-7f1b57184191> ;
     conf:status conf:working-draft ;
     conf:stability conf:draft ;
     dct:requires shp:core ;
@@ -1685,7 +1851,8 @@ shp:profiling
     prof:hasToken "shacl12-profiling"^^xsd:token ;
     rdfs:label "SHACL 1.2 Profiling"@en ;
     dct:description "How to package shapes and how to describe profiles of SHACL, with the Profiles Vocabulary."@en ;
-    conf:group conf:group-shacl12 ;
+    conf:group conf:group-shacl ;
+    artgov:inFamily <urn:uuid:e5876932-65ea-47cf-8ded-7f1b57184191> ;
     conf:status conf:working-draft ;
     conf:stability conf:draft ;
     dct:requires shp:core ;
@@ -1698,7 +1865,8 @@ shp:ui
     prof:hasToken "shacl12-ui"^^xsd:token ;
     rdfs:label "SHACL 1.2 User Interfaces"@en ;
     dct:description "Forms and views from shapes."@en ;
-    conf:group conf:group-shacl12 ;
+    conf:group conf:group-shacl ;
+    artgov:inFamily <urn:uuid:e5876932-65ea-47cf-8ded-7f1b57184191> ;
     conf:status conf:working-draft ;
     conf:stability conf:draft ;
     prof:hasResource
@@ -1715,7 +1883,8 @@ shp:ui
     prof:hasToken "shacl12-compact-syntax"^^xsd:token ;
     rdfs:label "SHACL 1.2 Compact Syntax"@en ;
     dct:description "A short text form for a part of SHACL Core. An abandoned draft for SHACL 1.2, with the same grammar as the version for 1.0."@en ;
-    conf:group conf:group-shacl12 ;
+    conf:group conf:group-shacl ;
+    artgov:inFamily <urn:uuid:e5876932-65ea-47cf-8ded-7f1b57184191> ;
     conf:status conf:editors-draft ;
     conf:stability conf:draft ;
     conf:closeTo :shacl10-compact-syntax ;
@@ -1731,13 +1900,14 @@ shp:union
     prof:hasToken "shacl12-union"^^xsd:token ;
     rdfs:label "SHACL 1.2, all parts"@en ;
     dct:description "The six parts of SHACL 1.2 together. There is no single specification document. SPARQL 1.2 RL is not one of the parts."@en ;
-    conf:group conf:group-shacl12 ;
+    conf:group conf:group-shacl ;
+    artgov:inFamily <urn:uuid:e5876932-65ea-47cf-8ded-7f1b57184191> ;
     conf:status conf:working-draft ;
     conf:stability conf:draft ;
     dct:hasPart shp:core , shp:sparql , shp:node-expr , shp:rules , shp:profiling , shp:ui .
 
 # ----------------------------------------------------------------------
-# RIF and SPARQL 1.2 RL
+# W3C rule languages
 
 :rif-core
     a prof:Profile ;
@@ -1745,6 +1915,7 @@ shp:union
     rdfs:label "RIF Core"@en ;
     dct:description "Datalog with frames, IRIs, XML Schema datatypes and the built-in functions of RIF DTB."@en ;
     conf:group conf:group-rules ;
+    artgov:inFamily <urn:uuid:8ed8db03-2a34-4b74-a0d3-a7cfff9d472a> ;
     conf:status conf:recommendation ;
     conf:stability conf:stable ;
     dct:format fmt:RIF_XML ;
@@ -1761,6 +1932,7 @@ ent:RIF
     rdfs:label "RIF Core entailment in SPARQL"@en ;
     dct:description "The regime that a query uses with a RIF document. Not the language itself."@en ;
     conf:group conf:group-rules ;
+    artgov:inFamily <urn:uuid:8ed8db03-2a34-4b74-a0d3-a7cfff9d472a> ;
     conf:status conf:recommendation ;
     conf:stability conf:stable ;
     dct:requires :rif-core ;
@@ -1777,6 +1949,7 @@ ent:RIF
     rdfs:label "SPARQL 1.2 RL"@en ;
     dct:description "Rules in a syntax like SPARQL, with recursion, stratified negation, assignment, grouping and aggregates. Not related to OWL 2 RL."@en ;
     conf:group conf:group-rules ;
+    artgov:inFamily <urn:uuid:8ed8db03-2a34-4b74-a0d3-a7cfff9d472a> ;
     conf:status conf:working-draft ;
     conf:stability conf:draft ;
     prof:hasResource
@@ -1794,6 +1967,7 @@ ent:RIF
     rdfs:label "SPARQL 1.2 RL, well-formed"@en ;
     dct:description "Rules in which each variable has a value before it is used, and each blank node stays in one pattern (section 4.2)."@en ;
     conf:group conf:group-rules ;
+    artgov:inFamily <urn:uuid:8ed8db03-2a34-4b74-a0d3-a7cfff9d472a> ;
     conf:status conf:working-draft ;
     conf:stability conf:draft ;
     prof:isProfileOf :sparql12-rl ;
@@ -1810,6 +1984,7 @@ ent:RIF
     rdfs:label "SPARQL 1.2 RL, stratified"@en ;
     dct:description "Well-formed rules that fit in layers: no rule depends on its own result through a negation, an aggregate, a calculation or a new term (section 4.4)."@en ;
     conf:group conf:group-rules ;
+    artgov:inFamily <urn:uuid:8ed8db03-2a34-4b74-a0d3-a7cfff9d472a> ;
     conf:status conf:working-draft ;
     conf:stability conf:draft ;
     prof:isProfileOf :sparql12-rl-well-formed ;
@@ -1952,7 +2127,7 @@ ent:RIF
             prof:hasArtifact <https://w3c-cg.github.io/N3/reports/20230703/builtins.html> ] .
 
 # ----------------------------------------------------------------------
-# RDF syntaxes
+# RDF serialization formats
 
 # N-Triples "is an easy to parse line-based subset of Turtle", in 1.1 and in 1.2.
 
@@ -1962,6 +2137,7 @@ ent:RIF
     rdfs:label "RDF 1.1 Turtle"@en ;
     dct:description "Turtle without triple terms."@en ;
     conf:group conf:group-rdf-syntax ;
+    artgov:inFamily <urn:uuid:b23d1ccd-fcd0-49d4-8e04-92bd15857031> ;
     conf:status conf:recommendation ;
     conf:stability conf:stable ;
     prof:isProfileOf :rdf12-turtle ;
@@ -1980,6 +2156,7 @@ ent:RIF
     rdfs:label "RDF 1.2 Turtle"@en ;
     dct:description "Turtle with triple terms and base direction."@en ;
     conf:group conf:group-rdf-syntax ;
+    artgov:inFamily <urn:uuid:b23d1ccd-fcd0-49d4-8e04-92bd15857031> ;
     conf:status conf:working-draft ;
     conf:stability conf:draft ;
     dct:requires :rdf12 ;
@@ -1997,6 +2174,7 @@ ent:RIF
     rdfs:label "RDF 1.1 TriG"@en ;
     dct:description "TriG without triple terms."@en ;
     conf:group conf:group-rdf-syntax ;
+    artgov:inFamily <urn:uuid:b23d1ccd-fcd0-49d4-8e04-92bd15857031> ;
     conf:status conf:recommendation ;
     conf:stability conf:stable ;
     prof:isProfileOf :rdf12-trig ;
@@ -2015,6 +2193,7 @@ ent:RIF
     rdfs:label "RDF 1.2 TriG"@en ;
     dct:description "TriG with triple terms and base direction."@en ;
     conf:group conf:group-rdf-syntax ;
+    artgov:inFamily <urn:uuid:b23d1ccd-fcd0-49d4-8e04-92bd15857031> ;
     conf:status conf:working-draft ;
     conf:stability conf:draft ;
     dct:requires :rdf12 ;
@@ -2032,6 +2211,7 @@ ent:RIF
     rdfs:label "RDF 1.1 N-Triples"@en ;
     dct:description "N-Triples without triple terms."@en ;
     conf:group conf:group-rdf-syntax ;
+    artgov:inFamily <urn:uuid:b23d1ccd-fcd0-49d4-8e04-92bd15857031> ;
     conf:status conf:recommendation ;
     conf:stability conf:stable ;
     prof:isProfileOf :rdf11-turtle , :rdf12-n-triples ;
@@ -2050,6 +2230,7 @@ ent:RIF
     rdfs:label "RDF 1.2 N-Triples"@en ;
     dct:description "N-Triples with triple terms and base direction; also the canonical form."@en ;
     conf:group conf:group-rdf-syntax ;
+    artgov:inFamily <urn:uuid:b23d1ccd-fcd0-49d4-8e04-92bd15857031> ;
     conf:status conf:candidate-recommendation ;
     conf:stability conf:draft ;
     prof:isProfileOf :rdf12-turtle ;
@@ -2068,6 +2249,7 @@ ent:RIF
     rdfs:label "RDF 1.1 N-Quads"@en ;
     dct:description "N-Quads without triple terms."@en ;
     conf:group conf:group-rdf-syntax ;
+    artgov:inFamily <urn:uuid:b23d1ccd-fcd0-49d4-8e04-92bd15857031> ;
     conf:status conf:recommendation ;
     conf:stability conf:stable ;
     prof:isProfileOf :rdf12-n-quads ;
@@ -2086,6 +2268,7 @@ ent:RIF
     rdfs:label "RDF 1.2 N-Quads"@en ;
     dct:description "N-Quads with triple terms and base direction; also the canonical form."@en ;
     conf:group conf:group-rdf-syntax ;
+    artgov:inFamily <urn:uuid:b23d1ccd-fcd0-49d4-8e04-92bd15857031> ;
     conf:status conf:working-draft ;
     conf:stability conf:draft ;
     dct:requires :rdf12 ;
@@ -2103,6 +2286,7 @@ ent:RIF
     rdfs:label "RDF 1.1 RDF/XML"@en ;
     dct:description "RDF/XML without triple terms."@en ;
     conf:group conf:group-rdf-syntax ;
+    artgov:inFamily <urn:uuid:b23d1ccd-fcd0-49d4-8e04-92bd15857031> ;
     conf:status conf:recommendation ;
     conf:stability conf:stable ;
     prof:isProfileOf :rdf12-xml ;
@@ -2121,6 +2305,7 @@ ent:RIF
     rdfs:label "RDF 1.2 RDF/XML"@en ;
     dct:description "RDF/XML with triple terms and base direction."@en ;
     conf:group conf:group-rdf-syntax ;
+    artgov:inFamily <urn:uuid:b23d1ccd-fcd0-49d4-8e04-92bd15857031> ;
     conf:status conf:working-draft ;
     conf:stability conf:draft ;
     dct:requires :rdf12 ;
@@ -2138,6 +2323,7 @@ ent:RIF
     rdfs:label "JSON-LD 1.1"@en ;
     dct:description "The syntax. RDF in and out uses toRdf and fromRdf of the API."@en ;
     conf:group conf:group-rdf-syntax ;
+    artgov:inFamily <urn:uuid:b23d1ccd-fcd0-49d4-8e04-92bd15857031> ;
     conf:status conf:recommendation ;
     conf:stability conf:stable ;
     dct:requires :rdf11 ;
@@ -2155,6 +2341,7 @@ ent:RIF
     rdfs:label "JSON-LD 1.1 API"@en ;
     dct:description "Also expand, compact, flatten, remote documents and HTML."@en ;
     conf:group conf:group-rdf-syntax ;
+    artgov:inFamily <urn:uuid:b23d1ccd-fcd0-49d4-8e04-92bd15857031> ;
     conf:status conf:recommendation ;
     conf:stability conf:stable ;
     dct:requires :json-ld11 ;
@@ -2166,7 +2353,7 @@ ent:RIF
             rdfs:comment "1284 cases on 28 December 2026, with those about RDF"@en ] .
 
 # ----------------------------------------------------------------------
-# OWL syntaxes
+# OWL 2 syntaxes
 
 :owl2-functional
     a prof:Profile ;
@@ -2174,6 +2361,7 @@ ent:RIF
     rdfs:label "OWL 2 Functional-Style Syntax"@en ;
     dct:description "The text form of the structural specification."@en ;
     conf:group conf:group-owl-syntax ;
+    artgov:inFamily <urn:uuid:5baa5159-edc5-4688-9c7e-266da4b1f476> ;
     conf:status conf:recommendation ;
     conf:stability conf:stable ;
     dct:format fmt:OWL_Functional ;
@@ -2190,6 +2378,7 @@ ent:RIF
     rdfs:label "OWL 2 XML Serialization (OWL/XML)"@en ;
     dct:description "OWL in XML. Not RDF/XML."@en ;
     conf:group conf:group-owl-syntax ;
+    artgov:inFamily <urn:uuid:5baa5159-edc5-4688-9c7e-266da4b1f476> ;
     conf:status conf:recommendation ;
     conf:stability conf:stable ;
     dct:format fmt:OWL_XML ;
@@ -2203,6 +2392,7 @@ ent:RIF
     rdfs:label "OWL 2 Manchester Syntax"@en ;
     dct:description "A readable text form."@en ;
     conf:group conf:group-owl-syntax ;
+    artgov:inFamily <urn:uuid:5baa5159-edc5-4688-9c7e-266da4b1f476> ;
     conf:status conf:note ;
     conf:stability conf:stable ;
     dct:format fmt:OWL_Manchester ;
@@ -2216,6 +2406,7 @@ ent:RIF
     rdfs:label "OWL 2 Mapping to RDF Graphs"@en ;
     dct:description "From an ontology to RDF and back. Needed to compare the syntaxes."@en ;
     conf:group conf:group-owl-syntax ;
+    artgov:inFamily <urn:uuid:5baa5159-edc5-4688-9c7e-266da4b1f476> ;
     conf:status conf:recommendation ;
     conf:stability conf:stable ;
     prof:hasResource
@@ -2785,7 +2976,7 @@ ent:RIF
             prof:hasArtifact <https://docs.oxfordsemantic.tech/7.7/reasoning.html> ] .
 
 # ----------------------------------------------------------------------
-# Vocabularies
+# SKOS
 
 # A vocabulary is no language: a claim is about data that uses its words, or about a product that makes, reads or checks
 # such data. The specifications differ in what they say about conformance, and the description of each profile follows them:
@@ -2799,31 +2990,39 @@ ent:RIF
     prof:hasToken "skos"^^xsd:token ;
     rdfs:label "SKOS"@en ;
     dct:description "Lists of terms, such as a thesaurus or a classification. Data must not contradict the data model of SKOS, with its integrity conditions."@en ;
-    conf:group conf:group-vocabularies ;
+    conf:group conf:group-skos ;
+    artgov:inFamily <urn:uuid:762a8dc6-47eb-41d2-9567-130adf66e200> ;
     conf:status conf:recommendation ;
     conf:stability conf:draft ;
     prof:hasResource
         [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
             prof:hasArtifact <https://www.w3.org/TR/2009/REC-skos-reference-20090818/> ] .
 
+# ----------------------------------------------------------------------
+# DCMI Metadata Terms
+
 :dcmi-terms-2020
     a prof:Profile ;
     prof:hasToken "dcmi-terms-2020"^^xsd:token ;
     rdfs:label "DCMI Metadata Terms"@en ;
     dct:description "Title, creator, date, licence and other words to describe anything: the Dublin Core. The specification has no conditions for conformance."@en ;
-    conf:group conf:group-vocabularies ;
+    conf:group conf:group-dcmi ;
     conf:status conf:dcmi-recommendation ;
     conf:stability conf:draft ;
     prof:hasResource
         [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
             prof:hasArtifact <https://www.dublincore.org/specifications/dublin-core/dcmi-terms/2020-01-20/> ] .
 
+# ----------------------------------------------------------------------
+# Datasets and profiles
+
 :dcat2
     a prof:Profile ;
     prof:hasToken "dcat2"^^xsd:token ;
     rdfs:label "DCAT 2"@en ;
     dct:description "Catalogues of datasets and data services. W3C has marked it as superseded by DCAT 3."@en ;
-    conf:group conf:group-vocabularies ;
+    conf:group conf:group-datasets-and-profiles ;
+    artgov:inFamily <urn:uuid:a92f4359-0cbc-4ce2-8945-16f541c48484> ;
     conf:status conf:recommendation ;
     conf:stability conf:draft ;
     prof:hasResource
@@ -2835,7 +3034,8 @@ ent:RIF
     prof:hasToken "dcat3"^^xsd:token ;
     rdfs:label "DCAT 3"@en ;
     dct:description "Catalogues of datasets and data services, with versions and series of datasets. The specification has four conditions for a catalogue."@en ;
-    conf:group conf:group-vocabularies ;
+    conf:group conf:group-datasets-and-profiles ;
+    artgov:inFamily <urn:uuid:a92f4359-0cbc-4ce2-8945-16f541c48484> ;
     conf:status conf:recommendation ;
     conf:stability conf:draft ;
     dct:replaces :dcat2 ;
@@ -2843,12 +3043,29 @@ ent:RIF
         [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
             prof:hasArtifact <https://www.w3.org/TR/2024/REC-vocab-dcat-3-20240822/> ] .
 
+:prof
+    a prof:Profile ;
+    prof:hasToken "prof"^^xsd:token ;
+    rdfs:label "PROF"@en ;
+    dct:description "Profiles of standards, how they relate, and which files belong to them. This list is written with it."@en ;
+    conf:group conf:group-datasets-and-profiles ;
+    artgov:inFamily <urn:uuid:a92f4359-0cbc-4ce2-8945-16f541c48484> ;
+    conf:status conf:note ;
+    conf:stability conf:draft ;
+    prof:hasResource
+        [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
+            prof:hasArtifact <https://www.w3.org/TR/2019/NOTE-dx-prof-20191218/> ] .
+
+# ----------------------------------------------------------------------
+# OMG Data Product Ontology (DPROD)
+
 :dprod10
     a prof:Profile ;
     prof:hasToken "dprod10"^^xsd:token ;
     rdfs:label "DPROD 1.0"@en ;
     dct:description "Data products: their owner, purpose, status, and the data that goes in and out. A data product conforms if it satisfies the SHACL shapes of the specification."@en ;
-    conf:group conf:group-vocabularies ;
+    conf:group conf:group-dprod ;
+    artgov:inFamily <urn:uuid:36165ab5-6c9a-4b70-831c-7eddb55bdfa1> ;
     conf:status conf:beta-specification ;
     conf:stability conf:draft ;
     prof:hasResource
@@ -2858,12 +3075,16 @@ ent:RIF
             prof:hasArtifact <https://www.omg.org/spec/DPROD/20260601/dprod-shapes.ttl> ;
             rdfs:comment "the SHACL shapes that define conformance, not a list of test cases"@en ] .
 
+# ----------------------------------------------------------------------
+# Provenance
+
 :prov-o
     a prof:Profile ;
     prof:hasToken "prov-o"^^xsd:token ;
     rdfs:label "PROV-O"@en ;
     dct:description "Where something came from: who made it, when, with what, and from what."@en ;
-    conf:group conf:group-vocabularies ;
+    conf:group conf:group-provenance ;
+    artgov:inFamily <urn:uuid:e1b8e1d2-49db-480f-a985-c1df23b57a71> ;
     conf:status conf:recommendation ;
     conf:stability conf:draft ;
     prof:hasResource
@@ -2875,7 +3096,8 @@ ent:RIF
     prof:hasToken "prov-constraints"^^xsd:token ;
     rdfs:label "PROV-CONSTRAINTS"@en ;
     dct:description "Which descriptions of an origin are valid. For example, nothing is used before it exists."@en ;
-    conf:group conf:group-vocabularies ;
+    conf:group conf:group-provenance ;
+    artgov:inFamily <urn:uuid:e1b8e1d2-49db-480f-a985-c1df23b57a71> ;
     conf:status conf:recommendation ;
     conf:stability conf:draft ;
     prof:hasResource
@@ -2885,12 +3107,16 @@ ent:RIF
             prof:hasArtifact <https://dvcs.w3.org/hg/prov/raw-file/default/testcases/process.html> ;
             rdfs:comment "238 cases on 30 December 2026: valid 176, not valid 62"@en ] .
 
+# ----------------------------------------------------------------------
+# Policies
+
 <http://www.w3.org/ns/odrl/2/core>
     a prof:Profile ;
     prof:hasToken "odrl22-core"^^xsd:token ;
     rdfs:label "ODRL 2.2 Core"@en ;
     dct:description "What may, must not and must be done with something, with only the core words of ODRL."@en ;
-    conf:group conf:group-vocabularies ;
+    conf:group conf:group-policies ;
+    artgov:inFamily <urn:uuid:3626d899-40ba-46fd-9f1a-9172b346ed84> ;
     conf:status conf:recommendation ;
     conf:stability conf:draft ;
     prof:isProfileOf :odrl22 ;
@@ -2903,36 +3129,32 @@ ent:RIF
     prof:hasToken "odrl22"^^xsd:token ;
     rdfs:label "ODRL 2.2"@en ;
     dct:description "Policies with the core words of ODRL and also its common words, such as kinds of actions and limits in time."@en ;
-    conf:group conf:group-vocabularies ;
+    conf:group conf:group-policies ;
+    artgov:inFamily <urn:uuid:3626d899-40ba-46fd-9f1a-9172b346ed84> ;
     conf:status conf:recommendation ;
     conf:stability conf:draft ;
     prof:hasResource
         [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
             prof:hasArtifact <https://www.w3.org/TR/2018/REC-odrl-vocab-20180215/> ] .
 
-:prof
-    a prof:Profile ;
-    prof:hasToken "prof"^^xsd:token ;
-    rdfs:label "PROF"@en ;
-    dct:description "Profiles of standards, how they relate, and which files belong to them. This list is written with it."@en ;
-    conf:group conf:group-vocabularies ;
-    conf:status conf:note ;
-    conf:stability conf:draft ;
-    prof:hasResource
-        [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
-            prof:hasArtifact <https://www.w3.org/TR/2019/NOTE-dx-prof-20191218/> ] .
+# ----------------------------------------------------------------------
+# Test results
 
 :earl10
     a prof:Profile ;
     prof:hasToken "earl10"^^xsd:token ;
     rdfs:label "EARL 1.0"@en ;
     dct:description "Results of tests: who tested what, against what, and the outcome. The conditions for a report are in the Developer Guide."@en ;
-    conf:group conf:group-vocabularies ;
+    conf:group conf:group-test-results ;
+    artgov:inFamily <urn:uuid:d2c174e1-4bfa-41b3-8e7c-942a27bd5aa2> ;
     conf:status conf:note ;
     conf:stability conf:draft ;
     prof:hasResource
         [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
             prof:hasArtifact <https://www.w3.org/TR/2017/NOTE-EARL10-Schema-20170202/> ] .
+
+# ----------------------------------------------------------------------
+# Financial Industry Business Ontology (FIBO)
 
 # FIBO comes in two forms: the parts that OMG published as formal specifications, and the whole ontology that the EDM Council
 # publishes each quarter. A quarter is a version, so it is in the token. The other parts of OMG take the meaning of conformance
@@ -2943,7 +3165,8 @@ ent:RIF
     prof:hasToken "fibo-fnd12"^^xsd:token ;
     rdfs:label "FIBO Foundations 1.2"@en ;
     dct:description "The general words that the other parts of FIBO build on: parties, agreements, ownership, control, money and dates. It also says what it means to conform to FIBO."@en ;
-    conf:group conf:group-vocabularies ;
+    conf:group conf:group-fibo ;
+    artgov:inFamily <urn:uuid:a883a9e0-bc2d-4bff-a541-b31f87117e00> ;
     conf:status conf:formal-specification ;
     conf:stability conf:draft ;
     prof:hasResource
@@ -2955,7 +3178,8 @@ ent:RIF
     prof:hasToken "fibo-be11"^^xsd:token ;
     rdfs:label "FIBO Business Entities 1.1"@en ;
     dct:description "Companies and other organizations: their legal form, who owns them and who controls them."@en ;
-    conf:group conf:group-vocabularies ;
+    conf:group conf:group-fibo ;
+    artgov:inFamily <urn:uuid:a883a9e0-bc2d-4bff-a541-b31f87117e00> ;
     conf:status conf:formal-specification ;
     conf:stability conf:draft ;
     prof:hasResource
@@ -2967,7 +3191,8 @@ ent:RIF
     prof:hasToken "fibo-fbc10"^^xsd:token ;
     rdfs:label "FIBO Financial Business and Commerce 1.0"@en ;
     dct:description "Financial products and services, the companies that offer them, and the supervisors."@en ;
-    conf:group conf:group-vocabularies ;
+    conf:group conf:group-fibo ;
+    artgov:inFamily <urn:uuid:a883a9e0-bc2d-4bff-a541-b31f87117e00> ;
     conf:status conf:formal-specification ;
     conf:stability conf:draft ;
     prof:hasResource
@@ -2979,7 +3204,8 @@ ent:RIF
     prof:hasToken "fibo-ind10"^^xsd:token ;
     rdfs:label "FIBO Indices and Indicators 1.0"@en ;
     dct:description "Interest rates, exchange rates, market indices and figures about the economy."@en ;
-    conf:group conf:group-vocabularies ;
+    conf:group conf:group-fibo ;
+    artgov:inFamily <urn:uuid:a883a9e0-bc2d-4bff-a541-b31f87117e00> ;
     conf:status conf:formal-specification ;
     conf:stability conf:draft ;
     prof:hasResource
@@ -2991,7 +3217,8 @@ ent:RIF
     prof:hasToken "fibo-2026q3"^^xsd:token ;
     rdfs:label "FIBO, third quarter of 2026"@en ;
     dct:description "The whole Financial Industry Business Ontology as the EDM Council published it for that quarter, with parts that OMG has not published, such as loans, securities and derivatives. The release has no conditions for conformance of its own."@en ;
-    conf:group conf:group-vocabularies ;
+    conf:group conf:group-fibo ;
+    artgov:inFamily <urn:uuid:a883a9e0-bc2d-4bff-a541-b31f87117e00> ;
     conf:status conf:community-specification ;
     conf:stability conf:draft ;
     prof:hasResource

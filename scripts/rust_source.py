@@ -60,9 +60,9 @@ class RustSource:
             raise ValueError('the profiles of a group are not together, in the order of the groups')
         files = {self.file_name(name) + '.rs': self.enumeration(name, list(terms.values()), purpose)
                  for name, (terms, purpose) in self.lists.items()}
-        modules = [(self.module_name(token), profiles) for token, profiles in groups.items()]
-        for token, profiles in groups.items():
-            files[self.module_name(token) + '.rs'] = self.profiles(profiles)
+        modules = [part for token, some in groups.items() for part in self.parts(token, some)]
+        for name, profiles in modules:
+            files[name + '.rs'] = self.profiles(profiles)
         homes = {}
         for address in self.data.documents:
             homes.setdefault(self.document_home(address), []).append(address)
@@ -78,6 +78,12 @@ class RustSource:
     @staticmethod
     def module_name(group: str) -> str:
         return 'profiles_' + group.replace('-', '_')
+
+    @classmethod
+    def parts(cls, group: str, profiles: list[Profile]) -> list[tuple[str, list[Profile]]]:
+        """The files of a group: more than one if it is large, so that each file stays small."""
+        return [(cls.module_name(group) + (f'_{start // 12 + 1}' if start else ''),
+                 profiles[start:start + 12]) for start in range(0, len(profiles), 12)]
 
     def module(self, modules, homes) -> str:
         lines = ['//! Code that `scripts/generate.py` makes from `profiles.ttl`.\n']

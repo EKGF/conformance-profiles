@@ -1,6 +1,6 @@
 ---
 title: "SPARQL 1.1 results in XML"
-nav_order: 6
+nav_order: 13
 permalink: /sparql11-results-xml/
 grapharch:
   subject: "https://ekgf.org/conformance-profiles/sparql11-results-xml"
@@ -22,7 +22,7 @@ It is the oldest of the formats for answers. Choose it if your tools already wor
 | **Token** | `sparql11-results-xml` |
 | **Address** | `https://ekgf.org/conformance-profiles/sparql11-results-xml` |
 | **Family** | [SPARQL](../../families/sparql.md) |
-| **Group** | [SPARQL 1.0 and 1.1](../terms.md#group-sparql11) |
+| **Group** | [SPARQL result formats](../terms.md#group-sparql-results) ([registered family](https://github.com/EKGF/ekg-ontologies/blob/main/dataset/well-known-families.ttl)) |
 | **Status** | [Recommendation](../terms.md#recommendation) |
 | **Token is** | [stable](../terms.md#stable) |
 | **Specification** | [SPARQL Query Results XML Format](https://www.w3.org/TR/2013/REC-rdf-sparql-XMLres-20130321/) (version second edition, 2013-03-21) |

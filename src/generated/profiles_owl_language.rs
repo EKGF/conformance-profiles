@@ -2,7 +2,7 @@
 
 use {
     super::{
-        documents_datatypes::REC_OWL2_PROFILES_20121211,
+        documents_entailment::REC_OWL2_PROFILES_20121211,
         documents_owl_language::{
             REC_OWL2_CONFORMANCE_20121211,
             REC_OWL2_SYNTAX_20121211,

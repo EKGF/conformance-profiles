@@ -22,7 +22,7 @@ It is new as a document: the first draft is of 17 September 2026. The idea comes
 | **Token** | `shacl12-inference-rules` |
 | **Address** | `http://www.w3.org/ns/shacl/profile/rules` (of the publisher of the specification) |
 | **Family** | [SHACL](../../families/shacl.md) |
-| **Group** | [SHACL 1.2](../terms.md#group-shacl12) |
+| **Group** | [SHACL](../terms.md#group-shacl) ([registered family](https://github.com/EKGF/ekg-ontologies/blob/main/dataset/well-known-families.ttl)) |
 | **Status** | [Working Draft](../terms.md#working-draft) |
 | **Token is** | [draft](../terms.md#draft) |
 | **Specification** | [SHACL 1.2 Inference Rules](https://www.w3.org/TR/2026/WD-shacl12-inference-rules-20261218/) (version 1.2, 2026-12-18) |

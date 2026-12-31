@@ -22,7 +22,7 @@ This is the version that the working group of W3C planned for SHACL 1.2. It took
 | **Token** | `shacl12-compact-syntax` |
 | **Address** | `https://ekgf.org/conformance-profiles/shacl12-compact-syntax` |
 | **Family** | [SHACL](../../families/shacl.md) |
-| **Group** | [SHACL 1.2](../terms.md#group-shacl12) |
+| **Group** | [SHACL](../terms.md#group-shacl) ([registered family](https://github.com/EKGF/ekg-ontologies/blob/main/dataset/well-known-families.ttl)) |
 | **Status** | [Editor's Draft](../terms.md#editors-draft) |
 | **Token is** | [draft](../terms.md#draft) |
 | **Specification** | [SHACL Compact Syntax](https://w3c.github.io/data-shapes/shacl12-cs/) (version 1.2, 2025-08-04) |

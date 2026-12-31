@@ -18,6 +18,8 @@ use {
 use super::documents_entailment::CRD_RDF12_SEMANTICS_20261217;
 
 impl Profile {
+    /// Datatypes that RDF 1.1 requires. xsd:string, rdf:langString.
+    pub const DATATYPES_RDF11: Self = Self::numbered(8);
     /// Datatype entailment (any version). Entailment with a set D of recognized
     /// datatypes. D is a parameter, so a test has to name it. The IRI has no
     /// version; the specification named here is the current Recommendation.
@@ -215,6 +217,28 @@ pub(super) static RECORDS: &[Record] = &[
         )),
         compatibility: None,
         is_profile_of: &[Profile::RDF11_RDF_ENTAILMENT, Profile::RDFS],
+        requires:      &[],
+        parts:         &[],
+        replaces:      &[],
+        close_to:      &[],
+    },
+    Record {
+        token:         "datatypes-rdf11",
+        iri:           Iri::new(
+            "https://ekgf.org/conformance-profiles/datatypes-rdf11",
+        ),
+        label:         "Datatypes that RDF 1.1 requires",
+        description:   "xsd:string, rdf:langString.",
+        group:         Group::Entailment,
+        status:        Status::Recommendation,
+        stability:     Stability::Stable,
+        options:       &[],
+        specification: Some(Specification::new(
+            &REC_RDF11_MT_20140225,
+            Iri::new("https://www.w3.org/TR/2014/REC-rdf11-mt-20140225/"),
+        )),
+        compatibility: None,
+        is_profile_of: &[],
         requires:      &[],
         parts:         &[],
         replaces:      &[],

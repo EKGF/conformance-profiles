@@ -24,7 +24,7 @@ In a test, say what must be right: the whole report, or only the answer yes or n
 | **Token** | `shacl10-core` |
 | **Address** | `https://ekgf.org/conformance-profiles/shacl10-core` |
 | **Family** | [SHACL](../../families/shacl.md) |
-| **Group** | [SHACL 1.0](../terms.md#group-shacl10) |
+| **Group** | [SHACL](../terms.md#group-shacl) ([registered family](https://github.com/EKGF/ekg-ontologies/blob/main/dataset/well-known-families.ttl)) |
 | **Status** | [Recommendation](../terms.md#recommendation) |
 | **Token is** | [stable](../terms.md#stable) |
 | **Specification** | [Shapes Constraint Language (SHACL)](https://www.w3.org/TR/2017/REC-shacl-20170720/#core-components) (version 1.0, 2017-07-20) |

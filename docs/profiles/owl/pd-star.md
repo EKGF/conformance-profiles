@@ -22,7 +22,7 @@ It is not a standard, but it was one of the inspirations for [`owl2-rl-rdf-rules
 | **Token** | `pd-star` |
 | **Address** | `https://ekgf.org/conformance-profiles/pd-star` |
 | **Family** | [OWL 2](../../families/owl.md) |
-| **Group** | [OWL semantics and rules](../terms.md#group-owl-semantics) |
+| **Group** | [OWL 2 semantics](../terms.md#group-owl-semantics) |
 | **Status** | [no standard](../terms.md#no-standard) |
 | **Token is** | [draft](../terms.md#draft) |
 | **Specification** | [Completeness, decidability and complexity of entailment for RDF Schema and a semantic extension involving the OWL vocabulary](https://doi.org/10.1016/j.websem.2005.06.001) (2005-10) |

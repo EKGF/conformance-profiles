@@ -22,7 +22,7 @@ Every program for this profile knows two datatypes: plain text, and text with a 
 | **Token** | `rdf11-rdf-entailment` |
 | **Address** | `https://ekgf.org/conformance-profiles/rdf11-rdf-entailment` |
 | **Family** | [RDFS and what follows](../../families/rdfs.md) |
-| **Group** | [RDF and RDFS entailment](../terms.md#group-entailment) |
+| **Group** | [RDFS and entailment](../terms.md#group-entailment) ([registered family](https://github.com/EKGF/ekg-ontologies/blob/main/dataset/well-known-families.ttl)) |
 | **Status** | [Recommendation](../terms.md#recommendation) |
 | **Token is** | [stable](../terms.md#stable) |
 | **Specification** | [RDF 1.1 Semantics](https://www.w3.org/TR/2014/REC-rdf11-mt-20140225/) (version 1.1, 2014-02-25) |

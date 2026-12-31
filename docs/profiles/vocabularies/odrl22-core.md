@@ -1,6 +1,6 @@
 ---
 title: "ODRL 2.2 Core"
-nav_order: 8
+nav_order: 9
 permalink: /odrl22-core/
 grapharch:
   subject: "http://www.w3.org/ns/odrl/2/core"
@@ -24,7 +24,7 @@ More on the page [Shared vocabularies](../../families/vocabularies.md).
 | **Token** | `odrl22-core` |
 | **Address** | `http://www.w3.org/ns/odrl/2/core` (of the publisher of the specification) |
 | **Family** | [Shared vocabularies](../../families/vocabularies.md) |
-| **Group** | [Vocabularies](../terms.md#group-vocabularies) |
+| **Group** | [Policies](../terms.md#group-policies) ([registered family](https://github.com/EKGF/ekg-ontologies/blob/main/dataset/well-known-families.ttl)) |
 | **Status** | [Recommendation](../terms.md#recommendation) |
 | **Token is** | [draft](../terms.md#draft) |
 | **Specification** | [ODRL Information Model 2.2](https://www.w3.org/TR/2018/REC-odrl-model-20180215/) (2018-02-15) |

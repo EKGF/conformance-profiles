@@ -2,7 +2,7 @@
 
 use {
     super::{
-        documents_datatypes::REC_OWL2_PROFILES_20121211,
+        documents_entailment::REC_OWL2_PROFILES_20121211,
         documents_owl_semantics::{
             REC_OWL2_DIRECT_SEMANTICS_20121211,
             REC_OWL2_RDF_BASED_SEMANTICS_20121211,

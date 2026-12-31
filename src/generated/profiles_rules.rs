@@ -3,7 +3,7 @@
 use {
     super::{
         documents_rules::REC_RIF_CORE_20130205,
-        documents_sparql11::REC_SPARQL11_ENTAILMENT_20130321,
+        documents_sparql_query::REC_SPARQL11_ENTAILMENT_20130321,
     },
     crate::{
         Group,

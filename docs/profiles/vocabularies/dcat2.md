@@ -24,7 +24,7 @@ More on the page [Shared vocabularies](../../families/vocabularies.md).
 | **Token** | `dcat2` |
 | **Address** | `https://ekgf.org/conformance-profiles/dcat2` |
 | **Family** | [Shared vocabularies](../../families/vocabularies.md) |
-| **Group** | [Vocabularies](../terms.md#group-vocabularies) |
+| **Group** | [Datasets and profiles](../terms.md#group-datasets-and-profiles) ([registered family](https://github.com/EKGF/ekg-ontologies/blob/main/dataset/well-known-families.ttl)) |
 | **Status** | [Recommendation](../terms.md#recommendation) |
 | **Token is** | [draft](../terms.md#draft) |
 | **Specification** | [Data Catalog Vocabulary (DCAT) - Version 2](https://www.w3.org/TR/2020/REC-vocab-dcat-2-20200204/) (2020-02-04) |

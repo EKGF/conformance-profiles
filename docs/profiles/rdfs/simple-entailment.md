@@ -24,7 +24,7 @@ This profile has no version. If you test, use [`rdf11-simple-entailment`](rdf11-
 | **Token** | `simple-entailment` |
 | **Address** | `http://www.w3.org/ns/entailment/Simple` (of the publisher of the specification) |
 | **Family** | [RDFS and what follows](../../families/rdfs.md) |
-| **Group** | [RDF and RDFS entailment](../terms.md#group-entailment) |
+| **Group** | [RDFS and entailment](../terms.md#group-entailment) ([registered family](https://github.com/EKGF/ekg-ontologies/blob/main/dataset/well-known-families.ttl)) |
 | **Status** | [Recommendation](../terms.md#recommendation) |
 | **Token is** | [stable](../terms.md#stable) |
 | **Specification** | [RDF 1.1 Semantics](https://www.w3.org/TR/2014/REC-rdf11-mt-20140225/) (version 1.1, 2014-02-25) |

@@ -30,7 +30,7 @@ The text has four conditions for a catalogue. In short: it is organized in datas
 | **Token** | `dcat3` |
 | **Address** | `https://ekgf.org/conformance-profiles/dcat3` |
 | **Family** | [Shared vocabularies](../../families/vocabularies.md) |
-| **Group** | [Vocabularies](../terms.md#group-vocabularies) |
+| **Group** | [Datasets and profiles](../terms.md#group-datasets-and-profiles) ([registered family](https://github.com/EKGF/ekg-ontologies/blob/main/dataset/well-known-families.ttl)) |
 | **Status** | [Recommendation](../terms.md#recommendation) |
 | **Token is** | [draft](../terms.md#draft) |
 | **Specification** | [Data Catalog Vocabulary (DCAT) - Version 3](https://www.w3.org/TR/2024/REC-vocab-dcat-3-20240822/) (2024-08-22) |

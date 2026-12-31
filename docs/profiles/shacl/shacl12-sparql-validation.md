@@ -22,7 +22,7 @@ It is one of the three parts of [`shacl12-sparql`](shacl12-sparql.md), and the o
 | **Token** | `shacl12-sparql-validation` |
 | **Address** | `https://ekgf.org/conformance-profiles/shacl12-sparql-validation` |
 | **Family** | [SHACL](../../families/shacl.md) |
-| **Group** | [SHACL 1.2](../terms.md#group-shacl12) |
+| **Group** | [SHACL](../terms.md#group-shacl) ([registered family](https://github.com/EKGF/ekg-ontologies/blob/main/dataset/well-known-families.ttl)) |
 | **Status** | [Working Draft](../terms.md#working-draft) |
 | **Token is** | [draft](../terms.md#draft) |
 | **Specification** | [SHACL 1.2 SPARQL-Related Features](https://www.w3.org/TR/2026/WD-shacl12-sparql-20261119/) (version 1.2, 2026-11-19) |

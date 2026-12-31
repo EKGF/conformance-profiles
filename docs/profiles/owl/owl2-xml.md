@@ -22,7 +22,7 @@ Don't mix it up with RDF/XML ([`rdf11-xml`](../rdf/rdf11-xml.md)). Both are XML 
 | **Token** | `owl2-xml` |
 | **Address** | `https://ekgf.org/conformance-profiles/owl2-xml` |
 | **Family** | [OWL 2](../../families/owl.md) |
-| **Group** | [OWL syntaxes](../terms.md#group-owl-syntax) |
+| **Group** | [OWL 2 syntaxes](../terms.md#group-owl-syntax) ([registered family](https://github.com/EKGF/ekg-ontologies/blob/main/dataset/well-known-families.ttl)) |
 | **Status** | [Recommendation](../terms.md#recommendation) |
 | **Token is** | [stable](../terms.md#stable) |
 | **Specification** | [OWL 2 Web Ontology Language XML Serialization](https://www.w3.org/TR/2012/REC-owl2-xml-serialization-20121211/) (version 2 (second edition), 2012-12-11) |

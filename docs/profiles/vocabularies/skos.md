@@ -36,7 +36,7 @@ More on the page [Shared vocabularies](../../families/vocabularies.md).
 | **Token** | `skos` |
 | **Address** | `https://ekgf.org/conformance-profiles/skos` |
 | **Family** | [Shared vocabularies](../../families/vocabularies.md) |
-| **Group** | [Vocabularies](../terms.md#group-vocabularies) |
+| **Group** | [SKOS](../terms.md#group-skos) ([registered family](https://github.com/EKGF/ekg-ontologies/blob/main/dataset/well-known-families.ttl)) |
 | **Status** | [Recommendation](../terms.md#recommendation) |
 | **Token is** | [draft](../terms.md#draft) |
 | **Specification** | [SKOS Simple Knowledge Organization System Reference](https://www.w3.org/TR/2009/REC-skos-reference-20090818/) (2009-08-18) |

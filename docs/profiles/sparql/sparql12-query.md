@@ -1,6 +1,6 @@
 ---
 title: "SPARQL 1.2 Query"
-nav_order: 12
+nav_order: 6
 permalink: /sparql12-query/
 grapharch:
   subject: "https://ekgf.org/conformance-profiles/sparql12-query"
@@ -27,7 +27,7 @@ A product without triple terms can claim [`sparql12-query-basic`](sparql12-query
 | **Token** | `sparql12-query` |
 | **Address** | `https://ekgf.org/conformance-profiles/sparql12-query` |
 | **Family** | [SPARQL](../../families/sparql.md) |
-| **Group** | [SPARQL 1.2](../terms.md#group-sparql12) |
+| **Group** | [SPARQL query and update](../terms.md#group-sparql-query) ([registered family](https://github.com/EKGF/ekg-ontologies/blob/main/dataset/well-known-families.ttl)) |
 | **Status** | [Working Draft](../terms.md#working-draft) |
 | **Token is** | [draft](../terms.md#draft) |
 | **Specification** | [SPARQL 1.2 Query Language](https://www.w3.org/TR/2026/WD-sparql12-query-20261222/) (version 1.2, 2026-12-22) |

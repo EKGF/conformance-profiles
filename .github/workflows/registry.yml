@@ -1,0 +1,21 @@
+name: Registry
+# The families here and in the registry of the EKGF (EKGF/ekg-ontologies) must be the same. A change there
+# starts nothing here, so this also looks every day.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "17 5 * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  families:
+    name: compare the families with the registry
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - run: pipx run scripts/compare_with_registry.py

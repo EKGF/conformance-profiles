@@ -1,6 +1,6 @@
 ---
 title: "PROV-O"
-nav_order: 6
+nav_order: 7
 permalink: /prov-o/
 grapharch:
   subject: "https://ekgf.org/conformance-profiles/prov-o"
@@ -30,7 +30,7 @@ More on the page [Shared vocabularies](../../families/vocabularies.md).
 | **Token** | `prov-o` |
 | **Address** | `https://ekgf.org/conformance-profiles/prov-o` |
 | **Family** | [Shared vocabularies](../../families/vocabularies.md) |
-| **Group** | [Vocabularies](../terms.md#group-vocabularies) |
+| **Group** | [Provenance](../terms.md#group-provenance) ([registered family](https://github.com/EKGF/ekg-ontologies/blob/main/dataset/well-known-families.ttl)) |
 | **Status** | [Recommendation](../terms.md#recommendation) |
 | **Token is** | [draft](../terms.md#draft) |
 | **Specification** | [PROV-O: The PROV Ontology](https://www.w3.org/TR/2013/REC-prov-o-20130430/) (2013-04-30) |

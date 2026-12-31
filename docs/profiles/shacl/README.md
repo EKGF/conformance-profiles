@@ -11,9 +11,7 @@ description: "The profiles of the family \"SHACL\"."
 
 Shapes that data must have. More on the page [SHACL](../../families/shacl.md).
 
-## SHACL 1.0
-
-Validation with SHACL of 2017 and its extensions.
+Validation with SHACL 1.0 of 2017 and its extensions, and the parts of SHACL 1.2.
 
 | Profile and token | Status | Token is | Publisher |
 | --- | --- | --- | --- |
@@ -22,13 +20,6 @@ Validation with SHACL of 2017 and its extensions.
 | [SHACL Advanced Features](shacl10-af.md) `shacl10-af` | [Note](../terms.md#note) | [stable](../terms.md#stable) | [W3C](../terms.md#publisher-w3c) |
 | [SHACL JavaScript Extensions](shacl10-js.md) `shacl10-js` | [Note](../terms.md#note) | [stable](../terms.md#stable) | [W3C](../terms.md#publisher-w3c) |
 | [SHACL Compact Syntax](shacl10-compact-syntax.md) `shacl10-compact-syntax` | [Community Group report](../terms.md#community-group-report) | [draft](../terms.md#draft) | [W3C SHACL Community Group](../terms.md#publisher-shacl-community-group) |
-
-## SHACL 1.2
-
-The parts of SHACL 1.2.
-
-| Profile and token | Status | Token is | Publisher |
-| --- | --- | --- | --- |
 | [SHACL 1.2 Core](shacl12-core.md) `shacl12-core` | [Working Draft](../terms.md#working-draft) | [draft](../terms.md#draft) | [W3C](../terms.md#publisher-w3c) |
 | [SHACL 1.2 SPARQL-Related Features](shacl12-sparql.md) `shacl12-sparql` | [Working Draft](../terms.md#working-draft) | [draft](../terms.md#draft) | [W3C](../terms.md#publisher-w3c) |
 | [SHACL 1.2 SPARQL, validation](shacl12-sparql-validation.md) `shacl12-sparql-validation` | [Working Draft](../terms.md#working-draft) | [draft](../terms.md#draft) | [W3C](../terms.md#publisher-w3c) |

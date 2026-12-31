@@ -23,7 +23,7 @@ Which OWL 2 ontologies are allowed.
 | [OWL 2 QL](owl2-ql.md) `owl2-ql` | [Recommendation](../terms.md#recommendation) | [stable](../terms.md#stable) | [W3C](../terms.md#publisher-w3c) |
 | [OWL 2 RL](owl2-rl.md) `owl2-rl` | [Recommendation](../terms.md#recommendation) | [stable](../terms.md#stable) | [W3C](../terms.md#publisher-w3c) |
 
-## OWL semantics and rules
+## OWL 2 semantics
 
 What follows from an OWL ontology.
 
@@ -35,7 +35,7 @@ What follows from an OWL ontology.
 | [OWL 2 RL/RDF rules with RDFS](owl2-rl-rdf-rules-rdfs.md) `owl2-rl-rdf-rules-rdfs` | [no standard](../terms.md#no-standard) | [draft](../terms.md#draft) | [W3C](../terms.md#publisher-w3c) |
 | [pD\* (ter Horst)](pd-star.md) `pd-star` | [no standard](../terms.md#no-standard) | [draft](../terms.md#draft) | [Elsevier](../terms.md#publisher-elsevier) |
 
-## OWL syntaxes
+## OWL 2 syntaxes
 
 Text formats for OWL 2 ontologies.
 

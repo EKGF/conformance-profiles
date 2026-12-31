@@ -11,9 +11,9 @@ description: "The profiles of the family \"Rules and Datalog\"."
 
 "If this, then that", from simple rules to calculations. More on the page [Rules and Datalog](../../families/rules.md).
 
-## RIF and SPARQL 1.2 RL
+## W3C rule languages
 
-Rule languages of the W3C.
+RIF and SPARQL 1.2 RL.
 
 | Profile and token | Status | Token is | Publisher |
 | --- | --- | --- | --- |

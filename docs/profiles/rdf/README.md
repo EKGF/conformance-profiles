@@ -22,7 +22,7 @@ Graphs and datasets: which kinds of statements can be in the data.
 | [RDF 1.2 Full](rdf12.md) `rdf12` | [Candidate Recommendation Draft](../terms.md#candidate-recommendation-draft) | [draft](../terms.md#draft) | [W3C](../terms.md#publisher-w3c) |
 | [RDF-star and SPARQL-star](rdf-star-2021.md) `rdf-star-2021` | [Community Group report](../terms.md#community-group-report) | [draft](../terms.md#draft) | [W3C RDF-DEV Community Group](../terms.md#publisher-rdf-dev-community-group) |
 
-## RDF syntaxes
+## RDF serialization formats
 
 Text formats for RDF graphs and datasets.
 

@@ -22,7 +22,7 @@ Most of W3C's tests for the meaning of RDF 1.2 are about this step. Name the dat
 | **Token** | `rdf12-simple-entailment` |
 | **Address** | `https://ekgf.org/conformance-profiles/rdf12-simple-entailment` |
 | **Family** | [RDFS and what follows](../../families/rdfs.md) |
-| **Group** | [RDF and RDFS entailment](../terms.md#group-entailment) |
+| **Group** | [RDFS and entailment](../terms.md#group-entailment) ([registered family](https://github.com/EKGF/ekg-ontologies/blob/main/dataset/well-known-families.ttl)) |
 | **Status** | [Candidate Recommendation Draft](../terms.md#candidate-recommendation-draft) |
 | **Token is** | [draft](../terms.md#draft) |
 | **Specification** | [RDF 1.2 Semantics](https://www.w3.org/TR/2026/CRD-rdf12-semantics-20261217/) (version 1.2, 2026-12-17) |

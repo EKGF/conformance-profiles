@@ -30,7 +30,7 @@ It is a draft of a community, not a standard. A new version for SHACL 1.2 was pl
 | **Token** | `shacl10-compact-syntax` |
 | **Address** | `https://ekgf.org/conformance-profiles/shacl10-compact-syntax` |
 | **Family** | [SHACL](../../families/shacl.md) |
-| **Group** | [SHACL 1.0](../terms.md#group-shacl10) |
+| **Group** | [SHACL](../terms.md#group-shacl) |
 | **Status** | [Community Group report](../terms.md#community-group-report) |
 | **Token is** | [draft](../terms.md#draft) |
 | **Specification** | [SHACL Compact Syntax](https://w3c.github.io/shacl/shacl-compact-syntax/) (2018-01-09) |

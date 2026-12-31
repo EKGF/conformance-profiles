@@ -22,7 +22,7 @@ The document speaks of a *renderer*: the program that shows the form. That is an
 | **Token** | `shacl12-ui` |
 | **Address** | `http://www.w3.org/ns/shacl/profile/ui` (of the publisher of the specification) |
 | **Family** | [SHACL](../../families/shacl.md) |
-| **Group** | [SHACL 1.2](../terms.md#group-shacl12) |
+| **Group** | [SHACL](../terms.md#group-shacl) ([registered family](https://github.com/EKGF/ekg-ontologies/blob/main/dataset/well-known-families.ttl)) |
 | **Status** | [Working Draft](../terms.md#working-draft) |
 | **Token is** | [draft](../terms.md#draft) |
 | **Specification** | [SHACL 1.2 User Interfaces](https://www.w3.org/TR/2026/WD-shacl12-ui-20261223/) (version 1.2, 2026-12-23) |

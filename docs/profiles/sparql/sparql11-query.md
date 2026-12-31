@@ -24,7 +24,7 @@ A claim should name the exceptions, for example functions that are missing. More
 | **Token** | `sparql11-query` |
 | **Address** | `http://www.w3.org/ns/sparql-service-description#SPARQL11Query` (of the publisher of the specification) |
 | **Family** | [SPARQL](../../families/sparql.md) |
-| **Group** | [SPARQL 1.0 and 1.1](../terms.md#group-sparql11) |
+| **Group** | [SPARQL query and update](../terms.md#group-sparql-query) ([registered family](https://github.com/EKGF/ekg-ontologies/blob/main/dataset/well-known-families.ttl)) |
 | **Status** | [Recommendation](../terms.md#recommendation) |
 | **Token is** | [stable](../terms.md#stable) |
 | **Specification** | [SPARQL 1.1 Query Language](https://www.w3.org/TR/2013/REC-sparql11-query-20130321/) (version 1.1, 2013-03-21) |

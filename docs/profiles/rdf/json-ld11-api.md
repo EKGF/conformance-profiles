@@ -22,7 +22,7 @@ Turning JSON-LD into RDF and back is described here as well. For products that o
 | **Token** | `json-ld11-api` |
 | **Address** | `https://ekgf.org/conformance-profiles/json-ld11-api` |
 | **Family** | [RDF and its formats](../../families/rdf.md) |
-| **Group** | [RDF syntaxes](../terms.md#group-rdf-syntax) |
+| **Group** | [RDF serialization formats](../terms.md#group-rdf-syntax) ([registered family](https://github.com/EKGF/ekg-ontologies/blob/main/dataset/well-known-families.ttl)) |
 | **Status** | [Recommendation](../terms.md#recommendation) |
 | **Token is** | [stable](../terms.md#stable) |
 | **Specification** | [JSON-LD 1.1 Processing Algorithms and API](https://www.w3.org/TR/2020/REC-json-ld11-api-20200716/) (version 1.1, 2020-07-16) |

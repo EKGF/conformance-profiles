@@ -22,7 +22,7 @@ It's a good choice for a copy of a complete database. For people, [`rdf11-trig`]
 | **Token** | `rdf11-n-quads` |
 | **Address** | `https://ekgf.org/conformance-profiles/rdf11-n-quads` |
 | **Family** | [RDF and its formats](../../families/rdf.md) |
-| **Group** | [RDF syntaxes](../terms.md#group-rdf-syntax) |
+| **Group** | [RDF serialization formats](../terms.md#group-rdf-syntax) ([registered family](https://github.com/EKGF/ekg-ontologies/blob/main/dataset/well-known-families.ttl)) |
 | **Status** | [Recommendation](../terms.md#recommendation) |
 | **Token is** | [stable](../terms.md#stable) |
 | **Specification** | [RDF 1.1 N-Quads](https://www.w3.org/TR/2014/REC-n-quads-20140225/) (version 1.1, 2014-02-25) |

@@ -49,6 +49,15 @@ class Rules(unittest.TestCase):
         self.refuse('    skos:broader conf:family-owl ;\n', '', 'not described')
         self.refuse('skos:broader conf:family-n3 ;', 'skos:broader conf:family-owl ;', 'without a group')
 
+    def test_families_of_the_registry(self):
+        syntax = 'artgov:inFamily <urn:uuid:b23d1ccd-fcd0-49d4-8e04-92bd15857031>'
+        owl = 'artgov:inFamily <urn:uuid:5baa5159-edc5-4688-9c7e-266da4b1f476>'
+        self.refuse(f'    {syntax} ;\n', '', 'rdf11-turtle is of the W3C and has no')
+        self.refuse(syntax, owl, 'in two groups')
+        self.refuse(syntax, 'artgov:inFamily <urn:uuid:0>', 'not described')
+        self.refuse('a artgov:Family ;\n    rdfs:label "RDF serialization formats"',
+                    'a artgov:Family ;\n    rdfs:label "RDF syntaxes"', 'another name')
+
     def test_drafts(self):
         self.refuse('    conf:stability conf:stable ;\n', '', '0 values')
         # rdfs is a profile of simple-entailment through rdf-entailment.
@@ -63,8 +72,9 @@ class Rules(unittest.TestCase):
                     'at one side only')
 
     def test_the_status_agrees_with_the_address(self):
-        self.refuse('conf:group conf:group-rdf ;\n    conf:status conf:recommendation',
-                    'conf:group conf:group-rdf ;\n    conf:status conf:working-draft',
+        family = '    artgov:inFamily <urn:uuid:1f5b7c60-8846-4de2-a94b-6df3062c05a7> ;\n'
+        self.refuse(f'{family}    conf:status conf:recommendation',
+                    f'{family}    conf:status conf:working-draft',
                     'the address says REC')
 
     def test_specifications(self):
@@ -92,7 +102,7 @@ class Rules(unittest.TestCase):
             <https://example.org/standard/1> dct:title "A language"@en ; dct:issued "2024-04"^^xsd:gYearMonth ;
                 dct:publisher conf:publisher-example-body ; conf:access conf:paid .
             conf:group-graphs a skos:Concept ; skos:prefLabel "Graphs"@en ; skos:definition "Other graphs."@en ;
-                skos:inScheme conf:groups ; conf:position 21 ;
+                skos:inScheme conf:groups ; conf:position 27 ;
                 skos:broader conf:family-property-graphs .
             :language-2024 a prof:Profile ; prof:hasToken "language-2024"^^xsd:token ; rdfs:label "Language"@en ;
                 dct:description "A language."@en ; conf:group conf:group-graphs ;
