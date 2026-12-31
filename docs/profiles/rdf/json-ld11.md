@@ -15,8 +15,8 @@ JSON is the format that most programs on the Web use. JSON-LD adds a small part,
 ```json
 {
   "@context": { "@vocab": "http://example.org/" },
-  "@id": "http://example.org/ada",
-  "name": "Ada"
+  "@id": "http://example.org/quayside",
+  "name": "Quayside House Ltd"
 }
 ```
 

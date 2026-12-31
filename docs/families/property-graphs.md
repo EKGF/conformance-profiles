@@ -12,23 +12,23 @@ A **property graph** has things and connections, and both can carry details. The
 
 ## The problem
 
-In a table, *Ada works for the bakery* is a number in a column. To find everyone who is three steps away from Ada, you join the table with itself three times. If you don't know the number of steps, it gets harder. A property graph stores connections as connections, and its languages have a short way to describe a path.
+In a table, *Harbour Property owns Quayside House Ltd* is a number in a column. To find every company that is three steps away from Harbour Property, you join the table with itself three times. If you don't know the number of steps, it gets harder. A property graph stores connections as connections, and its languages have a short way to describe a path.
 
-And a connection often has details of its own: *since when* does Ada work there, and for *how many hours*?
+And a connection often has details of its own: *since when* does it own that company, and *how large* is its share?
 
 ## An example
 
-![A person with the name Ada, connected to a shop with the name De Korenaar. The connection is WORKS_FOR, with the details since 2021 and hours 32.](../diagrams/works-for-hours-wide-light.typ "grapharch:interactive-svg;only-light;wide")
-![A person with the name Ada, connected to a shop with the name De Korenaar. The connection is WORKS_FOR, with the details since 2021 and hours 32.](../diagrams/works-for-hours-wide-dark.typ "grapharch:interactive-svg;only-dark;wide")
-![A person with the name Ada, connected to a shop with the name De Korenaar. The connection is WORKS_FOR, with the details since 2021 and hours 32.](../diagrams/works-for-hours-narrow-light.typ "grapharch:interactive-svg;only-light;narrow")
-![A person with the name Ada, connected to a shop with the name De Korenaar. The connection is WORKS_FOR, with the details since 2021 and hours 32.](../diagrams/works-for-hours-narrow-dark.typ "grapharch:interactive-svg;only-dark;narrow")
+![A company with the name Harbour Property, connected to a company with the name Quayside House Ltd. The connection is OWNS, with the details since 2021 and share 100%.](../diagrams/owns-share-wide-light.typ "grapharch:interactive-svg;only-light;wide")
+![A company with the name Harbour Property, connected to a company with the name Quayside House Ltd. The connection is OWNS, with the details since 2021 and share 100%.](../diagrams/owns-share-wide-dark.typ "grapharch:interactive-svg;only-dark;wide")
+![A company with the name Harbour Property, connected to a company with the name Quayside House Ltd. The connection is OWNS, with the details since 2021 and share 100%.](../diagrams/owns-share-narrow-light.typ "grapharch:interactive-svg;only-light;narrow")
+![A company with the name Harbour Property, connected to a company with the name Quayside House Ltd. The connection is OWNS, with the details since 2021 and share 100%.](../diagrams/owns-share-narrow-dark.typ "grapharch:interactive-svg;only-dark;narrow")
 
-*Person* and *Shop* are **labels**: they say what kind of thing a node is. In openCypher you ask for it with a pattern that looks like the drawing:
+*Company* is a **label**: it says what kind of thing a node is. In openCypher you ask for it with a pattern that looks like the drawing:
 
 ```text
-MATCH (p:Person)-[w:WORKS_FOR]->(s:Shop)
-WHERE w.since < 2022
-RETURN p.name, s.name
+MATCH (a:Company)-[o:OWNS]->(b:Company)
+WHERE o.since < 2022
+RETURN a.name, b.name
 ```
 
 Round brackets are nodes, square brackets are the relationship. GQL took over this form with `MATCH` and `RETURN`, the manual of Neo4j says.
@@ -36,7 +36,7 @@ Round brackets are nodes, square brackets are the relationship. GQL took over th
 In Gremlin you describe a walk through the graph, step by step:
 
 ```text
-g.V().hasLabel('Person').outE('WORKS_FOR').has('since', lt(2022)).inV().values('name')
+g.V().hasLabel('Company').outE('OWNS').has('since', lt(2022)).inV().values('name')
 ```
 
 ## Four kinds of entries

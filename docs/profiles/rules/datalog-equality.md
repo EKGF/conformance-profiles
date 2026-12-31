@@ -10,7 +10,7 @@ grapharch:
 
 # Datalog with equality
 
-Two lists of customers have different names for one bakery. The property `owl:sameAs` says that both names are for the same thing. With this extra, a program acts on that: what is true of one name is true of the other, in every place of a fact.
+Two systems of a bank have different identifiers for one customer. The property `owl:sameAs` says that both are for the same thing. With this extra, a program acts on that: what is true of one is true of the other, in every place of a fact.
 
 Without it, `owl:sameAs` is a property like any other, and nothing is copied. Many products have a setting for it, and some have it off at first. So a claim or test must say that it is on.
 

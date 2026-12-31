@@ -7,7 +7,7 @@ description: One page for each family of graph standards.
 
 # The families
 
-Each page has the same parts: the problem, a small example, the versions, the profiles, the tests and the official texts. The examples on all pages tell the same small story, about Ada and the bakery where she works. So you can see how each language says it.
+Each page has the same parts: the problem, a small example, the versions, the profiles, the tests and the official texts. The examples on all pages tell the same small story, about a bank, and a group of companies that borrows from it. [Start here](../start/README.md) tells it from the beginning. So you can see how each language says it.
 
 | Page | In one sentence |
 | --- | --- |

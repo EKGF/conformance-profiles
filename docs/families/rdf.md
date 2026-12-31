@@ -12,12 +12,12 @@ description: "RDF: facts in three parts, and the file formats that carry them."
 
 ## The problem
 
-Two organizations both have data about people and shops. One calls a column `employer`, the other `works_at`. One uses the number 17 for a shop, the other uses 17 for a person. Before they can join their data, somebody has to explain all of it.
+Two banks merge, and both have data about companies and loans. One calls a column `borrower`, the other `client_no`. One uses the number 1003 for a company, the other uses 1003 for a loan. Before they can join their data, somebody has to explain all of it.
 
 RDF solves this with two ideas:
 
-1. Every fact has the same form: **subject, predicate, object**. *Ada – works for – the bakery.* Such a fact is called a **triple**.
-2. Things and relations get a name that is unique in the whole world. The name is an **IRI**, which looks like a web address.
+1. Every fact has the same form: **subject, predicate, object**. *Harbour Property – owns – Quayside House Ltd.* Such a fact is called a **triple**.
+2. Things and relations get an identifier that is unique in the whole world. It is called an **IRI**, which looks like a web address.
 
 A set of triples is a **graph**. Several graphs, each with a name, form a **dataset**.
 
@@ -27,18 +27,18 @@ A set of triples is a **graph**. Several graphs, each with a name, form a **data
 @prefix ex:  <http://example.org/> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-ex:ada     ex:name     "Ada" ;
-           ex:worksFor ex:bakery .
-ex:bakery  ex:name     "Bakkerij De Korenaar"@nl ;
-           ex:opened   "1998"^^xsd:integer .
+ex:harbour   ex:name    "Harbour Property"@en ;
+             ex:owns    ex:quayside .
+ex:quayside  ex:name    "Quayside House Ltd"@en ;
+             ex:founded "1998"^^xsd:integer .
 ```
 
-This text has four triples. `ex:` is short for `http://example.org/`. The parts in quotes are **literals**: values, here with a language (`@nl`, Dutch) or a type of value (`xsd:integer`, a whole number). The type of a value is called its **datatype**.
+This text has four triples. `ex:` is short for `http://example.org/`. The parts in quotes are **literals**: values, here with a language (`@en`, English) or a type of value (`xsd:integer`, a whole number). The type of a value is called its **datatype**.
 
 The same first fact in another format, N-Triples:
 
 ```text
-<http://example.org/ada> <http://example.org/name> "Ada" .
+<http://example.org/harbour> <http://example.org/name> "Harbour Property"@en .
 ```
 
 Other text, same fact. That is the point of RDF: the *facts* are the standard, and you choose the format.
@@ -73,10 +73,10 @@ Four of them are close relatives. An arrow means "is extended by": the second on
 
 ### Facts about facts
 
-*Ada works for the bakery* is a fact. *The mayor said so in 2021* is a fact about that fact. RDF 1.1 has no short way to write it. RDF 1.2 has the **triple term**: a triple used as a value inside another triple. In the draft of Turtle 1.2 you can write:
+*Harbour Property owns Quayside House Ltd* is a fact. *The company register said so in 2021* is a fact about that fact. RDF 1.1 has no short way to write it. RDF 1.2 has the **triple term**: a triple used as a value inside another triple. In the draft of Turtle 1.2 you can write:
 
 ```turtle
-ex:ada ex:worksFor ex:bakery {| ex:saidBy ex:mayor ; ex:year 2021 |} .
+ex:harbour ex:owns ex:quayside {| ex:saidBy ex:companyRegister ; ex:year 2021 |} .
 ```
 
 Some products have an older form of this idea, [`rdf-star-2021`](../profiles/rdf/rdf-star-2021.md). It is not the same.

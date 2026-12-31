@@ -1,4 +1,4 @@
-A description of an origin can be impossible: bread that was eaten before it was baked. This standard says exactly when such a description is **valid**. It has rules about order in time, about what must be unique, and about what can't be the same thing.
+A description of an origin can be impossible: a report that was used before it was made. This standard says exactly when such a description is **valid**. It has rules about order in time, about what must be unique, and about what can't be the same thing.
 
 It is written for programs that check. Such a program may work in any way, as long as its answer is the same as with the steps in the text.
 

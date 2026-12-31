@@ -12,7 +12,7 @@ description: The technical words on this site, each in a sentence or two.
 | --- | --- |
 | **Blank node** | A thing in RDF without a name. It means "something" |
 | **Built-in** | A relation or function that a program calculates, such as "greater than" |
-| **Class** | A kind of thing, such as Person or Shop |
+| **Class** | A kind of thing, such as Company or Loan |
 | **Conformance** | Doing everything that a specification demands |
 | **Datalog** | A family of languages for rules, from the research on databases |
 | **Dataset** | In RDF: several graphs together, most with a name |
@@ -40,7 +40,7 @@ description: The technical words on this site, each in a sentence or two.
 | **OWL** | The Web Ontology Language, for precise definitions |
 | **PROF** | The Profiles Vocabulary, for profiles of standards |
 | **Profile** | A named set of rules that a document or a product can follow |
-| **Property** | In RDF: a relation, such as "works for". In a property graph: a detail of a node or edge, such as a name |
+| **Property** | In RDF: a relation, such as "owns". In a property graph: a detail of a node or edge, such as a name |
 | **PROV** | The words of W3C for where something came from |
 | **Query** | A question to a database, in a formal language |
 | **RDF** | The Resource Description Framework, for facts in three parts |

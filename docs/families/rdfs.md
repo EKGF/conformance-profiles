@@ -12,30 +12,30 @@ description: "RDF Schema and entailment: simple vocabularies, and which facts fo
 
 ## The problem
 
-Your data says that Ada is a baker. Someone asks for all *persons*. For a human it's clear that Ada belongs in the answer. A program only knows it if somebody has said that every baker is a person, and if there is an agreed meaning for "every … is a …".
+Your data says that M-20417 is a mortgage loan. Someone asks for all *loans*. For a banker it's clear that M-20417 belongs in the answer. A program only knows it if somebody has said that every mortgage loan is a loan, and if there is an agreed meaning for "every … is a …".
 
 RDFS has the words to say it. The rules for what follows are called **entailment**. *A entails B* means: whenever A is true, B is true too.
 
 ## An example
 
 ```turtle
-ex:Baker    rdfs:subClassOf ex:Person .   # every baker is a person
-ex:worksFor rdfs:domain     ex:Person .   # who works for something is a person
-ex:worksFor rdfs:range      ex:Shop .     # what you work for is a shop
+ex:MortgageLoan rdfs:subClassOf ex:Loan .       # every mortgage loan is a loan
+ex:borrower     rdfs:domain     ex:Loan .       # what has a borrower is a loan
+ex:borrower     rdfs:range      ex:Customer .   # who is a borrower is a customer
 
-ex:ada a ex:Baker ;                       # "a" means "is a"
-       ex:worksFor ex:bakery .
+ex:m20417 a ex:MortgageLoan ;                   # "a" means "is a"
+          ex:borrower ex:quayside .
 ```
 
 Under RDFS these facts follow, although nobody wrote them:
 
 ```turtle
-ex:ada    a ex:Person .
-ex:bakery a ex:Shop .
+ex:m20417   a ex:Loan .
+ex:quayside a ex:Customer .
 ```
 
 > [!IMPORTANT]
-> `rdfs:range` is not a check. If you write that Ada works for *Tuesday*, RDFS does not complain. It concludes that Tuesday is a shop. For checks, see [SHACL](shacl.md).
+> `rdfs:range` is not a check. If you write that the borrower is *Tuesday*, RDFS does not complain. It concludes that Tuesday is a customer. For checks, see [SHACL](shacl.md).
 
 ## The steps of meaning
 
@@ -50,9 +50,9 @@ An arrow means "adds to". So [`rdfs`](../profiles/rdfs/rdfs.md) has everything o
 
 | Level | What it adds | An example of what follows |
 | --- | --- | --- |
-| **Simple** | Only what the graph itself says. A *blank node*, a thing without a name, means "something" | From *Ada works for the bakery* follows *Ada works for something* |
-| **RDF** | The meaning of a few words of RDF | `ex:worksFor` is a property |
-| **RDFS** | Classes, subclasses, domain and range | Ada is a person |
+| **Simple** | Only what the graph itself says. A *blank node*, a thing without a name, means "something" | From *the borrower of M-20417 is Quayside House Ltd* follows *M-20417 has a borrower* |
+| **RDF** | The meaning of a few words of RDF | `ex:borrower` is a property |
+| **RDFS** | Classes, subclasses, domain and range | M-20417 is a loan |
 | **D** | Datatypes. You choose which ones the program knows | `"01"` and `"1"` are the same whole number |
 
 ## The profiles

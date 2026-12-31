@@ -10,7 +10,7 @@ grapharch:
 
 # Datalog with Skolem terms
 
-Plain Datalog only combines names that are there already. Sometimes a rule needs a new thing: *each customer with an order gets one file*. The file has no name yet, so the rule makes one from the customer.
+Plain Datalog only combines names that are there already. Sometimes a rule needs a new thing: *each customer with a loan gets one file*. The file has no name yet, so the rule makes one from the customer.
 
 The important part is that the same customer always gives the same file, however often the rule runs and whichever rule asks. A **Skolem term** is such a name that is made from other terms, after the logician Thoralf Skolem. In RDF, the new thing is often a blank node.
 

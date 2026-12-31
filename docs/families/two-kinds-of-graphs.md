@@ -12,28 +12,28 @@ RDF and property graphs both store things and connections. They come from differ
 
 ## The same facts, twice
 
-*Ada has worked for the bakery since 2021.*
+*Harbour Property has owned Quayside House Ltd since 2021.*
 
 As a property graph, `since` is a detail of the connection:
 
-![A person with the name Ada, connected to a shop with the name De Korenaar. The connection is WORKS_FOR, with the detail since 2021.](../diagrams/works-for-wide-light.typ "grapharch:interactive-svg;only-light;wide")
-![A person with the name Ada, connected to a shop with the name De Korenaar. The connection is WORKS_FOR, with the detail since 2021.](../diagrams/works-for-wide-dark.typ "grapharch:interactive-svg;only-dark;wide")
-![A person with the name Ada, connected to a shop with the name De Korenaar. The connection is WORKS_FOR, with the detail since 2021.](../diagrams/works-for-narrow-light.typ "grapharch:interactive-svg;only-light;narrow")
-![A person with the name Ada, connected to a shop with the name De Korenaar. The connection is WORKS_FOR, with the detail since 2021.](../diagrams/works-for-narrow-dark.typ "grapharch:interactive-svg;only-dark;narrow")
+![A company with the name Harbour Property, connected to a company with the name Quayside House Ltd. The connection is OWNS, with the detail since 2021.](../diagrams/owns-wide-light.typ "grapharch:interactive-svg;only-light;wide")
+![A company with the name Harbour Property, connected to a company with the name Quayside House Ltd. The connection is OWNS, with the detail since 2021.](../diagrams/owns-wide-dark.typ "grapharch:interactive-svg;only-dark;wide")
+![A company with the name Harbour Property, connected to a company with the name Quayside House Ltd. The connection is OWNS, with the detail since 2021.](../diagrams/owns-narrow-light.typ "grapharch:interactive-svg;only-light;narrow")
+![A company with the name Harbour Property, connected to a company with the name Quayside House Ltd. The connection is OWNS, with the detail since 2021.](../diagrams/owns-narrow-dark.typ "grapharch:interactive-svg;only-dark;narrow")
 
-In RDF every fact is a triple, and a triple has no room for a detail. There are two ways out. In RDF 1.1 you make the job a thing of its own:
+In RDF every fact is a triple, and a triple has no room for a detail. There are two ways out. In RDF 1.1 you make the share in the company a thing of its own:
 
 ```turtle
-ex:job1 a ex:Job ;
-        ex:employee ex:ada ;
-        ex:employer ex:bakery ;
-        ex:since    2021 .
+ex:share1 a ex:Share ;
+          ex:owner   ex:harbour ;
+          ex:company ex:quayside ;
+          ex:since   2021 .
 ```
 
 In the draft of RDF 1.2 you can add facts about the fact:
 
 ```turtle
-ex:ada ex:worksFor ex:bakery {| ex:since 2021 |} .
+ex:harbour ex:owns ex:quayside {| ex:since 2021 |} .
 ```
 
 ## Side by side
@@ -62,22 +62,22 @@ These are tendencies, not limits. Both can do a good part of the other's work, a
 
 Almost every organization writes down what its words mean: in a glossary, a data dictionary, or a comment in a database. That is text. A person can understand it, and an AI model can interpret it. For other programs it is only a row of letters.
 
-In the world of RDF you can also write the meaning as **logic**. This is called **machine-readable meaning**. As text you write: *a bakery is a shop, and a shop is never a person.* As logic you write:
+In the world of RDF you can also write the meaning as **logic**. This is called **machine-readable meaning**. As text you write: *a mortgage loan is a loan, and a loan is never a building.* As logic you write:
 
 ```turtle
-ex:Bakery rdfs:subClassOf   ex:Shop .
-ex:Shop   owl:disjointWith  ex:Person .
+ex:MortgageLoan rdfs:subClassOf   ex:Loan .
+ex:Loan         owl:disjointWith  ex:Building .
 ```
 
 | | Meaning as text | Meaning as logic |
 | --- | --- | --- |
 | Who can use it | People, and AI models that interpret the text | Also any program that knows the standard |
-| What happens with *De Korenaar is a bakery* | Somebody has to know that it is a shop, or has to program it | The program concludes that it is a shop |
-| What happens if someone also writes *De Korenaar is a person* | Nothing, until somebody notices | The program reports a contradiction |
+| What happens with *M-20417 is a mortgage loan* | Somebody has to know that it is a loan, or has to program it | The program concludes that it is a loan |
+| What happens if someone also writes *M-20417 is a building* | Nothing, until somebody notices | The program reports a contradiction |
 
-The program does not have to know anything about bakeries. It only knows the logic of the standard, so the same program works for shops, medicines or banks. Such a program is called a **reasoner** or a **rule engine**. You don't have to build one. Examples are [HermiT](http://www.hermit-reasoner.com/) for OWL 2, [RDFox](https://docs.oxfordsemantic.tech/7.7/reasoning.html), and the open-source [inference-engine](https://github.com/legra-ai/inference-engine) for RDFS, OWL 2 RL and rules.
+The program does not have to know anything about banking. It only knows the logic of the standard, so the same program works for loans, medicines or aircraft parts. Such a program is called a **reasoner** or a **rule engine**. You don't have to build one. Examples are [HermiT](http://www.hermit-reasoner.com/) for OWL 2, [RDFox](https://docs.oxfordsemantic.tech/7.7/reasoning.html), and the open-source [inference-engine](https://github.com/legra-ai/inference-engine) for RDFS, OWL 2 RL and rules.
 
-Logic does not replace the text. It says only what you put in it: the two lines of the example don't say what bread is. So good vocabularies have both, a definition for people and logic for programs.
+Logic does not replace the text. It says only what you put in it: the two lines of the example don't say what interest is. So good vocabularies have both, a definition for people and logic for programs.
 
 With property graphs you can build something like this too. But we know of no standard for writing the meaning, so it works only with the product or the application that you made it for.
 
@@ -87,7 +87,7 @@ Can you turn one into the other? For a given case, yes. But there is no standard
 
 - What becomes of a detail on an edge, or of two equal edges?
 - Which IRI does a node get?
-- Is `name: Ada` a property, or an edge to a value?
+- Is `name: Harbour Property` a property, or an edge to a value?
 - What happens to a fact about a fact about a fact?
 
 What does exist:

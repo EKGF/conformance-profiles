@@ -2,7 +2,7 @@ Turtle is the format for RDF that people read and write most easily:
 
 ```turtle
 @prefix ex: <http://example.org/> .
-ex:ada ex:worksFor ex:bakery ; ex:name "Ada" .
+ex:harbour ex:owns ex:quayside ; ex:name "Harbour Property" .
 ```
 
 It holds one graph. For several graphs in one file there is [`rdf11-trig`](../profiles/rdf/rdf11-trig.md). For large files, where speed matters more than reading, there is [`rdf11-n-triples`](../profiles/rdf/rdf11-n-triples.md).

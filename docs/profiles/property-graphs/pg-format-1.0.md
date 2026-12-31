@@ -13,9 +13,9 @@ grapharch:
 A short text form for property graphs, one node or edge on a line:
 
 ```text
-ada :Person name:Ada
-bakery :Shop name:"De Korenaar"
-ada -> bakery :WORKS_FOR since:2021
+harbour :Company name:"Harbour Property"
+quayside :Company name:"Quayside House Ltd"
+harbour -> quayside :OWNS since:2021
 ```
 
 Its specification also describes a model of a property graph that is meant to be wide enough for the common databases. It has two sister formats in JSON: [`pg-json-1.0`](pg-json-1.0.md) and [`pg-jsonl-1.0`](pg-jsonl-1.0.md).

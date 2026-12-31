@@ -30,12 +30,12 @@ The graph world has many names, and most of them have versions and parts. This s
 
 ## The map
 
-A **graph** here is not a chart. It is data made of things and the connections between them: *Ada works for the bakery, the bakery buys flour from the mill.*
+A **graph** here is not a chart. It is data made of things and the connections between them: *Harbour Property owns Quayside House Ltd, and Quayside House Ltd borrowed from the bank.*
 
-![Ada, a person, works for the bakery, a shop. The bakery buys flour from the mill, a company.](diagrams/small-graph-wide-light.typ "grapharch:interactive-svg;only-light;wide")
-![Ada, a person, works for the bakery, a shop. The bakery buys flour from the mill, a company.](diagrams/small-graph-wide-dark.typ "grapharch:interactive-svg;only-dark;wide")
-![Ada, a person, works for the bakery, a shop. The bakery buys flour from the mill, a company.](diagrams/small-graph-narrow-light.typ "grapharch:interactive-svg;only-light;narrow")
-![Ada, a person, works for the bakery, a shop. The bakery buys flour from the mill, a company.](diagrams/small-graph-narrow-dark.typ "grapharch:interactive-svg;only-dark;narrow")
+![Harbour Property, a company, owns Quayside House Ltd, also a company. Quayside House Ltd borrowed from the bank, the lender.](diagrams/small-graph-wide-light.typ "grapharch:interactive-svg;only-light;wide")
+![Harbour Property, a company, owns Quayside House Ltd, also a company. Quayside House Ltd borrowed from the bank, the lender.](diagrams/small-graph-wide-dark.typ "grapharch:interactive-svg;only-dark;wide")
+![Harbour Property, a company, owns Quayside House Ltd, also a company. Quayside House Ltd borrowed from the bank, the lender.](diagrams/small-graph-narrow-light.typ "grapharch:interactive-svg;only-light;narrow")
+![Harbour Property, a company, owns Quayside House Ltd, also a company. Quayside House Ltd borrowed from the bank, the lender.](diagrams/small-graph-narrow-dark.typ "grapharch:interactive-svg;only-dark;narrow")
 
 The standards for such data form two worlds. Select a box to read about it.
 

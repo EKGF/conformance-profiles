@@ -12,25 +12,25 @@ A **rule** says: *if this is true, then that is true as well.* A program applies
 
 ## The problem
 
-RDFS and OWL have ready-made meanings. But every organization has knowledge of its own. *If a mill closes, every shop that depends on it is at risk.* You want to write that down in one place, and not in the code of five programs.
+RDFS and OWL have ready-made meanings. But every organization has knowledge of its own. *If a company can't pay, all loans to the companies that it controls are at risk.* You want to write that down in one place, and not in the code of five programs.
 
 ## An example
 
-The mill supplies the wholesaler, and the wholesaler supplies the bakery. Who depends on whom? In the usual style of Datalog:
+Harbour Holding owns most of Harbour Property, and Harbour Property owns most of Quayside House Ltd. Who controls whom? In the usual style of Datalog:
 
 ```prolog
-dependsOn(X, Y) :- supplies(Y, X).
-dependsOn(X, Z) :- dependsOn(X, Y), dependsOn(Y, Z).
+controls(X, Y) :- ownsMostOf(X, Y).
+controls(X, Z) :- controls(X, Y), controls(Y, Z).
 ```
 
-Read `:-` as "if", and the comma as "and". The second rule uses its own result. That is called **recursion**, and it is what makes rules strong: the chain may have any length. From two facts follow three: the wholesaler depends on the mill, the bakery on the wholesaler, and the bakery on the mill.
+Read `:-` as "if", and the comma as "and". The second rule uses its own result. That is called **recursion**, and it is what makes rules strong: the chain may have any length. From two facts follow three: Harbour Holding controls Harbour Property, Harbour Property controls Quayside House Ltd, and Harbour Holding controls Quayside House Ltd.
 
 The same rules in the draft of SPARQL 1.2 RL, for RDF data:
 
 ```text
 PREFIX ex: <http://example.org/>
-RULE { ?x ex:dependsOn ?y } WHERE { ?y ex:supplies ?x }
-RULE { ?x ex:dependsOn ?z } WHERE { ?x ex:dependsOn ?y . ?y ex:dependsOn ?z }
+RULE { ?x ex:controls ?y } WHERE { ?x ex:ownsMostOf ?y }
+RULE { ?x ex:controls ?z } WHERE { ?x ex:controls ?y . ?y ex:controls ?z }
 ```
 
 ## The names
@@ -55,7 +55,7 @@ Because Datalog has no standard, this list describes levels. Each one adds somet
 
 The four levels are [`datalog-nonrecursive`](../profiles/rules/datalog-nonrecursive.md), [`datalog-positive`](../profiles/rules/datalog-positive.md), [`datalog-stratified`](../profiles/rules/datalog-stratified.md) and [`datalog-stratified-aggregates`](../profiles/rules/datalog-stratified-aggregates.md).
 
-**Why "stratified"?** Take the rule *a shop is safe if it does not depend on the mill*. A program can only use it when it knows *all* dependencies. So it works in layers, called strata: first everything about dependencies, then the shops that are safe. If a rule says *A is true if A is not true*, there are no such layers, and the program should refuse it.
+**Why "stratified"?** Take the rule *a company is outside the group if Harbour Holding does not control it*. A program can only use it when it knows *everything* about control. So it works in layers, called strata: first who controls whom, then which companies are outside the group. If a rule says *A is true if A is not true*, there are no such layers, and the program should refuse it.
 
 The same goes for counting: finish the list first, then count.
 
@@ -103,17 +103,17 @@ People wrote rules for this field long before there was a draft of SPARQL 1.2 RL
 
 ### Languages of products
 
-Well-known databases and toolkits for RDF have a way of their own to write rules. This is one small rule in several of them: *if a mill supplies a shop, the shop depends on the mill.*
+Well-known databases and toolkits for RDF have a way of their own to write rules. This is one small rule in several of them: *if one company owns most of another, it controls that company.*
 
 | Product | How it writes rules | The example |
 | --- | --- | --- |
-| [Stardog](https://docs.stardog.com/inference-engine/user-defined-rules) | `IF` and `THEN`, with patterns of SPARQL. It also reads SWRL | `IF { ?x ex:supplies ?y } THEN { ?y ex:dependsOn ?x }` |
-| [Graphwise GraphDB](https://graphdb.ontotext.com/documentation/12.0/reasoning.html) | A file with a set of rules. The conditions are above a line, the conclusions below it | `x <ex:supplies> y`<br>`------`<br>`y <ex:dependsOn> x` |
-| [AllegroGraph](https://franz.com/agraph/support/documentation/prolog-tutorial.html) | Prolog, a language for logic, written in the style of Lisp | `(<-- (depends-on ?y ?x) (q- ?x !ex:supplies ?y))` |
-| [Virtuoso](https://community.openlinksw.com/t/reasoning-with-owl-unionof-and-owl-intersectionof/3668) | SPARQL with the words of SPIN. Only in the commercial edition, says its maker | `CONSTRUCT { ?y ex:dependsOn ?x } WHERE { ?x ex:supplies ?y }` |
-| [RDFox](https://docs.oxfordsemantic.tech/7.7/reasoning.html) | Datalog, with triples between square brackets. It also reads SWRL. Profile: [`compat-rdfox-7.7-datalog`](../profiles/products/compat-rdfox-7.7-datalog.md) | `[?y, ex:dependsOn, ?x] :- [?x, ex:supplies, ?y] .` |
-| [Apache Jena](https://jena.apache.org/documentation/inference/), open source | Rules with an arrow | `[r1: (?x ex:supplies ?y) -> (?y ex:dependsOn ?x)]` |
-| [Eclipse RDF4J](https://rdf4j.org/documentation/programming/repository/), open source | A question in SPARQL that makes new facts, one rule at a time | `CONSTRUCT { ?y ex:dependsOn ?x } WHERE { ?x ex:supplies ?y }` |
+| [Stardog](https://docs.stardog.com/inference-engine/user-defined-rules) | `IF` and `THEN`, with patterns of SPARQL. It also reads SWRL | `IF { ?x ex:ownsMostOf ?y } THEN { ?x ex:controls ?y }` |
+| [Graphwise GraphDB](https://graphdb.ontotext.com/documentation/12.0/reasoning.html) | A file with a set of rules. The conditions are above a line, the conclusions below it | `x <ex:ownsMostOf> y`<br>`------`<br>`x <ex:controls> y` |
+| [AllegroGraph](https://franz.com/agraph/support/documentation/prolog-tutorial.html) | Prolog, a language for logic, written in the style of Lisp | `(<-- (controls ?x ?y) (q- ?x !ex:ownsMostOf ?y))` |
+| [Virtuoso](https://community.openlinksw.com/t/reasoning-with-owl-unionof-and-owl-intersectionof/3668) | SPARQL with the words of SPIN. Only in the commercial edition, says its maker | `CONSTRUCT { ?x ex:controls ?y } WHERE { ?x ex:ownsMostOf ?y }` |
+| [RDFox](https://docs.oxfordsemantic.tech/7.7/reasoning.html) | Datalog, with triples between square brackets. It also reads SWRL. Profile: [`compat-rdfox-7.7-datalog`](../profiles/products/compat-rdfox-7.7-datalog.md) | `[?x, ex:controls, ?y] :- [?x, ex:ownsMostOf, ?y] .` |
+| [Apache Jena](https://jena.apache.org/documentation/inference/), open source | Rules with an arrow | `[r1: (?x ex:ownsMostOf ?y) -> (?x ex:controls ?y)]` |
+| [Eclipse RDF4J](https://rdf4j.org/documentation/programming/repository/), open source | A question in SPARQL that makes new facts, one rule at a time | `CONSTRUCT { ?x ex:controls ?y } WHERE { ?x ex:ownsMostOf ?y }` |
 
 The idea is the same each time, and the text is not. If you change products, you will probably have to write your rules again. That is the problem that RIF wanted to solve, and that SPARQL 1.2 RL now tries to solve for RDF.
 

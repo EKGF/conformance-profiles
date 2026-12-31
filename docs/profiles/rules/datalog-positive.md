@@ -13,8 +13,8 @@ grapharch:
 At this level a rule may use its own result. That is called **recursion**. With it you can follow a chain of any length:
 
 ```prolog
-dependsOn(X, Y) :- supplies(Y, X).
-dependsOn(X, Z) :- dependsOn(X, Y), dependsOn(Y, Z).
+controls(X, Y) :- ownsMostOf(X, Y).
+controls(X, Z) :- controls(X, Y), controls(Y, Z).
 ```
 
 There is no "not". The answer is always the same, whatever the order of the rules, and the program always comes to an end. The next level is [`datalog-stratified`](datalog-stratified.md).

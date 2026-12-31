@@ -10,7 +10,7 @@ grapharch:
 
 # RDF 1.1
 
-RDF writes down facts in three parts: subject, predicate, object. For example, *Ada – works for – the bakery*. This profile is about the facts themselves, in the version that is the standard today.
+RDF writes down facts in three parts: subject, predicate, object. For example, *Harbour Property – owns – Quayside House Ltd*. This profile is about the facts themselves, in the version that is the standard today.
 
 A product normally doesn't claim this profile alone. It claims a format, such as [`rdf11-turtle`](rdf11-turtle.md), or a language, such as [`sparql11-query`](../sparql/sparql11-query.md), and that brings RDF 1.1 with it.
 

@@ -12,21 +12,22 @@ description: "OWL 2: precise definitions of words, in several sizes, with two wa
 
 ## The problem
 
-RDFS can say that every baker is a person. It can't say that nothing is both a person and a shop, that a shop has exactly one owner, or that "works for" and "employs" are the same relation seen from two sides. Without such statements a program can't find contradictions, and misses facts that people think are obvious.
+RDFS can say that every mortgage loan is a loan. It can't say that nothing is both a company and a building, that a loan has exactly one currency, or that "owns" and "is owned by" are the same relation seen from two sides. Without such statements a program can't find contradictions, and misses facts that people think are obvious.
 
 ## An example
 
 ```turtle
-ex:worksFor owl:inverseOf    ex:employs .  # the same relation, two directions
-ex:Person   owl:disjointWith ex:Shop .     # nothing is both
+ex:owns    owl:inverseOf    ex:ownedBy .    # the same relation, two directions
+ex:Company owl:disjointWith ex:Building .   # nothing is both
 
-ex:ada a ex:Person ; ex:worksFor ex:bakery .
+ex:harbour  a ex:Company ; ex:owns ex:quayside .
+ex:quayside a ex:Company .
 ```
 
-A reasoner concludes that `ex:bakery ex:employs ex:ada`. If somebody adds `ex:ada a ex:Shop`, it reports that the data contradicts itself.
+A reasoner concludes that `ex:quayside ex:ownedBy ex:harbour`. If somebody mixes up the company with its building, and adds `ex:quayside a ex:Building`, it reports that the data contradicts itself.
 
 > [!NOTE]
-> OWL does not assume that your data is complete. If the data has no owner for the bakery, OWL does not call that an error. It only means that the owner is not known. This is called the **open world**.
+> OWL does not assume that your data is complete. If the data has no currency for a loan, OWL does not call that an error. It only means that the currency is not known. This is called the **open world**.
 
 ## The sizes
 
@@ -43,7 +44,7 @@ The arrow means "is a part of". The three smaller ones overlap, but none is a pa
 | --- | --- | --- |
 | [`owl2-el`](../profiles/owl/owl2-el.md) | Vocabularies with very many classes, as in medicine | For example "not", "or", and relations in two directions |
 | [`owl2-ql`](../profiles/owl/owl2-ql.md) | Few definitions and a great many facts in an SQL database. A question about the ontology can be rewritten as a question to that database | For example chains of relations, and "is the same as" |
-| [`owl2-rl`](../profiles/owl/owl2-rl.md) | Programs that work with rules on RDF triples | For example "there is some shop, but I don't know which" as a conclusion |
+| [`owl2-rl`](../profiles/owl/owl2-rl.md) | Programs that work with rules on RDF triples | For example "there is some lender, but I don't know which" as a conclusion |
 | [`owl2-dl`](../profiles/owl/owl2-dl.md) | The largest size with a guarantee: a reasoner can always reach an answer, in theory | Some free combinations of words |
 | [`owl2-full`](../profiles/owl/owl2-full.md) | Any RDF graph | The guarantee |
 
@@ -72,11 +73,11 @@ An ontology can be written in several ways. A tool for OWL 2 has to be able to e
 The first example in Manchester Syntax:
 
 ```text
-ObjectProperty: worksFor
-    InverseOf: employs
+ObjectProperty: owns
+    InverseOf: ownedBy
 
-Class: Person
-    DisjointWith: Shop
+Class: Company
+    DisjointWith: Building
 ```
 
 ## The versions

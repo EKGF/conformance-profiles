@@ -10,7 +10,7 @@ grapharch:
 
 # SPARQL 1.1 Federated Query
 
-With the word `SERVICE` a query can ask another service on the Web, and combine its answer with your own data. *Take my shops, and get the opening hours from the city's service.*
+With the word `SERVICE` a query can ask another service on the Web, and combine its answer with your own data. *Take my customers, and get their owners from the service of the company register.*
 
 Think about safety and speed before you allow it. Your product sends requests to an address in the query, and has to wait for the answer.
 

@@ -38,9 +38,9 @@ The specification of OWL 2 says it openly: its tests are not complete. Passing t
 | Correct text | Does the product accept it? | A right file in Turtle |
 | Wrong text | Does the product reject it? | A file with a missing quote |
 | Result | Is the answer right? | A query with a table as the answer |
-| Follows | Does the second graph follow from the first? | *Ada is a baker*, so *Ada is a person* |
-| Does not follow | Does the product stay silent? | *Ada is a person*, so *Ada is a baker*: no |
-| Contradiction | Does the product notice? | Something is both a person and a shop |
+| Follows | Does the second graph follow from the first? | *M-20417 is a mortgage loan*, so *M-20417 is a loan* |
+| Does not follow | Does the product stay silent? | *C-0093 is a loan*, so *C-0093 is a mortgage loan*: no |
+| Contradiction | Does the product notice? | Something is both a loan and a building |
 
 "Wrong text" and "does not follow" are easy to forget. A product that says yes to everything passes all other tests of yes and no.
 
