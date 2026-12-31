@@ -20,12 +20,12 @@ The version of GraphBinary, the compact message format of Apache TinkerPop, that
 | **Token** | `graphbinary-4.0` |
 | **Address** | `https://ekgf.org/conformance-profiles/graphbinary-4.0` |
 | **Family** | [Property graphs](../../families/property-graphs.md) |
-| **Group** | [Property graphs: formats of a community](../../terms.md#group-lpg-formats) |
-| **Status** | [Community specification](../../terms.md#community-specification) |
-| **Token is** | [draft](../../terms.md#draft) |
+| **Group** | [Property graphs: formats of a community](../terms.md#group-lpg-formats) |
+| **Status** | [Community specification](../terms.md#community-specification) |
+| **Token is** | [draft](../terms.md#draft) |
 | **Specification** | [TinkerPop IO Reference](https://tinkerpop.apache.org/docs/4.0.0-beta.4/dev/io/#graphbinary) (version 4.0.0-beta.4, 2026-11-23) |
-| **Publisher** | [Apache TinkerPop](../../terms.md#publisher-tinkerpop) |
-| **Access** | [free](../../terms.md#free) |
+| **Publisher** | [Apache TinkerPop](../terms.md#publisher-tinkerpop) |
+| **Access** | [free](../terms.md#free) |
 | **Tests** | <https://tinkerpop.apache.org/docs/4.0.0-beta.4/dev/provider/#_io_tests>: files with the expected bytes, Apache-2.0 |
 
 The same facts for programs: [profiles.ttl](https://ekgf.org/conformance-profiles/list/profiles.ttl) (Turtle).

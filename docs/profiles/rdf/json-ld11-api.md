@@ -22,12 +22,12 @@ Turning JSON-LD into RDF and back is described here as well. For products that o
 | **Token** | `json-ld11-api` |
 | **Address** | `https://ekgf.org/conformance-profiles/json-ld11-api` |
 | **Family** | [RDF and its formats](../../families/rdf.md) |
-| **Group** | [RDF syntaxes](../../terms.md#group-rdf-syntax) |
-| **Status** | [Recommendation](../../terms.md#recommendation) |
-| **Token is** | [stable](../../terms.md#stable) |
+| **Group** | [RDF syntaxes](../terms.md#group-rdf-syntax) |
+| **Status** | [Recommendation](../terms.md#recommendation) |
+| **Token is** | [stable](../terms.md#stable) |
 | **Specification** | [JSON-LD 1.1 Processing Algorithms and API](https://www.w3.org/TR/2020/REC-json-ld11-api-20200716/) (version 1.1, 2020-07-16) |
-| **Publisher** | [W3C](../../terms.md#publisher-w3c) |
-| **Access** | [free](../../terms.md#free) |
+| **Publisher** | [W3C](../terms.md#publisher-w3c) |
+| **Access** | [free](../terms.md#free) |
 | **Requires** | [JSON-LD 1.1](../rdf/json-ld11.md) |
 | **Tests** | <https://github.com/w3c/json-ld-api/tree/main/tests>: 1284 cases on 28 December 2026, with those about RDF |
 

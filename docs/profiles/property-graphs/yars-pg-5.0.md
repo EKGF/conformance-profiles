@@ -22,11 +22,11 @@ It is not a standard. We found examples, but no separate set of tests. Version 5
 | **Token** | `yars-pg-5.0` |
 | **Address** | `https://ekgf.org/conformance-profiles/yars-pg-5.0` |
 | **Family** | [Property graphs](../../families/property-graphs.md) |
-| **Group** | [Property graphs: formats of a community](../../terms.md#group-lpg-formats) |
-| **Status** | [Community specification](../../terms.md#community-specification) |
-| **Token is** | [draft](../../terms.md#draft) |
+| **Group** | [Property graphs: formats of a community](../terms.md#group-lpg-formats) |
+| **Status** | [Community specification](../terms.md#community-specification) |
+| **Token is** | [draft](../terms.md#draft) |
 | **Specification** | [YARS-PG 5.0.0, grammar](https://github.com/lszeremeta/yarspg/tree/v5.0.0) (version 5.0.0, 2024-02-18) |
-| **Publisher** | [YARS-PG project](../../terms.md#publisher-yars-pg) |
-| **Access** | [free](../../terms.md#free) |
+| **Publisher** | [YARS-PG project](../terms.md#publisher-yars-pg) |
+| **Access** | [free](../terms.md#free) |
 
 The same facts for programs: [profiles.ttl](https://ekgf.org/conformance-profiles/list/profiles.ttl) (Turtle).

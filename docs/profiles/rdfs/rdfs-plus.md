@@ -22,9 +22,9 @@ The name also occurs elsewhere, for a mix of RDFS and some parts of OWL. This pr
 | **Token** | `rdfs-plus` |
 | **Address** | `https://ekgf.org/conformance-profiles/rdfs-plus` |
 | **Family** | [RDFS and what follows](../../families/rdfs.md) |
-| **Group** | [RDF and RDFS entailment](../../terms.md#group-entailment) |
-| **Status** | [no standard](../../terms.md#no-standard) |
-| **Token is** | [draft](../../terms.md#draft) |
+| **Group** | [RDF and RDFS entailment](../terms.md#group-entailment) |
+| **Status** | [no standard](../terms.md#no-standard) |
+| **Token is** | [draft](../terms.md#draft) |
 | **Tests** | <https://github.com/w3c/rdf-tests/tree/main/rdf/rdf12/rdf-semantics>: 1 case, opaque-iri, which is in the file but not in its list on 28 December 2026 |
 
 The same facts for programs: [profiles.ttl](https://ekgf.org/conformance-profiles/list/profiles.ttl) (Turtle).

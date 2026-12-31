@@ -26,9 +26,9 @@ See the page [Rules and Datalog](../../families/rules.md).
 | **Token** | `datalog-named-graphs` |
 | **Address** | `https://ekgf.org/conformance-profiles/datalog-named-graphs` |
 | **Family** | [Rules and Datalog](../../families/rules.md) |
-| **Group** | [Datalog](../../terms.md#group-datalog) |
-| **Status** | [no standard](../../terms.md#no-standard) |
-| **Token is** | [draft](../../terms.md#draft) |
+| **Group** | [Datalog](../terms.md#group-datalog) |
+| **Status** | [no standard](../terms.md#no-standard) |
+| **Token is** | [draft](../terms.md#draft) |
 | **Also close to it** | [RDFox 7.7, Datalog](../products/compat-rdfox-7.7-datalog.md) |
 
 The same facts for programs: [profiles.ttl](https://ekgf.org/conformance-profiles/list/profiles.ttl) (Turtle).

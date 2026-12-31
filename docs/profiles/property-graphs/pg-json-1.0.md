@@ -20,12 +20,12 @@ A property graph as one JSON document, with a list of nodes and a list of edges.
 | **Token** | `pg-json-1.0` |
 | **Address** | `https://ekgf.org/conformance-profiles/pg-json-1.0` |
 | **Family** | [Property graphs](../../families/property-graphs.md) |
-| **Group** | [Property graphs: formats of a community](../../terms.md#group-lpg-formats) |
-| **Status** | [Community specification](../../terms.md#community-specification) |
-| **Token is** | [draft](../../terms.md#draft) |
+| **Group** | [Property graphs: formats of a community](../terms.md#group-lpg-formats) |
+| **Status** | [Community specification](../terms.md#community-specification) |
+| **Token is** | [draft](../terms.md#draft) |
 | **Specification** | [Property Graph Exchange Format (PG)](https://pg-format.github.io/specification/#pg-json) (version 1.0.0, 2024-09-30) |
-| **Publisher** | [PG Format project](../../terms.md#publisher-pg-format) |
-| **Access** | [free](../../terms.md#free) |
+| **Publisher** | [PG Format project](../terms.md#publisher-pg-format) |
+| **Access** | [free](../terms.md#free) |
 | **Is close to** | [PG Format 1.0](../property-graphs/pg-format-1.0.md) |
 | **Also close to it** | [PG-JSONL 1.0](../property-graphs/pg-jsonl-1.0.md) |
 | **Tests** | <https://github.com/pg-format/pg-test-suite>: only as the expected results for PG Format; no cases of its own |

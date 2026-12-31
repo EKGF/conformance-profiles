@@ -22,12 +22,12 @@ It is one of the ways of reasoning in [`sparql11-entailment`](../sparql/sparql11
 | **Token** | `rif-core-entailment` |
 | **Address** | `http://www.w3.org/ns/entailment/RIF` (of the publisher of the specification) |
 | **Family** | [Rules and Datalog](../../families/rules.md) |
-| **Group** | [RIF and SPARQL 1.2 RL](../../terms.md#group-rules) |
-| **Status** | [Recommendation](../../terms.md#recommendation) |
-| **Token is** | [stable](../../terms.md#stable) |
+| **Group** | [RIF and SPARQL 1.2 RL](../terms.md#group-rules) |
+| **Status** | [Recommendation](../terms.md#recommendation) |
+| **Token is** | [stable](../terms.md#stable) |
 | **Specification** | [SPARQL 1.1 Entailment Regimes](https://www.w3.org/TR/2013/REC-sparql11-entailment-20130321/) (version 1.1, 2013-03-21) |
-| **Publisher** | [W3C](../../terms.md#publisher-w3c) |
-| **Access** | [free](../../terms.md#free) |
+| **Publisher** | [W3C](../terms.md#publisher-w3c) |
+| **Access** | [free](../terms.md#free) |
 | **Requires** | [RIF Core](../rules/rif-core.md) |
 | **Tests** | <https://github.com/w3c/rdf-tests/tree/main/sparql/sparql11/entailment>: 4 cases use the regime |
 

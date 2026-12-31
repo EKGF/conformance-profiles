@@ -30,11 +30,11 @@ More on the page [Shared vocabularies](../../families/vocabularies.md).
 | **Token** | `prov-o` |
 | **Address** | `https://ekgf.org/conformance-profiles/prov-o` |
 | **Family** | [Shared vocabularies](../../families/vocabularies.md) |
-| **Group** | [Vocabularies](../../terms.md#group-vocabularies) |
-| **Status** | [Recommendation](../../terms.md#recommendation) |
-| **Token is** | [draft](../../terms.md#draft) |
+| **Group** | [Vocabularies](../terms.md#group-vocabularies) |
+| **Status** | [Recommendation](../terms.md#recommendation) |
+| **Token is** | [draft](../terms.md#draft) |
 | **Specification** | [PROV-O: The PROV Ontology](https://www.w3.org/TR/2013/REC-prov-o-20130430/) (2013-04-30) |
-| **Publisher** | [W3C](../../terms.md#publisher-w3c) |
-| **Access** | [free](../../terms.md#free) |
+| **Publisher** | [W3C](../terms.md#publisher-w3c) |
+| **Access** | [free](../terms.md#free) |
 
 The same facts for programs: [profiles.ttl](https://ekgf.org/conformance-profiles/list/profiles.ttl) (Turtle).

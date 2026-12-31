@@ -22,12 +22,12 @@ It is the language of one maker, not a standard. The standard for graphs inside 
 | **Token** | `pgql-2.1` |
 | **Address** | `https://ekgf.org/conformance-profiles/pgql-2.1` |
 | **Family** | [Property graphs](../../families/property-graphs.md) |
-| **Group** | [Property graphs: languages and formats of a product](../../terms.md#group-lpg-products) |
-| **Status** | [language of a product](../../terms.md#product-language) |
-| **Token is** | [draft](../../terms.md#draft) |
+| **Group** | [Property graphs: languages and formats of a product](../terms.md#group-lpg-products) |
+| **Status** | [language of a product](../terms.md#product-language) |
+| **Token is** | [draft](../terms.md#draft) |
 | **Specification** | [PGQL 2.1 Specification](https://pgql-lang.org/spec/2.1/) (version 2.1, 2025-04-11) |
-| **Publisher** | [Oracle](../../terms.md#publisher-oracle) |
-| **Access** | [free](../../terms.md#free) |
+| **Publisher** | [Oracle](../terms.md#publisher-oracle) |
+| **Access** | [free](../terms.md#free) |
 | **Is close to** | [SQL/PGQ (ISO/IEC 9075-16:2023)](../property-graphs/sql-pgq-2023.md) |
 | **Tests** | <https://github.com/oracle/pgql-lang/tree/main/pgql-tests>: tests of the parser only: 523 in 37 files, UPL or Apache-2.0 |
 

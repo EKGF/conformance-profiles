@@ -30,12 +30,12 @@ The text has four conditions for a catalogue. In short: it is organized in datas
 | **Token** | `dcat3` |
 | **Address** | `https://ekgf.org/conformance-profiles/dcat3` |
 | **Family** | [Shared vocabularies](../../families/vocabularies.md) |
-| **Group** | [Vocabularies](../../terms.md#group-vocabularies) |
-| **Status** | [Recommendation](../../terms.md#recommendation) |
-| **Token is** | [draft](../../terms.md#draft) |
+| **Group** | [Vocabularies](../terms.md#group-vocabularies) |
+| **Status** | [Recommendation](../terms.md#recommendation) |
+| **Token is** | [draft](../terms.md#draft) |
 | **Specification** | [Data Catalog Vocabulary (DCAT) - Version 3](https://www.w3.org/TR/2024/REC-vocab-dcat-3-20240822/) (2024-08-22) |
-| **Publisher** | [W3C](../../terms.md#publisher-w3c) |
-| **Access** | [free](../../terms.md#free) |
+| **Publisher** | [W3C](../terms.md#publisher-w3c) |
+| **Access** | [free](../terms.md#free) |
 | **Replaces** | [DCAT 2](../vocabularies/dcat2.md) |
 
 The same facts for programs: [profiles.ttl](https://ekgf.org/conformance-profiles/list/profiles.ttl) (Turtle).

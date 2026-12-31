@@ -22,12 +22,12 @@ It is the format of one product, and it has no version of its own. So name the r
 | **Token** | `neo4j-import-csv` |
 | **Address** | `https://ekgf.org/conformance-profiles/neo4j-import-csv` |
 | **Family** | [Property graphs](../../families/property-graphs.md) |
-| **Group** | [Property graphs: languages and formats of a product](../../terms.md#group-lpg-products) |
-| **Status** | [file format of a product](../../terms.md#product-format) |
-| **Token is** | [draft](../../terms.md#draft) |
+| **Group** | [Property graphs: languages and formats of a product](../terms.md#group-lpg-products) |
+| **Status** | [file format of a product](../terms.md#product-format) |
+| **Token is** | [draft](../terms.md#draft) |
 | **Specification** | [Neo4j Operations Manual: Full data import](https://neo4j.com/docs/operations-manual/current/tutorial/neo4j-admin-import/) |
-| **Publisher** | [Neo4j](../../terms.md#publisher-neo4j) |
-| **Access** | [free](../../terms.md#free) |
+| **Publisher** | [Neo4j](../terms.md#publisher-neo4j) |
+| **Access** | [free](../terms.md#free) |
 | **Also close to it** | [openCypher CSV of Amazon Neptune](../property-graphs/neptune-opencypher-csv.md) |
 
 The same facts for programs: [profiles.ttl](https://ekgf.org/conformance-profiles/list/profiles.ttl) (Turtle).

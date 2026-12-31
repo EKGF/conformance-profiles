@@ -22,12 +22,12 @@ It is the oldest of the formats for answers. Choose it if your tools already wor
 | **Token** | `sparql11-results-xml` |
 | **Address** | `https://ekgf.org/conformance-profiles/sparql11-results-xml` |
 | **Family** | [SPARQL](../../families/sparql.md) |
-| **Group** | [SPARQL 1.0 and 1.1](../../terms.md#group-sparql11) |
-| **Status** | [Recommendation](../../terms.md#recommendation) |
-| **Token is** | [stable](../../terms.md#stable) |
+| **Group** | [SPARQL 1.0 and 1.1](../terms.md#group-sparql11) |
+| **Status** | [Recommendation](../terms.md#recommendation) |
+| **Token is** | [stable](../terms.md#stable) |
 | **Specification** | [SPARQL Query Results XML Format](https://www.w3.org/TR/2013/REC-rdf-sparql-XMLres-20130321/) (version second edition, 2013-03-21) |
-| **Publisher** | [W3C](../../terms.md#publisher-w3c) |
-| **Access** | [free](../../terms.md#free) |
+| **Publisher** | [W3C](../terms.md#publisher-w3c) |
+| **Access** | [free](../terms.md#free) |
 | **Format** | <http://www.w3.org/ns/formats/SPARQL_Results_XML> |
 | **Tests** | <https://github.com/w3c/rdf-tests/tree/main/sparql/sparql11>: no folder of its own; query cases use it for their results |
 

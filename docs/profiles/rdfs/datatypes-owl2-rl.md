@@ -22,12 +22,12 @@ Use this set to complete a claim about reasoning. [`owl2-rl-rdf-rules`](../owl/o
 | **Token** | `datatypes-owl2-rl` |
 | **Address** | `https://ekgf.org/conformance-profiles/datatypes-owl2-rl` |
 | **Family** | [RDFS and what follows](../../families/rdfs.md) |
-| **Group** | [Sets of recognized datatypes](../../terms.md#group-datatypes) |
-| **Status** | [Recommendation](../../terms.md#recommendation) |
-| **Token is** | [stable](../../terms.md#stable) |
+| **Group** | [Sets of recognized datatypes](../terms.md#group-datatypes) |
+| **Status** | [Recommendation](../terms.md#recommendation) |
+| **Token is** | [stable](../terms.md#stable) |
 | **Specification** | [OWL 2 Web Ontology Language Profiles](https://www.w3.org/TR/2012/REC-owl2-profiles-20121211/) (version 2 (second edition), 2012-12-11) |
-| **Publisher** | [W3C](../../terms.md#publisher-w3c) |
-| **Access** | [free](../../terms.md#free) |
+| **Publisher** | [W3C](../terms.md#publisher-w3c) |
+| **Access** | [free](../terms.md#free) |
 | **Is required by** | [OWL 2 RL/RDF rules](../owl/owl2-rl-rdf-rules.md) |
 
 The same facts for programs: [profiles.ttl](https://ekgf.org/conformance-profiles/list/profiles.ttl) (Turtle).

@@ -24,14 +24,14 @@ There is no specification apart from the project's documentation and tests. More
 | **Token** | `gremlin-3.7` |
 | **Address** | `https://ekgf.org/conformance-profiles/gremlin-3.7` |
 | **Family** | [Property graphs](../../families/property-graphs.md) |
-| **Group** | [Property graphs: languages of a community](../../terms.md#group-lpg-community) |
-| **Status** | [Community specification](../../terms.md#community-specification) |
-| **Token is** | [draft](../../terms.md#draft) |
+| **Group** | [Property graphs: languages of a community](../terms.md#group-lpg-community) |
+| **Status** | [Community specification](../terms.md#community-specification) |
+| **Token is** | [draft](../terms.md#draft) |
 | **Specification** | [TinkerPop Documentation](https://tinkerpop.apache.org/docs/3.7.8/reference/) (version 3.7.8, 2026-11-23) |
-| **Publisher** | [Apache TinkerPop](../../terms.md#publisher-tinkerpop) |
-| **Access** | [free](../../terms.md#free) |
+| **Publisher** | [Apache TinkerPop](../terms.md#publisher-tinkerpop) |
+| **Access** | [free](../terms.md#free) |
 | **Also close to it** | [Gremlin 3.8](../property-graphs/gremlin-3.8.md) |
-| **Options of a claim** | [features of a graph in Gremlin](../../terms.md#options-gremlin-features) |
+| **Options of a claim** | [features of a graph in Gremlin](../terms.md#options-gremlin-features) |
 | **Tests** | <https://github.com/apache/tinkerpop/tree/3.7.8/gremlin-test>: 1550 scenarios in 105 files, Apache-2.0 |
 
 The same facts for programs: [profiles.ttl](https://ekgf.org/conformance-profiles/list/profiles.ttl) (Turtle).

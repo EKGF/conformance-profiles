@@ -28,9 +28,9 @@ The next level is [`datalog-stratified-aggregates`](datalog-stratified-aggregate
 | **Token** | `datalog-stratified` |
 | **Address** | `https://ekgf.org/conformance-profiles/datalog-stratified` |
 | **Family** | [Rules and Datalog](../../families/rules.md) |
-| **Group** | [Datalog](../../terms.md#group-datalog) |
-| **Status** | [no standard](../../terms.md#no-standard) |
-| **Token is** | [draft](../../terms.md#draft) |
+| **Group** | [Datalog](../terms.md#group-datalog) |
+| **Status** | [no standard](../terms.md#no-standard) |
+| **Token is** | [draft](../terms.md#draft) |
 | **Is a profile of** | [Datalog with stratified aggregates](../rules/datalog-stratified-aggregates.md) |
 | **Has the profiles** | [Positive Datalog](../rules/datalog-positive.md) |
 

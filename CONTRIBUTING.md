@@ -1,7 +1,7 @@
 # How to change the list
 
-`profiles.ttl` is the only source. The Rust code in `src/generated` and the pages in `docs/profiles` and
-`docs/terms.md` are made from it. All other pages in `docs` are written by hand. You need Rust and Python 3.11 or later.
+`profiles.ttl` is the only source. The Rust code in `src/generated` and the pages in `docs/profiles`
+are made from it. All other pages in `docs` are written by hand. You need Rust and Python 3.11 or later.
 
 ## Add a profile
 
@@ -88,7 +88,7 @@ The last command checks that every address of ours has a page.
 [GraphArch](https://github.com/EKGF/grapharch) makes the website from this repository. A profile has the address
 `<base><token>` and not `<base>#<token>`. GitHub Pages sends `/rdfs11` on to `/rdfs11/`, which is a page of its own. So each profile has a
 page that can be found, linked and grow, and the server sees which one is asked for. The part after a `#` never reaches
-the server. Our terms are short, so they share the page `terms`.
+the server. Our terms are short, so they share the page `terms`. It is not in the menu, but it must stay: the addresses of the terms lead to it.
 
 GitHub Pages cannot answer the same address with Turtle for programs. That is why each page links to
 `list/profiles.ttl`.

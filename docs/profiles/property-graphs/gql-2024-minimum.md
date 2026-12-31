@@ -24,14 +24,14 @@ The whole language is [`gql-2024`](gql-2024.md). More on the page [Property grap
 | **Token** | `gql-2024-minimum` |
 | **Address** | `https://ekgf.org/conformance-profiles/gql-2024-minimum` |
 | **Family** | [Property graphs](../../families/property-graphs.md) |
-| **Group** | [Property graphs: standards](../../terms.md#group-lpg-standards) |
-| **Status** | [International Standard](../../terms.md#international-standard) |
-| **Token is** | [stable](../../terms.md#stable) |
+| **Group** | [Property graphs: standards](../terms.md#group-lpg-standards) |
+| **Status** | [International Standard](../terms.md#international-standard) |
+| **Token is** | [stable](../terms.md#stable) |
 | **Specification** | [ISO/IEC 39075:2024, GQL](https://www.iso.org/standard/76120.html) (version first edition, 2024-04-12) |
-| **Publisher** | [ISO and IEC](../../terms.md#publisher-iso-iec) |
-| **Access** | [paid](../../terms.md#paid) |
+| **Publisher** | [ISO and IEC](../terms.md#publisher-iso-iec) |
+| **Access** | [paid](../terms.md#paid) |
 | **Is a profile of** | [GQL (ISO/IEC 39075:2024)](../property-graphs/gql-2024.md) |
-| **Options of a claim** | [optional features of GQL](../../terms.md#options-gql-features) |
+| **Options of a claim** | [optional features of GQL](../terms.md#options-gql-features) |
 | **Tests** | <https://github.com/opengql/tck>: not official, no separate list: scenarios without a tag of an optional feature |
 
 The same facts for programs: [profiles.ttl](https://ekgf.org/conformance-profiles/list/profiles.ttl) (Turtle).

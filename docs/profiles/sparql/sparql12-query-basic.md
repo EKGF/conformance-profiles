@@ -22,12 +22,12 @@ It still has the other news of 1.2, such as the direction of a text. Every query
 | **Token** | `sparql12-query-basic` |
 | **Address** | `https://ekgf.org/conformance-profiles/sparql12-query-basic` |
 | **Family** | [SPARQL](../../families/sparql.md) |
-| **Group** | [SPARQL 1.2](../../terms.md#group-sparql12) |
-| **Status** | [Working Draft](../../terms.md#working-draft) |
-| **Token is** | [draft](../../terms.md#draft) |
+| **Group** | [SPARQL 1.2](../terms.md#group-sparql12) |
+| **Status** | [Working Draft](../terms.md#working-draft) |
+| **Token is** | [draft](../terms.md#draft) |
 | **Specification** | [SPARQL 1.2 Query Language](https://www.w3.org/TR/2026/WD-sparql12-query-20261222/) (version 1.2, 2026-12-22) |
-| **Publisher** | [W3C](../../terms.md#publisher-w3c) |
-| **Access** | [free](../../terms.md#free) |
+| **Publisher** | [W3C](../terms.md#publisher-w3c) |
+| **Access** | [free](../terms.md#free) |
 | **Is a profile of** | [SPARQL 1.2 Query](../sparql/sparql12-query.md) |
 | **Has the profiles** | [SPARQL 1.1 Query](../sparql/sparql11-query.md) |
 | **Tests** | <https://github.com/w3c/rdf-tests/tree/main/sparql/sparql12>: no separate list |

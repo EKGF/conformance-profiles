@@ -27,12 +27,12 @@ A product without triple terms can claim [`sparql12-query-basic`](sparql12-query
 | **Token** | `sparql12-query` |
 | **Address** | `https://ekgf.org/conformance-profiles/sparql12-query` |
 | **Family** | [SPARQL](../../families/sparql.md) |
-| **Group** | [SPARQL 1.2](../../terms.md#group-sparql12) |
-| **Status** | [Working Draft](../../terms.md#working-draft) |
-| **Token is** | [draft](../../terms.md#draft) |
+| **Group** | [SPARQL 1.2](../terms.md#group-sparql12) |
+| **Status** | [Working Draft](../terms.md#working-draft) |
+| **Token is** | [draft](../terms.md#draft) |
 | **Specification** | [SPARQL 1.2 Query Language](https://www.w3.org/TR/2026/WD-sparql12-query-20261222/) (version 1.2, 2026-12-22) |
-| **Publisher** | [W3C](../../terms.md#publisher-w3c) |
-| **Access** | [free](../../terms.md#free) |
+| **Publisher** | [W3C](../terms.md#publisher-w3c) |
+| **Access** | [free](../terms.md#free) |
 | **Has the profiles** | [SPARQL 1.2 Query, basic](../sparql/sparql12-query-basic.md) |
 | **Is required by** | [SPARQL 1.2 Update](../sparql/sparql12-update.md), [SPARQL 1.2 Federated Query](../sparql/sparql12-federated-query.md), [SPARQL 1.2 Entailment Regimes](../sparql/sparql12-entailment.md) |
 | **Tests** | <https://github.com/w3c/rdf-tests/tree/main/sparql/sparql12>: 248 cases on 28 December 2026, next to those for 1.1 |

@@ -22,12 +22,12 @@ The list is long. A claim should name the ones that a product has, or at least t
 | **Token** | `n3-builtins` |
 | **Address** | `https://ekgf.org/conformance-profiles/n3-builtins` |
 | **Family** | [Notation3 (N3)](../../families/n3.md) |
-| **Group** | [Notation3](../../terms.md#group-n3) |
-| **Status** | [Community Group report](../../terms.md#community-group-report) |
-| **Token is** | [draft](../../terms.md#draft) |
+| **Group** | [Notation3](../terms.md#group-n3) |
+| **Status** | [Community Group report](../terms.md#community-group-report) |
+| **Token is** | [draft](../terms.md#draft) |
 | **Specification** | [Notation3 Builtin Functions](https://w3c-cg.github.io/N3/reports/20230703/builtins.html) (2023-07-03) |
-| **Publisher** | [W3C N3 Community Group](../../terms.md#publisher-n3-community-group) |
-| **Access** | [free](../../terms.md#free) |
+| **Publisher** | [W3C N3 Community Group](../terms.md#publisher-n3-community-group) |
+| **Access** | [free](../terms.md#free) |
 | **Requires** | [Notation3](../n3/n3.md) |
 
 The same facts for programs: [profiles.ttl](https://ekgf.org/conformance-profiles/list/profiles.ttl) (Turtle).

@@ -26,11 +26,11 @@ More on the page [Shared vocabularies](../../families/vocabularies.md#fibo-the-w
 | **Token** | `fibo-be11` |
 | **Address** | `https://ekgf.org/conformance-profiles/fibo-be11` |
 | **Family** | [Shared vocabularies](../../families/vocabularies.md) |
-| **Group** | [Vocabularies](../../terms.md#group-vocabularies) |
-| **Status** | [Formal specification](../../terms.md#formal-specification) |
-| **Token is** | [draft](../../terms.md#draft) |
+| **Group** | [Vocabularies](../terms.md#group-vocabularies) |
+| **Status** | [Formal specification](../terms.md#formal-specification) |
+| **Token is** | [draft](../terms.md#draft) |
 | **Specification** | [Financial Industry Business Ontology (FIBO): Business Entities](https://www.omg.org/spec/EDMC-FIBO/BE/1.1/) (version 1.1, 2018-01) |
-| **Publisher** | [OMG](../../terms.md#publisher-omg) |
-| **Access** | [free](../../terms.md#free) |
+| **Publisher** | [OMG](../terms.md#publisher-omg) |
+| **Access** | [free](../terms.md#free) |
 
 The same facts for programs: [profiles.ttl](https://ekgf.org/conformance-profiles/list/profiles.ttl) (Turtle).

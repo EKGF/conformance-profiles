@@ -31,11 +31,11 @@ More on the page [Shared vocabularies](../../families/vocabularies.md#fibo-the-w
 | **Token** | `fibo-fnd12` |
 | **Address** | `https://ekgf.org/conformance-profiles/fibo-fnd12` |
 | **Family** | [Shared vocabularies](../../families/vocabularies.md) |
-| **Group** | [Vocabularies](../../terms.md#group-vocabularies) |
-| **Status** | [Formal specification](../../terms.md#formal-specification) |
-| **Token is** | [draft](../../terms.md#draft) |
+| **Group** | [Vocabularies](../terms.md#group-vocabularies) |
+| **Status** | [Formal specification](../terms.md#formal-specification) |
+| **Token is** | [draft](../terms.md#draft) |
 | **Specification** | [Financial Industry Business Ontology (FIBO): Foundations](https://www.omg.org/spec/EDMC-FIBO/FND/1.2/) (version 1.2, 2017-12) |
-| **Publisher** | [OMG](../../terms.md#publisher-omg) |
-| **Access** | [free](../../terms.md#free) |
+| **Publisher** | [OMG](../terms.md#publisher-omg) |
+| **Access** | [free](../terms.md#free) |
 
 The same facts for programs: [profiles.ttl](https://ekgf.org/conformance-profiles/list/profiles.ttl) (Turtle).

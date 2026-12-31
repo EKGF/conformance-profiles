@@ -24,12 +24,12 @@ More on the page [Two kinds of graphs](../../families/two-kinds-of-graphs.md).
 | **Token** | `rdf-star-2021` |
 | **Address** | `https://ekgf.org/conformance-profiles/rdf-star-2021` |
 | **Family** | [RDF and its formats](../../families/rdf.md) |
-| **Group** | [RDF data model](../../terms.md#group-rdf) |
-| **Status** | [Community Group report](../../terms.md#community-group-report) |
-| **Token is** | [draft](../../terms.md#draft) |
+| **Group** | [RDF data model](../terms.md#group-rdf) |
+| **Status** | [Community Group report](../terms.md#community-group-report) |
+| **Token is** | [draft](../terms.md#draft) |
 | **Specification** | [RDF-star and SPARQL-star](https://w3c-cg.github.io/rdf-star/cg-spec/2021-12-17.html) (2021-12-17) |
-| **Publisher** | [W3C RDF-DEV Community Group](../../terms.md#publisher-rdf-dev-community-group) |
-| **Access** | [free](../../terms.md#free) |
+| **Publisher** | [W3C RDF-DEV Community Group](../terms.md#publisher-rdf-dev-community-group) |
+| **Access** | [free](../terms.md#free) |
 | **Is close to** | [RDF 1.2 Full](../rdf/rdf12.md) |
 | **Tests** | <https://github.com/w3c-cg/rdf-star/tree/main/tests>: 222 cases: N-Triples 17, Turtle 47, TriG 34, SPARQL 97, semantics 27; W3C 3-clause BSD |
 

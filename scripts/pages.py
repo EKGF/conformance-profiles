@@ -42,18 +42,21 @@ class Pages:
         for place, family in enumerate(self.data.families.values(), 1):
             files[f'profiles/{family.token}/README.md'] = self.family(family, place)
         files['profiles/README.md'] = self.overview()
-        files['terms.md'] = self.terms()
+        files['profiles/terms.md'] = self.terms()
         return files
 
     @staticmethod
-    def front(title: str, route: str, place: int, description: str, subject: str = '') -> str:
-        lines = ['---', f'title: {quoted(title)}', f'nav_order: {place}', f'permalink: /{route}/']
+    def front(title: str, route: str, place: int | None, description: str,
+              subject: str = '') -> str:
+        """The start of a page. A page without a place is not in the menu or the search."""
+        order = 'nav_exclude: true\nnoindex: true' if place is None else f'nav_order: {place}'
+        lines = ['---', f'title: {quoted(title)}', order, f'permalink: /{route}/']
         # A page about a subject takes the description from the data; a second one is a conflict.
         lines += (['grapharch:', f'  subject: {quoted(subject)}'] if subject
                   else [f'description: {quoted(description)}'])
         return '\n'.join(lines + ['---', '', MADE, f'# {plain(title)}', ''])
 
-    def term(self, iri: str, folder: str = '../../') -> str:
+    def term(self, iri: str, folder: str = '../') -> str:
         local = iri.removeprefix(self.data.conf)
         return link(self.data.term_label(local), f'{folder}terms.md#{local}')
 
@@ -144,7 +147,7 @@ class Pages:
 
     def tables(self, family: Term, heading: str, folder: str) -> list[str]:
         """One table for each group of the family."""
-        parts, up = [], '../' * (folder.count('/') + 1)
+        parts, up = [], '../' * folder.count('/')
         for group in self.data.groups.values():
             if group.kind != family.iri:
                 continue
@@ -163,7 +166,10 @@ class Pages:
         return parts
 
     def terms(self) -> str:
-        parts = [self.front('Terms', 'terms', 6, 'The words of our own that describe the profiles.'),
+        # Readers don't need this page in the menu. But the addresses of our terms lead here, and so do
+        # the links in the facts of each profile.
+        parts = [self.front('Terms', 'terms', None,
+                            'The words of our own that describe the profiles.'),
                  'These are the words of our own in the data. The other words come from the '
                  '[Profiles Vocabulary](https://www.w3.org/TR/dx-prof/), Dublin Core, SKOS and '
                  'RDF Schema.', '']

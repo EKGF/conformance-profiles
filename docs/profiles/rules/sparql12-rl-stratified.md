@@ -24,12 +24,12 @@ In this list, rules with this profile are also [`sparql12-rl-well-formed`](sparq
 | **Token** | `sparql12-rl-stratified` |
 | **Address** | `https://ekgf.org/conformance-profiles/sparql12-rl-stratified` |
 | **Family** | [Rules and Datalog](../../families/rules.md) |
-| **Group** | [RIF and SPARQL 1.2 RL](../../terms.md#group-rules) |
-| **Status** | [Working Draft](../../terms.md#working-draft) |
-| **Token is** | [draft](../../terms.md#draft) |
+| **Group** | [RIF and SPARQL 1.2 RL](../terms.md#group-rules) |
+| **Status** | [Working Draft](../terms.md#working-draft) |
+| **Token is** | [draft](../terms.md#draft) |
 | **Specification** | [SPARQL 1.2 RL](https://www.w3.org/TR/2026/WD-sparql12-rl-20261222/) (version 1.2, 2026-12-22) |
-| **Publisher** | [W3C](../../terms.md#publisher-w3c) |
-| **Access** | [free](../../terms.md#free) |
+| **Publisher** | [W3C](../terms.md#publisher-w3c) |
+| **Access** | [free](../terms.md#free) |
 | **Is a profile of** | [SPARQL 1.2 RL, well-formed](../rules/sparql12-rl-well-formed.md) |
 | **Tests** | <https://github.com/w3c/data-shapes/tree/gh-pages/shacl12-test-suite/tests/sparql-rl>: 21 cases on 28 December 2026 |
 

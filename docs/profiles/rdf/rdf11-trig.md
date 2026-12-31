@@ -27,12 +27,12 @@ Use it to keep facts from different sources apart. The version with one line per
 | **Token** | `rdf11-trig` |
 | **Address** | `https://ekgf.org/conformance-profiles/rdf11-trig` |
 | **Family** | [RDF and its formats](../../families/rdf.md) |
-| **Group** | [RDF syntaxes](../../terms.md#group-rdf-syntax) |
-| **Status** | [Recommendation](../../terms.md#recommendation) |
-| **Token is** | [stable](../../terms.md#stable) |
+| **Group** | [RDF syntaxes](../terms.md#group-rdf-syntax) |
+| **Status** | [Recommendation](../terms.md#recommendation) |
+| **Token is** | [stable](../terms.md#stable) |
 | **Specification** | [RDF 1.1 TriG](https://www.w3.org/TR/2014/REC-trig-20140225/) (version 1.1, 2014-02-25) |
-| **Publisher** | [W3C](../../terms.md#publisher-w3c) |
-| **Access** | [free](../../terms.md#free) |
+| **Publisher** | [W3C](../terms.md#publisher-w3c) |
+| **Access** | [free](../terms.md#free) |
 | **Is a profile of** | [RDF 1.2 TriG](../rdf/rdf12-trig.md) |
 | **Requires** | [RDF 1.1](../rdf/rdf11.md) |
 | **Format** | <http://www.w3.org/ns/formats/TriG> |

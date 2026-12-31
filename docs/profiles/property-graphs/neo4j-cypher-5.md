@@ -22,12 +22,12 @@ It is the language of one product, not a standard. The specification that others
 | **Token** | `neo4j-cypher-5` |
 | **Address** | `https://ekgf.org/conformance-profiles/neo4j-cypher-5` |
 | **Family** | [Property graphs](../../families/property-graphs.md) |
-| **Group** | [Property graphs: languages and formats of a product](../../terms.md#group-lpg-products) |
-| **Status** | [language of a product](../../terms.md#product-language) |
-| **Token is** | [draft](../../terms.md#draft) |
+| **Group** | [Property graphs: languages and formats of a product](../terms.md#group-lpg-products) |
+| **Status** | [language of a product](../terms.md#product-language) |
+| **Token is** | [draft](../terms.md#draft) |
 | **Specification** | [Cypher Manual](https://neo4j.com/docs/cypher-manual/5/introduction/) (version 5) |
-| **Publisher** | [Neo4j](../../terms.md#publisher-neo4j) |
-| **Access** | [free](../../terms.md#free) |
+| **Publisher** | [Neo4j](../terms.md#publisher-neo4j) |
+| **Access** | [free](../terms.md#free) |
 | **Is close to** | [openCypher 9](../property-graphs/opencypher-9.md) |
 | **Also close to it** | [Cypher 25 (Neo4j)](../property-graphs/neo4j-cypher-25.md) |
 

@@ -20,12 +20,12 @@ The **draft** of the XML format for the answers of `SELECT` and `ASK` queries. I
 | **Token** | `sparql12-results-xml` |
 | **Address** | `https://ekgf.org/conformance-profiles/sparql12-results-xml` |
 | **Family** | [SPARQL](../../families/sparql.md) |
-| **Group** | [SPARQL 1.2](../../terms.md#group-sparql12) |
-| **Status** | [Working Draft](../../terms.md#working-draft) |
-| **Token is** | [draft](../../terms.md#draft) |
+| **Group** | [SPARQL 1.2](../terms.md#group-sparql12) |
+| **Status** | [Working Draft](../terms.md#working-draft) |
+| **Token is** | [draft](../terms.md#draft) |
 | **Specification** | [SPARQL 1.2 Query Results XML Format](https://www.w3.org/TR/2026/WD-sparql12-results-xml-20261210/) (version 1.2, 2026-12-10) |
-| **Publisher** | [W3C](../../terms.md#publisher-w3c) |
-| **Access** | [free](../../terms.md#free) |
+| **Publisher** | [W3C](../terms.md#publisher-w3c) |
+| **Access** | [free](../terms.md#free) |
 | **Format** | <http://www.w3.org/ns/formats/SPARQL_Results_XML> |
 
 The same facts for programs: [profiles.ttl](https://ekgf.org/conformance-profiles/list/profiles.ttl) (Turtle).

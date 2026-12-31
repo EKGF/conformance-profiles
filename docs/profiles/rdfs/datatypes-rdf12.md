@@ -22,11 +22,11 @@ Use it to complete a claim: *[`rdfs12`](rdfs12.md) with `datatypes-rdf12`*. The 
 | **Token** | `datatypes-rdf12` |
 | **Address** | `https://ekgf.org/conformance-profiles/datatypes-rdf12` |
 | **Family** | [RDFS and what follows](../../families/rdfs.md) |
-| **Group** | [Sets of recognized datatypes](../../terms.md#group-datatypes) |
-| **Status** | [Candidate Recommendation Draft](../../terms.md#candidate-recommendation-draft) |
-| **Token is** | [draft](../../terms.md#draft) |
+| **Group** | [Sets of recognized datatypes](../terms.md#group-datatypes) |
+| **Status** | [Candidate Recommendation Draft](../terms.md#candidate-recommendation-draft) |
+| **Token is** | [draft](../terms.md#draft) |
 | **Specification** | [RDF 1.2 Semantics](https://www.w3.org/TR/2026/CRD-rdf12-semantics-20261217/) (version 1.2, 2026-12-17) |
-| **Publisher** | [W3C](../../terms.md#publisher-w3c) |
-| **Access** | [free](../../terms.md#free) |
+| **Publisher** | [W3C](../terms.md#publisher-w3c) |
+| **Access** | [free](../terms.md#free) |
 
 The same facts for programs: [profiles.ttl](https://ekgf.org/conformance-profiles/list/profiles.ttl) (Turtle).
