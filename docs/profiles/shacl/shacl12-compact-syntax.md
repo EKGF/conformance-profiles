@@ -22,12 +22,12 @@ This is the version that the working group of W3C planned for SHACL 1.2. It took
 | **Token** | `shacl12-compact-syntax` |
 | **Address** | `https://ekgf.org/conformance-profiles/shacl12-compact-syntax` |
 | **Family** | [SHACL](../../families/shacl.md) |
-| **Group** | [SHACL 1.2](../../terms.md#group-shacl12) |
-| **Status** | [Editor's Draft](../../terms.md#editors-draft) |
-| **Token is** | [draft](../../terms.md#draft) |
+| **Group** | [SHACL 1.2](../terms.md#group-shacl12) |
+| **Status** | [Editor's Draft](../terms.md#editors-draft) |
+| **Token is** | [draft](../terms.md#draft) |
 | **Specification** | [SHACL Compact Syntax](https://w3c.github.io/data-shapes/shacl12-cs/) (version 1.2, 2025-08-04) |
-| **Publisher** | [W3C](../../terms.md#publisher-w3c) |
-| **Access** | [free](../../terms.md#free) |
+| **Publisher** | [W3C](../terms.md#publisher-w3c) |
+| **Access** | [free](../terms.md#free) |
 | **Is close to** | [SHACL Compact Syntax](../shacl/shacl10-compact-syntax.md) |
 | **Tests** | <https://github.com/w3c/data-shapes/tree/gh-pages/shacl12-cs/tests>: 32 cases on 28 December 2026, the same as for 1.0 |
 

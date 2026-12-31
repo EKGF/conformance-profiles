@@ -22,11 +22,11 @@ Use it between programs, not to keep data for years. The text format of the same
 | **Token** | `graphbinary-1.0` |
 | **Address** | `https://ekgf.org/conformance-profiles/graphbinary-1.0` |
 | **Family** | [Property graphs](../../families/property-graphs.md) |
-| **Group** | [Property graphs: formats of a community](../../terms.md#group-lpg-formats) |
-| **Status** | [Community specification](../../terms.md#community-specification) |
-| **Token is** | [draft](../../terms.md#draft) |
+| **Group** | [Property graphs: formats of a community](../terms.md#group-lpg-formats) |
+| **Status** | [Community specification](../terms.md#community-specification) |
+| **Token is** | [draft](../terms.md#draft) |
 | **Specification** | [TinkerPop IO Reference](https://tinkerpop.apache.org/docs/3.8.3/dev/io/#graphbinary) (version 3.8.3, 2026-11-23) |
-| **Publisher** | [Apache TinkerPop](../../terms.md#publisher-tinkerpop) |
-| **Access** | [free](../../terms.md#free) |
+| **Publisher** | [Apache TinkerPop](../terms.md#publisher-tinkerpop) |
+| **Access** | [free](../terms.md#free) |
 
 The same facts for programs: [profiles.ttl](https://ekgf.org/conformance-profiles/list/profiles.ttl) (Turtle).

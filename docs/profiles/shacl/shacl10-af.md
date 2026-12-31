@@ -24,12 +24,12 @@ A claim should say *which* of the extras a product has. More on the page [SHACL]
 | **Token** | `shacl10-af` |
 | **Address** | `https://ekgf.org/conformance-profiles/shacl10-af` |
 | **Family** | [SHACL](../../families/shacl.md) |
-| **Group** | [SHACL 1.0](../../terms.md#group-shacl10) |
-| **Status** | [Note](../../terms.md#note) |
-| **Token is** | [stable](../../terms.md#stable) |
+| **Group** | [SHACL 1.0](../terms.md#group-shacl10) |
+| **Status** | [Note](../terms.md#note) |
+| **Token is** | [stable](../terms.md#stable) |
 | **Specification** | [SHACL Advanced Features](https://www.w3.org/TR/2017/NOTE-shacl-af-20170608/) (2017-06-08) |
-| **Publisher** | [W3C](../../terms.md#publisher-w3c) |
-| **Access** | [free](../../terms.md#free) |
+| **Publisher** | [W3C](../terms.md#publisher-w3c) |
+| **Access** | [free](../terms.md#free) |
 | **Requires** | [SHACL 1.0 SPARQL](../shacl/shacl10-sparql.md) |
 | **Also close to it** | [pySHACL 0.40.2](../products/compat-pyshacl-0.40.2.md) |
 

@@ -26,12 +26,12 @@ Every file of [`rdf11-turtle`](rdf11-turtle.md) stays valid. A program for 1.1 c
 | **Token** | `rdf12-turtle` |
 | **Address** | `https://ekgf.org/conformance-profiles/rdf12-turtle` |
 | **Family** | [RDF and its formats](../../families/rdf.md) |
-| **Group** | [RDF syntaxes](../../terms.md#group-rdf-syntax) |
-| **Status** | [Working Draft](../../terms.md#working-draft) |
-| **Token is** | [draft](../../terms.md#draft) |
+| **Group** | [RDF syntaxes](../terms.md#group-rdf-syntax) |
+| **Status** | [Working Draft](../terms.md#working-draft) |
+| **Token is** | [draft](../terms.md#draft) |
 | **Specification** | [RDF 1.2 Turtle](https://www.w3.org/TR/2026/WD-rdf12-turtle-20261218/) (version 1.2, 2026-12-18) |
-| **Publisher** | [W3C](../../terms.md#publisher-w3c) |
-| **Access** | [free](../../terms.md#free) |
+| **Publisher** | [W3C](../terms.md#publisher-w3c) |
+| **Access** | [free](../terms.md#free) |
 | **Has the profiles** | [RDF 1.1 Turtle](../rdf/rdf11-turtle.md), [RDF 1.2 N-Triples](../rdf/rdf12-n-triples.md) |
 | **Requires** | [RDF 1.2 Full](../rdf/rdf12.md) |
 | **Format** | <http://www.w3.org/ns/formats/Turtle> |

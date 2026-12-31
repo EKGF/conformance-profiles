@@ -103,7 +103,7 @@ class Rules(unittest.TestCase):
         files = RustSource(data).files()
         self.assertIn('Publisher::ExampleBody', files['documents_graphs.rs'])
         self.assertIn('close_to: &[Profile::SPARQL11_QUERY]', files['profiles_graphs.rs'])
-        self.assertIn('| [Example](../terms.md#publisher-example-body) |',
+        self.assertIn('| [Example](terms.md#publisher-example-body) |',
                       Pages(data, {}).files()['profiles/README.md'])
 
     def test_something_unknown(self):

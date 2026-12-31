@@ -20,12 +20,12 @@ The **draft** of the next version of RDF/XML. It adds facts about facts and the 
 | **Token** | `rdf12-xml` |
 | **Address** | `https://ekgf.org/conformance-profiles/rdf12-xml` |
 | **Family** | [RDF and its formats](../../families/rdf.md) |
-| **Group** | [RDF syntaxes](../../terms.md#group-rdf-syntax) |
-| **Status** | [Working Draft](../../terms.md#working-draft) |
-| **Token is** | [draft](../../terms.md#draft) |
+| **Group** | [RDF syntaxes](../terms.md#group-rdf-syntax) |
+| **Status** | [Working Draft](../terms.md#working-draft) |
+| **Token is** | [draft](../terms.md#draft) |
 | **Specification** | [RDF 1.2 XML Syntax](https://www.w3.org/TR/2026/WD-rdf12-xml-20261210/) (version 1.2, 2026-12-10) |
-| **Publisher** | [W3C](../../terms.md#publisher-w3c) |
-| **Access** | [free](../../terms.md#free) |
+| **Publisher** | [W3C](../terms.md#publisher-w3c) |
+| **Access** | [free](../terms.md#free) |
 | **Has the profiles** | [RDF 1.1 RDF/XML](../rdf/rdf11-xml.md) |
 | **Requires** | [RDF 1.2 Full](../rdf/rdf12.md) |
 | **Format** | <http://www.w3.org/ns/formats/RDF_XML> |

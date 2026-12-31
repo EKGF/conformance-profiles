@@ -34,11 +34,11 @@ More on the page [Shared vocabularies](../../families/vocabularies.md).
 | **Token** | `earl10` |
 | **Address** | `https://ekgf.org/conformance-profiles/earl10` |
 | **Family** | [Shared vocabularies](../../families/vocabularies.md) |
-| **Group** | [Vocabularies](../../terms.md#group-vocabularies) |
-| **Status** | [Note](../../terms.md#note) |
-| **Token is** | [draft](../../terms.md#draft) |
+| **Group** | [Vocabularies](../terms.md#group-vocabularies) |
+| **Status** | [Note](../terms.md#note) |
+| **Token is** | [draft](../terms.md#draft) |
 | **Specification** | [Evaluation and Report Language (EARL) 1.0 Schema](https://www.w3.org/TR/2017/NOTE-EARL10-Schema-20170202/) (2017-02-02) |
-| **Publisher** | [W3C](../../terms.md#publisher-w3c) |
-| **Access** | [free](../../terms.md#free) |
+| **Publisher** | [W3C](../terms.md#publisher-w3c) |
+| **Access** | [free](../terms.md#free) |
 
 The same facts for programs: [profiles.ttl](https://ekgf.org/conformance-profiles/list/profiles.ttl) (Turtle).

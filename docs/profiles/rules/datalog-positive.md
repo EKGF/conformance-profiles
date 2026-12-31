@@ -29,9 +29,9 @@ Datalog has no standard. This list describes levels. See the page [Rules and Dat
 | **Token** | `datalog-positive` |
 | **Address** | `https://ekgf.org/conformance-profiles/datalog-positive` |
 | **Family** | [Rules and Datalog](../../families/rules.md) |
-| **Group** | [Datalog](../../terms.md#group-datalog) |
-| **Status** | [no standard](../../terms.md#no-standard) |
-| **Token is** | [draft](../../terms.md#draft) |
+| **Group** | [Datalog](../terms.md#group-datalog) |
+| **Status** | [no standard](../terms.md#no-standard) |
+| **Token is** | [draft](../terms.md#draft) |
 | **Is a profile of** | [Datalog with stratified negation](../rules/datalog-stratified.md) |
 | **Has the profiles** | [Datalog without recursion](../rules/datalog-nonrecursive.md) |
 

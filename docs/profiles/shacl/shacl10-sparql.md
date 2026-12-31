@@ -25,12 +25,12 @@ A product needs a query engine for it. That's why some products have only Core. 
 | **Token** | `shacl10-sparql` |
 | **Address** | `https://ekgf.org/conformance-profiles/shacl10-sparql` |
 | **Family** | [SHACL](../../families/shacl.md) |
-| **Group** | [SHACL 1.0](../../terms.md#group-shacl10) |
-| **Status** | [Recommendation](../../terms.md#recommendation) |
-| **Token is** | [stable](../../terms.md#stable) |
+| **Group** | [SHACL 1.0](../terms.md#group-shacl10) |
+| **Status** | [Recommendation](../terms.md#recommendation) |
+| **Token is** | [stable](../terms.md#stable) |
 | **Specification** | [Shapes Constraint Language (SHACL)](https://www.w3.org/TR/2017/REC-shacl-20170720/#sparql-constraints) (version 1.0, 2017-07-20) |
-| **Publisher** | [W3C](../../terms.md#publisher-w3c) |
-| **Access** | [free](../../terms.md#free) |
+| **Publisher** | [W3C](../terms.md#publisher-w3c) |
+| **Access** | [free](../terms.md#free) |
 | **Requires** | [SHACL 1.0 Core](../shacl/shacl10-core.md) |
 | **Is required by** | [SHACL Advanced Features](../shacl/shacl10-af.md) |
 | **Also close to it** | [pySHACL 0.40.2](../products/compat-pyshacl-0.40.2.md) |

@@ -56,7 +56,7 @@ def guide_pages() -> list[str]:
     """The pages and texts by hand, beneath docs/."""
     docs = ROOT / 'docs'
     return sorted({path.relative_to(docs).as_posix() for pattern in GUIDE
-                   for path in ROOT.glob(pattern)} - {'terms.md'})
+                   for path in ROOT.glob(pattern)})
 
 
 def old_addresses(data: Data) -> list[str]:

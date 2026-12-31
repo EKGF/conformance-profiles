@@ -26,11 +26,11 @@ More on the page [Shared vocabularies](../../families/vocabularies.md).
 | **Token** | `dcmi-terms-2020` |
 | **Address** | `https://ekgf.org/conformance-profiles/dcmi-terms-2020` |
 | **Family** | [Shared vocabularies](../../families/vocabularies.md) |
-| **Group** | [Vocabularies](../../terms.md#group-vocabularies) |
-| **Status** | [DCMI Recommendation](../../terms.md#dcmi-recommendation) |
-| **Token is** | [draft](../../terms.md#draft) |
+| **Group** | [Vocabularies](../terms.md#group-vocabularies) |
+| **Status** | [DCMI Recommendation](../terms.md#dcmi-recommendation) |
+| **Token is** | [draft](../terms.md#draft) |
 | **Specification** | [DCMI Metadata Terms](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/2020-01-20/) (2020-01-20) |
-| **Publisher** | [DCMI](../../terms.md#publisher-dcmi) |
-| **Access** | [free](../../terms.md#free) |
+| **Publisher** | [DCMI](../terms.md#publisher-dcmi) |
+| **Access** | [free](../terms.md#free) |
 
 The same facts for programs: [profiles.ttl](https://ekgf.org/conformance-profiles/list/profiles.ttl) (Turtle).

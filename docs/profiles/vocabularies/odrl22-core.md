@@ -24,12 +24,12 @@ More on the page [Shared vocabularies](../../families/vocabularies.md).
 | **Token** | `odrl22-core` |
 | **Address** | `http://www.w3.org/ns/odrl/2/core` (of the publisher of the specification) |
 | **Family** | [Shared vocabularies](../../families/vocabularies.md) |
-| **Group** | [Vocabularies](../../terms.md#group-vocabularies) |
-| **Status** | [Recommendation](../../terms.md#recommendation) |
-| **Token is** | [draft](../../terms.md#draft) |
+| **Group** | [Vocabularies](../terms.md#group-vocabularies) |
+| **Status** | [Recommendation](../terms.md#recommendation) |
+| **Token is** | [draft](../terms.md#draft) |
 | **Specification** | [ODRL Information Model 2.2](https://www.w3.org/TR/2018/REC-odrl-model-20180215/) (2018-02-15) |
-| **Publisher** | [W3C](../../terms.md#publisher-w3c) |
-| **Access** | [free](../../terms.md#free) |
+| **Publisher** | [W3C](../terms.md#publisher-w3c) |
+| **Access** | [free](../terms.md#free) |
 | **Is a profile of** | [ODRL 2.2](../vocabularies/odrl22.md) |
 
 The same facts for programs: [profiles.ttl](https://ekgf.org/conformance-profiles/list/profiles.ttl) (Turtle).

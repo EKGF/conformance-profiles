@@ -22,15 +22,15 @@ The level in this list that is close to it is [`datalog-stratified-aggregates`](
 | **Token** | `compat-rdfox-7.7-datalog` |
 | **Address** | `https://ekgf.org/conformance-profiles/compat-rdfox-7.7-datalog` |
 | **Family** | [Copies of products](../../families/products.md) |
-| **Group** | [Compatibility profiles](../../terms.md#group-compatibility) |
-| **Status** | [behaviour of a product](../../terms.md#product-behaviour) |
-| **Token is** | [draft](../../terms.md#draft) |
-| **Product** | [RDFox](../../terms.md#product-rdfox) |
+| **Group** | [Compatibility profiles](../terms.md#group-compatibility) |
+| **Status** | [behaviour of a product](../terms.md#product-behaviour) |
+| **Token is** | [draft](../terms.md#draft) |
+| **Product** | [RDFox](../terms.md#product-rdfox) |
 | **Product version** | 7.7 |
 | **Variant** | `datalog` |
 | **Specification** | [RDFox documentation: Reasoning](https://docs.oxfordsemantic.tech/7.7/reasoning.html) (version 7.7) |
-| **Publisher** | [Oxford Semantic Technologies](../../terms.md#publisher-oxford-semantic) |
-| **Access** | [free](../../terms.md#free) |
+| **Publisher** | [Oxford Semantic Technologies](../terms.md#publisher-oxford-semantic) |
+| **Access** | [free](../terms.md#free) |
 | **Is close to** | [Datalog built-ins](../rules/datalog-built-ins.md), [Datalog with predicates of any arity](../rules/datalog-n-ary.md), [Datalog with named graphs](../rules/datalog-named-graphs.md), [Datalog with Skolem terms](../rules/datalog-skolem-terms.md), [Datalog with stratified aggregates](../rules/datalog-stratified-aggregates.md) |
 
 The same facts for programs: [profiles.ttl](https://ekgf.org/conformance-profiles/list/profiles.ttl) (Turtle).

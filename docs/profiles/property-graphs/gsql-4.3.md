@@ -22,12 +22,12 @@ It is the language of one product, not a standard. The specifications that other
 | **Token** | `gsql-4.3` |
 | **Address** | `https://ekgf.org/conformance-profiles/gsql-4.3` |
 | **Family** | [Property graphs](../../families/property-graphs.md) |
-| **Group** | [Property graphs: languages and formats of a product](../../terms.md#group-lpg-products) |
-| **Status** | [language of a product](../../terms.md#product-language) |
-| **Token is** | [draft](../../terms.md#draft) |
+| **Group** | [Property graphs: languages and formats of a product](../terms.md#group-lpg-products) |
+| **Status** | [language of a product](../terms.md#product-language) |
+| **Token is** | [draft](../terms.md#draft) |
 | **Specification** | [GSQL Language Reference](https://www.tigergraph.com/docs/gsql-ref/4.3/intro/) (version 4.3) |
-| **Publisher** | [TigerGraph](../../terms.md#publisher-tigergraph) |
-| **Access** | [free](../../terms.md#free) |
+| **Publisher** | [TigerGraph](../terms.md#publisher-tigergraph) |
+| **Access** | [free](../terms.md#free) |
 | **Is close to** | [GQL (ISO/IEC 39075:2024)](../property-graphs/gql-2024.md), [openCypher 9](../property-graphs/opencypher-9.md) |
 
 The same facts for programs: [profiles.ttl](https://ekgf.org/conformance-profiles/list/profiles.ttl) (Turtle).

@@ -33,12 +33,12 @@ More on the page [Shared vocabularies](../../families/vocabularies.md).
 | **Token** | `dprod10` |
 | **Address** | `https://ekgf.org/conformance-profiles/dprod10` |
 | **Family** | [Shared vocabularies](../../families/vocabularies.md) |
-| **Group** | [Vocabularies](../../terms.md#group-vocabularies) |
-| **Status** | [Beta specification](../../terms.md#beta-specification) |
-| **Token is** | [draft](../../terms.md#draft) |
+| **Group** | [Vocabularies](../terms.md#group-vocabularies) |
+| **Status** | [Beta specification](../terms.md#beta-specification) |
+| **Token is** | [draft](../terms.md#draft) |
 | **Specification** | [Data Product Ontology (DPROD)](https://www.omg.org/spec/DPROD/1.0/Beta2/) (version 1.0 beta 2, 2026-09) |
-| **Publisher** | [OMG](../../terms.md#publisher-omg) |
-| **Access** | [free](../../terms.md#free) |
+| **Publisher** | [OMG](../terms.md#publisher-omg) |
+| **Access** | [free](../terms.md#free) |
 | **Tests** | <https://www.omg.org/spec/DPROD/20260601/dprod-shapes.ttl>: the SHACL shapes that define conformance, not a list of test cases |
 
 The same facts for programs: [profiles.ttl](https://ekgf.org/conformance-profiles/list/profiles.ttl) (Turtle).

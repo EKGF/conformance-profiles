@@ -22,12 +22,12 @@ It's hard to read for people, and the same facts can be written in many ways. So
 | **Token** | `rdf11-xml` |
 | **Address** | `https://ekgf.org/conformance-profiles/rdf11-xml` |
 | **Family** | [RDF and its formats](../../families/rdf.md) |
-| **Group** | [RDF syntaxes](../../terms.md#group-rdf-syntax) |
-| **Status** | [Recommendation](../../terms.md#recommendation) |
-| **Token is** | [stable](../../terms.md#stable) |
+| **Group** | [RDF syntaxes](../terms.md#group-rdf-syntax) |
+| **Status** | [Recommendation](../terms.md#recommendation) |
+| **Token is** | [stable](../terms.md#stable) |
 | **Specification** | [RDF 1.1 XML Syntax](https://www.w3.org/TR/2014/REC-rdf-syntax-grammar-20140225/) (version 1.1, 2014-02-25) |
-| **Publisher** | [W3C](../../terms.md#publisher-w3c) |
-| **Access** | [free](../../terms.md#free) |
+| **Publisher** | [W3C](../terms.md#publisher-w3c) |
+| **Access** | [free](../terms.md#free) |
 | **Is a profile of** | [RDF 1.2 RDF/XML](../rdf/rdf12-xml.md) |
 | **Requires** | [RDF 1.1](../rdf/rdf11.md) |
 | **Format** | <http://www.w3.org/ns/formats/RDF_XML> |

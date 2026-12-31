@@ -24,12 +24,12 @@ More on the page [Shared vocabularies](../../families/vocabularies.md).
 | **Token** | `dcat2` |
 | **Address** | `https://ekgf.org/conformance-profiles/dcat2` |
 | **Family** | [Shared vocabularies](../../families/vocabularies.md) |
-| **Group** | [Vocabularies](../../terms.md#group-vocabularies) |
-| **Status** | [Recommendation](../../terms.md#recommendation) |
-| **Token is** | [draft](../../terms.md#draft) |
+| **Group** | [Vocabularies](../terms.md#group-vocabularies) |
+| **Status** | [Recommendation](../terms.md#recommendation) |
+| **Token is** | [draft](../terms.md#draft) |
 | **Specification** | [Data Catalog Vocabulary (DCAT) - Version 2](https://www.w3.org/TR/2020/REC-vocab-dcat-2-20200204/) (2020-02-04) |
-| **Publisher** | [W3C](../../terms.md#publisher-w3c) |
-| **Access** | [free](../../terms.md#free) |
+| **Publisher** | [W3C](../terms.md#publisher-w3c) |
+| **Access** | [free](../terms.md#free) |
 | **Is replaced by** | [DCAT 3](../vocabularies/dcat3.md) |
 
 The same facts for programs: [profiles.ttl](https://ekgf.org/conformance-profiles/list/profiles.ttl) (Turtle).

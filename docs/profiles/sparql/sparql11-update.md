@@ -29,12 +29,12 @@ It uses the patterns of [`sparql11-query`](sparql11-query.md), so a product need
 | **Token** | `sparql11-update` |
 | **Address** | `http://www.w3.org/ns/sparql-service-description#SPARQL11Update` (of the publisher of the specification) |
 | **Family** | [SPARQL](../../families/sparql.md) |
-| **Group** | [SPARQL 1.0 and 1.1](../../terms.md#group-sparql11) |
-| **Status** | [Recommendation](../../terms.md#recommendation) |
-| **Token is** | [stable](../../terms.md#stable) |
+| **Group** | [SPARQL 1.0 and 1.1](../terms.md#group-sparql11) |
+| **Status** | [Recommendation](../terms.md#recommendation) |
+| **Token is** | [stable](../terms.md#stable) |
 | **Specification** | [SPARQL 1.1 Update](https://www.w3.org/TR/2013/REC-sparql11-update-20130321/) (version 1.1, 2013-03-21) |
-| **Publisher** | [W3C](../../terms.md#publisher-w3c) |
-| **Access** | [free](../../terms.md#free) |
+| **Publisher** | [W3C](../terms.md#publisher-w3c) |
+| **Access** | [free](../terms.md#free) |
 | **Requires** | [SPARQL 1.1 Query](../sparql/sparql11-query.md) |
 | **Also close to it** | [rdflib 7.6.0](../products/compat-rdflib-7.6.0.md) |
 | **Tests** | <https://github.com/w3c/rdf-tests/tree/main/sparql/sparql11>: basic-update, delete\*, add, move, copy, clear, drop, syntax-update-\* |

@@ -22,12 +22,12 @@ These are three abilities, and a product can have one without the others. So nam
 | **Token** | `shacl12-sparql` |
 | **Address** | `http://www.w3.org/ns/shacl/profile/sparql` (of the publisher of the specification) |
 | **Family** | [SHACL](../../families/shacl.md) |
-| **Group** | [SHACL 1.2](../../terms.md#group-shacl12) |
-| **Status** | [Working Draft](../../terms.md#working-draft) |
-| **Token is** | [draft](../../terms.md#draft) |
+| **Group** | [SHACL 1.2](../terms.md#group-shacl12) |
+| **Status** | [Working Draft](../terms.md#working-draft) |
+| **Token is** | [draft](../terms.md#draft) |
 | **Specification** | [SHACL 1.2 SPARQL-Related Features](https://www.w3.org/TR/2026/WD-shacl12-sparql-20261119/) (version 1.2, 2026-11-19) |
-| **Publisher** | [W3C](../../terms.md#publisher-w3c) |
-| **Access** | [free](../../terms.md#free) |
+| **Publisher** | [W3C](../terms.md#publisher-w3c) |
+| **Access** | [free](../terms.md#free) |
 | **Requires** | [SHACL 1.2 Core](../shacl/shacl12-core.md) |
 | **Has the parts** | [SHACL 1.2 SPARQL, validation](../shacl/shacl12-sparql-validation.md), [SHACL 1.2 SPARQL, node expressions](../shacl/shacl12-sparql-node-expr.md), [SHACL 1.2 SPARQL, custom functions](../shacl/shacl12-sparql-functions.md) |
 | **Is a part of** | [SHACL 1.2, all parts](../shacl/shacl12-union.md) |

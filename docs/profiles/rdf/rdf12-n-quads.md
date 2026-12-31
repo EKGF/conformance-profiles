@@ -20,12 +20,12 @@ The **draft** of the next version of N-Quads: one fact on each line, with the na
 | **Token** | `rdf12-n-quads` |
 | **Address** | `https://ekgf.org/conformance-profiles/rdf12-n-quads` |
 | **Family** | [RDF and its formats](../../families/rdf.md) |
-| **Group** | [RDF syntaxes](../../terms.md#group-rdf-syntax) |
-| **Status** | [Working Draft](../../terms.md#working-draft) |
-| **Token is** | [draft](../../terms.md#draft) |
+| **Group** | [RDF syntaxes](../terms.md#group-rdf-syntax) |
+| **Status** | [Working Draft](../terms.md#working-draft) |
+| **Token is** | [draft](../terms.md#draft) |
 | **Specification** | [RDF 1.2 N-Quads](https://www.w3.org/TR/2026/WD-rdf12-n-quads-20261218/) (version 1.2, 2026-12-18) |
-| **Publisher** | [W3C](../../terms.md#publisher-w3c) |
-| **Access** | [free](../../terms.md#free) |
+| **Publisher** | [W3C](../terms.md#publisher-w3c) |
+| **Access** | [free](../terms.md#free) |
 | **Has the profiles** | [RDF 1.1 N-Quads](../rdf/rdf11-n-quads.md) |
 | **Requires** | [RDF 1.2 Full](../rdf/rdf12.md) |
 | **Format** | <http://www.w3.org/ns/formats/N-Quads> |

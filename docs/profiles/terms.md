@@ -1,6 +1,7 @@
 ---
 title: "Terms"
-nav_order: 6
+nav_exclude: true
+noindex: true
 permalink: /terms/
 description: "The words of our own that describe the profiles."
 ---

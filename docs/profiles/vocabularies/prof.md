@@ -32,11 +32,11 @@ More on the page [Shared vocabularies](../../families/vocabularies.md).
 | **Token** | `prof` |
 | **Address** | `https://ekgf.org/conformance-profiles/prof` |
 | **Family** | [Shared vocabularies](../../families/vocabularies.md) |
-| **Group** | [Vocabularies](../../terms.md#group-vocabularies) |
-| **Status** | [Note](../../terms.md#note) |
-| **Token is** | [draft](../../terms.md#draft) |
+| **Group** | [Vocabularies](../terms.md#group-vocabularies) |
+| **Status** | [Note](../terms.md#note) |
+| **Token is** | [draft](../terms.md#draft) |
 | **Specification** | [The Profiles Vocabulary](https://www.w3.org/TR/2019/NOTE-dx-prof-20191218/) (2019-12-18) |
-| **Publisher** | [W3C](../../terms.md#publisher-w3c) |
-| **Access** | [free](../../terms.md#free) |
+| **Publisher** | [W3C](../terms.md#publisher-w3c) |
+| **Access** | [free](../terms.md#free) |
 
 The same facts for programs: [profiles.ttl](https://ekgf.org/conformance-profiles/list/profiles.ttl) (Turtle).

@@ -22,12 +22,12 @@ It is one of the three parts of [`shacl12-sparql`](shacl12-sparql.md). In versio
 | **Token** | `shacl12-sparql-functions` |
 | **Address** | `https://ekgf.org/conformance-profiles/shacl12-sparql-functions` |
 | **Family** | [SHACL](../../families/shacl.md) |
-| **Group** | [SHACL 1.2](../../terms.md#group-shacl12) |
-| **Status** | [Working Draft](../../terms.md#working-draft) |
-| **Token is** | [draft](../../terms.md#draft) |
+| **Group** | [SHACL 1.2](../terms.md#group-shacl12) |
+| **Status** | [Working Draft](../terms.md#working-draft) |
+| **Token is** | [draft](../terms.md#draft) |
 | **Specification** | [SHACL 1.2 SPARQL-Related Features](https://www.w3.org/TR/2026/WD-shacl12-sparql-20261119/) (version 1.2, 2026-11-19) |
-| **Publisher** | [W3C](../../terms.md#publisher-w3c) |
-| **Access** | [free](../../terms.md#free) |
+| **Publisher** | [W3C](../terms.md#publisher-w3c) |
+| **Access** | [free](../terms.md#free) |
 | **Requires** | [SHACL 1.2 Core](../shacl/shacl12-core.md) |
 | **Is a part of** | [SHACL 1.2 SPARQL-Related Features](../shacl/shacl12-sparql.md) |
 | **Tests** | <https://github.com/w3c/data-shapes/tree/gh-pages/shacl12-test-suite/tests/sparql>: 5 cases on 28 December 2026, marked SPARQLCustomFunctions |

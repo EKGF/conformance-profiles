@@ -20,12 +20,12 @@ The **draft** of the next version of TriG, the format for several graphs in one 
 | **Token** | `rdf12-trig` |
 | **Address** | `https://ekgf.org/conformance-profiles/rdf12-trig` |
 | **Family** | [RDF and its formats](../../families/rdf.md) |
-| **Group** | [RDF syntaxes](../../terms.md#group-rdf-syntax) |
-| **Status** | [Working Draft](../../terms.md#working-draft) |
-| **Token is** | [draft](../../terms.md#draft) |
+| **Group** | [RDF syntaxes](../terms.md#group-rdf-syntax) |
+| **Status** | [Working Draft](../terms.md#working-draft) |
+| **Token is** | [draft](../terms.md#draft) |
 | **Specification** | [RDF 1.2 TriG](https://www.w3.org/TR/2026/WD-rdf12-trig-20261126/) (version 1.2, 2026-11-26) |
-| **Publisher** | [W3C](../../terms.md#publisher-w3c) |
-| **Access** | [free](../../terms.md#free) |
+| **Publisher** | [W3C](../terms.md#publisher-w3c) |
+| **Access** | [free](../terms.md#free) |
 | **Has the profiles** | [RDF 1.1 TriG](../rdf/rdf11-trig.md) |
 | **Requires** | [RDF 1.2 Full](../rdf/rdf12.md) |
 | **Format** | <http://www.w3.org/ns/formats/TriG> |

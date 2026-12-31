@@ -25,12 +25,12 @@ A product that can't handle triple terms can claim the smaller level, [`rdf12-ba
 | **Token** | `rdf12` |
 | **Address** | `https://ekgf.org/conformance-profiles/rdf12` |
 | **Family** | [RDF and its formats](../../families/rdf.md) |
-| **Group** | [RDF data model](../../terms.md#group-rdf) |
-| **Status** | [Candidate Recommendation Draft](../../terms.md#candidate-recommendation-draft) |
-| **Token is** | [draft](../../terms.md#draft) |
+| **Group** | [RDF data model](../terms.md#group-rdf) |
+| **Status** | [Candidate Recommendation Draft](../terms.md#candidate-recommendation-draft) |
+| **Token is** | [draft](../terms.md#draft) |
 | **Specification** | [RDF 1.2 Concepts and Abstract Data Model](https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/) (version 1.2, 2026-11-16) |
-| **Publisher** | [W3C](../../terms.md#publisher-w3c) |
-| **Access** | [free](../../terms.md#free) |
+| **Publisher** | [W3C](../terms.md#publisher-w3c) |
+| **Access** | [free](../terms.md#free) |
 | **Has the profiles** | [RDF 1.2 Basic](../rdf/rdf12-basic.md) |
 | **Is required by** | [RDF 1.2 Turtle](../rdf/rdf12-turtle.md), [RDF 1.2 TriG](../rdf/rdf12-trig.md), [RDF 1.2 N-Triples](../rdf/rdf12-n-triples.md), [RDF 1.2 N-Quads](../rdf/rdf12-n-quads.md), [RDF 1.2 RDF/XML](../rdf/rdf12-xml.md) |
 | **Also close to it** | [RDF-star and SPARQL-star](../rdf/rdf-star-2021.md) |

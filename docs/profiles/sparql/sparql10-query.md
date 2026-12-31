@@ -24,12 +24,12 @@ A product that has [`sparql11-query`](sparql11-query.md) doesn't need this claim
 | **Token** | `sparql10-query` |
 | **Address** | `http://www.w3.org/ns/sparql-service-description#SPARQL10Query` (of the publisher of the specification) |
 | **Family** | [SPARQL](../../families/sparql.md) |
-| **Group** | [SPARQL 1.0 and 1.1](../../terms.md#group-sparql11) |
-| **Status** | [Recommendation](../../terms.md#recommendation) |
-| **Token is** | [draft](../../terms.md#draft) |
+| **Group** | [SPARQL 1.0 and 1.1](../terms.md#group-sparql11) |
+| **Status** | [Recommendation](../terms.md#recommendation) |
+| **Token is** | [draft](../terms.md#draft) |
 | **Specification** | [SPARQL Query Language for RDF](https://www.w3.org/TR/2008/REC-rdf-sparql-query-20080115/) (version 1.0, 2008-01-15) |
-| **Publisher** | [W3C](../../terms.md#publisher-w3c) |
-| **Access** | [free](../../terms.md#free) |
+| **Publisher** | [W3C](../terms.md#publisher-w3c) |
+| **Access** | [free](../terms.md#free) |
 | **Is a profile of** | [SPARQL 1.1 Query](../sparql/sparql11-query.md) |
 | **Tests** | <https://github.com/w3c/rdf-tests/tree/main/sparql/sparql10>: 484 cases on 28 December 2026: results 285, syntax 199 |
 

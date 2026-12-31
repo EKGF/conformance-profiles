@@ -29,12 +29,12 @@ Reading and writing are two abilities. Say in a claim which ones a product has. 
 | **Token** | `rdf11-turtle` |
 | **Address** | `https://ekgf.org/conformance-profiles/rdf11-turtle` |
 | **Family** | [RDF and its formats](../../families/rdf.md) |
-| **Group** | [RDF syntaxes](../../terms.md#group-rdf-syntax) |
-| **Status** | [Recommendation](../../terms.md#recommendation) |
-| **Token is** | [stable](../../terms.md#stable) |
+| **Group** | [RDF syntaxes](../terms.md#group-rdf-syntax) |
+| **Status** | [Recommendation](../terms.md#recommendation) |
+| **Token is** | [stable](../terms.md#stable) |
 | **Specification** | [RDF 1.1 Turtle](https://www.w3.org/TR/2014/REC-turtle-20140225/) (version 1.1, 2014-02-25) |
-| **Publisher** | [W3C](../../terms.md#publisher-w3c) |
-| **Access** | [free](../../terms.md#free) |
+| **Publisher** | [W3C](../terms.md#publisher-w3c) |
+| **Access** | [free](../terms.md#free) |
 | **Is a profile of** | [RDF 1.2 Turtle](../rdf/rdf12-turtle.md) |
 | **Has the profiles** | [RDF 1.1 N-Triples](../rdf/rdf11-n-triples.md) |
 | **Requires** | [RDF 1.1](../rdf/rdf11.md) |

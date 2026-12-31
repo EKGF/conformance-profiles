@@ -22,14 +22,14 @@ Use it if you replace this library and want the same reports as before. If you w
 | **Token** | `compat-pyshacl-0.40.2` |
 | **Address** | `https://ekgf.org/conformance-profiles/compat-pyshacl-0.40.2` |
 | **Family** | [Copies of products](../../families/products.md) |
-| **Group** | [Compatibility profiles](../../terms.md#group-compatibility) |
-| **Status** | [behaviour of a product](../../terms.md#product-behaviour) |
-| **Token is** | [stable](../../terms.md#stable) |
-| **Product** | [pySHACL](../../terms.md#product-pyshacl) |
+| **Group** | [Compatibility profiles](../terms.md#group-compatibility) |
+| **Status** | [behaviour of a product](../terms.md#product-behaviour) |
+| **Token is** | [stable](../terms.md#stable) |
+| **Product** | [pySHACL](../terms.md#product-pyshacl) |
 | **Product version** | 0.40.2 |
 | **Specification** | [pySHACL 0.40.2, source code](https://github.com/RDFLib/pySHACL/tree/v0.40.2) (version 0.40.2, 2026-10-28) |
-| **Publisher** | [RDFLib project](../../terms.md#publisher-rdflib) |
-| **Access** | [free](../../terms.md#free) |
+| **Publisher** | [RDFLib project](../terms.md#publisher-rdflib) |
+| **Access** | [free](../terms.md#free) |
 | **Is close to** | [SHACL Advanced Features](../shacl/shacl10-af.md), [SHACL 1.0 Core](../shacl/shacl10-core.md), [SHACL JavaScript Extensions](../shacl/shacl10-js.md), [SHACL 1.0 SPARQL](../shacl/shacl10-sparql.md) |
 | **Also close to it** | [pySHACL 0.40.2, inference rdfs](../products/compat-pyshacl-0.40.2-rdfs.md), [pySHACL 0.40.2, inference owlrl](../products/compat-pyshacl-0.40.2-owlrl.md), [pySHACL 0.40.2, inference both](../products/compat-pyshacl-0.40.2-both.md) |
 | **Tests** | <https://github.com/RDFLib/pySHACL/tree/v0.40.2/test> |

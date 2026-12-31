@@ -22,9 +22,9 @@ A claim for this profile is a claim for each of the six parts. In practice it is
 | **Token** | `shacl12-union` |
 | **Address** | `http://www.w3.org/ns/shacl/profile/union` (of the publisher of the specification) |
 | **Family** | [SHACL](../../families/shacl.md) |
-| **Group** | [SHACL 1.2](../../terms.md#group-shacl12) |
-| **Status** | [Working Draft](../../terms.md#working-draft) |
-| **Token is** | [draft](../../terms.md#draft) |
+| **Group** | [SHACL 1.2](../terms.md#group-shacl12) |
+| **Status** | [Working Draft](../terms.md#working-draft) |
+| **Token is** | [draft](../terms.md#draft) |
 | **Has the parts** | [SHACL 1.2 Core](../shacl/shacl12-core.md), [SHACL 1.2 SPARQL-Related Features](../shacl/shacl12-sparql.md), [SHACL 1.2 Node Expressions](../shacl/shacl12-node-expr.md), [SHACL 1.2 Inference Rules](../shacl/shacl12-inference-rules.md), [SHACL 1.2 Profiling](../shacl/shacl12-profiling.md), [SHACL 1.2 User Interfaces](../shacl/shacl12-ui.md) |
 
 The same facts for programs: [profiles.ttl](https://ekgf.org/conformance-profiles/list/profiles.ttl) (Turtle).

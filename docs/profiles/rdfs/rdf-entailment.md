@@ -24,12 +24,12 @@ This profile has no version. For tests use [`rdf11-rdf-entailment`](rdf11-rdf-en
 | **Token** | `rdf-entailment` |
 | **Address** | `http://www.w3.org/ns/entailment/RDF` (of the publisher of the specification) |
 | **Family** | [RDFS and what follows](../../families/rdfs.md) |
-| **Group** | [RDF and RDFS entailment](../../terms.md#group-entailment) |
-| **Status** | [Recommendation](../../terms.md#recommendation) |
-| **Token is** | [stable](../../terms.md#stable) |
+| **Group** | [RDF and RDFS entailment](../terms.md#group-entailment) |
+| **Status** | [Recommendation](../terms.md#recommendation) |
+| **Token is** | [stable](../terms.md#stable) |
 | **Specification** | [RDF 1.1 Semantics](https://www.w3.org/TR/2014/REC-rdf11-mt-20140225/) (version 1.1, 2014-02-25) |
-| **Publisher** | [W3C](../../terms.md#publisher-w3c) |
-| **Access** | [free](../../terms.md#free) |
+| **Publisher** | [W3C](../terms.md#publisher-w3c) |
+| **Access** | [free](../terms.md#free) |
 | **Is a profile of** | [Simple entailment (any version)](../rdfs/simple-entailment.md) |
 | **Has the profiles** | [RDFS entailment (any version)](../rdfs/rdfs.md), [RDF 1.1 RDF entailment](../rdfs/rdf11-rdf-entailment.md), [RDF 1.2 RDF entailment](../rdfs/rdf12-rdf-entailment.md) |
 
