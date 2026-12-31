@@ -14,9 +14,9 @@ With this language you change RDF data: add facts, delete them, or replace them 
 
 ```sparql
 PREFIX ex: <http://example.org/>
-DELETE { ?p ex:worksFor ex:bakery }
-INSERT { ?p ex:worksFor ex:mill }
-WHERE  { ?p ex:worksFor ex:bakery }
+DELETE { ?x ex:owns ex:quayside }
+INSERT { ex:newOwner ex:owns ex:quayside }
+WHERE  { ?x ex:owns ex:quayside }
 ```
 
 It uses the patterns of [`sparql11-query`](sparql11-query.md), so a product needs both. A product that only reads can leave Update out. More on the page [SPARQL](../../families/sparql.md).

@@ -13,8 +13,8 @@ grapharch:
 PROV-O says where something came from. It has three basic ideas: a **thing** (an *entity*), an **activity** that made or used it, and an **agent** who was responsible.
 
 ```turtle
-ex:sales-2026 a prov:Entity ;
-    prov:wasGeneratedBy ex:closing-the-shop ;
+ex:group-loans-2026 a prov:Entity ;
+    prov:wasGeneratedBy ex:monthly-run ;
     prov:wasAttributedTo ex:ada .
 ```
 

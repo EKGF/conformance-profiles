@@ -3,22 +3,22 @@
 
 #let small-graph(theme, vertical: false) = sheet(theme, {
   let at(step) = if vertical { (0, step) } else { (step, 0) }
-  let thing(step, name, words) = node(at(step), card(theme, "/guide/words/", name, words, width: 150pt))
+  let thing(step, name, words) = node(at(step), card(theme, "/guide/words/", name, words, width: 178pt))
   let connection(step, words) = edge(at(step), at(step + 1), "-|>",
     link("/families/rdf/", text(fill: theme.ink, style: "italic", words)),
     label-side: right, label-sep: 5pt)
   diagram(
-    spacing: if vertical { (0pt, 46pt) } else { (150pt, 0pt) },
+    spacing: if vertical { (0pt, 46pt) } else { (126pt, 0pt) },
     node-inset: 0pt,
     node-outset: 0pt,
     node-corner-radius: 20pt,
     node-stroke: 1.2pt + theme.accent,
     node-fill: theme.group,
     edge-stroke: 1.5pt + theme.accent,
-    thing(0, "Ada", [A person]),
-    connection(0, [works for]),
-    thing(1, "The bakery", [A shop]),
-    connection(1, [buys flour from]),
-    thing(2, "The mill", [A company]),
+    thing(0, "Harbour Property", [A company]),
+    connection(0, [owns]),
+    thing(1, "Quayside House Ltd", [A company]),
+    connection(1, [borrowed from]),
+    thing(2, "The bank", [The lender]),
   )
 })

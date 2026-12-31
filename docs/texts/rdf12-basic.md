@@ -1,4 +1,4 @@
-RDF 1.2 is a draft with two levels. This is the smaller one. It leaves out **triple terms**, the new way to say something about a fact, such as *the mayor said that Ada works for the bakery*.
+RDF 1.2 is a draft with two levels. This is the smaller one. It leaves out **triple terms**, the new way to say something about a fact, such as *the company register said that Harbour Property owns Quayside House Ltd*.
 
 It is meant for products that are not ready for triple terms. They can still exchange data with products for 1.2.
 

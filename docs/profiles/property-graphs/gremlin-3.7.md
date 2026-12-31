@@ -10,7 +10,7 @@ grapharch:
 
 # Gremlin 3.7
 
-Gremlin is a language for property graphs from the open-source project Apache TinkerPop. You describe a walk through the graph, step by step: start at Ada, follow *works for*, take the name.
+Gremlin is a language for property graphs from the open-source project Apache TinkerPop. You describe a walk through the graph, step by step: start at Harbour Property, follow *owns*, take the name.
 
 This is the older line, which still gets corrections. The current one is [`gremlin-3.8`](gremlin-3.8.md). The results of a step can differ between lines, so name the line in a claim.
 

@@ -1,6 +1,6 @@
 This is [`rdfs`](../profiles/rdfs/rdfs.md) as the standard RDF 1.1 defines it: which facts follow from classes, subclasses, properties, domains and ranges.
 
-An example. Given are *every baker is a person* and *Ada is a baker*. Then *Ada is a person* follows.
+An example. Given are *every mortgage loan is a loan* and *M-20417 is a mortgage loan*. Then *M-20417 is a loan* follows.
 
 Two details for a claim:
 

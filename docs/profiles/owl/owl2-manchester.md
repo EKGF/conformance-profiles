@@ -13,8 +13,8 @@ grapharch:
 A way to write ontologies that is close to ordinary words:
 
 ```text
-Class: Bakery
-    SubClassOf: Shop and (sells some Bread)
+Class: MortgageLoan
+    SubClassOf: Loan and (securedBy some Building)
 ```
 
 It puts everything about one class together. Many people find it the easiest form to write and discuss.

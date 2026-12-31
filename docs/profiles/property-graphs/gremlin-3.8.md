@@ -13,7 +13,7 @@ grapharch:
 Gremlin is a language for property graphs from the open-source project Apache TinkerPop. You describe a walk through the graph, step by step:
 
 ```text
-g.V().has('name', 'Ada').out('WORKS_FOR').values('name')
+g.V().has('name', 'Harbour Property').out('OWNS').values('name')
 ```
 
 This is the current line. The older one is [`gremlin-3.7`](gremlin-3.7.md), and [`gremlin-4.0`](gremlin-4.0.md) is being prepared.

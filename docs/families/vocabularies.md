@@ -12,7 +12,7 @@ RDF says how to write facts, but not which words to use. For your own subject yo
 
 ## The problem
 
-The bakery publishes its sales of each day. It writes `ex:maker`, the mill writes `ex:producedBy`, and the bank writes `ex:author`. All three mean the same, and no program knows it. If all three use `dct:creator`, a program for one works for the others too.
+Three banks each publish figures about their loans. One writes `ex:maker`, the second `ex:producedBy`, and the third `ex:author`. All three mean the same, and no program knows it. If all three use `dct:creator`, a program for one works for the others too.
 
 ## Which one is for what?
 
@@ -25,33 +25,33 @@ You don't choose one of them. They are made to be used together.
 
 ## An example
 
-The bakery offers its sales as a **data product**: data with an owner and a purpose, made for others to use.
+The bank makes a list of what it lent to each group of companies. It offers that list as a **data product**: data with an owner and a purpose, made for others to use. The owner is Ada, who works in the risk department.
 
 ```turtle
-ex:sales a dprod:DataProduct ;                      # DPROD
-    rdfs:label "Daily sales" ;
-    dprod:purpose "Plan how much flour to order." ;
+ex:group-loans a dprod:DataProduct ;                      # DPROD
+    rdfs:label "Loans per group" ;
+    dprod:purpose "See how much we lent to each group of companies." ;
     dprod:dataProductOwner ex:ada ;
-    dprod:outputDataset ex:sales-2026 .
+    dprod:outputDataset ex:group-loans-2026 .
 
-ex:sales-2026 a dcat:Dataset ;                      # DCAT
-    dct:title "Sales of 2026"@en ;                  # DCMI Metadata Terms
-    dcat:theme ex:bread ;
-    prov:wasDerivedFrom ex:cash-register ;          # PROV
-    odrl:hasPolicy ex:for-the-mill .                # ODRL
+ex:group-loans-2026 a dcat:Dataset ;                      # DCAT
+    dct:title "Loans per group, 2026"@en ;          # DCMI Metadata Terms
+    dcat:theme ex:mortgage-loan ;
+    prov:wasDerivedFrom ex:loan-system ;            # PROV
+    odrl:hasPolicy ex:for-the-supervisor .          # ODRL
 
 ex:ada a prov:Agent .
 
-ex:bread a skos:Concept ;                           # SKOS
-    skos:prefLabel "bread"@en , "brood"@nl .
+ex:mortgage-loan a skos:Concept ;                   # SKOS
+    skos:prefLabel "mortgage loan"@en , "hypothecaire lening"@nl .
 
-ex:for-the-mill a odrl:Set ;
+ex:for-the-supervisor a odrl:Set ;
     odrl:permission [
-        odrl:target ex:sales-2026 ;
+        odrl:target ex:group-loans-2026 ;
         odrl:action odrl:use ] .
 ```
 
-A program that has never heard of this bakery can now find the dataset, show it in two languages, say where it came from, and tell the mill that it may use it.
+A program that has never heard of this bank can now find the dataset, show it in two languages, say where it came from, and tell the supervisor that it may be used.
 
 ## FIBO, the words of finance
 

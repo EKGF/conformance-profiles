@@ -12,38 +12,38 @@ description: "SHACL: describing what data must look like, and getting a report o
 
 ## The problem
 
-RDF lets everybody say anything. That is good for collecting data, and bad for using it. An application that sends bread to a shop needs the address of that shop: exactly one, and as text. Somebody has to check.
+RDF lets everybody say anything. That is good for collecting data, and bad for using it. A program that adds up all loans needs the amount of each loan: exactly one, and as a number. Somebody has to check.
 
 ## An example
 
-A description is called a **shape**. This one says that every shop has exactly one name, and that whoever works there is a person.
+A description is called a **shape**. This one says that every loan has exactly one amount, and that its borrower is a customer.
 
 ```turtle
 @prefix ex: <http://example.org/> .
 @prefix sh: <http://www.w3.org/ns/shacl#> .
 
-ex:ShopShape a sh:NodeShape ;
-    sh:targetClass ex:Shop ;            # check every shop
+ex:LoanShape a sh:NodeShape ;
+    sh:targetClass ex:Loan ;            # check every loan
     sh:property [
-        sh:path     ex:name ;
+        sh:path     ex:amount ;
         sh:minCount 1 ;
         sh:maxCount 1 ;
-        sh:message  "A shop needs one name." ] ;
+        sh:message  "A loan needs one amount." ] ;
     sh:property [
-        sh:path  [ sh:inversePath ex:worksFor ] ;   # who works for this shop
-        sh:class ex:Person ] .
+        sh:path  ex:borrower ;          # who borrowed the money
+        sh:class ex:Customer ] .
 ```
 
-For a shop without a name the answer is a **validation report**, also in RDF. Shortened, it looks like this:
+For a loan without an amount the answer is a **validation report**, also in RDF. Shortened, it looks like this:
 
 ```turtle
 [] a sh:ValidationReport ;
    sh:conforms false ;
    sh:result [
        a sh:ValidationResult ;
-       sh:focusNode     ex:kiosk ;
-       sh:resultPath    ex:name ;
-       sh:resultMessage "A shop needs one name." ;
+       sh:focusNode     ex:c0107 ;
+       sh:resultPath    ex:amount ;
+       sh:resultMessage "A loan needs one amount." ;
        sh:resultSeverity sh:Violation ;
        sh:sourceConstraintComponent sh:MinCountConstraintComponent ] .
 ```
@@ -102,7 +102,7 @@ A new compact form was planned too, [`shacl12-compact-syntax`](../profiles/shacl
 
 ## SHACL and what follows
 
-Does a shape for persons also check Ada, who is only called a baker? In SHACL, *yes*, if the data also says that `ex:Baker` is a subclass of `ex:Person`. SHACL knows that one relation of RDFS. It doesn't use other facts that would follow, unless they are derived first. A set of shapes can ask for that, and a product may refuse. Two products can give different reports for this reason alone. So say in a test whether facts were derived first, and how.
+Does a shape for loans also check M-20417, which is only called a mortgage loan? In SHACL, *yes*, if the data also says that `ex:MortgageLoan` is a subclass of `ex:Loan`. SHACL knows that one relation of RDFS. It doesn't use other facts that would follow, unless they are derived first. A set of shapes can ask for that, and a product may refuse. Two products can give different reports for this reason alone. So say in a test whether facts were derived first, and how.
 
 ## The official tests
 

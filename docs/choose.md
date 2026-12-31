@@ -33,10 +33,10 @@ Most projects need two or three standards together, not one. Start with what you
 
 SHACL and OWL look alike, because both speak about classes and properties. They do different things with a gap in the data.
 
-Suppose that every bakery must have an address, and the data has a bakery without one.
+Suppose that every building with a mortgage on it must have a value, and the data has a building without one.
 
-- **SHACL** says: *there is an error, the address is missing.*
-- **OWL** says: *there is an address, and we don't know it yet.*
+- **SHACL** says: *there is an error, the value is missing.*
+- **OWL** says: *there is a value, and we don't know it yet.*
 
 Use SHACL to validate data. Use OWL to define what words mean and to derive facts. Many projects use both.
 

@@ -1,4 +1,4 @@
-With RDFS you say how words relate: *every baker is a person*, or *whoever works for something is a person*. This profile says which new facts follow from that.
+With RDFS you say how words relate: *every mortgage loan is a loan*, or *whoever is a borrower is a customer*. This profile says which new facts follow from that.
 
 RDFS is not made for finding errors. If something is odd, it draws an odd conclusion. For checks there is [SHACL](../families/shacl.md).
 

@@ -13,9 +13,9 @@ grapharch:
 ODRL, the Open Digital Rights Language, says what may be done with something.
 
 ```turtle
-ex:for-the-mill a odrl:Set ;
+ex:for-the-supervisor a odrl:Set ;
     odrl:permission [
-        odrl:target ex:sales-2026 ;
+        odrl:target ex:group-loans-2026 ;
         odrl:action odrl:distribute ] .
 ```
 

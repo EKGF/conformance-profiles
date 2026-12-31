@@ -13,7 +13,7 @@ grapharch:
 Textbooks write Datalog in the style of the language Prolog, and many products do too:
 
 ```prolog
-dependsOn(X, Z) :- dependsOn(X, Y), supplies(Z, Y).
+controls(X, Z) :- controls(X, Y), ownsMostOf(Y, Z).
 ```
 
 `:-` is "if", a comma is "and", a name with a capital is a variable, and a dot ends the rule. This profile is only about writing rules in that way. What the rules can contain is said by a level, such as [`datalog-positive`](datalog-positive.md).

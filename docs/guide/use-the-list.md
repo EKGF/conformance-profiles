@@ -36,7 +36,7 @@ With RDF you can say which profile a file follows. Dublin Core, a widely used vo
 ```turtle
 @prefix dct: <http://purl.org/dc/terms/> .
 
-<https://example.org/shops.ttl>
+<https://example.org/loans.ttl>
     dct:conformsTo <https://ekgf.org/conformance-profiles/rdf11-turtle> .
 ```
 

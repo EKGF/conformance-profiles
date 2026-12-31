@@ -13,9 +13,9 @@ grapharch:
 DCAT is for catalogues: which datasets are there, what are they about, and where can you get them? If everyone describes data in the same way, one search can go through the catalogues of many organizations.
 
 ```turtle
-ex:sales-2026 a dcat:Dataset ;
-    dct:title "Sales of 2026"@en ;
-    dcat:distribution ex:sales-as-csv .
+ex:group-loans-2026 a dcat:Dataset ;
+    dct:title "Loans per group, 2026"@en ;
+    dcat:distribution ex:group-loans-as-csv .
 ```
 
 A **dataset** is the data itself, and a **distribution** is one form in which you can get it, such as a file. Version 3 added versions and series of datasets.

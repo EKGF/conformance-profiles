@@ -12,7 +12,7 @@ description: "SPARQL: asking questions of RDF data, changing it, and doing both 
 
 ## The problem
 
-Facts are only useful if you can find them again: who works for a shop that opened before 2000? And a program should be able to ask that of any database for RDF, over the Web, without special code for each maker.
+Facts are only useful if you can find them again: who owns a company that was founded before 2000? And a program should be able to ask that of any database for RDF, over the Web, without special code for each maker.
 
 ## An example
 
@@ -23,14 +23,14 @@ PREFIX ex: <http://example.org/>
 
 SELECT ?name ?year
 WHERE {
-  ?person ex:worksFor ?shop ;
-          ex:name     ?name .
-  ?shop   ex:opened   ?year .
+  ?owner   ex:owns    ?company ;
+           ex:name    ?name .
+  ?company ex:founded ?year .
   FILTER (?year < 2000)
 }
 ```
 
-The answer is a table: one row, with *Ada* and *1998*.
+The answer is a table: one row, with *Harbour Property* and *1998*.
 
 There are four forms of query:
 
@@ -45,7 +45,7 @@ And this changes the data:
 
 ```sparql
 PREFIX ex: <http://example.org/>
-INSERT DATA { ex:ben ex:worksFor ex:bakery }
+INSERT DATA { ex:harbour ex:owns ex:warehouse }
 ```
 
 ## A family of eleven
