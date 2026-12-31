@@ -31,8 +31,7 @@ More on the page [Shared vocabularies](../../families/vocabularies.md#fibo-the-w
 | **Token** | `fibo-fnd12` |
 | **Address** | `https://ekgf.org/conformance-profiles/fibo-fnd12` |
 | **Family** | [Shared vocabularies](../../families/vocabularies.md) |
-| **Group** | [Financial Industry Business Ontology (FIBO)](../terms.md#group-fibo) |
-| **Registered family** | [Financial Industry Business Ontology (FIBO)](https://github.com/EKGF/ekg-ontologies/blob/main/dataset/well-known-families.ttl) |
+| **Group** | [Financial Industry Business Ontology (FIBO)](../terms.md#group-fibo) ([registered family](https://github.com/EKGF/ekg-ontologies/blob/main/dataset/well-known-families.ttl)) |
 | **Status** | [Formal specification](../terms.md#formal-specification) |
 | **Token is** | [draft](../terms.md#draft) |
 | **Specification** | [Financial Industry Business Ontology (FIBO): Foundations](https://www.omg.org/spec/EDMC-FIBO/FND/1.2/) (version 1.2, 2017-12) |

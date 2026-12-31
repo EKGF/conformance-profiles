@@ -34,8 +34,7 @@ More on the page [Shared vocabularies](../../families/vocabularies.md).
 | **Token** | `earl10` |
 | **Address** | `https://ekgf.org/conformance-profiles/earl10` |
 | **Family** | [Shared vocabularies](../../families/vocabularies.md) |
-| **Group** | [Test results](../terms.md#group-test-results) |
-| **Registered family** | [Test results](https://github.com/EKGF/ekg-ontologies/blob/main/dataset/well-known-families.ttl) |
+| **Group** | [Test results](../terms.md#group-test-results) ([registered family](https://github.com/EKGF/ekg-ontologies/blob/main/dataset/well-known-families.ttl)) |
 | **Status** | [Note](../terms.md#note) |
 | **Token is** | [draft](../terms.md#draft) |
 | **Specification** | [Evaluation and Report Language (EARL) 1.0 Schema](https://www.w3.org/TR/2017/NOTE-EARL10-Schema-20170202/) (2017-02-02) |

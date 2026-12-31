@@ -20,8 +20,7 @@ The **draft** of the description that a SPARQL service gives of itself: which la
 | **Token** | `sparql12-service-description` |
 | **Address** | `https://ekgf.org/conformance-profiles/sparql12-service-description` |
 | **Family** | [SPARQL](../../families/sparql.md) |
-| **Group** | [SPARQL protocols and services](../terms.md#group-sparql-protocols) |
-| **Registered family** | [SPARQL protocols and services](https://github.com/EKGF/ekg-ontologies/blob/main/dataset/well-known-families.ttl) |
+| **Group** | [SPARQL protocols and services](../terms.md#group-sparql-protocols) ([registered family](https://github.com/EKGF/ekg-ontologies/blob/main/dataset/well-known-families.ttl)) |
 | **Status** | [Working Draft](../terms.md#working-draft) |
 | **Token is** | [draft](../terms.md#draft) |
 | **Specification** | [SPARQL 1.2 Service Description](https://www.w3.org/TR/2026/WD-sparql12-service-description-20261202/) (version 1.2, 2026-12-02) |

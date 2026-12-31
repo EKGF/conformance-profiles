@@ -24,8 +24,7 @@ To test it you need a running service. More on the page [SPARQL](../../families/
 | **Token** | `sparql11-protocol` |
 | **Address** | `https://ekgf.org/conformance-profiles/sparql11-protocol` |
 | **Family** | [SPARQL](../../families/sparql.md) |
-| **Group** | [SPARQL protocols and services](../terms.md#group-sparql-protocols) |
-| **Registered family** | [SPARQL protocols and services](https://github.com/EKGF/ekg-ontologies/blob/main/dataset/well-known-families.ttl) |
+| **Group** | [SPARQL protocols and services](../terms.md#group-sparql-protocols) ([registered family](https://github.com/EKGF/ekg-ontologies/blob/main/dataset/well-known-families.ttl)) |
 | **Status** | [Recommendation](../terms.md#recommendation) |
 | **Token is** | [stable](../terms.md#stable) |
 | **Specification** | [SPARQL 1.1 Protocol](https://www.w3.org/TR/2013/REC-sparql11-protocol-20130321/) (version 1.1, 2013-03-21) |

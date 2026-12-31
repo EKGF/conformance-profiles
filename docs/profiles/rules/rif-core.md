@@ -22,8 +22,7 @@ It is a finished standard of W3C. Programs exchange it as XML. Conclusions can g
 | **Token** | `rif-core` |
 | **Address** | `https://ekgf.org/conformance-profiles/rif-core` |
 | **Family** | [Rules and Datalog](../../families/rules.md) |
-| **Group** | [W3C rule languages](../terms.md#group-rules) |
-| **Registered family** | [W3C rule languages](https://github.com/EKGF/ekg-ontologies/blob/main/dataset/well-known-families.ttl) |
+| **Group** | [W3C rule languages](../terms.md#group-rules) ([registered family](https://github.com/EKGF/ekg-ontologies/blob/main/dataset/well-known-families.ttl)) |
 | **Status** | [Recommendation](../terms.md#recommendation) |
 | **Token is** | [stable](../terms.md#stable) |
 | **Specification** | [RIF Core Dialect](https://www.w3.org/TR/2013/REC-rif-core-20130205/) (version second edition, 2013-02-05) |

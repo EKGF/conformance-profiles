@@ -22,8 +22,7 @@ These are three abilities, and a product can have one without the others. So nam
 | **Token** | `shacl12-sparql` |
 | **Address** | `http://www.w3.org/ns/shacl/profile/sparql` (of the publisher of the specification) |
 | **Family** | [SHACL](../../families/shacl.md) |
-| **Group** | [SHACL](../terms.md#group-shacl) |
-| **Registered family** | [SHACL](https://github.com/EKGF/ekg-ontologies/blob/main/dataset/well-known-families.ttl) |
+| **Group** | [SHACL](../terms.md#group-shacl) ([registered family](https://github.com/EKGF/ekg-ontologies/blob/main/dataset/well-known-families.ttl)) |
 | **Status** | [Working Draft](../terms.md#working-draft) |
 | **Token is** | [draft](../terms.md#draft) |
 | **Specification** | [SHACL 1.2 SPARQL-Related Features](https://www.w3.org/TR/2026/WD-shacl12-sparql-20261119/) (version 1.2, 2026-11-19) |

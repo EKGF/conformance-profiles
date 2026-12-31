@@ -22,8 +22,7 @@ It is one of the ways of reasoning in [`sparql11-entailment`](../sparql/sparql11
 | **Token** | `rif-core-entailment` |
 | **Address** | `http://www.w3.org/ns/entailment/RIF` (of the publisher of the specification) |
 | **Family** | [Rules and Datalog](../../families/rules.md) |
-| **Group** | [W3C rule languages](../terms.md#group-rules) |
-| **Registered family** | [W3C rule languages](https://github.com/EKGF/ekg-ontologies/blob/main/dataset/well-known-families.ttl) |
+| **Group** | [W3C rule languages](../terms.md#group-rules) ([registered family](https://github.com/EKGF/ekg-ontologies/blob/main/dataset/well-known-families.ttl)) |
 | **Status** | [Recommendation](../terms.md#recommendation) |
 | **Token is** | [stable](../terms.md#stable) |
 | **Specification** | [SPARQL 1.1 Entailment Regimes](https://www.w3.org/TR/2013/REC-sparql11-entailment-20130321/) (version 1.1, 2013-03-21) |

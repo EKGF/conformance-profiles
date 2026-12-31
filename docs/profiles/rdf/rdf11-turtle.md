@@ -29,8 +29,7 @@ Reading and writing are two abilities. Say in a claim which ones a product has. 
 | **Token** | `rdf11-turtle` |
 | **Address** | `https://ekgf.org/conformance-profiles/rdf11-turtle` |
 | **Family** | [RDF and its formats](../../families/rdf.md) |
-| **Group** | [RDF serialization formats](../terms.md#group-rdf-syntax) |
-| **Registered family** | [RDF serialization formats](https://github.com/EKGF/ekg-ontologies/blob/main/dataset/well-known-families.ttl) |
+| **Group** | [RDF serialization formats](../terms.md#group-rdf-syntax) ([registered family](https://github.com/EKGF/ekg-ontologies/blob/main/dataset/well-known-families.ttl)) |
 | **Status** | [Recommendation](../terms.md#recommendation) |
 | **Token is** | [stable](../terms.md#stable) |
 | **Specification** | [RDF 1.1 Turtle](https://www.w3.org/TR/2014/REC-turtle-20140225/) (version 1.1, 2014-02-25) |

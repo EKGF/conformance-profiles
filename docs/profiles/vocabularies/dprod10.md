@@ -33,8 +33,7 @@ More on the page [Shared vocabularies](../../families/vocabularies.md).
 | **Token** | `dprod10` |
 | **Address** | `https://ekgf.org/conformance-profiles/dprod10` |
 | **Family** | [Shared vocabularies](../../families/vocabularies.md) |
-| **Group** | [OMG Data Product Ontology (DPROD)](../terms.md#group-dprod) |
-| **Registered family** | [OMG Data Product Ontology (DPROD)](https://github.com/EKGF/ekg-ontologies/blob/main/dataset/well-known-families.ttl) |
+| **Group** | [OMG Data Product Ontology (DPROD)](../terms.md#group-dprod) ([registered family](https://github.com/EKGF/ekg-ontologies/blob/main/dataset/well-known-families.ttl)) |
 | **Status** | [Beta specification](../terms.md#beta-specification) |
 | **Token is** | [draft](../terms.md#draft) |
 | **Specification** | [Data Product Ontology (DPROD)](https://www.omg.org/spec/DPROD/1.0/Beta2/) (version 1.0 beta 2, 2026-09) |

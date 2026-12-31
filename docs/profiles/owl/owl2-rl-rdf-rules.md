@@ -26,8 +26,7 @@ They don't give everything of RDFS. For that, see [`owl2-rl-rdf-rules-rdfs`](owl
 | **Token** | `owl2-rl-rdf-rules` |
 | **Address** | `https://ekgf.org/conformance-profiles/owl2-rl-rdf-rules` |
 | **Family** | [OWL 2](../../families/owl.md) |
-| **Group** | [OWL 2 semantics](../terms.md#group-owl-semantics) |
-| **Registered family** | [OWL 2 semantics](https://github.com/EKGF/ekg-ontologies/blob/main/dataset/well-known-families.ttl) |
+| **Group** | [OWL 2 semantics](../terms.md#group-owl-semantics) ([registered family](https://github.com/EKGF/ekg-ontologies/blob/main/dataset/well-known-families.ttl)) |
 | **Status** | [Recommendation](../terms.md#recommendation) |
 | **Token is** | [stable](../terms.md#stable) |
 | **Specification** | [OWL 2 Web Ontology Language Profiles](https://www.w3.org/TR/2012/REC-owl2-profiles-20121211/#Reasoning_in_OWL_2_RL_and_RDF_Graphs_using_Rules) (version 2 (second edition), 2012-12-11) |

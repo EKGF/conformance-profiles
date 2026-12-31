@@ -22,8 +22,7 @@ Use this set to complete a claim about reasoning. [`owl2-rl-rdf-rules`](../owl/o
 | **Token** | `datatypes-owl2-rl` |
 | **Address** | `https://ekgf.org/conformance-profiles/datatypes-owl2-rl` |
 | **Family** | [RDFS and what follows](../../families/rdfs.md) |
-| **Group** | [RDFS and entailment](../terms.md#group-entailment) |
-| **Registered family** | [RDFS and entailment](https://github.com/EKGF/ekg-ontologies/blob/main/dataset/well-known-families.ttl) |
+| **Group** | [RDFS and entailment](../terms.md#group-entailment) ([registered family](https://github.com/EKGF/ekg-ontologies/blob/main/dataset/well-known-families.ttl)) |
 | **Status** | [Recommendation](../terms.md#recommendation) |
 | **Token is** | [stable](../terms.md#stable) |
 | **Specification** | [OWL 2 Web Ontology Language Profiles](https://www.w3.org/TR/2012/REC-owl2-profiles-20121211/) (version 2 (second edition), 2012-12-11) |

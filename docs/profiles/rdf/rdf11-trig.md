@@ -27,8 +27,7 @@ Use it to keep facts from different sources apart. The version with one line per
 | **Token** | `rdf11-trig` |
 | **Address** | `https://ekgf.org/conformance-profiles/rdf11-trig` |
 | **Family** | [RDF and its formats](../../families/rdf.md) |
-| **Group** | [RDF serialization formats](../terms.md#group-rdf-syntax) |
-| **Registered family** | [RDF serialization formats](https://github.com/EKGF/ekg-ontologies/blob/main/dataset/well-known-families.ttl) |
+| **Group** | [RDF serialization formats](../terms.md#group-rdf-syntax) ([registered family](https://github.com/EKGF/ekg-ontologies/blob/main/dataset/well-known-families.ttl)) |
 | **Status** | [Recommendation](../terms.md#recommendation) |
 | **Token is** | [stable](../terms.md#stable) |
 | **Specification** | [RDF 1.1 TriG](https://www.w3.org/TR/2014/REC-trig-20140225/) (version 1.1, 2014-02-25) |

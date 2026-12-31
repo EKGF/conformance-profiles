@@ -20,8 +20,7 @@ The **draft** of the next version of RDF/XML. It adds facts about facts and the 
 | **Token** | `rdf12-xml` |
 | **Address** | `https://ekgf.org/conformance-profiles/rdf12-xml` |
 | **Family** | [RDF and its formats](../../families/rdf.md) |
-| **Group** | [RDF serialization formats](../terms.md#group-rdf-syntax) |
-| **Registered family** | [RDF serialization formats](https://github.com/EKGF/ekg-ontologies/blob/main/dataset/well-known-families.ttl) |
+| **Group** | [RDF serialization formats](../terms.md#group-rdf-syntax) ([registered family](https://github.com/EKGF/ekg-ontologies/blob/main/dataset/well-known-families.ttl)) |
 | **Status** | [Working Draft](../terms.md#working-draft) |
 | **Token is** | [draft](../terms.md#draft) |
 | **Specification** | [RDF 1.2 XML Syntax](https://www.w3.org/TR/2026/WD-rdf12-xml-20261210/) (version 1.2, 2026-12-10) |

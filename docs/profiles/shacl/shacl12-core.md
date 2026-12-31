@@ -26,8 +26,7 @@ The other parts of SHACL 1.2 build on this one. Name the date of the draft in a 
 | **Token** | `shacl12-core` |
 | **Address** | `http://www.w3.org/ns/shacl/profile/core` (of the publisher of the specification) |
 | **Family** | [SHACL](../../families/shacl.md) |
-| **Group** | [SHACL](../terms.md#group-shacl) |
-| **Registered family** | [SHACL](https://github.com/EKGF/ekg-ontologies/blob/main/dataset/well-known-families.ttl) |
+| **Group** | [SHACL](../terms.md#group-shacl) ([registered family](https://github.com/EKGF/ekg-ontologies/blob/main/dataset/well-known-families.ttl)) |
 | **Status** | [Working Draft](../terms.md#working-draft) |
 | **Token is** | [draft](../terms.md#draft) |
 | **Specification** | [SHACL 1.2 Core](https://www.w3.org/TR/2026/WD-shacl12-core-20261217/) (version 1.2, 2026-12-17) |

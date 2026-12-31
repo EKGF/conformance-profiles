@@ -24,8 +24,7 @@ W3C's address for the document ends in `sparql11-http-rdf-update`, an older name
 | **Token** | `sparql11-graph-store-protocol` |
 | **Address** | `https://ekgf.org/conformance-profiles/sparql11-graph-store-protocol` |
 | **Family** | [SPARQL](../../families/sparql.md) |
-| **Group** | [SPARQL protocols and services](../terms.md#group-sparql-protocols) |
-| **Registered family** | [SPARQL protocols and services](https://github.com/EKGF/ekg-ontologies/blob/main/dataset/well-known-families.ttl) |
+| **Group** | [SPARQL protocols and services](../terms.md#group-sparql-protocols) ([registered family](https://github.com/EKGF/ekg-ontologies/blob/main/dataset/well-known-families.ttl)) |
 | **Status** | [Recommendation](../terms.md#recommendation) |
 | **Token is** | [stable](../terms.md#stable) |
 | **Specification** | [SPARQL 1.1 Graph Store HTTP Protocol](https://www.w3.org/TR/2013/REC-sparql11-http-rdf-update-20130321/) (version 1.1, 2013-03-21) |

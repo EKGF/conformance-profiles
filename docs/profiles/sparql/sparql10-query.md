@@ -24,8 +24,7 @@ A product that has [`sparql11-query`](sparql11-query.md) doesn't need this claim
 | **Token** | `sparql10-query` |
 | **Address** | `http://www.w3.org/ns/sparql-service-description#SPARQL10Query` (of the publisher of the specification) |
 | **Family** | [SPARQL](../../families/sparql.md) |
-| **Group** | [SPARQL query and update](../terms.md#group-sparql-query) |
-| **Registered family** | [SPARQL query and update](https://github.com/EKGF/ekg-ontologies/blob/main/dataset/well-known-families.ttl) |
+| **Group** | [SPARQL query and update](../terms.md#group-sparql-query) ([registered family](https://github.com/EKGF/ekg-ontologies/blob/main/dataset/well-known-families.ttl)) |
 | **Status** | [Recommendation](../terms.md#recommendation) |
 | **Token is** | [draft](../terms.md#draft) |
 | **Specification** | [SPARQL Query Language for RDF](https://www.w3.org/TR/2008/REC-rdf-sparql-query-20080115/) (version 1.0, 2008-01-15) |

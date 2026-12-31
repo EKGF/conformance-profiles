@@ -26,8 +26,7 @@ More on the page [Shared vocabularies](../../families/vocabularies.md#fibo-the-w
 | **Token** | `fibo-be11` |
 | **Address** | `https://ekgf.org/conformance-profiles/fibo-be11` |
 | **Family** | [Shared vocabularies](../../families/vocabularies.md) |
-| **Group** | [Financial Industry Business Ontology (FIBO)](../terms.md#group-fibo) |
-| **Registered family** | [Financial Industry Business Ontology (FIBO)](https://github.com/EKGF/ekg-ontologies/blob/main/dataset/well-known-families.ttl) |
+| **Group** | [Financial Industry Business Ontology (FIBO)](../terms.md#group-fibo) ([registered family](https://github.com/EKGF/ekg-ontologies/blob/main/dataset/well-known-families.ttl)) |
 | **Status** | [Formal specification](../terms.md#formal-specification) |
 | **Token is** | [draft](../terms.md#draft) |
 | **Specification** | [Financial Industry Business Ontology (FIBO): Business Entities](https://www.omg.org/spec/EDMC-FIBO/BE/1.1/) (version 1.1, 2018-01) |

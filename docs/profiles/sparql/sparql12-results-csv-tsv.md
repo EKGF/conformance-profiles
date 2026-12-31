@@ -22,8 +22,7 @@ As in version 1.1, CSV loses details: you can't see the difference between a nam
 | **Token** | `sparql12-results-csv-tsv` |
 | **Address** | `https://ekgf.org/conformance-profiles/sparql12-results-csv-tsv` |
 | **Family** | [SPARQL](../../families/sparql.md) |
-| **Group** | [SPARQL result formats](../terms.md#group-sparql-results) |
-| **Registered family** | [SPARQL result formats](https://github.com/EKGF/ekg-ontologies/blob/main/dataset/well-known-families.ttl) |
+| **Group** | [SPARQL result formats](../terms.md#group-sparql-results) ([registered family](https://github.com/EKGF/ekg-ontologies/blob/main/dataset/well-known-families.ttl)) |
 | **Status** | [Working Draft](../terms.md#working-draft) |
 | **Token is** | [draft](../terms.md#draft) |
 | **Specification** | [SPARQL 1.2 Query Results CSV and TSV Formats](https://www.w3.org/TR/2026/WD-sparql12-results-csv-tsv-20261119/) (version 1.2, 2026-11-19) |

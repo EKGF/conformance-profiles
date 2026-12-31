@@ -24,8 +24,7 @@ The idea comes from [`shacl10-af`](shacl10-af.md). More on the page [SHACL](../.
 | **Token** | `shacl12-node-expr` |
 | **Address** | `http://www.w3.org/ns/shacl/profile/node-expr` (of the publisher of the specification) |
 | **Family** | [SHACL](../../families/shacl.md) |
-| **Group** | [SHACL](../terms.md#group-shacl) |
-| **Registered family** | [SHACL](https://github.com/EKGF/ekg-ontologies/blob/main/dataset/well-known-families.ttl) |
+| **Group** | [SHACL](../terms.md#group-shacl) ([registered family](https://github.com/EKGF/ekg-ontologies/blob/main/dataset/well-known-families.ttl)) |
 | **Status** | [Working Draft](../terms.md#working-draft) |
 | **Token is** | [draft](../terms.md#draft) |
 | **Specification** | [SHACL 1.2 Node Expressions](https://www.w3.org/TR/2026/WD-shacl12-node-expr-20261116/) (version 1.2, 2026-11-16) |

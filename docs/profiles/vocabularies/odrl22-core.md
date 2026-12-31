@@ -24,8 +24,7 @@ More on the page [Shared vocabularies](../../families/vocabularies.md).
 | **Token** | `odrl22-core` |
 | **Address** | `http://www.w3.org/ns/odrl/2/core` (of the publisher of the specification) |
 | **Family** | [Shared vocabularies](../../families/vocabularies.md) |
-| **Group** | [Policies](../terms.md#group-policies) |
-| **Registered family** | [Policies](https://github.com/EKGF/ekg-ontologies/blob/main/dataset/well-known-families.ttl) |
+| **Group** | [Policies](../terms.md#group-policies) ([registered family](https://github.com/EKGF/ekg-ontologies/blob/main/dataset/well-known-families.ttl)) |
 | **Status** | [Recommendation](../terms.md#recommendation) |
 | **Token is** | [draft](../terms.md#draft) |
 | **Specification** | [ODRL Information Model 2.2](https://www.w3.org/TR/2018/REC-odrl-model-20180215/) (2018-02-15) |

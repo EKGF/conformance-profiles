@@ -20,8 +20,7 @@ The **draft** of the XML format for the answers of `SELECT` and `ASK` queries. I
 | **Token** | `sparql12-results-xml` |
 | **Address** | `https://ekgf.org/conformance-profiles/sparql12-results-xml` |
 | **Family** | [SPARQL](../../families/sparql.md) |
-| **Group** | [SPARQL result formats](../terms.md#group-sparql-results) |
-| **Registered family** | [SPARQL result formats](https://github.com/EKGF/ekg-ontologies/blob/main/dataset/well-known-families.ttl) |
+| **Group** | [SPARQL result formats](../terms.md#group-sparql-results) ([registered family](https://github.com/EKGF/ekg-ontologies/blob/main/dataset/well-known-families.ttl)) |
 | **Status** | [Working Draft](../terms.md#working-draft) |
 | **Token is** | [draft](../terms.md#draft) |
 | **Specification** | [SPARQL 1.2 Query Results XML Format](https://www.w3.org/TR/2026/WD-sparql12-results-xml-20261210/) (version 1.2, 2026-12-10) |

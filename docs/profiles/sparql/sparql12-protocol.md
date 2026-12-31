@@ -20,8 +20,7 @@ The **draft** of the way to send queries and changes to a service over the Web. 
 | **Token** | `sparql12-protocol` |
 | **Address** | `https://ekgf.org/conformance-profiles/sparql12-protocol` |
 | **Family** | [SPARQL](../../families/sparql.md) |
-| **Group** | [SPARQL protocols and services](../terms.md#group-sparql-protocols) |
-| **Registered family** | [SPARQL protocols and services](https://github.com/EKGF/ekg-ontologies/blob/main/dataset/well-known-families.ttl) |
+| **Group** | [SPARQL protocols and services](../terms.md#group-sparql-protocols) ([registered family](https://github.com/EKGF/ekg-ontologies/blob/main/dataset/well-known-families.ttl)) |
 | **Status** | [Working Draft](../terms.md#working-draft) |
 | **Token is** | [draft](../terms.md#draft) |
 | **Specification** | [SPARQL 1.2 Protocol](https://www.w3.org/TR/2026/WD-sparql12-protocol-20261225/) (version 1.2, 2026-12-25) |

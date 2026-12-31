@@ -39,8 +39,7 @@ More on the page [Shared vocabularies](../../families/vocabularies.md).
 | **Token** | `odrl22` |
 | **Address** | `https://ekgf.org/conformance-profiles/odrl22` |
 | **Family** | [Shared vocabularies](../../families/vocabularies.md) |
-| **Group** | [Policies](../terms.md#group-policies) |
-| **Registered family** | [Policies](https://github.com/EKGF/ekg-ontologies/blob/main/dataset/well-known-families.ttl) |
+| **Group** | [Policies](../terms.md#group-policies) ([registered family](https://github.com/EKGF/ekg-ontologies/blob/main/dataset/well-known-families.ttl)) |
 | **Status** | [Recommendation](../terms.md#recommendation) |
 | **Token is** | [draft](../terms.md#draft) |
 | **Specification** | [ODRL Vocabulary & Expression 2.2](https://www.w3.org/TR/2018/REC-odrl-vocab-20180215/) (2018-02-15) |

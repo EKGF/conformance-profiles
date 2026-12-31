@@ -22,8 +22,7 @@ The answer to a `CONSTRUCT` query is RDF. For that you need a [format for RDF](.
 | **Token** | `sparql11-results-json` |
 | **Address** | `https://ekgf.org/conformance-profiles/sparql11-results-json` |
 | **Family** | [SPARQL](../../families/sparql.md) |
-| **Group** | [SPARQL result formats](../terms.md#group-sparql-results) |
-| **Registered family** | [SPARQL result formats](https://github.com/EKGF/ekg-ontologies/blob/main/dataset/well-known-families.ttl) |
+| **Group** | [SPARQL result formats](../terms.md#group-sparql-results) ([registered family](https://github.com/EKGF/ekg-ontologies/blob/main/dataset/well-known-families.ttl)) |
 | **Status** | [Recommendation](../terms.md#recommendation) |
 | **Token is** | [stable](../terms.md#stable) |
 | **Specification** | [SPARQL 1.1 Query Results JSON Format](https://www.w3.org/TR/2013/REC-sparql11-results-json-20130321/) (version 1.1, 2013-03-21) |

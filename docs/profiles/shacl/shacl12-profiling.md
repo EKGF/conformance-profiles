@@ -22,8 +22,7 @@ The first draft is of 2 July 2026, and we found no tests yet. More on the page [
 | **Token** | `shacl12-profiling` |
 | **Address** | `http://www.w3.org/ns/shacl/profile/profiling` (of the publisher of the specification) |
 | **Family** | [SHACL](../../families/shacl.md) |
-| **Group** | [SHACL](../terms.md#group-shacl) |
-| **Registered family** | [SHACL](https://github.com/EKGF/ekg-ontologies/blob/main/dataset/well-known-families.ttl) |
+| **Group** | [SHACL](../terms.md#group-shacl) ([registered family](https://github.com/EKGF/ekg-ontologies/blob/main/dataset/well-known-families.ttl)) |
 | **Status** | [Working Draft](../terms.md#working-draft) |
 | **Token is** | [draft](../terms.md#draft) |
 | **Specification** | [SHACL 1.2 Profiling](https://www.w3.org/TR/2026/WD-shacl12-profiling-20261215/) (version 1.2, 2026-12-15) |

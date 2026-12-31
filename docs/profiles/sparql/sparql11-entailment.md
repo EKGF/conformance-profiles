@@ -22,8 +22,7 @@ It describes several ways of reasoning, called **regimes**: RDF, RDFS, datatypes
 | **Token** | `sparql11-entailment` |
 | **Address** | `https://ekgf.org/conformance-profiles/sparql11-entailment` |
 | **Family** | [SPARQL](../../families/sparql.md) |
-| **Group** | [SPARQL query and update](../terms.md#group-sparql-query) |
-| **Registered family** | [SPARQL query and update](https://github.com/EKGF/ekg-ontologies/blob/main/dataset/well-known-families.ttl) |
+| **Group** | [SPARQL query and update](../terms.md#group-sparql-query) ([registered family](https://github.com/EKGF/ekg-ontologies/blob/main/dataset/well-known-families.ttl)) |
 | **Status** | [Recommendation](../terms.md#recommendation) |
 | **Token is** | [stable](../terms.md#stable) |
 | **Specification** | [SPARQL 1.1 Entailment Regimes](https://www.w3.org/TR/2013/REC-sparql11-entailment-20130321/) (version 1.1, 2013-03-21) |

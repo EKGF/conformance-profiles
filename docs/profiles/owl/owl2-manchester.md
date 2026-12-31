@@ -29,8 +29,7 @@ It is a **Note** of W3C, not a standard, unlike the other documents of OWL 2. Mo
 | **Token** | `owl2-manchester` |
 | **Address** | `https://ekgf.org/conformance-profiles/owl2-manchester` |
 | **Family** | [OWL 2](../../families/owl.md) |
-| **Group** | [OWL 2 syntaxes](../terms.md#group-owl-syntax) |
-| **Registered family** | [OWL 2 syntaxes](https://github.com/EKGF/ekg-ontologies/blob/main/dataset/well-known-families.ttl) |
+| **Group** | [OWL 2 syntaxes](../terms.md#group-owl-syntax) ([registered family](https://github.com/EKGF/ekg-ontologies/blob/main/dataset/well-known-families.ttl)) |
 | **Status** | [Note](../terms.md#note) |
 | **Token is** | [stable](../terms.md#stable) |
 | **Specification** | [OWL 2 Web Ontology Language Manchester Syntax](https://www.w3.org/TR/2012/NOTE-owl2-manchester-syntax-20121211/) (version 2 (second edition), 2012-12-11) |

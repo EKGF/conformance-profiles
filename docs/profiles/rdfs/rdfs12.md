@@ -22,8 +22,7 @@ It is a draft, so name the date of the text in a claim. On 28 December 2026 W3C 
 | **Token** | `rdfs12` |
 | **Address** | `https://ekgf.org/conformance-profiles/rdfs12` |
 | **Family** | [RDFS and what follows](../../families/rdfs.md) |
-| **Group** | [RDFS and entailment](../terms.md#group-entailment) |
-| **Registered family** | [RDFS and entailment](https://github.com/EKGF/ekg-ontologies/blob/main/dataset/well-known-families.ttl) |
+| **Group** | [RDFS and entailment](../terms.md#group-entailment) ([registered family](https://github.com/EKGF/ekg-ontologies/blob/main/dataset/well-known-families.ttl)) |
 | **Status** | [Candidate Recommendation Draft](../terms.md#candidate-recommendation-draft) |
 | **Token is** | [draft](../terms.md#draft) |
 | **Specification** | [RDF 1.2 Semantics](https://www.w3.org/TR/2026/CRD-rdf12-semantics-20261217/) (version 1.2, 2026-12-17) |

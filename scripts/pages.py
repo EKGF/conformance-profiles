@@ -74,9 +74,8 @@ class Pages:
                 ('Address', f'`{p.iri}`' + ('' if self.data.is_ours(p.iri) else
                                             ' (of the publisher of the specification)')),
                 ('Family', link(family.label, f'../../families/{family.token}.md')),
-                ('Group', self.term(p.group)),
-                *([('Registered family', link(self.data.registered[p.registered], REGISTRY))]
-                  if p.registered else []),
+                ('Group', self.term(p.group) + (f' ({link("registered family", REGISTRY)})'
+                                                if p.registered else '')),
                 ('Status', self.term(p.status)),
                 ('Token is', self.term(p.stability))]
         if p.product:

@@ -22,8 +22,7 @@ It is only half of a claim. The other half is the size: *[`owl2-el`](owl2-el.md)
 | **Token** | `owl2-direct-semantics` |
 | **Address** | `http://www.w3.org/ns/entailment/OWL-Direct` (of the publisher of the specification) |
 | **Family** | [OWL 2](../../families/owl.md) |
-| **Group** | [OWL 2 semantics](../terms.md#group-owl-semantics) |
-| **Registered family** | [OWL 2 semantics](https://github.com/EKGF/ekg-ontologies/blob/main/dataset/well-known-families.ttl) |
+| **Group** | [OWL 2 semantics](../terms.md#group-owl-semantics) ([registered family](https://github.com/EKGF/ekg-ontologies/blob/main/dataset/well-known-families.ttl)) |
 | **Status** | [Recommendation](../terms.md#recommendation) |
 | **Token is** | [stable](../terms.md#stable) |
 | **Specification** | [OWL 2 Web Ontology Language Direct Semantics](https://www.w3.org/TR/2012/REC-owl2-direct-semantics-20121211/) (version 2 (second edition), 2012-12-11) |

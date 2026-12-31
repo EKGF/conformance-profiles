@@ -24,8 +24,7 @@ It is not a format. The formats are, for example, [`rdf11-xml`](../rdf/rdf11-xml
 | **Token** | `owl2-rdf-mapping` |
 | **Address** | `https://ekgf.org/conformance-profiles/owl2-rdf-mapping` |
 | **Family** | [OWL 2](../../families/owl.md) |
-| **Group** | [OWL 2 syntaxes](../terms.md#group-owl-syntax) |
-| **Registered family** | [OWL 2 syntaxes](https://github.com/EKGF/ekg-ontologies/blob/main/dataset/well-known-families.ttl) |
+| **Group** | [OWL 2 syntaxes](../terms.md#group-owl-syntax) ([registered family](https://github.com/EKGF/ekg-ontologies/blob/main/dataset/well-known-families.ttl)) |
 | **Status** | [Recommendation](../terms.md#recommendation) |
 | **Token is** | [stable](../terms.md#stable) |
 | **Specification** | [OWL 2 Web Ontology Language Mapping to RDF Graphs](https://www.w3.org/TR/2012/REC-owl2-mapping-to-rdf-20121211/) (version 2 (second edition), 2012-12-11) |

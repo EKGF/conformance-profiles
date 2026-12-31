@@ -22,8 +22,7 @@ You get it when you open the address of the service without a query. A descripti
 | **Token** | `sparql11-service-description` |
 | **Address** | `https://ekgf.org/conformance-profiles/sparql11-service-description` |
 | **Family** | [SPARQL](../../families/sparql.md) |
-| **Group** | [SPARQL protocols and services](../terms.md#group-sparql-protocols) |
-| **Registered family** | [SPARQL protocols and services](https://github.com/EKGF/ekg-ontologies/blob/main/dataset/well-known-families.ttl) |
+| **Group** | [SPARQL protocols and services](../terms.md#group-sparql-protocols) ([registered family](https://github.com/EKGF/ekg-ontologies/blob/main/dataset/well-known-families.ttl)) |
 | **Status** | [Recommendation](../terms.md#recommendation) |
 | **Token is** | [stable](../terms.md#stable) |
 | **Specification** | [SPARQL 1.1 Service Description](https://www.w3.org/TR/2013/REC-sparql11-service-description-20130321/) (version 1.1, 2013-03-21) |
