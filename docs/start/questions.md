@@ -39,6 +39,12 @@ The mortgage department sees a loan of €12 million on a building worth €15 m
 
 Each department was right about its own loan. Only when the facts came together could anyone see the problem.
 
+## Is that our total risk exposure?
+
+Not yet. €25 million is what we have lent. The bank can lose money on the group in other ways too: a credit line that they haven't used yet, or a guarantee that we gave for one of the companies.
+
+Those are usually in other systems again. But you don't have to start over. You add their facts to the graph, and you write down that a loan, a credit line and a guarantee are all a kind of *exposure*, as in [step 2](meaning.md). The rules about control stay the same. The question hardly changes: it asks for exposures where it now asks for loans.
+
 ## Look what was needed
 
 No system had this answer. It came from all steps together:
