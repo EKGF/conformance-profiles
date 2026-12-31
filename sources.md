@@ -113,6 +113,8 @@ What the pages say, and where it was checked. Everything was read on **28 Decemb
 
 The vocabularies were read on 2026-12-30, from the pages themselves. Two more are not from W3C: DCMI Metadata Terms, 2020-01-20, <https://www.dublincore.org/specifications/dublin-core/dcmi-terms/2020-01-20/>, and DPROD 1.0 beta 2, <https://www.omg.org/spec/DPROD/1.0/Beta2/>. For DPROD the page of OMG says September 2026 (2026-09), and the cover of the PDF says May 2026. We use the page.
 
+FIBO was read on 2026-12-31. From OMG, with the dates on the covers: Foundations 1.2 (2017-12), Business Entities 1.1 (2018-01, its cover says "Version 1.0"), Financial Business and Commerce 1.0 (2017-07) and Indices and Indicators 1.0 (2017-07), all below <https://www.omg.org/spec/EDMC-FIBO/>. From the EDM Council: the release of 2026-10-20, <https://github.com/edmcouncil/fibo/releases/tag/master_2026Q3>.
+
 First versions, also from the API: OWL 2 first edition 2009-10-27, RIF first edition 2010-06-22, RDF Schema 1.0 2004-02-10, SHACL 1.2 Inference Rules 2026-09-17, Profiling 2026-07-02, User Interfaces 2026-05-26, SPARQL 1.2 RL 2025-12-09 (also reached with the older short name `shacl12-rules`). No entry in the API for `shacl12-overview`, `shacl12-cs` and `sparql12-concepts`.
 
 ## Statements and their sources, per page
@@ -154,6 +156,8 @@ First versions, also from the API: OWL 2 first edition 2009-10-27, RIF first edi
 | start | The code of the six steps gives the four facts about control, the contradiction, the report on the North Warehouse and the table of the answer | Run on 2026-12-31 with inference-engine (OWL 2 RL and the two rules), pySHACL and rdflib, with the code as it is on the pages |
 | vocabularies | What each text says about conformance | SKOS Reference 1.8 and its integrity conditions S9, S13, S14, S27, S37 and S46; DCAT 3 and DCAT 2, section 4, and the status section of DCAT 3; DPROD, section 2; PROV-O 1.1; PROV-CONSTRAINTS, section 3; ODRL Information Model 1.2, 1.3, 3.2 and 3.4; PROF, sections 1, 2 and 11; EARL Developer Guide, section 4. DCMI Metadata Terms has no such section |
 | vocabularies | 238 test cases of PROV-CONSTRAINTS for RDF: 176 PASS and 62 FAIL in the names | The list <https://dvcs.w3.org/hg/prov/raw-file/default/testcases/rdf-tests.txt>, counted on 2026-12-30 |
+| vocabularies | What it means to conform to FIBO | Foundations 1.2, clause 2.2.1; clause 2 of the other three parts refers to it. The repository of the EDM Council has no such text |
+| vocabularies | What FIBO has for the words of the story, and what a mortgage is | The definitions and notes in the ontologies CorporateControl, Loans, CommercialLoans, Mortgages and Debt of the EDM Council |
 | vocabularies | The example conforms to DPROD | Validated with <https://www.omg.org/spec/DPROD/20260601/dprod-shapes.ttl> on 2026-12-30 |
 | vocabularies | DCAT-AP 3.0.0 | <https://semiceu.github.io/DCAT-AP/releases/3.0.0/> |
 | two-kinds-of-graphs | HermiT, RDFox and inference-engine as examples of reasoners and rule engines | <http://www.hermit-reasoner.com/>, <https://docs.oxfordsemantic.tech/7.7/reasoning.html> and <https://github.com/legra-ai/inference-engine>, read on 2026-12-30. The conclusion and the contradiction in the example were calculated with inference-engine. |

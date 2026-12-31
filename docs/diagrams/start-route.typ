@@ -13,7 +13,7 @@
       rules: step((2, 0), (0, 2), "3. Derive new facts", [Rules, SPARQL RL], "rules"),
       validation: step((2, 1), (0, 3), "4. Validate", [SHACL], "validation"),
       questions: step((1, 1), (0, 4), "5. Ask questions", [SPARQL], "questions"),
-      share: step((0, 1), (0, 5), "6. Share, and choose", [DCAT, PROV and others], "share"),
+      share: step((0, 1), (0, 5), "6. Share, and choose", [FIBO, PROV and others], "share"),
     ),
     (
       (from: "facts", to: "meaning"),

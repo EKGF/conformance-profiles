@@ -176,6 +176,12 @@ conf:beta-specification a skos:Concept ;
     skos:inScheme conf:statuses ;
     rdfs:isDefinedBy <> .
 
+conf:formal-specification a skos:Concept ;
+    skos:prefLabel "Formal specification"@en ;
+    skos:definition "A finished specification of the OMG."@en ;
+    skos:inScheme conf:statuses ;
+    rdfs:isDefinedBy <> .
+
 conf:community-group-report a skos:Concept ;
     skos:prefLabel "Community Group report"@en ;
     skos:definition "A report of a W3C Community Group. It is not a standard and not on its way to become one."@en ;
@@ -296,6 +302,13 @@ conf:publisher-omg a foaf:Agent ;
     skos:definition "The Object Management Group. Its Enterprise Knowledge Graph Forum (EKGF) works on DPROD, and also makes this list."@en ;
     foaf:homepage <https://www.omg.org/> ;
     conf:publisherKind conf:standards-organization ;
+    rdfs:isDefinedBy <> .
+
+conf:publisher-edm-council a foaf:Agent ;
+    rdfs:label "EDM Council"@en ;
+    skos:definition "An association of companies, many of them banks, for the management of data. It makes FIBO, and publishes a new version each quarter."@en ;
+    foaf:homepage <https://edmcouncil.org/> ;
+    conf:publisherKind conf:community ;
     rdfs:isDefinedBy <> .
 
 conf:publisher-dcmi a foaf:Agent ;
@@ -512,7 +525,7 @@ conf:family-n3 a skos:Concept ;
 
 conf:family-vocabularies a skos:Concept ;
     skos:prefLabel "Shared vocabularies"@en ;
-    skos:definition "Ready-made words for subjects that everyone has: terms, datasets, origin, permission, test results."@en ;
+    skos:definition "Ready-made words to share with others: terms, datasets, origin, permission, test results, finance."@en ;
     skos:inScheme conf:families ;
     rdfs:isDefinedBy <> .
 
@@ -2921,6 +2934,70 @@ ent:RIF
         [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
             prof:hasArtifact <https://www.w3.org/TR/2017/NOTE-EARL10-Schema-20170202/> ] .
 
+# FIBO comes in two forms: the parts that OMG published as formal specifications, and the whole ontology that the EDM Council
+# publishes each quarter. A quarter is a version, so it is in the token. The other parts of OMG take the meaning of conformance
+# from clause 2 of Foundations.
+
+:fibo-fnd12
+    a prof:Profile ;
+    prof:hasToken "fibo-fnd12"^^xsd:token ;
+    rdfs:label "FIBO Foundations 1.2"@en ;
+    dct:description "The general words that the other parts of FIBO build on: parties, agreements, ownership, control, money and dates. It also says what it means to conform to FIBO."@en ;
+    conf:group conf:group-vocabularies ;
+    conf:status conf:formal-specification ;
+    conf:stability conf:draft ;
+    prof:hasResource
+        [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
+            prof:hasArtifact <https://www.omg.org/spec/EDMC-FIBO/FND/1.2/> ] .
+
+:fibo-be11
+    a prof:Profile ;
+    prof:hasToken "fibo-be11"^^xsd:token ;
+    rdfs:label "FIBO Business Entities 1.1"@en ;
+    dct:description "Companies and other organizations: their legal form, who owns them and who controls them."@en ;
+    conf:group conf:group-vocabularies ;
+    conf:status conf:formal-specification ;
+    conf:stability conf:draft ;
+    prof:hasResource
+        [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
+            prof:hasArtifact <https://www.omg.org/spec/EDMC-FIBO/BE/1.1/> ] .
+
+:fibo-fbc10
+    a prof:Profile ;
+    prof:hasToken "fibo-fbc10"^^xsd:token ;
+    rdfs:label "FIBO Financial Business and Commerce 1.0"@en ;
+    dct:description "Financial products and services, the companies that offer them, and the supervisors."@en ;
+    conf:group conf:group-vocabularies ;
+    conf:status conf:formal-specification ;
+    conf:stability conf:draft ;
+    prof:hasResource
+        [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
+            prof:hasArtifact <https://www.omg.org/spec/EDMC-FIBO/FBC/1.0/> ] .
+
+:fibo-ind10
+    a prof:Profile ;
+    prof:hasToken "fibo-ind10"^^xsd:token ;
+    rdfs:label "FIBO Indices and Indicators 1.0"@en ;
+    dct:description "Interest rates, exchange rates, market indices and figures about the economy."@en ;
+    conf:group conf:group-vocabularies ;
+    conf:status conf:formal-specification ;
+    conf:stability conf:draft ;
+    prof:hasResource
+        [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
+            prof:hasArtifact <https://www.omg.org/spec/EDMC-FIBO/IND/1.0/> ] .
+
+:fibo-2026q3
+    a prof:Profile ;
+    prof:hasToken "fibo-2026q3"^^xsd:token ;
+    rdfs:label "FIBO, third quarter of 2026"@en ;
+    dct:description "The whole Financial Industry Business Ontology as the EDM Council published it for that quarter, with parts that OMG has not published, such as loans, securities and derivatives. The release has no conditions for conformance of its own."@en ;
+    conf:group conf:group-vocabularies ;
+    conf:status conf:community-specification ;
+    conf:stability conf:draft ;
+    prof:hasResource
+        [ a prof:ResourceDescriptor ; prof:hasRole role:specification ;
+            prof:hasArtifact <https://github.com/edmcouncil/fibo/releases/tag/master_2026Q3> ] .
+
 # ----------------------------------------------------------------------
 # Specifications. A profile names one of these as its document.
 
@@ -3573,3 +3650,38 @@ ent:RIF
     dct:publisher conf:publisher-w3c ;
     conf:access conf:free ;
     dct:issued "2017-02-02"^^xsd:date .
+
+<https://www.omg.org/spec/EDMC-FIBO/FND/1.2/>
+    dct:title "Financial Industry Business Ontology (FIBO): Foundations"@en ;
+    dct:publisher conf:publisher-omg ;
+    conf:access conf:free ;
+    owl:versionInfo "1.2" ;
+    dct:issued "2017-12"^^xsd:gYearMonth .
+
+<https://www.omg.org/spec/EDMC-FIBO/BE/1.1/>
+    dct:title "Financial Industry Business Ontology (FIBO): Business Entities"@en ;
+    dct:publisher conf:publisher-omg ;
+    conf:access conf:free ;
+    owl:versionInfo "1.1" ;
+    dct:issued "2018-01"^^xsd:gYearMonth .
+
+<https://www.omg.org/spec/EDMC-FIBO/FBC/1.0/>
+    dct:title "Financial Industry Business Ontology (FIBO): Financial Business and Commerce"@en ;
+    dct:publisher conf:publisher-omg ;
+    conf:access conf:free ;
+    owl:versionInfo "1.0" ;
+    dct:issued "2017-07"^^xsd:gYearMonth .
+
+<https://www.omg.org/spec/EDMC-FIBO/IND/1.0/>
+    dct:title "Financial Industry Business Ontology (FIBO): Indices and Indicators"@en ;
+    dct:publisher conf:publisher-omg ;
+    conf:access conf:free ;
+    owl:versionInfo "1.0" ;
+    dct:issued "2017-07"^^xsd:gYearMonth .
+
+<https://github.com/edmcouncil/fibo/releases/tag/master_2026Q3>
+    dct:title "Financial Industry Business Ontology (FIBO), Q3 2026 Release"@en ;
+    dct:publisher conf:publisher-edm-council ;
+    conf:access conf:free ;
+    owl:versionInfo "2026 Q3" ;
+    dct:issued "2026-10-20"^^xsd:date .

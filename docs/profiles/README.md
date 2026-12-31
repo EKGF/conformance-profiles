@@ -240,7 +240,7 @@ The rule language Notation3 and its built-in functions.
 
 ## Shared vocabularies
 
-Ready-made words for subjects that everyone has: terms, datasets, origin, permission, test results. More on the page [Shared vocabularies](../families/vocabularies.md).
+Ready-made words to share with others: terms, datasets, origin, permission, test results, finance. More on the page [Shared vocabularies](../families/vocabularies.md).
 
 ### Vocabularies
 
@@ -259,6 +259,11 @@ Vocabularies for RDF data that many organizations share. A claim is about data t
 | [ODRL 2.2](vocabularies/odrl22.md) `odrl22` | [Recommendation](../terms.md#recommendation) | [draft](../terms.md#draft) | [W3C](../terms.md#publisher-w3c) |
 | [PROF](vocabularies/prof.md) `prof` | [Note](../terms.md#note) | [draft](../terms.md#draft) | [W3C](../terms.md#publisher-w3c) |
 | [EARL 1.0](vocabularies/earl10.md) `earl10` | [Note](../terms.md#note) | [draft](../terms.md#draft) | [W3C](../terms.md#publisher-w3c) |
+| [FIBO Foundations 1.2](vocabularies/fibo-fnd12.md) `fibo-fnd12` | [Formal specification](../terms.md#formal-specification) | [draft](../terms.md#draft) | [OMG](../terms.md#publisher-omg) |
+| [FIBO Business Entities 1.1](vocabularies/fibo-be11.md) `fibo-be11` | [Formal specification](../terms.md#formal-specification) | [draft](../terms.md#draft) | [OMG](../terms.md#publisher-omg) |
+| [FIBO Financial Business and Commerce 1.0](vocabularies/fibo-fbc10.md) `fibo-fbc10` | [Formal specification](../terms.md#formal-specification) | [draft](../terms.md#draft) | [OMG](../terms.md#publisher-omg) |
+| [FIBO Indices and Indicators 1.0](vocabularies/fibo-ind10.md) `fibo-ind10` | [Formal specification](../terms.md#formal-specification) | [draft](../terms.md#draft) | [OMG](../terms.md#publisher-omg) |
+| [FIBO, third quarter of 2026](vocabularies/fibo-2026q3.md) `fibo-2026q3` | [Community specification](../terms.md#community-specification) | [draft](../terms.md#draft) | [EDM Council](../terms.md#publisher-edm-council) |
 
 ## Property graphs
 

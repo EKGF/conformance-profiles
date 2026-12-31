@@ -195,6 +195,14 @@ These are the words of our own in the data. The other words come from the [Profi
 
 `https://ekgf.org/conformance-profiles/terms#beta-specification`
 
+<a id="formal-specification"></a>
+
+## conf:formal-specification
+
+**Formal specification** (Concept). A finished specification of the OMG.
+
+`https://ekgf.org/conformance-profiles/terms#formal-specification`
+
 <a id="community-group-report"></a>
 
 ## conf:community-group-report
@@ -354,6 +362,14 @@ These are the words of our own in the data. The other words come from the [Profi
 **OMG** (Agent). The Object Management Group. Its Enterprise Knowledge Graph Forum (EKGF) works on DPROD, and also makes this list.
 
 `https://ekgf.org/conformance-profiles/terms#publisher-omg`
+
+<a id="publisher-edm-council"></a>
+
+## conf:publisher-edm-council
+
+**EDM Council** (Agent). An association of companies, many of them banks, for the management of data. It makes FIBO, and publishes a new version each quarter.
+
+`https://ekgf.org/conformance-profiles/terms#publisher-edm-council`
 
 <a id="publisher-dcmi"></a>
 
@@ -615,7 +631,7 @@ These are the words of our own in the data. The other words come from the [Profi
 
 ## conf:family-vocabularies
 
-**Shared vocabularies** (Concept). Ready-made words for subjects that everyone has: terms, datasets, origin, permission, test results.
+**Shared vocabularies** (Concept). Ready-made words to share with others: terms, datasets, origin, permission, test results, finance.
 
 `https://ekgf.org/conformance-profiles/terms#family-vocabularies`
 

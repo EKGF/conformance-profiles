@@ -23,6 +23,10 @@
         (name: "PROF", words: [Profiles of standards], state: "note", to: at("prof")),
         (name: "EARL", words: [Results of tests], state: "note", to: at("earl10")),
       )),
+      (title: [Finance], cards: (
+        (name: "FIBO at OMG", words: [Four parts], state: "standard", to: at("fibo-fnd12")),
+        (name: "FIBO, quarterly", words: [Everything], state: "community", to: at("fibo-2026q3")),
+      )),
     ),
     vertical: vertical,
   ))
