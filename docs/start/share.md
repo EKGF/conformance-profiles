@@ -22,10 +22,11 @@ So look first for ready-made words, with a meaning that is written down. They ar
 
 For finance there is **FIBO**, the Financial Industry Business Ontology. Legal entities, ownership, control, loans, borrowers and collateral are all in it, with definitions that people from many banks worked on, and as logic that programs can use. [What FIBO has for the words of this story](../families/vocabularies.md#fibo-the-words-of-finance) shows them side by side.
 
-For questions that are the same in every industry, there are others:
+The others in this table are for questions that are the same in every industry.
 
 | You want to say | Vocabulary |
 | --- | --- |
+| This legal entity controls that one, and is the borrower of this loan | **FIBO** |
 | This total was made on Monday, from these three sources, by this program | **PROV** |
 | Which datasets we have, and where you can get them | **DCAT** |
 | Who is responsible for this data product, and what it is for | **DPROD** |
