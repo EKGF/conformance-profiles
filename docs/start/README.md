@@ -17,10 +17,10 @@ These six pages work towards the answer, one step at a time. Each step needs one
 
 ## The six steps
 
-![Six steps in a row: write facts with RDF, say what words mean with RDFS and OWL, derive new facts with rules such as SPARQL RL, validate the facts with SHACL, ask questions with SPARQL, and share the result with vocabularies such as DCAT and PROV.](../diagrams/start-route-wide-light.typ "grapharch:interactive-svg;only-light;wide")
-![Six steps in a row: write facts with RDF, say what words mean with RDFS and OWL, derive new facts with rules such as SPARQL RL, validate the facts with SHACL, ask questions with SPARQL, and share the result with vocabularies such as DCAT and PROV.](../diagrams/start-route-wide-dark.typ "grapharch:interactive-svg;only-dark;wide")
-![Six steps in a row: write facts with RDF, say what words mean with RDFS and OWL, derive new facts with rules such as SPARQL RL, validate the facts with SHACL, ask questions with SPARQL, and share the result with vocabularies such as DCAT and PROV.](../diagrams/start-route-narrow-light.typ "grapharch:interactive-svg;only-light;narrow")
-![Six steps in a row: write facts with RDF, say what words mean with RDFS and OWL, derive new facts with rules such as SPARQL RL, validate the facts with SHACL, ask questions with SPARQL, and share the result with vocabularies such as DCAT and PROV.](../diagrams/start-route-narrow-dark.typ "grapharch:interactive-svg;only-dark;narrow")
+![Six steps in a row: write facts with RDF, say what words mean with RDFS and OWL, derive new facts with rules such as SPARQL RL, validate the facts with SHACL, ask questions with SPARQL, and share the result with vocabularies such as FIBO and PROV.](../diagrams/start-route-wide-light.typ "grapharch:interactive-svg;only-light;wide")
+![Six steps in a row: write facts with RDF, say what words mean with RDFS and OWL, derive new facts with rules such as SPARQL RL, validate the facts with SHACL, ask questions with SPARQL, and share the result with vocabularies such as FIBO and PROV.](../diagrams/start-route-wide-dark.typ "grapharch:interactive-svg;only-dark;wide")
+![Six steps in a row: write facts with RDF, say what words mean with RDFS and OWL, derive new facts with rules such as SPARQL RL, validate the facts with SHACL, ask questions with SPARQL, and share the result with vocabularies such as FIBO and PROV.](../diagrams/start-route-narrow-light.typ "grapharch:interactive-svg;only-light;narrow")
+![Six steps in a row: write facts with RDF, say what words mean with RDFS and OWL, derive new facts with rules such as SPARQL RL, validate the facts with SHACL, ask questions with SPARQL, and share the result with vocabularies such as FIBO and PROV.](../diagrams/start-route-narrow-dark.typ "grapharch:interactive-svg;only-dark;narrow")
 
 1. [Facts that travel](facts.md)
 2. [What the words mean](meaning.md)

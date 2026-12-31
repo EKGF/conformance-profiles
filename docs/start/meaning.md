@@ -42,7 +42,9 @@ The program knows nothing about banking. It only knows the logic. That is why th
 - **RDFS** is for simple statements, such as *every mortgage is a loan*.
 - **OWL** is for more precise ones, such as *a company is never a building*, or *a loan has exactly one currency*.
 
-A set of such definitions is called an **ontology**. A program that works out what follows from it is a **reasoner**. The financial industry has a large ontology of its own: **[FIBO](https://spec.edmcouncil.org/fibo/)**, with definitions for loans, companies, ownership and much more. So you don't have to start from nothing.
+A set of such definitions is called an **ontology**. A program that works out what follows from it is a **reasoner**. The financial industry has a large one of its own: **[FIBO](../families/vocabularies.md#fibo-the-words-of-finance)**, with definitions for legal entities, ownership, control, loans and much more. So you don't have to start from nothing.
+
+FIBO is also more precise than this page. There, a mortgage is the agreement about the building, and the loan is a *loan secured by real estate*. We follow daily speech here, to keep it short.
 
 ## What you know now
 

@@ -8,7 +8,7 @@ description: "Step 6: where the number came from, words that others already know
 
 # Share it, and choose
 
-*Step 6 of 6. The standards: SKOS, DCAT, PROV and others.*
+*Step 6 of 6. The standards: FIBO, PROV, DCAT and others.*
 
 The committee has its answer. Then somebody asks: *where does this number come from?* And next week, the supervisor asks the same.
 
@@ -16,7 +16,13 @@ So it is not enough to have the facts. You also have to say where they came from
 
 ## Don't invent every word yourself
 
-For questions that everyone has, there are ready-made words, with a meaning that is written down. They are called **shared vocabularies**.
+In this story we made up our own words: *owns most of*, *controls*, *loan*, *mortgage on*. That was fine for six pages. But every bank has these words, and so does every supervisor. If each makes its own, nobody can put the data together.
+
+So look first for ready-made words, with a meaning that is written down. They are called **shared vocabularies**.
+
+For finance there is **FIBO**, the Financial Industry Business Ontology. Legal entities, ownership, control, loans, borrowers and collateral are all in it, with definitions that people from many banks worked on, and as logic that programs can use. [What FIBO has for the words of this story](../families/vocabularies.md#fibo-the-words-of-finance) shows them side by side.
+
+For questions that are the same in every industry, there are others:
 
 | You want to say | Vocabulary |
 | --- | --- |
@@ -26,7 +32,7 @@ For questions that everyone has, there are ready-made words, with a meaning that
 | Who may use it, and for what | **ODRL** |
 | Which kinds of property there are, and which is a kind of which | **SKOS** |
 
-You use them next to words of your own, or next to those of an ontology for your industry, such as FIBO. [Shared vocabularies](../families/vocabularies.md) shows them together in one example.
+You use them together, and next to words of your own for what is special about your bank. [Shared vocabularies](../families/vocabularies.md) has more about each of them.
 
 For banks this is more than good manners. The Basel Committee has [principles for risk data](https://www.bis.org/publ/bcbs239.htm), known as BCBS 239, which ask large banks to bring their risk data together correctly and in time, also in a crisis. The standards here don't make a bank comply. But they help with exactly these things.
 
@@ -54,7 +60,7 @@ That is what this site is for in the first place. It has a [list with a short na
 
 ## What you know now
 
-You know what these names are for: RDF, RDFS, OWL, rules, SHACL, SPARQL, SKOS, DCAT, PROV and ODRL. That is most of what you meet in this field. For any other word there is the [word list](../guide/words.md).
+You know what these names are for: RDF, RDFS, OWL, rules, SHACL, SPARQL, FIBO, SKOS, DCAT, PROV and ODRL. That is most of what you meet in this field. For any other word there is the [word list](../guide/words.md).
 
 ## Where next?
 

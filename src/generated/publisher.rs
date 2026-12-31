@@ -18,6 +18,10 @@ pub enum Publisher {
     /// OMG: the Object Management Group. Its Enterprise Knowledge Graph Forum
     /// (EKGF) works on DPROD, and also makes this list.
     Omg,
+    /// EDM Council: an association of companies, many of them banks, for the
+    /// management of data. It makes FIBO, and publishes a new version each
+    /// quarter.
+    EdmCouncil,
     /// DCMI: the Dublin Core Metadata Initiative. It makes specifications for
     /// describing documents and data.
     Dcmi,
@@ -68,6 +72,7 @@ impl Publisher {
             Self::W3c,
             Self::IsoIec,
             Self::Omg,
+            Self::EdmCouncil,
             Self::Dcmi,
             Self::RdfDevCommunityGroup,
             Self::Opencypher,
@@ -95,6 +100,7 @@ impl Publisher {
             Self::W3c => "w3c",
             Self::IsoIec => "iso-iec",
             Self::Omg => "omg",
+            Self::EdmCouncil => "edm-council",
             Self::Dcmi => "dcmi",
             Self::RdfDevCommunityGroup => "rdf-dev-community-group",
             Self::Opencypher => "opencypher",
@@ -122,6 +128,7 @@ impl Publisher {
             Self::W3c => "W3C",
             Self::IsoIec => "ISO and IEC",
             Self::Omg => "OMG",
+            Self::EdmCouncil => "EDM Council",
             Self::Dcmi => "DCMI",
             Self::RdfDevCommunityGroup => "W3C RDF-DEV Community Group",
             Self::Opencypher => "openCypher project",
@@ -158,6 +165,11 @@ impl Publisher {
             Self::Omg => {
                 "The Object Management Group. Its Enterprise Knowledge Graph \
                  Forum (EKGF) works on DPROD, and also makes this list."
+            },
+            Self::EdmCouncil => {
+                "An association of companies, many of them banks, for the \
+                 management of data. It makes FIBO, and publishes a new \
+                 version each quarter."
             },
             Self::Dcmi => {
                 "The Dublin Core Metadata Initiative. It makes specifications \
@@ -199,7 +211,7 @@ impl Publisher {
     /// The address of the term.
     #[must_use]
     pub const fn iri(self) -> Iri {
-        match self { Self::W3c => Iri::new("https://ekgf.org/conformance-profiles/terms#publisher-w3c"),Self::IsoIec => Iri::new("https://ekgf.org/conformance-profiles/terms#publisher-iso-iec"),Self::Omg => Iri::new("https://ekgf.org/conformance-profiles/terms#publisher-omg"),Self::Dcmi => Iri::new("https://ekgf.org/conformance-profiles/terms#publisher-dcmi"),Self::RdfDevCommunityGroup => Iri::new("https://ekgf.org/conformance-profiles/terms#publisher-rdf-dev-community-group"),Self::Opencypher => Iri::new("https://ekgf.org/conformance-profiles/terms#publisher-opencypher"),Self::Tinkerpop => Iri::new("https://ekgf.org/conformance-profiles/terms#publisher-tinkerpop"),Self::Graphml => Iri::new("https://ekgf.org/conformance-profiles/terms#publisher-graphml"),Self::PgFormat => Iri::new("https://ekgf.org/conformance-profiles/terms#publisher-pg-format"),Self::YarsPg => Iri::new("https://ekgf.org/conformance-profiles/terms#publisher-yars-pg"),Self::JsonGraph => Iri::new("https://ekgf.org/conformance-profiles/terms#publisher-json-graph"),Self::Neo4j => Iri::new("https://ekgf.org/conformance-profiles/terms#publisher-neo4j"),Self::Oracle => Iri::new("https://ekgf.org/conformance-profiles/terms#publisher-oracle"),Self::Tigergraph => Iri::new("https://ekgf.org/conformance-profiles/terms#publisher-tigergraph"),Self::Amazon => Iri::new("https://ekgf.org/conformance-profiles/terms#publisher-amazon"),Self::N3CommunityGroup => Iri::new("https://ekgf.org/conformance-profiles/terms#publisher-n3-community-group"),Self::ShaclCommunityGroup => Iri::new("https://ekgf.org/conformance-profiles/terms#publisher-shacl-community-group"),Self::Rdflib => Iri::new("https://ekgf.org/conformance-profiles/terms#publisher-rdflib"),Self::OxfordSemantic => Iri::new("https://ekgf.org/conformance-profiles/terms#publisher-oxford-semantic"),Self::Elsevier => Iri::new("https://ekgf.org/conformance-profiles/terms#publisher-elsevier"), }
+        match self { Self::W3c => Iri::new("https://ekgf.org/conformance-profiles/terms#publisher-w3c"),Self::IsoIec => Iri::new("https://ekgf.org/conformance-profiles/terms#publisher-iso-iec"),Self::Omg => Iri::new("https://ekgf.org/conformance-profiles/terms#publisher-omg"),Self::EdmCouncil => Iri::new("https://ekgf.org/conformance-profiles/terms#publisher-edm-council"),Self::Dcmi => Iri::new("https://ekgf.org/conformance-profiles/terms#publisher-dcmi"),Self::RdfDevCommunityGroup => Iri::new("https://ekgf.org/conformance-profiles/terms#publisher-rdf-dev-community-group"),Self::Opencypher => Iri::new("https://ekgf.org/conformance-profiles/terms#publisher-opencypher"),Self::Tinkerpop => Iri::new("https://ekgf.org/conformance-profiles/terms#publisher-tinkerpop"),Self::Graphml => Iri::new("https://ekgf.org/conformance-profiles/terms#publisher-graphml"),Self::PgFormat => Iri::new("https://ekgf.org/conformance-profiles/terms#publisher-pg-format"),Self::YarsPg => Iri::new("https://ekgf.org/conformance-profiles/terms#publisher-yars-pg"),Self::JsonGraph => Iri::new("https://ekgf.org/conformance-profiles/terms#publisher-json-graph"),Self::Neo4j => Iri::new("https://ekgf.org/conformance-profiles/terms#publisher-neo4j"),Self::Oracle => Iri::new("https://ekgf.org/conformance-profiles/terms#publisher-oracle"),Self::Tigergraph => Iri::new("https://ekgf.org/conformance-profiles/terms#publisher-tigergraph"),Self::Amazon => Iri::new("https://ekgf.org/conformance-profiles/terms#publisher-amazon"),Self::N3CommunityGroup => Iri::new("https://ekgf.org/conformance-profiles/terms#publisher-n3-community-group"),Self::ShaclCommunityGroup => Iri::new("https://ekgf.org/conformance-profiles/terms#publisher-shacl-community-group"),Self::Rdflib => Iri::new("https://ekgf.org/conformance-profiles/terms#publisher-rdflib"),Self::OxfordSemantic => Iri::new("https://ekgf.org/conformance-profiles/terms#publisher-oxford-semantic"),Self::Elsevier => Iri::new("https://ekgf.org/conformance-profiles/terms#publisher-elsevier"), }
     }
 
     /// The website.
@@ -209,6 +221,7 @@ impl Publisher {
             Self::W3c => Iri::new("https://www.w3.org/"),
             Self::IsoIec => Iri::new("https://www.iso.org/"),
             Self::Omg => Iri::new("https://www.omg.org/"),
+            Self::EdmCouncil => Iri::new("https://edmcouncil.org/"),
             Self::Dcmi => Iri::new("https://www.dublincore.org/"),
             Self::RdfDevCommunityGroup => {
                 Iri::new("https://www.w3.org/community/rdf-dev/")
@@ -244,6 +257,7 @@ impl Publisher {
             Self::W3c => PublisherKind::StandardsOrganization,
             Self::IsoIec => PublisherKind::StandardsOrganization,
             Self::Omg => PublisherKind::StandardsOrganization,
+            Self::EdmCouncil => PublisherKind::Community,
             Self::Dcmi => PublisherKind::StandardsOrganization,
             Self::RdfDevCommunityGroup => PublisherKind::Community,
             Self::Opencypher => PublisherKind::Community,

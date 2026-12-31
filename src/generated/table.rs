@@ -291,6 +291,16 @@ static ALL: &[Profile] = &[
     Profile::PROF,
     #[cfg(feature = "drafts")]
     Profile::EARL10,
+    #[cfg(feature = "drafts")]
+    Profile::FIBO_FND12,
+    #[cfg(feature = "drafts")]
+    Profile::FIBO_BE11,
+    #[cfg(feature = "drafts")]
+    Profile::FIBO_FBC10,
+    #[cfg(feature = "drafts")]
+    Profile::FIBO_IND10,
+    #[cfg(feature = "drafts")]
+    Profile::FIBO_2026Q3,
 ];
 
 impl Profile {

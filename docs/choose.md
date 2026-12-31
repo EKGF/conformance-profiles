@@ -23,6 +23,7 @@ Most projects need two or three standards together, not one. Start with what you
 | Derive new facts with rules of my own | [Rules](families/rules.md) | Datalog is the common idea. For rules on RDF, [`sparql12-rl`](profiles/rules/sparql12-rl.md) is a draft |
 | Make a list of terms, such as a thesaurus | [Shared vocabularies](families/vocabularies.md) | [`skos`](profiles/vocabularies/skos.md) |
 | Publish a catalogue of datasets, or offer a data product | [Shared vocabularies](families/vocabularies.md) | [`dcat3`](profiles/vocabularies/dcat3.md), and [`dprod10`](profiles/vocabularies/dprod10.md), a beta version, for data products |
+| Use the common words of finance: legal entities, control, loans | [Shared vocabularies](families/vocabularies.md#fibo-the-words-of-finance) | [`fibo-2026q3`](profiles/vocabularies/fibo-2026q3.md) for everything, or a part at OMG such as [`fibo-be11`](profiles/vocabularies/fibo-be11.md) |
 | Say where data came from, or what others may do with it | [Shared vocabularies](families/vocabularies.md) | [`prov-o`](profiles/vocabularies/prov-o.md) and [`odrl22`](profiles/vocabularies/odrl22.md) |
 | Search paths and patterns in a network with details on the connections | [Property graphs](families/property-graphs.md) | [`gql-2024`](profiles/property-graphs/gql-2024.md) or [`opencypher-9`](profiles/property-graphs/opencypher-9.md) |
 | Search a graph that is stored in SQL tables | [Property graphs](families/property-graphs.md) | [`sql-pgq-2023`](profiles/property-graphs/sql-pgq-2023.md) |

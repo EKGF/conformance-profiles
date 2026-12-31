@@ -1,7 +1,7 @@
 # conformance-profiles
 
 Names for the parts and versions of standards and languages for graphs that a product can be tested against. For RDF
-they cover RDF Schema, OWL 2, SPARQL, SHACL, N3, RIF and Datalog, and vocabularies such as SKOS, DCAT, DPROD, PROV and ODRL. For property graphs they cover GQL, SQL/PGQ, openCypher,
+they cover RDF Schema, OWL 2, SPARQL, SHACL, N3, RIF and Datalog, and vocabularies such as SKOS, DCAT, DPROD, PROV, ODRL and FIBO. For property graphs they cover GQL, SQL/PGQ, openCypher,
 Gremlin, exchange formats, and languages that a company defines for its product.
 
 "Supports OWL" says little: OWL has five languages and two ways to say what follows. A test, a report and a product

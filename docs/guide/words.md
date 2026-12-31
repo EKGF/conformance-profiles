@@ -25,9 +25,10 @@ description: The technical words on this site, each in a sentence or two.
 | **Edge** | A connection in a property graph. Also called relationship |
 | **Entailment** | What follows. *A entails B*: whenever A is true, B is true too |
 | **Entailment regime** | A set of rules that says what follows |
+| **FIBO** | The Financial Industry Business Ontology, for companies, loans and other subjects of finance |
 | **GQL** | The ISO standard language for property graphs |
 | **Graph** | Things and the connections between them. In RDF: a set of triples |
-| **IRI** | A name that is unique in the world and looks like a web address |
+| **IRI** | An identifier that is unique in the world and looks like a web address |
 | **ISO** | The International Organization for Standardization |
 | **JSON** | A common text format for data, used by most programs on the Web |
 | **Label** | In a property graph: the word for the kind of a node or edge |
